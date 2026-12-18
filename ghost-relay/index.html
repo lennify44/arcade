@@ -152,7 +152,7 @@ body {
         <h1 class="logo">Ghost<br><span>Relay</span></h1>
         <p class="lede">A rooftop relay with your own ghosts. Doors need someone on the plate, walls need someone to climb on. Run a leg, then team up with its ghost.</p>
         <div class="cta-row"><button class="btn" id="btnPlay" type="button"><span>Play</span></button><button class="link-btn" id="btnLevels" type="button">Levels · <span id="starCount">0</span> ★</button></div>
-        <div class="sub-row"><a class="link-btn" data-hub href="https://lennify44.github.io/rooftop-roulette/arcade/" target="_blank" rel="noopener">All games</a></div>
+        <div class="sub-row"><a class="link-btn" data-hub href="https://lennify44.github.io/arcade/" target="_blank" rel="noopener">All games</a></div>
       </div>
       <div class="side">
         <h2 class="label">How it works</h2>
@@ -683,7 +683,7 @@ $('btnDoneLevels').addEventListener('click', showLevels);
 
 // ---------- world leaderboard (the shared Cloudflare Worker; only the public GitHub version can reach it)
 const LEADERBOARD_URL = 'https://rooftop-leaderboard.rooftop-b71afd.workers.dev';
-const PUBLIC_URL = 'https://lennify44.github.io/rooftop-roulette/ghost-relay/';
+const PUBLIC_URL = 'https://lennify44.github.io/arcade/ghost-relay/';
 const GAME_ID = 'ghost';
 const LB = { cache: null, at: 0, tab: 'alltime', posting: false };
 const lbReachable = () => !!LEADERBOARD_URL && location.hostname === 'lennify44.github.io';

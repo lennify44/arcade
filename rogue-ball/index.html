@@ -187,7 +187,7 @@ body {
         <p class="lede">You are the roulette ball. Drop at the right moment, break the bank in five casinos, stay under the radar.</p>
         <div class="row" style="justify-content:flex-start"><button class="btn" id="btnStart" type="button"><span>Roll in</span></button></div>
         <div class="sub-row">
-          <a class="link-btn" data-hub href="https://lennify44.github.io/rooftop-roulette/arcade/" target="_blank" rel="noopener">All games</a>
+          <a class="link-btn" data-hub href="https://lennify44.github.io/arcade/" target="_blank" rel="noopener">All games</a>
         </div>
         <p class="best" id="bestStart">No best run yet</p>
       </div>
@@ -687,7 +687,7 @@ document.addEventListener('gesturestart', (e) => e.preventDefault());
 
 // ---------- world leaderboard (the shared Cloudflare Worker; only the public GitHub version can reach it)
 const LEADERBOARD_URL = 'https://rooftop-leaderboard.rooftop-b71afd.workers.dev';
-const PUBLIC_URL = 'https://lennify44.github.io/rooftop-roulette/rogue-ball/';
+const PUBLIC_URL = 'https://lennify44.github.io/arcade/rogue-ball/';
 const GAME_ID = 'rogue2';   // v2 (casinos): a fresh board, dist = banks broken
 const LB = { cache: null, at: 0, tab: 'alltime', posting: false };
 const lbReachable = () => !!LEADERBOARD_URL && location.hostname === 'lennify44.github.io';

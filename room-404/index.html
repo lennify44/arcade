@@ -228,7 +228,7 @@ body {
         <div class="sub-row">
           <button class="link-btn" id="btnLang" type="button" lang="de">Deutsch</button>
           <button class="link-btn" id="btnXp" type="button" aria-pressed="false"></button>
-          <a class="link-btn" data-hub href="https://lennify44.github.io/rooftop-roulette/arcade/" target="_blank" rel="noopener" data-i18n="allGames">All games</a>
+          <a class="link-btn" data-hub href="https://lennify44.github.io/arcade/" target="_blank" rel="noopener" data-i18n="allGames">All games</a>
         </div>
       </div>
       <div class="side">
@@ -4285,7 +4285,7 @@ function showStart() {
 
 // ---------- leaderboard (the shared Cloudflare Worker; score = seconds left at the escape)
 const LEADERBOARD_URL = 'https://rooftop-leaderboard.rooftop-b71afd.workers.dev';
-const PUBLIC_URL = 'https://lennify44.github.io/rooftop-roulette/room-404/';
+const PUBLIC_URL = 'https://lennify44.github.io/arcade/room-404/';
 const GAME_ID = 'room404';
 const LB = { cache: null, at: 0, tab: 'alltime', posting: false };
 const lbReachable = () => !!LEADERBOARD_URL && location.hostname === 'lennify44.github.io';

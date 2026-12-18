@@ -139,7 +139,7 @@ body {
         <p class="lede">Tap the lava rocks on your card, defuse the bombs, get five in a row.</p>
         <div class="cta-row"><button class="btn" id="btnStart" type="button"><span>Erupt</span></button></div>
         <div class="sub-row">
-          <a class="link-btn" data-hub href="https://lennify44.github.io/rooftop-roulette/arcade/" target="_blank" rel="noopener">All games</a>
+          <a class="link-btn" data-hub href="https://lennify44.github.io/arcade/" target="_blank" rel="noopener">All games</a>
         </div>
         <p class="best" id="bestStart">No best score yet</p>
       </div>
@@ -673,7 +673,7 @@ document.addEventListener('gesturestart', (e) => e.preventDefault());
 
 // ---------- world leaderboard (the shared Cloudflare Worker; only the public GitHub version can reach it)
 const LEADERBOARD_URL = 'https://rooftop-leaderboard.rooftop-b71afd.workers.dev';
-const PUBLIC_URL = 'https://lennify44.github.io/rooftop-roulette/volcano-bingo/';
+const PUBLIC_URL = 'https://lennify44.github.io/arcade/volcano-bingo/';
 const GAME_ID = 'volcano';
 const LB = { cache: null, at: 0, tab: 'alltime', posting: false };
 const lbReachable = () => !!LEADERBOARD_URL && location.hostname === 'lennify44.github.io';

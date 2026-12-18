@@ -141,7 +141,7 @@ body {
     <path d="M0 140 Q40 118 80 136 T160 132 T240 138 T320 130 L320 160 L0 160Z" fill="rgba(190,160,120,0.9)"/></svg>
         <p class="lede">Leap wall to wall up a skyscraper. Dodge the falling tools. Beat the dust storm.</p>
         <div class="cta-row"><button class="btn" id="btnPlay" type="button"><span>Climb</span></button><button class="link-btn" id="btnShop" type="button">Gear · 🪙 <span id="bankStart">0</span></button></div>
-        <div class="sub-row"><a class="link-btn" data-hub href="https://lennify44.github.io/rooftop-roulette/arcade/" target="_blank" rel="noopener">All games</a></div>
+        <div class="sub-row"><a class="link-btn" data-hub href="https://lennify44.github.io/arcade/" target="_blank" rel="noopener">All games</a></div>
         <p class="tip" id="bestStart"></p>
       </div>
       <div class="side">
@@ -560,7 +560,7 @@ $('btnMenu').addEventListener('click', showStart);
 
 // ---------- world leaderboard (the shared Cloudflare Worker; only the public GitHub version can reach it)
 const LEADERBOARD_URL = 'https://rooftop-leaderboard.rooftop-b71afd.workers.dev';
-const PUBLIC_URL = 'https://lennify44.github.io/rooftop-roulette/crane-climb/';
+const PUBLIC_URL = 'https://lennify44.github.io/arcade/crane-climb/';
 const GAME_ID = 'crane';
 const LB = { cache: null, at: 0, tab: 'alltime', posting: false };
 const lbReachable = () => !!LEADERBOARD_URL && location.hostname === 'lennify44.github.io';

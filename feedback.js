@@ -25,7 +25,8 @@
   const URL_FB = 'https://rooftop-leaderboard.rooftop-b71afd.workers.dev/feedback';
   const PUBLIC = location.hostname === 'lennify44.github.io';
   const parts = location.pathname.split('/').filter(Boolean);
-  const game = (parts[1] || 'rooftop-roulette').replace(/[^a-z0-9-]/g, '').slice(0, 30) || 'rooftop-roulette';
+  // path is /arcade/<game>/ (the Arcade itself is /arcade/)
+  const game = (parts[1] || 'arcade').replace(/[^a-z0-9-]/g, '').slice(0, 30) || 'arcade';
   const de = /lang=de/.test(location.search) || /^de\b/i.test(navigator.language || '');
   const T = de ? {
     btn: '💬 Feedback', title: 'Wie findest du', sub: 'Ehrlich sein hilft. Was nervt, was fehlt, was macht Spaß?',
@@ -91,7 +92,7 @@
       b.addEventListener('click', () => { rating = i + 1; root.querySelectorAll('.rates button').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); });
       $('.rates').appendChild(b);
     });
-    if (!PUBLIC) { const m = $('.msg'); m.textContent = T.offline + ' '; const a = document.createElement('a'); a.href = 'https://lennify44.github.io/rooftop-roulette/'; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'lennify44.github.io'; m.appendChild(a); $('.send').disabled = true; }
+    if (!PUBLIC) { const m = $('.msg'); m.textContent = T.offline + ' '; const a = document.createElement('a'); a.href = 'https://lennify44.github.io/arcade/'; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'lennify44.github.io'; m.appendChild(a); $('.send').disabled = true; }
     const close = () => { host.remove(); host = null; };
     $('.cancel').addEventListener('click', close);
     $('.bg').addEventListener('click', (e) => { if (e.target === $('.bg')) close(); });

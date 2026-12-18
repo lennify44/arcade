@@ -145,7 +145,7 @@ body {
         <p class="best" id="bestStart"></p>
         <div class="skins"><p class="label" id="skinLabel">Core</p><div class="skin-row" id="skinRow"></div></div>
         <details class="howto"><summary>How to play</summary><p>Drag anywhere and your magnet core follows your thumb. Every piece of scrap it touches sticks to it, and the blob grows. Robots that touch it get stuck and start chewing pieces off (and a bomber that sticks blows up after two seconds). Double-tap (or press Space) to BLAST: every stuck piece flies outward and wrecks the first robot it hits. The more robots one blast takes out, the more each one is worth. But a bigger blob is slower, and every bullet that hits it knocks a piece off. If the core itself is hit, you lose a heart. Smashed robots drop new scrap. Between waves you pick an upgrade; every fifth wave brings a boss. New core colours unlock as your best score grows. The daily challenge gives everyone the same robots, scrap and upgrade offers for the day, with its own leaderboard.</p></details>
-        <div class="sub-row"><a class="link-btn" data-hub href="https://lennify44.github.io/rooftop-roulette/arcade/" target="_blank" rel="noopener">All games</a></div>
+        <div class="sub-row"><a class="link-btn" data-hub href="https://lennify44.github.io/arcade/" target="_blank" rel="noopener">All games</a></div>
       </div>
       <div class="side">
         <h2 class="label">World leaderboard <span id="lbWho"></span></h2>
@@ -716,7 +716,7 @@ $('btnMenu').addEventListener('click', showStart);
 
 // ---------- world leaderboard (the shared Cloudflare Worker; only the public GitHub version can reach it)
 const LEADERBOARD_URL = 'https://rooftop-leaderboard.rooftop-b71afd.workers.dev';
-const PUBLIC_URL = 'https://lennify44.github.io/rooftop-roulette/magnet-core/';
+const PUBLIC_URL = 'https://lennify44.github.io/arcade/magnet-core/';
 const GAME_ID = 'magnet', DAILY_ID = 'magnetd';
 const LB = { cache: null, at: 0, tab: 'alltime', posting: false };
 const lbReachable = () => !!LEADERBOARD_URL && location.hostname === 'lennify44.github.io';

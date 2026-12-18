@@ -147,7 +147,7 @@ body {
         <h1 class="logo">Shutter<br><span>Run</span></h1>
         <p class="lede">You shoot photos for the city paper, and you take them on the run. Freerun over the rooftops at golden hour and catch birds, kites and fireworks at their best moment, ideally in mid-air.</p>
         <div class="cta-row"><button class="btn" id="btnPlay" type="button"><span>Run</span></button><button class="link-btn" id="btnAlbum" type="button">Album · <span id="albumCount">0</span>/10</button><button class="link-btn" id="btnShop" type="button">Shop · 💰 <span id="bankStart">0</span></button></div>
-        <div class="sub-row"><a class="link-btn" data-hub href="https://lennify44.github.io/rooftop-roulette/arcade/" target="_blank" rel="noopener">All games</a></div>
+        <div class="sub-row"><a class="link-btn" data-hub href="https://lennify44.github.io/arcade/" target="_blank" rel="noopener">All games</a></div>
         <p class="tip" id="bestStart"></p>
       </div>
       <div class="side">
@@ -737,7 +737,7 @@ $('btnMenu').addEventListener('click', showStart);
 
 // ---------- world leaderboard (the shared Cloudflare Worker; only the public GitHub version can reach it)
 const LEADERBOARD_URL = 'https://rooftop-leaderboard.rooftop-b71afd.workers.dev';
-const PUBLIC_URL = 'https://lennify44.github.io/rooftop-roulette/shutter-run/';
+const PUBLIC_URL = 'https://lennify44.github.io/arcade/shutter-run/';
 const GAME_ID = 'shutter';
 const LB = { cache: null, at: 0, tab: 'alltime', posting: false };
 const lbReachable = () => !!LEADERBOARD_URL && location.hostname === 'lennify44.github.io';

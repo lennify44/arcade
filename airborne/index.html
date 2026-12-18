@@ -148,7 +148,7 @@ body {
         <p class="best" id="bestStart"></p>
         <div class="suits-wrap"><p class="label" id="suitLabel">Suit</p><div class="suits" id="suits"></div></div>
         <details class="howto"><summary>How to play</summary><p>Use the left and right buttons to run and the jump button to jump; tap jump again in the air for a double jump (hold it for a higher jump). Land on drones from above: they bounce you up and give your double jump back. Chain stomps without touching an island for ×2, ×3, ×4 … The storm behind you never stops.</p></details>
-        <div class="sub-row"><a class="link-btn" data-hub href="https://lennify44.github.io/rooftop-roulette/arcade/" target="_blank" rel="noopener">All games</a></div>
+        <div class="sub-row"><a class="link-btn" data-hub href="https://lennify44.github.io/arcade/" target="_blank" rel="noopener">All games</a></div>
       </div>
       <div class="side">
         <h2 class="label">World leaderboard <span id="lbWho"></span></h2>
@@ -643,7 +643,7 @@ $('btnMenu').addEventListener('click', showStart);
 
 // ---------- world leaderboard (the shared Cloudflare Worker; only the public GitHub version can reach it)
 const LEADERBOARD_URL = 'https://rooftop-leaderboard.rooftop-b71afd.workers.dev';
-const PUBLIC_URL = 'https://lennify44.github.io/rooftop-roulette/airborne/';
+const PUBLIC_URL = 'https://lennify44.github.io/arcade/airborne/';
 const GAME_ID = 'air';
 const LB = { cache: null, at: 0, tab: 'alltime', posting: false };
 const lbReachable = () => !!LEADERBOARD_URL && location.hostname === 'lennify44.github.io';

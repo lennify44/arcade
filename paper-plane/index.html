@@ -144,7 +144,7 @@ body {
         <p class="best" id="bestStart"></p>
         <div class="skins"><p class="label" id="skinLabel">Plane</p><div class="skin-row" id="skinRow"></div></div>
         <details class="howto"><summary>How to play</summary><p>Letters pile up in your inbox. Windows in the building across the street light up for a few seconds: that's who is waiting for mail. Tap at the height of a lit window to throw a paper plane towards it. While it flies, hold your thumb down to pull its nose up (it climbs and slows down) and let go to dive (it speeds up). Fly it into a lit window. A hit dead in the middle is PERFECT and scores double, gold express letters score triple, pink love letters score ×5 and give a heart back if you fly them into a window with a heart, and every delivery in a row raises your streak multiplier. A plane that hits the wall, a dark window, a pigeon or the street is lost. If more than 6 letters pile up, you lose a heart. Every 10 deliveries the next block gets windier and busier. New plane designs unlock as your best score grows.</p></details>
-        <div class="sub-row"><a class="link-btn" data-hub href="https://lennify44.github.io/rooftop-roulette/arcade/" target="_blank" rel="noopener">All games</a></div>
+        <div class="sub-row"><a class="link-btn" data-hub href="https://lennify44.github.io/arcade/" target="_blank" rel="noopener">All games</a></div>
       </div>
       <div class="side">
         <h2 class="label">World leaderboard <span id="lbWho"></span></h2>
@@ -545,7 +545,7 @@ $('btnMenu').addEventListener('click', showStart);
 
 // ---------- world leaderboard (the shared Cloudflare Worker; only the public GitHub version can reach it)
 const LEADERBOARD_URL = 'https://rooftop-leaderboard.rooftop-b71afd.workers.dev';
-const PUBLIC_URL = 'https://lennify44.github.io/rooftop-roulette/paper-plane/';
+const PUBLIC_URL = 'https://lennify44.github.io/arcade/paper-plane/';
 const GAME_ID = 'plane', DAILY_ID = 'planed';
 const LB = { cache: null, at: 0, tab: 'alltime', posting: false };
 const lbReachable = () => !!LEADERBOARD_URL && location.hostname === 'lennify44.github.io';

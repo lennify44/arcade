@@ -135,7 +135,7 @@ body {
         <h1 class="logo">Echo<br><span>Run</span></h1>
         <p class="lede">Midnight, and the whole city lost power. You still have letters to deliver across the rooftops. You can’t see a thing, so clap and listen: every echo draws the roofs for a moment.</p>
         <div class="cta-row"><button class="btn" id="btnPlay" type="button"><span>Run</span></button><button class="link-btn" id="btnShop" type="button">Shop · ✉ <span id="bankStart">0</span></button></div>
-        <div class="sub-row"><a class="link-btn" data-hub href="https://lennify44.github.io/rooftop-roulette/arcade/" target="_blank" rel="noopener">All games</a></div>
+        <div class="sub-row"><a class="link-btn" data-hub href="https://lennify44.github.io/arcade/" target="_blank" rel="noopener">All games</a></div>
         <p class="tip" id="bestStart"></p>
       </div>
       <div class="side">
@@ -606,7 +606,7 @@ $('btnMenu').addEventListener('click', showStart);
 
 // ---------- world leaderboard (the shared Cloudflare Worker; only the public GitHub version can reach it)
 const LEADERBOARD_URL = 'https://rooftop-leaderboard.rooftop-b71afd.workers.dev';
-const PUBLIC_URL = 'https://lennify44.github.io/rooftop-roulette/echo-run/';
+const PUBLIC_URL = 'https://lennify44.github.io/arcade/echo-run/';
 const GAME_ID = 'echo';
 const LB = { cache: null, at: 0, tab: 'alltime', posting: false };
 const lbReachable = () => !!LEADERBOARD_URL && location.hostname === 'lennify44.github.io';

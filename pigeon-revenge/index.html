@@ -146,7 +146,7 @@ body {
         <p class="lede">Swoop down. Snatch hats, fries and phones. Chain snatches for a bigger combo.</p>
         <div class="cta-row">
           <button class="btn" id="btnStart" type="button"><span>Fly</span></button>
-          <a class="link-btn" data-hub href="https://lennify44.github.io/rooftop-roulette/arcade/" target="_blank" rel="noopener">All games</a>
+          <a class="link-btn" data-hub href="https://lennify44.github.io/arcade/" target="_blank" rel="noopener">All games</a>
         </div>
         <p class="best" id="bestStart">No best flight yet</p>
         <p class="rotate-hint">Turn your phone sideways to see further ahead.</p>
@@ -184,7 +184,7 @@ body {
         </dl>
         <div class="cta-row">
           <button class="btn" id="btnAgain" type="button"><span>Fly again</span></button>
-          <a class="link-btn" data-hub href="https://lennify44.github.io/rooftop-roulette/arcade/" target="_blank" rel="noopener">All games</a>
+          <a class="link-btn" data-hub href="https://lennify44.github.io/arcade/" target="_blank" rel="noopener">All games</a>
         </div>
       </div>
       <div class="side">
@@ -643,7 +643,7 @@ function resume() { if (game.state !== 'paused') return; game.state = 'play'; sh
 function quit() { game.state = 'menu'; $('hud').hidden = true; $('zones').hidden = true; renderBest(); show('screenStart'); renderLeaderboard(); }
 
 // ---------- world leaderboard (the shared Cloudflare Worker; only the public GitHub version can reach it; added after feedback)
-const LEADERBOARD_URL = 'https://rooftop-leaderboard.rooftop-b71afd.workers.dev', PUBLIC_URL = 'https://lennify44.github.io/rooftop-roulette/pigeon-revenge/', GAME_ID = 'pigeon', LB_KEY = 'pigeon-revenge-lb';
+const LEADERBOARD_URL = 'https://rooftop-leaderboard.rooftop-b71afd.workers.dev', PUBLIC_URL = 'https://lennify44.github.io/arcade/pigeon-revenge/', GAME_ID = 'pigeon', LB_KEY = 'pigeon-revenge-lb';
 const lbProf = Object.assign({ name: '', deviceId: '' }, store.get(LB_KEY, {}));
 if (!lbProf.name) lbProf.name = (store.get('rooftop-roulette-profile', {}) || {}).name || '';
 const LB = { cache: null, at: 0, tab: 'alltime', posting: false };

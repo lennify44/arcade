@@ -295,7 +295,7 @@ body:has(#screenStart:not([hidden])) .bo { display: none; } /* the start screen 
           <button class="link-btn" id="btnShop" type="button">Toolbox · bank $<span id="shopLink">0</span></button>
         </div>
         <div class="sub-row">
-          <a class="link-btn" data-hub href="https://lennify44.github.io/rooftop-roulette/arcade/" target="_blank" rel="noopener">All games</a>
+          <a class="link-btn" data-hub href="https://lennify44.github.io/arcade/" target="_blank" rel="noopener">All games</a>
         </div>
         <dl class="stats">
           <div><dt>Best cash-out</dt><dd id="startBest">$0</dd></div>
@@ -1136,7 +1136,7 @@ $('btnShopBack').addEventListener('click', () => {
 
 // ---------- world leaderboard (the shared Cloudflare Worker; only the public GitHub version can reach it)
 const LEADERBOARD_URL = 'https://rooftop-leaderboard.rooftop-b71afd.workers.dev';
-const PUBLIC_URL = 'https://lennify44.github.io/rooftop-roulette/elevator-roulette/';
+const PUBLIC_URL = 'https://lennify44.github.io/arcade/elevator-roulette/';
 const GAME_ID = 'elevator';
 const LB = { cache: null, at: 0, tab: 'alltime', posting: false };
 const lbReachable = () => !!LEADERBOARD_URL && location.hostname === 'lennify44.github.io';

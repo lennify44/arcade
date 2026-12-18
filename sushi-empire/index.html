@@ -155,7 +155,7 @@ button:focus-visible, input:focus-visible, a:focus-visible { outline: 3px solid 
       <div id="lbPost" hidden><input id="lbName" maxlength="16" autocomplete="nickname" spellcheck="false" placeholder="your name"> <button class="link-btn" id="lbSend" type="button">Post my empire</button></div>
       <p id="lbResult" style="margin:4px 0 0"></p>
     </div>
-    <div class="foot"><a class="link-btn" data-hub href="https://lennify44.github.io/rooftop-roulette/arcade/" target="_blank" rel="noopener">All games</a></div>
+    <div class="foot"><a class="link-btn" data-hub href="https://lennify44.github.io/arcade/" target="_blank" rel="noopener">All games</a></div>
   </section>
 </div>
 <nav class="tabs" aria-label="Sections"><button type="button" data-tab="Stores" aria-pressed="true">Stores</button><button type="button" data-tab="Orders" aria-pressed="false">Orders<i class="dot" id="ordDot" hidden></i></button><button type="button" data-tab="Upgrades" aria-pressed="false">Upgrades<i class="dot" id="upDot" hidden></i></button><button type="button" data-tab="Franchise" aria-pressed="false">Franchise</button></nav>
@@ -474,7 +474,7 @@ addEventListener('pagehide', save);
 })();
 
 // ---------- world leaderboard: score = how big your empire got (10 points per tenfold)
-const LEADERBOARD_URL = 'https://rooftop-leaderboard.rooftop-b71afd.workers.dev', GAME_ID = 'empire', PUBLIC_URL = 'https://lennify44.github.io/rooftop-roulette/sushi-empire/';
+const LEADERBOARD_URL = 'https://rooftop-leaderboard.rooftop-b71afd.workers.dev', GAME_ID = 'empire', PUBLIC_URL = 'https://lennify44.github.io/arcade/sushi-empire/';
 const empireScore = () => Math.floor(Math.log10(S.lifetime + 1) * 100 + S.stars * 5);
 const lbReachable = () => location.hostname === 'lennify44.github.io';
 function todayKey() { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }
