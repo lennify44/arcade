@@ -428,9 +428,10 @@ summary:focus-visible, .tplay:focus-visible, .tsec:focus-visible { outline: 2px 
 .hud .big { text-shadow: 0 2px 0 #000, 1px 0 0 #000, -1px 0 0 #000, 0 -1px 0 #000; }
 .tbtns { position: absolute; right: 5px; top: 5px; } .hud .icon-btn { background: rgba(11, 13, 17, 0.72); }
 .goalbar { position: absolute; left: 0; right: 0; bottom: 0; height: 22px; background: #0f1115; border-top: 1px solid #000; }
-.goalbar i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: var(--acc); opacity: 0.34; transition: width 0.25s linear; }
-.goalbar.ready i { opacity: 0.6; }
+.goalbar i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: var(--acc); opacity: 0.24; transition: width 0.25s linear; }
+.goalbar.ready i { width: 100% !important; opacity: 1; }
 .goalbar .goal { position: relative; padding: 0 9px; line-height: 21px; color: var(--chalk); }
+.goalbar.ready .goal, .goalbar.ready .goal::before, .goalbar.ready .goal .ic { color: var(--night); }
 .hud .chips { display: none; }
 .nbh { margin: 14px 0 4px; display: flex; justify-content: space-between; align-items: baseline; } .nbh:empty { display: none; } .nbh small { font-family: var(--font-mono); font-size: 12px; color: var(--haze); font-weight: 500; }
 .nbs { display: grid; gap: 2px; } .nbs span { padding: 5px 8px; font-size: 13.5px; color: var(--haze); background: rgba(255, 255, 255, 0.025); border-left: 2px solid var(--coin); } .nbs b { color: var(--chalk); font-weight: 600; margin-right: 3px; } .nbs .nx { border-left-color: var(--line2); }
@@ -442,7 +443,8 @@ summary:focus-visible, .tplay:focus-visible, .tsec:focus-visible { outline: 2px 
   .hud { height: clamp(150px, 23vh, 190px); } .hud-main { max-width: 46%; } .hud .chips { display: flex; position: absolute; right: 108px; top: 8px; width: 46%; justify-content: flex-end; } .hud .chip { background: rgba(15, 17, 21, 0.82); }
 }
 @media (orientation: portrait) and (max-height: 740px) { .hud { height: 112px; } }
-@media (orientation: landscape) and (max-height: 520px) { .hud { height: 84px; } .hud .chips { display: none; } .goal { display: block; } .goalbar { height: 18px; } .goalbar .goal { line-height: 17px; } .coach b { font-size: 30px; } .coach { top: 6px; } }
+@media (orientation: landscape) and (max-height: 520px) { .hud { height: 84px; } .hud .chips { display: none; } .goal { display: block; } .goalbar { height: 18px; } .goalbar .goal { line-height: 17px; } .coach b { display: none; } .coach { top: 4px; padding: 0 6px; } .coach span { margin-top: 0; padding: 3px 9px; font-size: 13px; } }
+@media (max-height: 620px) { .coach b { display: none; } .coach { top: 4px; padding: 0 6px; } .coach span { margin-top: 0; } }
 </style>
 <!-- /source:head -->
 </head>
@@ -488,11 +490,12 @@ const ESTATE = { req: [300, 3e3, 3e4, 3e5, 3e6], grow: 100, mult: 3 };   // the 
 const HORIZON = { req: [5e3, 3e4, 2e5, 1.5e6, 1e7], grow: 100, mult: 3 };   // the Void's ladder: dark matter earned since the last greenhouse for each level, dark matter ×mult (before its softcap)   // the Star Port: stars earned this void run for each level, stars ×mult (before their softcap)   // titles in the Alchemy Lab: elements earned this star run for each title, elements ×mult (before their softcap)   // inside: 1 = the grade multiplies volts before their softcap (full effect early, gentle late)   // the grid in Stormworks: volts earned this element run for each grade, volts ×mult per grade   // the shaft in the Deep Mine: ore you hold for each depth, ore ×mult per depth
 const fresh = () => ({ nb: 0, nbDay: '', estate: 0, estateBest: 0, sapEarn: 0, horizon: 0, horizonBest: 0, sap: 0, sapLife: 0, sapRun: 0, plots: Array(25).fill(null), seeds: { sprout: 1, sun: 1 }, seedSel: 'sprout', pollen: {}, port: 0, portBest: 0, title: 0, titleBest: 0, grade: 0, gradeBest: 0, depth: 0, depthBest: 0, dev: 0, speed: 1, devUsed: 0, coins: 10, run: 0, life: 0, runT: 0, starT: 300, rank: 0, rankBest: 0, dm: 0, dmLife: 0, dmRun: 0, starsRun: 0, mass: 0, rad: 0, voidT: 0, pulseN: -1, gems: 0, gemsLife: 0, gemsRun: 0, ore: 0, volts: 0, voltsLife: 0, voltsRun: 0, elems: 0, elemsLife: 0, elemsRun: 0, stars: 0, starsLife: 0, ships: [], relics: {}, relicN: 0, found: {}, tried: {}, slots: [null, null], charge: 0, burst: 0, top: 0, tab: 0, u: {}, grid: Array(25).fill(null), tool: 'drill', dealT: 0, dealQ: 0, offer: null, rush: 0, rushM: 1, half: 0, veins: [], veinSide: 0, burstP: 1, aether: 0, ref: {}, arts: {}, artTry: 0, rob: {}, ocMode: 0, blue: null,
   muted: false, music: true, sci: false, ach: {}, st: { played: 0, ups: [0, 0, 0, 0, 0, 0, 0], estates: 0, collapses: 0, harvests: 0, hybrids: 0, ports: 0, titles: 0, grades: 0, digs: 0, feeds: 0, pfeeds: 0, bestD: 0, trips: 0, deep: 0, bursts: 0, reacts: 0, bestRate: 0, deals: 0, bestS: 0, ocb: 0, ocTop: 0, dust: 0, hole: 0, ranks: 0, born: Date.now() }, sel: {}, cam: {}, pane: {}, hints: {}, last: Date.now(), name: '', deviceId: '' });
-let S = Object.assign(fresh(), store.get(SAVE, {}));
+const merge = (d) => { const o = Object.assign(fresh(), d); if (!('star0' in d)) o.star0 = !('nb' in d) && d.elemsRun > 0 && d.top === 3 ? 1 : 0; return o; };
+let S = merge(store.get(SAVE, {}));
 // older saves miss newer fields: fill them in
 function shape() {
   if (!(S.starT >= 0)) S.starT = 300;
-  if (!(S.rank >= 0)) S.rank = 0; if (!(S.nb >= 0)) S.nb = 0; if (typeof S.nbDay !== 'string') S.nbDay = '';
+  if (!(S.rank >= 0)) S.rank = 0; S.nb = Math.min(14, Math.max(0, Math.floor(S.nb) || 0)); if (typeof S.nbDay !== 'string') S.nbDay = '';
   if (![1, 2, 5, 10, 50, 100].includes(S.speed)) S.speed = 1;
   if (!S.pane || typeof S.pane !== 'object') S.pane = {};
   if (!(S.rankBest >= S.rank)) S.rankBest = S.rank;
@@ -663,6 +666,7 @@ const ramp = (n) => (RAMP[n.L] > 1 && n.d > RAMP.d0 ? Math.pow(RAMP[n.L], Math.p
 const costAt = (n) => n.cost * ramp(n) * Math.pow(n.cg, lvl(n)) * (n.L === 'coin' && S.half > 0 ? 0.5 : 1) * (n.L === 'coin' && S.rank >= 2 ? 0.75 : 1);
 const owned = (L) => WEB[L].filter((n) => lvl(n) > 0);
 const levelsIn = (L) => WEB[L].reduce((a, n) => a + lvl(n), 0);
+const starReq = () => { REQ.star = S.star0 ? 2e4 : 1e6; };   // saves from before the longer Alchemy Lab reach their first star at the old goal
 const ALLN = Object.values(NODE), BYT = {}, BYK = {};
 for (const n of ALLN) (BYT[n.e.t] = BYT[n.e.t] || []).push(n);
 const has = (t) => (BYT[t] || []).some((n) => lvl(n) > 0);
@@ -734,6 +738,7 @@ const RECIPES = [
 const AETHER = { id: 'aether', icon: I('bubbles'), name: 'Aether' };
 const bookOf = () => RECIPES.filter((r) => !r.ae || S.aether);
 const REQ = { gem: 3e14, volt: 1e8, elem: 2000, star: 1e6, dm: 2e8, sap: 1e12 }, GAIN = { gem: 10, volt: 25, elem: 250, star: 30, dm: 20, sap: 20, robo: 0.05 }, GCAP = { gem: 1000, volt: 200, elem: 1250, star: 300, dm: 300, sap: 300 }, FORM = 300, GEXP = { gem: 0.35, volt: 0.25, elem: 0.25, star: 0.25, dm: 0.25, sap: 0.25 };
+starReq();
 const KTXT = { coin: 'coins', gem: 'gems from a layer up', ore: 'ore', volt: 'volts from a layer up', charge: 'capacitor charge', burst: 'bursts', elem: 'elements from a layer up', star: 'stars from a layer up', deal: 'deals', vein: 'rich veins', all: 'coins, ore and all layer-up gains' };
 const recipeOf = (a, b) => RECIPES.find((r) => (r.in[0] === a && r.in[1] === b) || (r.in[0] === b && r.in[1] === a));
 const foundN = () => Object.keys(S.found).length;
@@ -1166,7 +1171,19 @@ const Sound = {
 $('btnMute').addEventListener('click', () => { S.muted = !S.muted; Sound.init(); if (Sound.master) Sound.master.gain.value = S.muted ? 0 : 0.5; $('btnMute').innerHTML = S.muted ? I('mute') : I('sound'); save(); });
 
 // ---------- feedback
-function toast(t, sub, col) { const o = document.querySelector('.toast'); if (o) o.remove(); const e = document.createElement('div'); e.className = 'toast'; e.innerHTML = t; if (col) e.style.setProperty('--tc', col); if (sub) { const s = document.createElement('small'); s.innerHTML = sub; e.appendChild(s); } document.body.appendChild(e); setTimeout(() => e.remove(), 2400); }
+// one message at a time: a new one waits until the last was up long enough to read (1.5 s), the newest three wait at most
+const toastQ = []; let toastT = 0;
+function toast(t, sub, col) {
+  if (toastQ.some((q) => q[0] === t) || (toastT && toastNow === t)) return;
+  toastQ.push([t, sub, col]); if (toastQ.length > 3) toastQ.splice(0, toastQ.length - 3); if (!toastT) nextToast();
+}
+let toastNow = '';
+function nextToast() {
+  toastT = 0; const q = toastQ.shift(); if (!q) { toastNow = ''; return; }
+  const [t, sub, col] = q, o = document.querySelector('.toast'); toastNow = t; if (o) o.remove();
+  const e = document.createElement('div'); e.className = 'toast'; e.setAttribute('role', 'status'); e.innerHTML = t; if (col) e.style.setProperty('--tc', col); if (sub) { const n = document.createElement('small'); n.innerHTML = sub; e.appendChild(n); }
+  document.body.appendChild(e); setTimeout(() => e.remove(), sub ? 3200 : 2400); toastT = setTimeout(nextToast, sub ? 1900 : 1300);
+}
 function flyTo(fromEl, text, col) {
   if (!fromEl || !fromEl.getBoundingClientRect) return;
   const a = fromEl.getBoundingClientRect(), b = $('main').getBoundingClientRect(), e = document.createElement('div');
@@ -1238,7 +1255,7 @@ function layerUp(target, quiet) {
   if (next === 2) { S.volts += gain; S.voltsLife += gain; S.voltsRun += gain; }
   if (next === 6) { S.sap += gain; S.sapLife += gain; S.sapRun += gain; S.sapEarn += gain; for (const n of WEB.void) if (!(keepD || n.d <= reachD)) delete S.u[n.id]; S.dm = 0; S.dmRun = 0; S.mass = 0; S.rad = 0; S.voidT = 0; S.pulseN = -1; S.horizon = 0; }
   if (next >= 5) { if (next === 5) { S.dm += gain; S.dmLife += gain; S.dmRun += gain; S.st.bestD = Math.max(S.st.bestD || 0, gain); } for (const n of WEB.star) if (!(keepS || n.d <= reachS)) delete S.u[n.id]; S.stars = 0; S.starsRun = 0; S.port = 0; }
-  if (next >= 4) { if (next === 4) { S.stars += gain; S.starsLife += gain; S.starsRun += gain; S.st.bestS = Math.max(S.st.bestS || 0, gain); } for (const n of WEB.lab) if (!(keepL || n.d <= reachL)) delete S.u[n.id]; S.elems = 0; S.elemsRun = 0; S.starT = 0; S.slots = [null, null]; S.title = 0; }
+  if (next >= 4) { if (next === 4) { S.stars += gain; S.starsLife += gain; S.starsRun += gain; S.st.bestS = Math.max(S.st.bestS || 0, Math.floor(gain / pioneer(4))); S.star0 = 0; starReq(); } for (const n of WEB.lab) if (!(keepL || n.d <= reachL)) delete S.u[n.id]; S.elems = 0; S.elemsRun = 0; S.starT = 0; S.slots = [null, null]; S.title = 0; }
   if (next >= 3) {
     if (next === 3) { S.elems += gain; S.elemsLife += gain; S.elemsRun += gain; }
     for (const n of WEB.volt) if (!(keepV || n.d <= reachV)) delete S.u[n.id];
@@ -1637,7 +1654,7 @@ function nextGoal(rate, until) {
 function coach() {
   const st = $('stage'); if (!st || !st.appendChild) return; let txt = '';
   if (S.top === 0 && !S.st.ranks) { const n = levelsIn('coin'); if (n === 0) txt = `<b>Layer <i>Up</i></b><span>Buy your first upgrade for 10 coins</span>`; else if (n < 3) txt = '<span>New upgrades appeared. The bright ones are affordable</span>'; else if (rankGain() >= 1) txt = `<span>Your stall got too small. Press Expand in ${I('shop')} Business</span>`; }
-  let e = $('coach'); if (!txt) { if (e) e.remove(); st.classList.remove('fresh'); return; } if (!e) { e = document.createElement('div'); e.id = 'coach'; e.className = 'coach'; st.appendChild(e); } setH(e, txt); st.classList.add('fresh');
+  let e = $('coach'); if (!txt) { if (e) e.remove(); st.classList.remove('fresh'); return; } if (!e) { e = document.createElement('div'); e.id = 'coach'; e.className = 'coach'; e.setAttribute('role', 'status'); st.appendChild(e); } setH(e, txt); st.classList.add('fresh');
 }
 function refresh() {
   const L = LAYERS[S.tab].id;
@@ -1775,8 +1792,8 @@ function refresh() {
   const pn = pioneer(S.tab + 1), pioTxt = pn > 1 ? `<b>${['first', 'second', 'third'][S.st.ups[S.tab + 1] || 0]} time: ×${pn}</b> · ` : '';
   const bot = (t, g, ic) => (robOn(t) && g >= 1 ? `your robot already earns +${fmt(g * roboRate())} ${ic}/s without a reset · ` : '');
   if (S.tab === 0) { const g = gemGain(); up.disabled = g < 1; up.innerHTML = g < 1 ? `Layer up to ${I('gem')} gems<small>at ${fmt(REQ.gem)} coins this run (${fmt(S.run)})</small>` : `Layer up: +${fmt(g)} ${I('gem')}<small>${bot('autogem', g, I('gem'))}resets coins and the coin web${has('keepc-all') ? ' (kept: all)' : lvT('keepc') ? ` (kept: ${2 * lvT('keepc')} steps around the centre)` : ''}</small>`; }
-  else if (S.tab === 1) { const v = Math.floor(voltGain() * pn); up.disabled = v < 1; up.innerHTML = !has('mine') ? 'Layer up to ' + I('bolt') + ' volts<small>open the Mine first (in the gem web)</small>' : v < 1 ? `Layer up to ${I('bolt')} volts<small>at ${fmt(REQ.volt)} ore (${fmt(S.ore)})</small>` : `Layer up: +${fmt(v)} ${I('bolt')}<small>${pioTxt}${bot('autovolt', v, I('bolt'))}resets gems, the gem web, the mine and coins</small>`; }
-  else if (S.tab === 2) { const e = Math.floor(elemGain() * pn); up.disabled = e < 1; up.innerHTML = e < 1 ? `Layer up to ${I('flask')} elements<small>at ${fmt(REQ.elem)} volts earned this run (${fmt(S.voltsRun)})</small>` : `Layer up: +${fmt(e)} ${I('flask')}<small>${pioTxt}${bot('autoelem', e, I('flask'))}resets volts, the volt web, gems, the mine and coins${has('keepv-all') ? ' (volt web kept)' : ''}</small>`; }
+  else if (S.tab === 1) { const v = Math.floor(voltGain() * pn); up.disabled = v < 1; up.innerHTML = !has('mine') ? 'Layer up to ' + I('bolt') + ' volts<small>open the Mine first (in the gem web)</small>' : v < 1 ? `Layer up to ${I('bolt')} volts<small>at ${fmt(REQ.volt)} ore (${fmt(S.ore)})</small>` : `Layer up: +${fmt(v)} ${I('bolt')}<small>${pioTxt}${bot('autovolt', voltGain(), I('bolt'))}resets gems, the gem web, the mine and coins</small>`; }
+  else if (S.tab === 2) { const e = Math.floor(elemGain() * pn); up.disabled = e < 1; up.innerHTML = e < 1 ? `Layer up to ${I('flask')} elements<small>at ${fmt(REQ.elem)} volts earned this run (${fmt(S.voltsRun)})</small>` : `Layer up: +${fmt(e)} ${I('flask')}<small>${pioTxt}${bot('autoelem', elemGain(), I('flask'))}resets volts, the volt web, gems, the mine and coins${has('keepv-all') ? ' (volt web kept)' : ''}</small>`; }
   else if (S.tab === 3) { const g = Math.floor(starGain() * pn), f = starForm(), ft = f < 1 ? `${I('hourglass')} stars are still forming: ${Math.floor(f * 100)} % (full in ${fmtT(FORM - S.starT)}) · ` : ''; up.disabled = g < 1; up.innerHTML = g < 1 ? `Layer up to ${I('stars')} stars<small>${S.elemsRun < REQ.star ? `at ${fmt(REQ.star)} elements earned this run (${fmt(S.elemsRun)})` : `${I('hourglass')} new stars are forming: wait a moment`}</small>` : `Layer up: +${fmt(g)} ${I('stars')}<small>${pioTxt}${ft}resets elements, the lab web and everything below (recipes and relics stay)</small>`; }
   else if (S.tab === 4) { const g = Math.floor(dmGain() * pn); up.disabled = g < 1; up.innerHTML = g < 1 ? `Layer up to ${I('orb')} dark matter<small>at ${fmt(REQ.dm)} stars earned since the last void (${fmt(S.starsRun)})</small>` : `Layer up: +${fmt(g)} ${I('orb')}<small>${pioTxt}resets stars, the star web and everything below (ships, relics and recipes stay)</small>`; }
   else if (S.tab === 5) { const g = Math.floor(sapGain() * pn); up.disabled = g < 1; up.innerHTML = g < 1 ? `Layer up to ${I('leaf')} sap<small>at ${fmt(REQ.sap)} dark matter earned since the last greenhouse (${fmt(S.dmRun)})</small>` : `Layer up: +${fmt(g)} ${I('leaf')}<small>${pioTxt}resets dark matter, mass, the void web and everything below (plants, ships, relics and recipes stay)</small>`; }
@@ -1820,8 +1837,8 @@ function openMenu() {
   $('mName').value = S.name || '';
   $('mClose').addEventListener('click', () => o.remove());
   o.querySelectorAll('[data-o]').forEach((b) => b.addEventListener('click', () => { const k = b.getAttribute('data-o'); if (k === 'suf') S.sci = false; if (k === 'sci') S.sci = true; if (k === 'mus') { S.music = !S.music; Sound.init(); if (Sound.mus) Sound.mus.gain.value = S.music ? 0.5 : 0; } save(); o.remove(); openMenu(); render(true); }));
-  $('mLoad').addEventListener('click', () => { try { const d = JSON.parse(decodeURIComponent(escape(atob($('mSave').value.trim())))); if (!d || typeof d !== 'object' || !('coins' in d)) throw new Error('bad'); S = Object.assign(fresh(), d); fixSave(); save(); o.remove(); toast('Save loaded', '', COL.coin); render(true); } catch (e) { toast('That save text does not work', 'copy the whole text again', COL.ach); } });
-  $('mReset').addEventListener('click', (e) => { if (!e.currentTarget.dataset.sure) { e.currentTarget.dataset.sure = '1'; e.currentTarget.textContent = 'Tap again: really start over?'; return; } S = fresh(); save(); o.remove(); render(true); });
+  $('mLoad').addEventListener('click', () => { try { const d = JSON.parse(decodeURIComponent(escape(atob($('mSave').value.trim())))); if (!d || typeof d !== 'object' || !('coins' in d)) throw new Error('bad'); S = merge(d); fixSave(); starReq(); save(); o.remove(); toast('Save loaded', '', COL.coin); render(true); } catch (e) { toast('That save text does not work', 'copy the whole text again', COL.ach); } });
+  $('mReset').addEventListener('click', (e) => { if (!e.currentTarget.dataset.sure) { e.currentTarget.dataset.sure = '1'; e.currentTarget.textContent = 'Tap again: really start over?'; return; } S = merge({}); starReq(); save(); o.remove(); render(true); });
   $('mPost').addEventListener('click', postScore);
   let taps = []; $('mStats').addEventListener('click', () => { const t = Date.now(); taps = taps.filter((x) => t - x < 3000); taps.push(t); if (taps.length >= 5 && !S.dev) { S.dev = 1; save(); o.remove(); openMenu(); toast(I('wrench') + ' Dev options', 'unlocked: they are at the bottom of the settings', COL.ach); } });
   o.querySelectorAll('[data-skip]').forEach((b) => b.addEventListener('click', () => { const sec = +b.getAttribute('data-skip'); S.devUsed = 1; o.remove(); catchUp(sec, `${I('ffwd')} Skipped ${b.textContent.replace('+', '')}`, Math.min(4000, Math.max(400, Math.ceil(sec / 2)))); checkAch(); render(true); save(); }));
@@ -2048,7 +2065,7 @@ const later = (fn) => setTimeout(() => { if (Title.open) Title.queue.push(fn); e
 function intro(first) {
   const o = document.createElement('div'); o.className = 'ttl'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true'); o.setAttribute('aria-label', 'Layer Up');
   const back = !first, chips = [];
-  if (back) { chips.push(`<span class="tchip" style="--tc:${LAYERS[S.top].c}">Layer <b>${S.top + 1}/7</b></span>`, `<span class="tchip" style="--tc:${COL.coin}">${I('coin')} earned <b>${fmt(S.life)}</b></span>`); if (S.nb < NB.length && S.nbDay !== today() && (S.st.ranks > 0 || S.top > 0)) newDay(); if (nbNote) chips.push(`<span class="tchip" style="--tc:${COL.coin}">${I('house')} <b>${nbNote}</b> moved in</span>`); if (awayNote) chips.push(`<span class="tchip" style="--tc:${COL.grow}">Away <b>${awayNote.mins} min</b></span>`); }
+  if (back) { chips.push(`<span class="tchip" style="--tc:${LAYERS[S.top].c}">Layer <b>${S.top + 1}/7</b></span>`, `<span class="tchip" style="--tc:${COL.coin}">${I('coin')} earned <b>${fmt(S.life)}</b></span>`); if (S.nb < NB.length && S.nbDay !== today() && (S.st.ranks > 0 || S.top > 0)) newDay(); if (nbNote) chips.push(`<span class="tchip" style="--tc:${COL.coin}">${I('house')} <b>${nbNote}</b> moved in</span>`); if (awayNote) chips.push(`<span class="tchip" style="--tc:${COL.grow}">Away ${awayNote.mins} min <b>${awayNote.got || ''}</b></span>`); }
   o.innerHTML = `<div class="tscene"><div class="fl"></div><div class="fl"></div><canvas aria-hidden="true"></canvas></div><div class="tcol"><h1>Layer<br><span>Up</span></h1>
     <p class="tpitch">A market stall, a hidden upgrade web and six layers above it. <strong>The numbers only go up.</strong></p>
     <div class="tchips">${chips.join('')}</div>
@@ -2218,7 +2235,7 @@ const Scene = (() => {
   }
   function rocket(x, y, f, i) { const col = ['#9a8cf2', '#46c2d6', '#e8a317', '#e05a86'][i % 4]; px(g, x - 2, y - 13, 5, 11, '#d8dee6'); px(g, x + 1, y - 13, 2, 11, '#9aa2ae'); px(g, x - 1, y - 16, 3, 3, col); px(g, x, y - 18, 1, 2, col); px(g, x - 1, y - 11, 2, 2, '#23282e'); px(g, x - 4, y - 5, 2, 4, col); px(g, x + 3, y - 5, 2, 4, col); if (f) { const q = Math.floor(t * 20) % 3; px(g, x - 1, y - 2, 3, 4 + q, '#f6a93a'); px(g, x, y - 2, 1, 6 + q, '#ffe39a'); } }
   function actStar(dt) {
-    const n = Math.min(shipCount(), Math.floor(w / 30)), x0 = w * 0.6; for (let i = 0; i < n; i++) { const x = Math.round(x0 + (i - (n - 1) / 2) * 17), s = S.ships[i], y = GY + 5; px(g, x - 6, y, 13, 2, '#8b929c'); px(g, x - 6, y, 13, 1, '#c5ccd6'); const away = s && s.left > 0, p = (fly[i] = clamp((fly[i] === undefined ? (away ? 1 : 0) : fly[i]) + (away ? dt * 0.55 : -dt * 0.8), 0, 1)); if (p < 1) rocket(x, y - p * p * (GY + 24), p > 0, i); if (p > 0 && p < 0.5 && R() < dt * 30) fx.push({ k: 'dust', x: x - 4 + R() * 9, y: y - 1, vx: (R() - 0.5) * 30, vy: -4, a: 0, l: 0.7, c: '#8b929c' }); else if (away) { px(g, x - 1, y - 3, 3, 1, Math.floor(t * 2) % 2 ? '#e0592c' : '#4a505c'); if (p >= 1) { const tot = Math.max(s.left, s.t || s.total || (DEST.find((d) => d.id === s.dest) || {}).t || s.left), X = Math.round(6 + (1 - clamp(s.left / tot, 0, 1)) * (w - 22)), Y = 34 + i * 4, c = ['#9a8cf2', '#46c2d6', '#e8a317', '#e05a86'][i % 4]; px(g, X, Y, 6, 2, '#d8dee6'); px(g, X + 6, Y, 2, 2, c); px(g, X - 2, Y, 2, 1, '#f6a93a'); for (let k = 0; k < 4; k++) px(g, X - 5 - k * 3, Y, 1, 1, 'rgba(235,231,223,.35)'); } } }
+    const n = Math.min(shipCount(), Math.floor(w / 30)), x0 = w * 0.6; for (let i = 0; i < n; i++) { const x = Math.round(x0 + (i - (n - 1) / 2) * 17), s = S.ships[i], y = GY + 5; px(g, x - 6, y, 13, 2, '#8b929c'); px(g, x - 6, y, 13, 1, '#c5ccd6'); const away = s && s.left > 0, p = (fly[i] = clamp((fly[i] === undefined ? (away ? 1 : 0) : fly[i]) + (RM ? (away ? 1 : -1) : away ? dt * 0.55 : -dt * 0.8), 0, 1)); if (p < 1) rocket(x, y - p * p * (GY + 24), p > 0, i); if (p > 0 && p < 0.5 && R() < dt * 30) fx.push({ k: 'dust', x: x - 4 + R() * 9, y: y - 1, vx: (R() - 0.5) * 30, vy: -4, a: 0, l: 0.7, c: '#8b929c' }); else if (away) { px(g, x - 1, y - 3, 3, 1, Math.floor(t * 2) % 2 ? '#e0592c' : '#4a505c'); if (p >= 1) { const tot = Math.max(s.left, s.t || s.total || (DEST.find((d) => d.id === s.dest) || {}).t || s.left), X = Math.round(6 + (1 - clamp(s.left / tot, 0, 1)) * (w - 22)), Y = 34 + i * 4, c = ['#9a8cf2', '#46c2d6', '#e8a317', '#e05a86'][i % 4]; px(g, X, Y, 6, 2, '#d8dee6'); px(g, X + 6, Y, 2, 2, c); px(g, X - 2, Y, 2, 1, '#f6a93a'); for (let k = 0; k < 4; k++) px(g, X - 5 - k * 3, Y, 1, 1, 'rgba(235,231,223,.35)'); } } }
     const m = Math.min(5, S.port >= 4 ? S.port - 2 : 0); for (let k = 0; k < m; k++) { const x = (t * (5 + k) + k * 53) % (w + 30) - 15, y = 22 + k * 4; px(g, x, y, 6, 2, '#59606f'); px(g, x + 1, y - 1, 3, 1, '#8b929c'); px(g, x - 2, y, 2, 1, '#9a8cf2'); }
   }
   const fly = [];
@@ -2261,7 +2278,7 @@ const Scene = (() => {
   }
   function draw(dt) {
     const L = lay_(), lv = level(L); if (lay !== S.tab) { lay = S.tab; fx = []; ppl = []; t = 0; lvWas = lv; } t += dt;
-    if (lv > lvWas) dust = 1; lvWas = lv;
+    if (lv > lvWas && !RM) dust = 1; lvWas = lv;
     const key = [L, w, h, lv, Math.round(frac(L) * 24), L === 'lab' ? foundN() : 0].join('|'); if (key !== bgKey) { bgKey = key; bg = bg || document.createElement('canvas'); bg.width = w; bg.height = h; BG[L](bg.getContext('2d'), rng(LIDX[L] * 31 + 5)); }
     g.drawImage(bg, 0, 0); ACT[L](dt);
     if (dust > 0) { dust -= dt * 0.9; const X = L === 'coin' ? shopX() : w * 0.6, k = 1 - dust; for (let i = 0; i < 26; i++) { const a = i / 26 * TAU, d = 6 + k * 34; disc(g, X + Math.cos(a) * d, GY - 2 + Math.sin(a) * d * 0.4, Math.max(0, Math.round((1 - k) * 5)), i % 2 ? '#cfc6b0' : '#a39a86'); } }
@@ -2308,12 +2325,14 @@ function catchUp(sec, title, n = 400) {
   if (S.top >= 2 && !robOn('autodis')) bits.push(`capacitor ${Math.floor(ch0 * 100)} → ${Math.floor(S.charge * 100)} %`);
   if (S.st.trips > tr0) bits.push(`${S.st.trips - tr0} ship trips`); if (S.dealQ > 0) bits.push(`${S.dealQ} deal${S.dealQ > 1 ? 's' : ''} waiting`);
   later(() => toast(title, bits.join(' · ')));
+  return bits[0];
 }
 (function offline() {
   const away = Math.min(8 * 3600, (Date.now() - (S.last || Date.now())) / 1000);
+  S.last = Date.now();   // paid from here on: a tab that loads in the background must not be paid again when it is shown
   if (away < 30) return;
   awayNote = { mins: Math.round(away / 60) };
-  catchUp(away, `Welcome back: ${Math.round(away / 60)} min`);
+  awayNote.got = catchUp(away, `Welcome back: ${Math.round(away / 60)} min`);
 })();
 { const first = !S.hints.first; S.hints.first = 1; if (!first) intro(false); }   // a new player lands in the game at once; the start screen greets people who come back
 document.addEventListener('visibilitychange', () => {

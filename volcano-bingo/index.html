@@ -183,12 +183,27 @@ kbd { font: 500 12px var(--font-mono); color: var(--chalk); border: 1px solid #5
   .sec-row .btn { min-height: 44px; }
 }
 
+/* ---------- the island card, small */
+.isle { display: grid; grid-template-columns: 134px 1fr; gap: 14px; align-items: start; }
+.title-main .isle { width: 100%; padding: 14px 0 2px; border-top: 1px solid var(--line); }
+.isle-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px; padding: 3px; border-radius: 3px; background: #0a0809; }
+.isle-grid i { display: grid; place-items: center; height: 21px; font: 700 12px var(--font-mono); color: #8d8386; background: #1a1618; }
+.isle-grid i.h { height: 15px; font: 400 11px var(--font-display); color: #fff8ee; background: var(--c); }
+.isle-grid i.on { background: #6d51ad; color: #fff; }
+.isle-grid i.free { background: #3a3236; }
+.isle-grid i.now { color: #e9e0ff; background: #2c2340; box-shadow: inset 0 0 0 1px #a98fe0; }
+.isle-txt { display: grid; gap: 5px; font-size: 14px; line-height: 1.35; color: var(--haze); }
+.isle-txt b { color: var(--chalk); font-weight: 600; }
+.isle-txt em { font-style: normal; font-family: var(--font-mono); font-size: 12px; color: #a98fe0; }
+
 /* ---------- transitions and feedback (visual only) */
 .screen:not([hidden]) { animation: screen-in 0.22s ease-out both; }
 @keyframes screen-in { from { opacity: 0; transform: translateY(10px); } }
 .hud:not([hidden]) { animation: hud-in 0.25s ease-out both; }
 @keyframes hud-in { from { opacity: 0; transform: translateY(-8px); } }
 .toast:not([hidden]) { animation: toast-in 0.2s ease-out both; }
+.hint-box { position: absolute; display: grid; justify-items: center; pointer-events: none; }
+.hint-box p { margin: 0; max-width: 400px; padding: 7px 14px; border-left: 3px solid var(--lava); background: rgba(12, 10, 11, 0.84); font-weight: 600; font-size: 16px; line-height: 1.3; text-wrap: balance; }
 @keyframes toast-in { from { opacity: 0; transform: translate(-50%, 8px); } to { transform: translate(-50%, 0); } }
 .pick { animation: pick-in 0.28s ease-out both; transition: transform 0.1s, border-color 0.12s; }
 .pick:nth-child(2) { animation-delay: 0.07s; } .pick:nth-child(3) { animation-delay: 0.14s; }
@@ -236,6 +251,7 @@ kbd { font: 500 12px var(--font-mono); color: var(--chalk); border: 1px solid #5
     </div>
   </div>
   <div class="toast" id="toast" hidden></div>
+  <div class="hint-box" id="hintBox" role="status"><p id="hint" hidden></p></div>
 
   <section class="screen title-screen" id="screenStart" aria-label="Start">
     <div class="attract-gap" aria-hidden="true"></div>
@@ -248,6 +264,7 @@ kbd { font: 500 12px var(--font-mono); color: var(--chalk); border: 1px solid #5
           <button class="btn btn-play" id="btnStart" type="button"><span>Erupt</span></button>
           <div class="sec-row"><button class="btn ghost" id="btnBoard" type="button"><span>Leaderboard</span></button></div>
         </div>
+        <div class="isle" id="isleStart" hidden></div>
         <details class="howto" id="howto">
           <summary>How to play</summary>
           <div class="howto-body">
@@ -262,6 +279,8 @@ kbd { font: 500 12px var(--font-mono); color: var(--chalk); border: 1px solid #5
               <li><i style="background:#2a262b"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="14" r="6"/><path d="M15 9.5l2-2M17 7.5c1-1 2.5-1 3.5 0"/></svg></i><span>Bombs must be tapped before they fall back down.</span></li>
               <li><i style="background:#b9852a"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z"/></svg></i><span>Golden rocks mark your best cell. The gold-ringed number pays ×5.</span></li>
               <li><i style="background:#3f8f5f"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></i><span>Every BINGO gives a heart back and lets you pick the next card: Mild ×1, Spicy ×2 or Inferno ×3.</span></li>
+              <li><i style="background:#f2b33d;color:#1a0c06">×4</i><span>One number to go? The rock says <b>BINGO</b>. Let it fly and wait for a <b>DOUBLE</b>: two lines at once pay ×4, three pay ×6. Bombs keep coming while you wait.</span></li>
+              <li><i style="background:#6d51ad">7</i><span><b>Crystals</b> carry today's numbers for your island card. A full row builds something on the island. The next row is called the day after.</span></li>
             </ul>
           </div>
         </details>
@@ -282,7 +301,7 @@ kbd { font: 500 12px var(--font-mono); color: var(--chalk); border: 1px solid #5
       <div class="main-col">
         <p class="eyebrow" id="pickEyebrow" hidden></p>
         <h1 class="logo" id="pickTitle" style="font-size: clamp(44px, min(12vw, 18vh), 88px)">Pick a<br><span>card</span></h1>
-        <p class="lede" id="pickText">Hotter cards pay more for every BINGO, but the volcano gets angrier.</p>
+        <p class="lede" id="pickText">Hotter cards pay more for every BINGO, but throw more bombs.</p>
       </div>
       <div class="picks" id="picks"></div>
     </div>
@@ -316,8 +335,7 @@ kbd { font: 500 12px var(--font-mono); color: var(--chalk); border: 1px solid #5
           <div class="lb-row"><input id="lbName" maxlength="16" autocomplete="nickname" spellcheck="false"><button class="link-btn" id="lbSend" type="button">Post score</button></div>
         </div>
         <p class="tip" id="lbResult"></p>
-        <p class="label">Island report</p>
-        <p class="lede" style="font-size:14px">The volcano erupts on a schedule nobody has written down. The fish have moved to the other island.</p>
+        <div class="isle" id="isleOver"></div>
       </div>
     </div>
   </section>
@@ -355,6 +373,110 @@ const CARDS = {
   spicy: { name: 'Spicy', mult: 2, good: 0, bomb: 1, speed: 1, rate: 1, text: 'The normal eruption. BINGO pays double.' },
   inferno: { name: 'Inferno', mult: 3, good: -0.08, bomb: 1.8, speed: 1.15, rate: 0.85, text: 'Fast rocks, lots of bombs. BINGO pays triple.' },
 };
+
+// ---------- the island card: one long bingo card of your own. Every day the volcano calls one row of it; those numbers fly as crystals in
+// normal runs. A finished row builds something on the island, for good. A missed day costs nothing: the row waits.
+const ISLE_KEY = 'volcano-bingo-island';
+const THINGS = ['a fishing hut', 'a jetty with a boat', 'a palm grove', 'a campfire', 'a lighthouse', 'a hot spring', 'a stone head', 'a path up the volcano', 'a village on stilts', 'the bingo hall'];
+function isleCard() {
+  const nums = [], marked = [];
+  for (let c = 0; c < 5; c++) {
+    const pool = Array.from({ length: 15 }, (_, i) => c * 15 + i + 1);
+    for (let i = 14; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
+    nums.push(pool.slice(0, 5)); marked.push([false, false, false, false, false]);
+  }
+  marked[2][2] = true; return { nums, marked };
+}
+const isle = Object.assign({ built: 0, day: '' }, isleCard(), store.get(ISLE_KEY, {}));
+if (!Array.isArray(isle.nums) || isle.nums.length !== 5 || !Array.isArray(isle.marked) || isle.marked.length !== 5) Object.assign(isle, isleCard());
+if (!(isle.built >= 0)) isle.built = 0;
+const Isle = {
+  won: [],   // crystals caught in this run
+  save() { store.set(ISLE_KEY, isle); },
+  rowDone: (r) => isle.marked.every((col) => col[r]),
+  rowNow() { for (let r = 0; r < 5; r++) if (!this.rowDone(r)) return r; return 0; },
+  open() { return isle.day !== todayKey(); },   // isle.day: the day the last row was finished; the next row is called the day after
+  wants() { if (!this.open()) return []; const r = this.rowNow(); return [0, 1, 2, 3, 4].filter((c) => !isle.marked[c][r]).map((c) => isle.nums[c][r]); },
+  next: () => (isle.built < THINGS.length ? THINGS[isle.built] : 'a lantern on the sea'),
+  // returns the thing that was built if this crystal finished the row
+  take(n) {
+    const c = colOf(n), r = isle.nums[c].indexOf(n); if (r < 0 || isle.marked[c][r]) return '';
+    isle.marked[c][r] = true; this.won.push(n); let thing = '';
+    if (this.rowDone(r)) { thing = this.next(); isle.built++; isle.day = todayKey(); if ([0, 1, 2, 3, 4].every((q) => this.rowDone(q))) Object.assign(isle, isleCard()); }
+    this.save(); return thing;
+  },
+  // small card plus a line of text, on the title and after a run
+  html() {
+    const open = this.open(), row = this.rowNow(), left = this.wants(), many = left.length > 1;
+    let g = COLS.map((C, i) => `<i class="h" style="--c:${C.c}${i === 2 ? ';color:#1c181a' : ''}">${C.l}</i>`).join('');
+    for (let r = 0; r < 5; r++) for (let c = 0; c < 5; c++) { const m = isle.marked[c][r], free = c === 2 && r === 2; g += `<i class="${free ? 'free' : m ? 'on' : open && r === row ? 'now' : ''}">${free ? '' : isle.nums[c][r]}</i>`; }
+    const txt = open ? `<b>Today's call: ${left.map((n) => COLS[colOf(n)].l + n).join(', ')}</b><span>${many ? 'They fly as crystals' : 'It flies as a crystal'} in any run. Catch ${many ? 'them all' : 'it'} and the island gets ${this.next()}.</span>`
+      : `<b>Today's row is done</b><span>The volcano calls the next row tomorrow. It brings ${this.next()}.</span>`;
+    return `<div class="isle-grid" aria-hidden="true">${g}</div><div class="isle-txt"><h2 class="label">Your island card</h2>${txt}${isle.built ? `<em>${isle.built} built so far</em>` : ''}</div>`;
+  },
+};
+// what stands on the island. Baked parts first, moving parts (light, smoke, boat, lanterns) per frame
+function slopeY(x) { const { cx, cy, base, cw } = mountain(), d = Math.abs(x - cx); return d <= cw ? cy : cy + (d - cw) / (base - cw) * (L.sea - cy); }
+function isleSpots() { const { cx, base } = mountain(), u = clamp(base / 165, 0.72, 1.3), y = L.sea + 1; return { u, y, at: (k) => cx + base * k }; }
+function pathAt(t) { const { cx, cy, base, cw } = mountain(), y = L.sea - (L.sea - cy - 6) * t, half = cw + (y - cy) / (L.sea - cy) * (base - cw); return [cx - half * 0.34 + Math.sin(t * 9) * half * 0.16, y]; }
+function box(g, x, y, w, h, col, planks) { g.fillStyle = '#0c090a'; g.fillRect(x - 1, y - 1, w + 2, h + 2); g.fillStyle = col; g.fillRect(x, y, w, h); g.fillStyle = 'rgba(255,225,200,.13)'; g.fillRect(x, y, w, 1); g.fillStyle = 'rgba(0,0,0,.28)'; g.fillRect(x + w * 0.7, y, w * 0.3, h); if (planks) { g.fillStyle = 'rgba(0,0,0,.25)'; for (let k = 3; k < w; k += 4) g.fillRect(x + k, y, 1, h); } }
+function roofed(g, x, y, w, h, wall, thatch) {   // x = middle, y = ground
+  box(g, x - w / 2, y - h, w, h, wall, true);
+  g.fillStyle = thatch; poly(g, [[x - w * 0.72, y - h + 2], [x - w * 0.18, y - h - w * 0.42], [x + w * 0.18, y - h - w * 0.42], [x + w * 0.72, y - h + 2]]); g.fill(); g.strokeStyle = '#0c090a'; g.lineWidth = 1.4; g.stroke();
+  g.strokeStyle = 'rgba(0,0,0,.35)'; g.lineWidth = 1; for (let k = -3; k <= 3; k++) { g.beginPath(); g.moveTo(x + k * w * 0.05, y - h - w * 0.38); g.lineTo(x + k * w * 0.19, y - h + 1); g.stroke(); }
+}
+function palmAt(g, px, py, h, lean) {
+  g.strokeStyle = '#0c090a'; g.lineWidth = 5; g.beginPath(); g.moveTo(px, py); g.quadraticCurveTo(px + lean, py - h * 0.6, px + lean * 0.7, py - h); g.stroke(); g.strokeStyle = '#3d2c1f'; g.lineWidth = 3; g.stroke();
+  for (let i = 0; i < 6; i++) { const a = -Math.PI / 2 + (i - 2.5) * 0.6, len = h * 0.44, x0 = px + lean * 0.7, y0 = py - h, tx = x0 + Math.cos(a) * len, ty = y0 + Math.sin(a) * len * 0.6 + 6; g.fillStyle = i % 2 ? '#1d3d2a' : '#255036'; g.beginPath(); g.moveTo(x0, y0); g.quadraticCurveTo((x0 + tx) / 2, ty - 9, tx, ty); g.quadraticCurveTo((x0 + tx) / 2, ty - 2, x0, y0 + 3); g.fill(); g.strokeStyle = '#0c090a'; g.lineWidth = 0.8; g.stroke(); }
+}
+function bakeIsland(g) {
+  const n = isle.built; if (!n) return; const { u, y, at } = isleSpots(), ink = '#0c090a', deep = L.play.y + L.play.h - L.sea;
+  if (n > 7) { g.fillStyle = '#4a3a34'; for (let i = 0; i <= 22; i++) { const [x, yy] = pathAt(i / 22); g.fillRect(x - 3 * u, yy, 6 * u, 2); } }
+  if (n > 5) {   // hot spring on the right slope
+    const x = at(0.46), yy = slopeY(x); g.fillStyle = ink; g.beginPath(); g.ellipse(x, yy + 3, 15 * u, 5 * u, 0, 0, Math.PI * 2); g.fill(); g.fillStyle = '#3f8f96'; g.beginPath(); g.ellipse(x, yy + 3, 12 * u, 3.4 * u, 0, 0, Math.PI * 2); g.fill();
+    g.fillStyle = 'rgba(210,245,240,.55)'; g.fillRect(x - 7 * u, yy + 2, 6 * u, 1); g.fillStyle = '#5b4d4c'; for (const k of [-14, -9, 10, 14]) { g.beginPath(); g.arc(x + k * u, yy + 5 * u, 3 * u, 0, Math.PI * 2); g.fill(); }
+  }
+  if (n > 2) { palmAt(g, at(0.9), y, 40 * u, 7); palmAt(g, at(0.99), y, 28 * u, 9); }
+  if (n > 4) {   // lighthouse on its own rock
+    const x = at(-0.95), t = y - 52 * u, b = y - 4 * u; g.fillStyle = '#161012'; poly(g, [[x - 17 * u, y + 5], [x - 11 * u, y - 5 * u], [x + 10 * u, y - 6 * u], [x + 18 * u, y + 5]]); g.fill();
+    g.fillStyle = '#d9cfbf'; poly(g, [[x - 7 * u, b], [x - 4.4 * u, t], [x + 4.4 * u, t], [x + 7 * u, b]]); g.fill(); g.save(); g.clip(); g.fillStyle = '#c04a31'; for (let k = 0; k < 3; k++) g.fillRect(x - 9 * u, t + (6 + k * 17) * u, 18 * u, 8 * u); g.fillStyle = 'rgba(0,0,0,.35)'; g.fillRect(x + 1.5 * u, t, 9 * u, b - t); g.restore();
+    g.strokeStyle = ink; g.lineWidth = 1.4; poly(g, [[x - 7 * u, b], [x - 4.4 * u, t], [x + 4.4 * u, t], [x + 7 * u, b]]); g.stroke(); box(g, x - 5 * u, t - 8 * u, 10 * u, 7 * u, '#3a3036'); g.fillStyle = '#c04a31'; poly(g, [[x - 7 * u, t - 8 * u], [x, t - 14 * u], [x + 7 * u, t - 8 * u]]); g.fill(); g.stroke();
+  }
+  if (n > 0) { const x = at(-0.62); roofed(g, x, y, 26 * u, 14 * u, '#6a4c33', '#8f7040'); g.fillStyle = '#17100d'; g.fillRect(x + 3 * u, y - 10 * u, 6 * u, 10 * u); }
+  if (n > 6) {   // stone head
+    const x = at(0.3); g.fillStyle = '#6f6a6c'; poly(g, [[x - 8 * u, y], [x - 9 * u, y - 23 * u], [x - 6 * u, y - 31 * u], [x + 5 * u, y - 31 * u], [x + 8 * u, y - 22 * u], [x + 9 * u, y]]); g.fill(); g.strokeStyle = ink; g.lineWidth = 1.5; g.stroke();
+    g.fillStyle = 'rgba(0,0,0,.4)'; g.fillRect(x - 7 * u, y - 23 * u, 13 * u, 3 * u); g.fillRect(x - 5 * u, y - 7 * u, 9 * u, 2 * u); g.fillRect(x + 4 * u, y - 29 * u, 4 * u, 28 * u); g.fillStyle = '#8d8789'; poly(g, [[x - 2 * u, y - 23 * u], [x + 1 * u, y - 23 * u], [x + 3 * u, y - 11 * u], [x - 4 * u, y - 11 * u]]); g.fill();
+  }
+  if (n > 9) {   // the bingo hall
+    const x = at(-0.18), w = 50 * u, h = 20 * u; box(g, x - w / 2, y - h, w, h, '#5d2d2a', true); g.fillStyle = ink; g.fillRect(x - w / 2 - 3 * u, y - h - 13 * u, w + 6 * u, 14 * u); g.fillStyle = '#e4d9c4'; g.fillRect(x - w / 2 - u, y - h - 11 * u, w + 2 * u, 10 * u);
+    g.fillStyle = '#b53a26'; g.font = `400 ${Math.round(10 * u)}px ${FONT_D}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('BINGO', x, y - h - 5.6 * u); g.fillStyle = '#17100d'; g.fillRect(x - 5 * u, y - 13 * u, 10 * u, 13 * u);
+  }
+  if (n > 3) {   // campfire and two friends
+    const x = at(0.1); g.fillStyle = ink; g.beginPath(); g.ellipse(x, y, 9 * u, 2.6 * u, 0, 0, Math.PI * 2); g.fill(); g.strokeStyle = '#5a3f2a'; g.lineWidth = 2.4 * u; g.beginPath(); g.moveTo(x - 6 * u, y - 1); g.lineTo(x + 5 * u, y - 4 * u); g.moveTo(x + 6 * u, y - 1); g.lineTo(x - 5 * u, y - 4 * u); g.stroke();
+    for (const k of [-1, 1]) { const px = x + k * 14 * u; g.fillStyle = k < 0 ? '#4f6d7a' : '#7a4f3f'; poly(g, [[px - 4 * u, y], [px - 3 * u, y - 8 * u], [px + 3 * u, y - 8 * u], [px + 4 * u, y]]); g.fill(); g.strokeStyle = ink; g.lineWidth = 1.2; g.stroke(); g.fillStyle = '#c99772'; g.beginPath(); g.arc(px, y - 11 * u, 2.8 * u, 0, Math.PI * 2); g.fill(); g.stroke(); }
+  }
+  if (n > 1) { const x = at(-0.62), e = Math.min(26, deep - 6); g.fillStyle = ink; poly(g, [[x - 5 * u, y + 1], [x + 5 * u, y + 1], [x + u, y + e], [x - 13 * u, y + e]]); g.fill(); g.fillStyle = '#7a5b3c'; poly(g, [[x - 4 * u, y + 1], [x + 4 * u, y + 1], [x, y + e - 1], [x - 12 * u, y + e - 1]]); g.fill(); g.save(); g.clip(); g.fillStyle = 'rgba(0,0,0,.4)'; for (let k = 4; k < e; k += 4) g.fillRect(x - 13 * u, y + k, 18 * u, 1); g.restore(); }
+  if (n > 8) for (const [k, s] of [[0.55, 1], [0.74, 0.85]]) { const x = at(k), yy = y + 7; g.strokeStyle = ink; g.lineWidth = 2; for (const q of [-8, -2, 4, 9]) { g.beginPath(); g.moveTo(x + q * s * u, yy - 4); g.lineTo(x + q * s * u, yy + 7); g.stroke(); } roofed(g, x, yy - 3, 22 * s * u, 11 * s * u, '#5a4a3c', '#6f7a52'); }
+}
+function glowDot(x, y, r, rgb, a) { const k = ctx.createRadialGradient(x, y, 0, x, y, r); k.addColorStop(0, `rgba(${rgb},${a})`); k.addColorStop(1, `rgba(${rgb},0)`); ctx.fillStyle = k; ctx.fillRect(x - r, y - r, r * 2, r * 2); }
+function drawIsland() {
+  const n = isle.built; if (!n) return; const { u, y, at } = isleSpots(), t = reduceMotion ? 0 : game.t, fl = (k) => 0.75 + 0.25 * Math.sin(t * (5 + k) + k * 2);
+  const win = (x, yy, w, h, k) => { glowDot(x + w / 2, yy + h / 2, 13 * u, '255,190,100', 0.3 * fl(k)); ctx.fillStyle = '#ffcf7a'; ctx.fillRect(x, yy, w, h); };
+  if (n > 7) for (let i = 1; i < 7; i++) { const [x, yy] = pathAt(i / 7); glowDot(x + 5 * u, yy - 5, 9 * u, '255,170,80', 0.35 * fl(i)); ctx.fillStyle = '#ffc46a'; ctx.fillRect(x + 4 * u, yy - 6, 2, 3); }
+  if (n > 0) win(at(-0.62) - 9 * u, y - 10 * u, 6 * u, 5 * u, 1);
+  if (n > 9) { const x = at(-0.18); win(x - 20 * u, y - 13 * u, 8 * u, 6 * u, 2); win(x + 12 * u, y - 13 * u, 8 * u, 6 * u, 3); for (let i = 0; i < 9; i++) { ctx.fillStyle = (i + Math.floor(t * 3)) % 3 ? '#7a4a22' : '#ffe08a'; ctx.fillRect(x - 26 * u + i * 6.3 * u, y - 34.5 * u, 2, 2); } }
+  if (n > 8) { win(at(0.55) - 3 * u, y - 3 * u, 5 * u, 4 * u, 4); win(at(0.74) - 3 * u, y - 2 * u, 5 * u, 4 * u, 5); }
+  if (n > 3) { const x = at(0.1); glowDot(x, y - 6 * u, 26 * u, '255,140,50', 0.34 * fl(6)); for (let i = 0; i < 3; i++) { const h = (9 - i * 2.4 + Math.sin(t * 11 + i) * 2) * u; ctx.fillStyle = ['#e0592c', '#f2a33d', '#ffe08a'][i]; ctx.beginPath(); ctx.moveTo(x - (4 - i) * u, y - 2 * u); ctx.quadraticCurveTo(x + Math.sin(t * 7) * 2, y - 2 * u - h * 1.6, x + (4 - i) * u, y - 2 * u); ctx.fill(); } }
+  if (n > 4) {   // the beam sweeps slowly and stays faint, so it never hides a rock
+    const x = at(-0.95), t0 = y - 56.5 * u, s = Math.cos(reduceMotion ? 0.4 : t * 0.5), len = L.play.w * 0.5 * s; ctx.fillStyle = `rgba(255,232,170,${0.05 + 0.04 * Math.abs(s)})`;
+    ctx.beginPath(); ctx.moveTo(x, t0 - 1); ctx.lineTo(x + len, t0 - 16 * u); ctx.lineTo(x + len, t0 + 12 * u); ctx.lineTo(x, t0 + 1); ctx.fill(); glowDot(x, t0, 15 * u, '255,225,150', 0.6); ctx.fillStyle = '#fff3c4'; ctx.fillRect(x - 2.5 * u, t0 - 2 * u, 5 * u, 4 * u);
+  }
+  if (n > 5) { const x = at(0.46), yy = slopeY(x); for (let i = 0; i < 3; i++) { const k = (t * 0.35 + i / 3) % 1; ctx.fillStyle = `rgba(200,220,220,${0.2 * (1 - k)})`; ctx.beginPath(); ctx.arc(x - 6 * u + i * 6 * u + Math.sin(k * 5 + i) * 3, yy - k * 20 * u, (3 + k * 5) * u, 0, Math.PI * 2); ctx.fill(); } }
+  if (n > 1) { const x = at(-0.62) + 15 * u, yy = y + 14 + Math.sin(t * 1.6) * 1.5, hull = (c, d) => { ctx.fillStyle = c; ctx.beginPath(); ctx.moveTo(x - (11 - d) * u, yy - (5 - d * 0.5) * u); ctx.lineTo(x + (12 - d) * u, yy - (5 - d * 0.5) * u); ctx.lineTo(x + (8 - d * 0.5) * u, yy + (2 - d * 0.6) * u); ctx.lineTo(x - (7 - d * 0.5) * u, yy + (2 - d * 0.6) * u); ctx.fill(); }; hull('#0c090a', 0); hull('#b5542f', 2); ctx.fillStyle = '#e4d9c4'; ctx.fillRect(x - 8 * u, yy - 4 * u, 17 * u, 1.3); }
+  // later rows: paper lanterns on the water
+  const deep = L.play.y + L.play.h - L.sea;
+  for (let i = 0; i < Math.min(40, n - THINGS.length); i++) { const x = L.play.x + ((i * 0.381966 + 0.13 + t * 0.002) % 1) * L.play.w, yy = L.sea + 9 + ((i * 0.618) % 1) * (deep - 18) + Math.sin(t * 1.3 + i) * 1.2; glowDot(x, yy - 3, 11 * u, '255,180,90', 0.35 * fl(i % 5)); ctx.fillStyle = '#f2a33d'; ctx.fillRect(x - 2.5, yy - 6, 5, 5); ctx.fillStyle = '#7a2a12'; ctx.fillRect(x - 3.5, yy - 1, 7, 1.5); }
+}
 
 // ---------- sound
 const Sound = {
@@ -411,7 +533,7 @@ function layout() {
     L.card = { x: W - sr - pad - cw, y: st + pad, w: cw, h: ch };
     L.play = { x: 0, y: 0, w: L.card.x - pad, h: H };
   }
-  if (menuOn) L.play = L.portrait ? { x: 0, y: 0, w: W, h: Math.round(H * 0.45) } : { x: 0, y: 0, w: W, h: H };   // title framing only
+  if (menuOn) L.play = L.portrait ? { x: 0, y: 0, w: W, h: Math.round(H * 0.385) } : { x: 0, y: 0, w: W, h: H };   // title framing only
   L.card.head = clamp(L.card.h * 0.13, 22, 40);
   L.card.cw = L.card.w / 5; L.card.ch = (L.card.h - L.card.head) / 5;
   L.r = clamp(Math.min(L.play.w, L.play.h) * 0.06, 21, 34);
@@ -420,12 +542,13 @@ function layout() {
   if (menuOn && !L.portrait) L.crater.x = W * 0.7;   // landscape title: the volcano stands right of the menu column
   // the HUD sits over the sky; in landscape its buttons stop at the card's edge
   const hud = $('hud'); hud.style.left = `${sl}px`; hud.style.width = `${L.play.w - sl}px`; hud.style.paddingTop = `${Math.max(10, st)}px`;
+  const hn = $('hintBox'); hn.style.left = `${L.play.x + sl + 12}px`; hn.style.width = `${L.play.w - sl - 24}px`; hn.style.bottom = `${H - L.play.y - L.play.h + 8}px`;
   bakeAll();
 }
 addEventListener('resize', () => { layout(); if (!game.running) drawFrame(); });
 
 // ---------- game state
-const game = { id: 0, running: false, paused: false, score: 0, hearts: 3, combo: 0, level: 1, bingos: 0, kind: 'spicy', card: null, rocks: [], parts: [], floats: [], t: 0, nextErupt: 1.2, rumble: 0, shake: 0, flash: 0, lines: new Set(), banner: null, betweenCards: false, caught: 0 };
+const game = { id: 0, running: false, paused: false, score: 0, hearts: 3, combo: 0, level: 1, bingos: 0, kind: 'spicy', card: null, rocks: [], parts: [], floats: [], t: 0, nextErupt: 1.2, rumble: 0, shake: 0, flash: 0, lines: new Set(), banner: null, betweenCards: false, caught: 0, isleIn: 5, hintT: 0 };
 // ---------- title attract and visual-only effects: nothing here is read by the simulation
 let menuOn = true;                                   // the start screen is up: the volcano erupts on its own
 const att = { t: 0, next: 0.7, rocks: [], taps: [] };
@@ -468,6 +591,9 @@ function cellOf(n) {
 }
 function openCells() { const out = []; for (let c = 0; c < 5; c++) for (let r = 0; r < 5; r++) if (!game.card.marked[c][r]) out.push([c, r]); return out; }
 const LINES = (() => { const ls = []; for (let i = 0; i < 5; i++) { ls.push([0, 1, 2, 3, 4].map((r) => [i, r])); ls.push([0, 1, 2, 3, 4].map((c) => [c, i])); } ls.push([0, 1, 2, 3, 4].map((i) => [i, i])); ls.push([0, 1, 2, 3, 4].map((i) => [i, 4 - i])); return ls; })();
+// how many lines this open cell would finish: 1 = BINGO, 2 = double (pays x4), 3 = triple (x6)
+function linesAt(c, r) { let k = 0; LINES.forEach((l, i) => { if (!game.lines.has(i) && l.some(([a, b]) => a === c && b === r) && l.every(([a, b]) => game.card.marked[a][b] || (a === c && b === r))) k++; }); return k; }
+const PAY = ['', 'BINGO', 'DOUBLE', 'TRIPLE', 'QUAD'], payName = (k) => PAY[Math.min(4, k)];
 function lineDone(l) { return l.every(([c, r]) => game.card.marked[c][r]); }
 
 // ---------- rocks
@@ -482,10 +608,15 @@ function erupt() {
     else if (roll < d.bomb + d.wild) type = 'wild';
     else {
       const open = openCells().filter(([c, r]) => !onScreen(game.card.nums[c][r]));
-      if (open.length && Math.random() < d.good) { const [c, r] = pick(open); n = game.card.nums[c][r]; }
+      if (open.length && Math.random() < (profile.games || game.caught > 2 ? d.good : 1)) { const [c, r] = pick(open); n = game.card.nums[c][r]; }
       else { let tries = 0; do { n = rint(1, 75); tries++; } while ((cellOf(n) || onScreen(n)) && tries < 50); }
     }
     launch(type, n, i * 0.14, count > 1 ? (i % 2 ? 1 : -1) : 0);
+  }
+  // one crystal per card (more if a card runs long): a number of today's row on the island card. Not on the very first card ever
+  if (--game.isleIn <= 0 && (profile.games > 0 || game.bingos > 0)) {
+    const w = Isle.wants().filter((k) => !game.rocks.some((r) => r.type === 'isle' && r.n === k));
+    if (w.length) { launch('isle', pick(w), 0.3, 0); game.isleIn = 7; if (hint('isle')) hintText("A crystal: today's number for your island card. Tap it."); }
   }
   for (let i = 0; i < 14; i++) game.parts.push({ x: L.crater.x + rnd(-14, 14), y: L.crater.y, vx: rnd(-90, 90), vy: rnd(-320, -120), life: rnd(0.4, 0.9), max: 0.9, c: pick(['#ffb02e', '#ff6a2b', '#ffd27a']), s: rnd(2, 4) });
 }
@@ -494,7 +625,7 @@ function launch(type, n, delay, side) {
   const top = L.play.y + L.r + 50, apex = rnd(0.55, 0.92) * (L.crater.y - top);
   const vy = -Math.sqrt(2 * g * apex), tAir = (-vy + Math.sqrt(vy * vy + 2 * g * (L.sea - L.crater.y))) / g;
   const spread = side ? side * rnd(0.35, 1) : rnd(-1, 1), vx = spread * (L.play.w * 0.36) / tAir;
-  game.rocks.push({ type, n, col: type === 'num' ? colOf(n) : -1, x: L.crater.x + rnd(-8, 8), y: L.crater.y, vx, vy, g, delay, spin: rnd(-3, 3), a: 0, born: game.t, trail: [] });
+  game.rocks.push({ type, n, col: type === 'num' || type === 'isle' ? colOf(n) : -1, x: L.crater.x + rnd(-8, 8), y: L.crater.y, vx, vy, g, delay, spin: rnd(-3, 3), a: 0, born: game.t, trail: [] });
 }
 function hurt(text) {
   if (game.hearts <= 0) return;
@@ -517,6 +648,11 @@ function handleTap(px, py) {
   game.rocks.splice(game.rocks.indexOf(best), 1);
   if (best.type === 'bomb') { game.score += 25; Sound.defuse(); burst(best.x, best.y, ['#9a9aa8', '#ffffff', '#ffb02e'], 14, 160); floatText('DEFUSED +25', best.x, best.y - 30, '#cfd2e0', 0.9); return; }
   if (best.type === 'wild') { markWild(best); return; }
+  if (best.type === 'isle') {
+    const thing = Isle.take(best.n); game.score += 25; Sound.lucky(); burst(best.x, best.y, ['#a98fe0', '#e9e0ff', '#6d51ad'], 20, 220); game.isleIn = 14;
+    floatText(thing ? 'ISLAND ROW DONE' : `ISLAND CARD ${COLS[best.col].l}${best.n}`, best.x, best.y - 30, '#cdbbf5', 1.2);
+    if (thing) { bakeScene(); hintText(`Row done. The island gets ${thing}.`); } return;
+  }
   const cell = cellOf(best.n);
   if (!cell) { burst(best.x, best.y, ['#ff5b5b', '#552233'], 10, 140); hurt(`${COLS[best.col].l}${best.n} is not on your card`); return; }
   mark(cell, best.x, best.y, COLS[best.col].c);
@@ -536,11 +672,12 @@ function mark([c, r], x, y, color) {
 function markWild(rock) {
   const open = openCells();
   if (!open.length) return;
-  // the open cell that brings a line closest to BINGO
+  // the open cell that finishes the most lines, or brings one closest to BINGO
   let best = open[0], bs = -1;
   for (const cell of open) {
     let s = 0;
     for (const l of LINES) if (l.some(([c, r]) => c === cell[0] && r === cell[1])) s = Math.max(s, l.filter(([c, r]) => game.card.marked[c][r]).length);
+    s += linesAt(cell[0], cell[1]) * 10;
     if (s > bs) { bs = s; best = cell; }
   }
   Sound.wild(); floatText('WILD!', rock.x, rock.y - 30, '#f0c03a', 1, 1.2);
@@ -564,19 +701,21 @@ function checkBingo() {
 // ---------- flow
 function startGame() {
   Sound.init();
-  Object.assign(game, { id: game.id + 1, running: true, paused: false, score: 0, hearts: 3, combo: 0, level: 1, bingos: 0, kind: 'spicy', rocks: [], parts: [], floats: [], t: 0, nextErupt: 1.4, shake: 0, flash: 0, banner: null, betweenCards: true, caught: 0 });
+  Object.assign(game, { id: game.id + 1, running: true, paused: false, score: 0, hearts: 3, combo: 0, level: 1, bingos: 0, kind: 'spicy', rocks: [], parts: [], floats: [], t: 0, nextErupt: 1.4, shake: 0, flash: 0, banner: null, betweenCards: true, caught: 0, isleIn: 5 });
+  Isle.won = [];
   ['screenStart', 'screenOver', 'screenPause'].forEach((id) => { $(id).hidden = true; });
   if (menuOn) { menuOn = false; layout(); }
   att.rocks.length = 0; att.taps.length = 0; fx.sparks.length = 0; fx.goldAt = -9; fx.dying = -1; fx.freezeArm = false;
   $('hud').hidden = false;
-  game.card = newCard(); game.lines = new Set();
-  showPick(true);
+  game.card = newCard(); game.lines = new Set(); $('hint').hidden = true;
+  if (!profile.games) { chooseCard('mild', true); if (hint('glow')) hintText('Tap the rocks with a glowing ring: they are on your card.'); }   // the very first run starts at once
+  else showPick(true);
 }
 function showPick(first) {
   game.betweenCards = true; game.rocks = [];
   $('pickEyebrow').hidden = first; $('pickEyebrow').textContent = `Bingo ${game.bingos} done, level ${game.level + 1} is next`;
   $('pickTitle').innerHTML = first ? 'Pick a<br><span>card</span>' : 'Next<br><span>card</span>';
-  $('pickText').textContent = first ? 'Hotter cards pay more for every BINGO, but the volcano gets angrier.' : `Score ${fmt(game.score)} · hearts ${game.hearts} of 3. The next card is a fresh one.`;
+  $('pickText').textContent = first ? 'Hotter cards pay more for every BINGO, but throw more bombs.' : `Score ${fmt(game.score)} · hearts ${game.hearts} of 3. The next card is a fresh one.`;
   const box = $('picks'); box.innerHTML = '';
   for (const [id, k] of Object.entries(CARDS)) {
     const b = mk('button', `pick ${id}`, `<b>${k.name}</b><em>BINGO ×${k.mult}</em><span>${k.text}</span>`);
@@ -589,9 +728,10 @@ function chooseCard(id, first) {
   Sound.init();
   game.kind = id;
   if (!first) { game.level++; game.card = newCard(); game.lines = new Set(); }
+  game.isleIn = rint(3, 6);
   $('screenPick').hidden = true;
   game.betweenCards = false; game.nextErupt = game.t + 1.0; game.banner = null;
-  toast(`${CARDS[id].name} card · level ${game.level}`);
+  if (!first || profile.games) toast(`${CARDS[id].name} card · level ${game.level}`);
   updateHud();
 }
 function endGame() {
@@ -602,7 +742,8 @@ function endGame() {
   profile.best = Math.max(profile.best, game.score); profile.bestBingos = Math.max(profile.bestBingos, game.bingos); profile.games++; saveProfile();
   $('overEyebrow').textContent = isBest && game.score > 0 ? 'New best score' : 'Game over';
   $('overTitle').textContent = pick(['Burnt', 'Lava’d', 'Toasted', 'Erupted']);
-  $('overText').textContent = `${game.bingos} BINGO${game.bingos === 1 ? '' : 's'}, ${game.caught} rocks caught, level ${game.level}.`;
+  $('overText').textContent = `${game.bingos} BINGO${game.bingos === 1 ? '' : 's'}, ${game.caught} rocks caught, level ${game.level}.${Isle.won.length ? ` ${Isle.won.length} crystal${Isle.won.length === 1 ? '' : 's'} for the island.` : ''}`;
+  $('isleOver').innerHTML = Isle.html(); $('hint').hidden = true;
   $('overScore').textContent = fmt(game.score); $('overBingos').textContent = game.bingos; $('overBest').textContent = fmt(profile.best);
   $('overNew').hidden = !(isBest && game.score > 0); countUp($('overScore'), game.score);
   $('hud').hidden = true; $('screenPick').hidden = true; $('screenPause').hidden = true; $('screenOver').hidden = false;
@@ -611,6 +752,16 @@ function endGame() {
 function pause(on) {
   if (!game.running || game.betweenCards) return;
   game.paused = on; $('screenPause').hidden = !on;
+}
+// hints: one line each, shown once ever, at the moment they matter
+const hintsSeen = store.get('volcano-bingo-hints', null) || (profile.games > 0 ? { glow: 1, bomb: 1 } : {});
+function hint(k) { if (hintsSeen[k]) return false; hintsSeen[k] = 1; store.set('volcano-bingo-hints', hintsSeen); return true; }
+let hintTimer = 0;
+function hintText(text) { const el = $('hint'); el.textContent = text; el.hidden = false; clearTimeout(hintTimer); hintTimer = setTimeout(() => { el.hidden = true; }, 5200); }
+function watchHints() {
+  if (!game.running || game.betweenCards) return;
+  if (!hintsSeen.bomb && game.rocks.some((r) => r.type === 'bomb' && r.delay <= 0) && hint('bomb')) hintText('A bomb: tap it before it falls back down.');
+  if (!hintsSeen.near) { for (const [c, r] of openCells()) if (linesAt(c, r)) { hint('near'); hintText('One number to go! Take the BINGO, or let it fly and wait for a DOUBLE: it pays ×4.'); break; } }
 }
 let toastTimer = 0;
 function toast(text) { const el = $('toast'); el.textContent = text; el.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => { el.hidden = true; }, 1800); }
@@ -650,7 +801,7 @@ function update(dt) {
   for (let i = game.parts.length - 1; i >= 0; i--) { const p = game.parts[i]; p.life -= dt; if (p.life <= 0) { game.parts.splice(i, 1); continue; } p.vy += 500 * dt; p.x += p.vx * dt; p.y += p.vy * dt; }
   if (game.parts.length > 400) game.parts.splice(0, game.parts.length - 400);
   for (let i = game.floats.length - 1; i >= 0; i--) { const f = game.floats[i]; f.life -= dt; f.y -= 40 * dt; if (f.life <= 0) game.floats.splice(i, 1); }
-  if (game.running) updateHud();
+  if (game.running) { updateHud(); if ((game.hintT += dt) > 0.2) { game.hintT = 0; watchHints(); } }
 }
 
 // ---------- drawing: the scene, rock sprites and the card slab are baked once per layout (seeded), frames only blit them
@@ -721,6 +872,7 @@ function bakeScene() {
     g.fillStyle = '#173022'; g.beginPath(); g.moveTo(px + 4, py - 52); g.quadraticCurveTo((px + 4 + tx) / 2, ty - 10, tx, ty); g.quadraticCurveTo((px + 4 + tx) / 2, ty - 3, px + 4, py - 49); g.fill();
     g.strokeStyle = '#2c5a3c'; g.lineWidth = 1; g.beginPath(); g.moveTo(px + 4, py - 52); g.quadraticCurveTo((px + 4 + tx) / 2, ty - 10, tx, ty); g.stroke();
   }
+  bakeIsland(g);
   ART.scene = c;
   // lava channels on their own layer, so a frame can brighten them with the rumble
   const [lc, lg] = offscreen(L.W, L.H); lg.lineCap = 'round'; lg.lineJoin = 'round';
@@ -767,6 +919,13 @@ function bakeWild() {
   g.strokeStyle = '#140d06'; g.lineWidth = 2.5; poly(g, pts); g.stroke();
   return c;
 }
+// a crystal: tall, faceted, violet: the one colour no bingo column has
+function bakeIsle() {
+  const R = L.r, S = R * 2.3 + 8, [c, g] = offscreen(S, S), o = S / 2, p = [[0, -1.12], [0.72, -0.62], [0.86, 0.3], [0.4, 1.02], [-0.42, 1.02], [-0.86, 0.28], [-0.7, -0.6]].map(([a, b]) => [o + a * R, o + b * R]);
+  const m = [o - R * 0.12, o - R * 0.16], tone = ['#c9b6f2', '#8f74cc', '#6d51ad', '#553d8c', '#6f55ab', '#9d84da', '#e0d3fb'];
+  p.forEach((a, i) => { const b = p[(i + 1) % p.length]; g.fillStyle = tone[i]; poly(g, [m, a, b]); g.fill(); g.strokeStyle = 'rgba(255,255,255,.22)'; g.lineWidth = 0.8; g.stroke(); });
+  g.strokeStyle = '#140d22'; g.lineWidth = 2.5; poly(g, p); g.stroke(); return c;
+}
 // a lava stamp for marked cells
 function bakeStamp(col, dark, seed) {
   const s = 64, [c, g] = offscreen(s, s), r = mulberry(seed), o = s / 2, pts = [];
@@ -802,7 +961,7 @@ function bakeAll() {
   if (!L.W) return;
   bakeScene(); bakeCard();
   ART.rocks = {}; COLS.forEach((C, i) => { ART.rocks[i] = [0, 1, 2].map((v) => bakeRock(C, 100 + i * 10 + v)); });
-  ART.bomb = bakeBomb(); ART.wild = bakeWild(); ART.stamp = bakeStamp('#f0642a', '#7a2a12', 5); ART.stampFree = bakeStamp('#5c5258', '#2c272a', 6);
+  ART.bomb = bakeBomb(); ART.wild = bakeWild(); ART.isle = bakeIsle(); ART.stamp = bakeStamp('#f0642a', '#7a2a12', 5); ART.stampFree = bakeStamp('#5c5258', '#2c272a', 6);
 }
 function drawScene() {
   const P = L.play, { cx, cy, cw } = mountain();
@@ -819,6 +978,7 @@ function drawScene() {
   ctx.fillStyle = '#ffc46a'; ctx.fillRect(cx - cw * 0.4, cy + 1, cw * 0.8, 1.5);
   // smoke
   for (let i = 0; i < 4; i++) { const k = (game.t * 0.25 + i / 4) % 1; ctx.fillStyle = `rgba(52,44,48,${0.45 * (1 - k)})`; ctx.beginPath(); ctx.arc(cx + Math.sin(k * 6 + i) * 18, cy - k * P.h * 0.35, 10 + k * 26, 0, Math.PI * 2); ctx.fill(); }
+  drawIsland();
   // waves
   ctx.strokeStyle = 'rgba(150,190,200,0.2)'; ctx.lineWidth = 1.5;
   for (let row = 0; row < 3; row++) {
@@ -834,13 +994,18 @@ function drawRock(r) {
   if (r.delay > 0) return;
   const wanted = r.type === 'num' && cellFor(r.n);
   // ember trail: chunky squares
-  for (let i = 0; i < r.trail.length; i++) { const [tx, ty] = r.trail[i], s = R * (0.25 + i / r.trail.length * 0.35); ctx.globalAlpha = (i / r.trail.length) * 0.4; ctx.fillStyle = r.type === 'bomb' ? '#5c5660' : '#e8612a'; ctx.fillRect(tx - s / 2, ty - s / 2, s, s); }
+  for (let i = 0; i < r.trail.length; i++) { const [tx, ty] = r.trail[i], s = R * (0.25 + i / r.trail.length * 0.35); ctx.globalAlpha = (i / r.trail.length) * 0.4; ctx.fillStyle = r.type === 'bomb' ? '#5c5660' : r.type === 'isle' ? '#8f74cc' : '#e8612a'; ctx.fillRect(tx - s / 2, ty - s / 2, s, s); }
   ctx.globalAlpha = 1;
   ctx.save(); ctx.translate(r.x, r.y);
   if (r.seen === undefined) r.seen = game.t;   // draw-only: squash out of the crater
   const sq = reduceMotion ? 0 : Math.max(0, 1 - (game.t - r.seen) / 0.2);
   if (sq > 0) ctx.scale(1 - 0.22 * sq, 1 + 0.3 * sq);
-  if (r.type === 'bomb') {
+  if (r.type === 'isle') {
+    const k = reduceMotion ? 1 : 0.7 + 0.3 * Math.sin(game.t * 9), C = COLS[r.col]; ctx.fillStyle = `rgba(169,143,224,${0.2 * k})`; ctx.beginPath(); ctx.arc(0, 0, R * 1.55, 0, Math.PI * 2); ctx.fill();
+    if (ART.isle) { const S = R * 2.3 + 8; ctx.save(); ctx.rotate(Math.sin(r.a) * 0.12); ctx.drawImage(ART.isle, -S / 2, -S / 2, S, S); ctx.restore(); }
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round'; ctx.strokeStyle = 'rgba(20,12,36,.85)'; ctx.lineWidth = 3; ctx.fillStyle = '#fff';
+    ctx.font = `700 ${Math.round(R * 0.4)}px ${FONT_M}`; ctx.strokeText(C.l, 0, -R * 0.52); ctx.fillText(C.l, 0, -R * 0.52); ctx.font = `700 ${Math.round(R * 0.95)}px ${FONT_B}`; ctx.strokeText(String(r.n), 0, R * 0.16); ctx.fillText(String(r.n), 0, R * 0.16);
+  } else if (r.type === 'bomb') {
     ctx.strokeStyle = '#e2553b'; ctx.lineWidth = 2.5; ctx.setLineDash([5, 4]); ctx.lineDashOffset = -game.t * 30; ctx.beginPath(); ctx.arc(0, 0, R * 1.05, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
     if (ART.bomb) { const S = R * 2 + 8; ctx.drawImage(ART.bomb, -S / 2, -S / 2, S, S); }
     ctx.strokeStyle = '#a58457'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(R * 0.45, -R * 0.85); ctx.quadraticCurveTo(R * 0.8, -R * 1.2, R * 0.55, -R * 1.35); ctx.stroke();
@@ -865,6 +1030,11 @@ function drawRock(r) {
     if (!dark) { ctx.strokeStyle = 'rgba(10,6,6,0.75)'; ctx.lineWidth = 3; ctx.strokeText(String(r.n), 0, R * 0.16); }
     ctx.fillStyle = dark ? '#1c181a' : '#fff8ee'; ctx.fillText(String(r.n), 0, R * 0.16);
     ctx.globalAlpha = 1;
+    const pay = wanted && game.running ? linesAt(...wanted) : 0;
+    if (pay) {   // what this rock is worth: BINGO, or DOUBLE if it closes two lines
+      const fz = Math.max(13, Math.round(R * 0.56)), y = R * 1.28 + fz * 0.75; ctx.font = `700 ${fz}px ${FONT_M}`; const w = ctx.measureText(payName(pay)).width + 14;
+      ctx.fillStyle = '#140c0a'; ctx.fillRect(-w / 2 - 2, y - fz * 0.72 - 2, w + 4, fz * 1.44 + 4); ctx.fillStyle = pay > 1 ? '#f2b33d' : '#f0642a'; ctx.fillRect(-w / 2, y - fz * 0.72, w, fz * 1.44); ctx.fillStyle = '#1a0c06'; ctx.fillText(payName(pay), 0, y + 1);
+    }
   }
   ctx.restore();
 }
@@ -877,7 +1047,7 @@ function drawCard() {
   for (let c = 0; c < 5; c++) {
     const x = C.x + c * C.cw;
     ctx.font = `400 ${Math.round(C.head * 0.66)}px ${FONT_D}`; ctx.fillStyle = c === 2 ? '#1c181a' : '#fff8ee';
-    ctx.fillText(COLS[c].l, x + C.cw / 2, C.y + C.head / 2 - 1);
+    const mt = ctx.measureText(COLS[c].l); ctx.fillText(COLS[c].l, x + C.cw / 2, C.y + C.head / 2 - 1 + ((mt.actualBoundingBoxAscent || 0) - (mt.actualBoundingBoxDescent || 0)) / 2);   // this font sits high in its line: centre the letter itself
   }
   const doneCells = new Set(); game.lines.forEach((i) => LINES[i].forEach(([c, r]) => doneCells.add(`${c},${r}`)));
   const fs = Math.round(Math.min(C.cw, C.ch) * 0.42);
@@ -885,6 +1055,8 @@ function drawCard() {
     const x = C.x + c * C.cw, y = C.y + C.head + r * C.ch, cx = x + C.cw / 2, cy = y + C.ch / 2, key = `${c},${r}`;
     const marked = card.marked[c][r], lucky = card.lucky[0] === c && card.lucky[1] === r;
     if (doneCells.has(key)) { ctx.fillStyle = 'rgba(242,179,61,0.22)'; ctx.fillRect(x + 2, y + 2, C.cw - 4, C.ch - 4); }
+    const pay = !marked && game.running && !game.betweenCards ? linesAt(c, r) : 0;
+    if (pay) { const k = reduceMotion ? 0.6 : 0.5 + 0.5 * Math.sin(game.t * 5); ctx.fillStyle = pay > 1 ? `rgba(242,179,61,${0.16 + 0.12 * k})` : `rgba(240,100,42,${0.16 + 0.12 * k})`; ctx.fillRect(x + 2, y + 2, C.cw - 4, C.ch - 4); ctx.strokeStyle = pay > 1 ? '#f2b33d' : '#f0642a'; ctx.lineWidth = 1.5; ctx.strokeRect(x + 3, y + 3, C.cw - 6, C.ch - 6); }
     if (lucky && !marked) { ctx.strokeStyle = '#d9a13a'; ctx.lineWidth = 2; ctx.strokeRect(x + 5, y + 5, C.cw - 10, C.ch - 10); }
     if (!marked && game.rocks.some((rk) => rk.delay <= 0 && rk.type === 'num' && rk.n === card.nums[c][r])) { const k = 0.5 + 0.5 * Math.sin(game.t * 14); ctx.fillStyle = `rgba(242,179,61,${0.18 + 0.25 * k})`; ctx.fillRect(x + 2, y + 2, C.cw - 4, C.ch - 4); ctx.strokeStyle = '#f2b33d'; ctx.lineWidth = 2; ctx.strokeRect(x + 3, y + 3, C.cw - 6, C.ch - 6); }
     if (marked) {
@@ -892,7 +1064,8 @@ function drawCard() {
       const img = c === 2 && r === 2 ? ART.stampFree : ART.stamp; if (img && pop) ctx.drawImage(img, cx - s / 2, cy - s / 2, s, s);
     }
     if (c === 2 && r === 2) { ctx.font = `400 ${Math.round(fs * 0.6)}px ${FONT_D}`; ctx.fillStyle = '#d8cfc4'; ctx.fillText('FREE', cx, cy + 1); }
-    else { ctx.font = `700 ${fs}px ${FONT_M}`; ctx.fillStyle = marked ? '#fff8ee' : '#d8cfc4'; ctx.fillText(String(card.nums[c][r]), cx, cy + 1); }
+    else { ctx.font = `700 ${fs}px ${FONT_M}`; ctx.fillStyle = marked ? '#fff8ee' : '#d8cfc4'; ctx.fillText(String(card.nums[c][r]), cx, pay ? cy - fs * 0.24 : cy + 1); }
+    if (pay) { ctx.font = `700 ${clamp(Math.round(C.cw * 0.19), 10, 14)}px ${FONT_B}`; ctx.fillStyle = pay > 1 ? '#ffd27a' : '#ff9a5b'; ctx.fillText(payName(pay), cx, y + C.ch - clamp(C.ch * 0.22, 8, 15)); }
     if (lucky) { ctx.fillStyle = '#e8a83a'; star(x + C.cw - 9, y + 9, Math.max(4, fs * 0.22)); ctx.fill(); ctx.strokeStyle = '#140d06'; ctx.lineWidth = 1; ctx.stroke(); }
   }
 }
@@ -1026,7 +1199,7 @@ $('btnMenu').addEventListener('click', () => { $('screenOver').hidden = true; sh
 document.addEventListener('visibilitychange', () => { if (document.hidden) pause(true); });
 document.addEventListener('visibilitychange', () => { if (menuOn && !document.hidden) last = 0; });   // the title volcano resumes without a jump
 $('btnBoard').addEventListener('click', () => { $('startSide').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' }); });
-{ const h = $('howto'), v = store.get('volcano-bingo-howto', null); h.open = v === null ? !profile.best : v === 'open'; let skip = h.open; h.addEventListener('toggle', () => { if (skip) { skip = false; return; } store.set('volcano-bingo-howto', h.open ? 'open' : 'closed'); }); }
+{ const h = $('howto'), v = store.get('volcano-bingo-howto', null); h.open = v === 'open'; let skip = h.open; h.addEventListener('toggle', () => { if (skip) { skip = false; return; } store.set('volcano-bingo-howto', h.open ? 'open' : 'closed'); }); }
 document.addEventListener('gesturestart', (e) => e.preventDefault());
 
 // ---------- world leaderboard (the shared Cloudflare Worker; only the public GitHub version can reach it)
@@ -1096,6 +1269,7 @@ $('lbName').addEventListener('keydown', (e) => { e.stopPropagation(); if (e.key 
 function showStart() {
   $('bestStart').textContent = profile.best ? `Best ${fmt(profile.best)} · ${profile.bestBingos} bingo${profile.bestBingos === 1 ? '' : 's'}` : '';
   $('bestStart').hidden = !profile.best;
+  $('isleStart').hidden = !profile.games; $('isleStart').innerHTML = Isle.html(); $('hint').hidden = true;
   $('screenStart').hidden = false; $('hud').hidden = true; renderLeaderboard();
   // a demo card and a calm volcano behind the menu
   game.card = newCard(); game.lines = new Set(); game.running = false; game.rocks = [];
