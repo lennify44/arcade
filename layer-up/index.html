@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
-<meta name="description" content="An incremental where every new currency is a new game: machines, a mine, a capacitor, and more layers to come.">
+<meta name="description" content="An incremental where every new currency is a new game: a bazaar, a mine, a storm, a lab, a star port, a black hole and a greenhouse, each with its own little living scene.">
 <meta name="theme-color" content="#101217">
 <link rel="canonical" href="https://lennify44.github.io/arcade/layer-up/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Lennify Arcade">
 <meta property="og:title" content="Layer Up">
-<meta property="og:description" content="An incremental where every new currency is a new game: machines, a mine, a capacitor, and more layers to come.">
+<meta property="og:description" content="An incremental where every new currency is a new game: a bazaar, a mine, a storm, a lab, a star port, a black hole and a greenhouse, each with its own little living scene.">
 <meta property="og:url" content="https://lennify44.github.io/arcade/layer-up/">
 <meta property="og:image" content="https://lennify44.github.io/arcade/cards/layer-up-og.jpg">
 <meta property="og:image:width" content="1200">
@@ -420,6 +420,29 @@ summary:focus-visible, .tplay:focus-visible, .tsec:focus-visible { outline: 2px 
 #app.shake { animation: shake 0.22s linear; }
 @keyframes shake { 20% { transform: translate(-4px, 1px); } 40% { transform: translate(3px, -2px); } 60% { transform: translate(-2px, 2px); } 80% { transform: translate(2px, -1px); } }
 @media (prefers-reduced-motion: reduce) { .ndring, .ndspark, .ipop, #app.shake, .bbtn.zap { animation: none; display: none; } #app.shake, .bbtn.zap { display: revert; } .ttl, .tcol { transition-duration: 0.01s; } }
+/* ---------- the place: a pixel strip behind the counter (drawn by Scene), the next goal is its kerb */
+.hud { position: relative; height: 132px; overflow: hidden; border-radius: 4px; border: 1px solid var(--line); background: #15181e; display: block; }
+#scene { position: absolute; left: 0; top: 0; width: 100%; height: 100%; image-rendering: pixelated; }
+.hud-main { position: absolute; left: 0; top: 0; max-width: calc(100% - 108px); padding: 7px 10px 12px; }
+.hud .rate { color: #d9d5cc; text-shadow: 0 1px 0 #000, 1px 0 0 #000, -1px 0 0 #000, 0 -1px 0 #000, 0 0 4px #000; }
+.hud .big { text-shadow: 0 2px 0 #000, 1px 0 0 #000, -1px 0 0 #000, 0 -1px 0 #000; }
+.tbtns { position: absolute; right: 5px; top: 5px; } .hud .icon-btn { background: rgba(11, 13, 17, 0.72); }
+.goalbar { position: absolute; left: 0; right: 0; bottom: 0; height: 22px; background: #0f1115; border-top: 1px solid #000; }
+.goalbar i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: var(--acc); opacity: 0.34; transition: width 0.25s linear; }
+.goalbar.ready i { opacity: 0.6; }
+.goalbar .goal { position: relative; padding: 0 9px; line-height: 21px; color: var(--chalk); }
+.hud .chips { display: none; }
+.nbh { margin: 14px 0 4px; display: flex; justify-content: space-between; align-items: baseline; } .nbh:empty { display: none; } .nbh small { font-family: var(--font-mono); font-size: 12px; color: var(--haze); font-weight: 500; }
+.nbs { display: grid; gap: 2px; } .nbs span { padding: 5px 8px; font-size: 13.5px; color: var(--haze); background: rgba(255, 255, 255, 0.025); border-left: 2px solid var(--coin); } .nbs b { color: var(--chalk); font-weight: 600; margin-right: 3px; } .nbs .nx { border-left-color: var(--line2); }
+.coach { position: absolute; left: 0; right: 0; top: 14px; z-index: 3; pointer-events: none; text-align: center; padding: 0 60px; }
+.coach b { display: block; font-family: var(--font-display); font-weight: 400; font-size: 46px; line-height: 0.95; color: var(--chalk); text-shadow: 0 3px 0 #000; } .coach b i { font-style: normal; color: var(--acc); }
+.stage.fresh .vbtns, .stage.fresh .mini, .stage.fresh .disc { display: none; }
+.coach span { display: inline-block; margin-top: 10px; padding: 5px 10px; font-weight: 600; font-size: 15px; line-height: 1.3; color: var(--night); background: var(--acc); border-radius: 3px; }
+@media (min-width: 860px), (orientation: landscape) and (min-width: 600px) {
+  .hud { height: clamp(150px, 23vh, 190px); } .hud-main { max-width: 46%; } .hud .chips { display: flex; position: absolute; right: 108px; top: 8px; width: 46%; justify-content: flex-end; } .hud .chip { background: rgba(15, 17, 21, 0.82); }
+}
+@media (orientation: portrait) and (max-height: 740px) { .hud { height: 112px; } }
+@media (orientation: landscape) and (max-height: 520px) { .hud { height: 84px; } .hud .chips { display: none; } .goal { display: block; } .goalbar { height: 18px; } .goalbar .goal { line-height: 17px; } .coach b { font-size: 30px; } .coach { top: 6px; } }
 </style>
 <!-- /source:head -->
 </head>
@@ -427,9 +450,11 @@ summary:focus-visible, .tplay:focus-visible, .tsec:focus-visible { outline: 2px 
 <!-- source:body -->
 <div id="app">
   <header class="hud">
-    <div class="hud-main"><div class="big" id="main"><svg class="ic k-coin" aria-hidden="true"><use href="#i-coin"/></svg> 0</div><div class="rate" id="rate">0 / s</div><div class="goal" id="goal"></div></div>
+    <canvas id="scene" aria-hidden="true"></canvas>
+    <div class="hud-main"><div class="big" id="main"><svg class="ic k-coin" aria-hidden="true"><use href="#i-coin"/></svg> 0</div><div class="rate" id="rate">0 / s</div></div>
     <div class="tbtns"><button class="spd" id="btnSpeed" type="button" hidden aria-label="Game speed: tap for normal speed"></button><button class="icon-btn" id="btnMenu" type="button" aria-label="Stats, achievements and settings"><svg class="ic k-gear" aria-hidden="true"><use href="#i-gear"/></svg></button><button class="icon-btn" id="btnMute" type="button" aria-label="Sound on"><svg class="ic k-sound" aria-hidden="true"><use href="#i-sound"/></svg></button></div>
     <div class="chips" id="chips"></div>
+    <div class="goalbar"><i id="goalf"></i><div class="goal" id="goal"></div></div>
   </header>
   <div class="stage" id="stage"></div>
   <section class="dock">
@@ -457,17 +482,17 @@ const SAVE = 'layer-up-save-v3';
 const RANK = { req: [600, 1e6, 5e8, 1e11, 2e13], grow: 100, mult: 3, ring0: 2, ringStep: 2, open: 5 };
 const DEPTH = { req: [2e3, 3e4, 3e5, 5e6, 5e7], grow: 1e4, mult: 3 };
 const GRADE = { req: [40, 120, 350, 900, 2500], grow: 10, mult: 3, inside: 1 };
-const TITLE = { req: [150, 600, 2500, 1e4, 4e4], grow: 100, mult: 3 };
+const TITLE = { req: [400, 2500, 1.5e4, 8e4, 4e5], grow: 100, mult: 3 };
 const PORT = { req: [200, 1e3, 5e3, 3e4, 2e5], grow: 100, mult: 3 };
 const ESTATE = { req: [300, 3e3, 3e4, 3e5, 3e6], grow: 100, mult: 3 };   // the Greenhouse ladder: sap earned since the last expansion, sap ×mult (before its softcap)
 const HORIZON = { req: [5e3, 3e4, 2e5, 1.5e6, 1e7], grow: 100, mult: 3 };   // the Void's ladder: dark matter earned since the last greenhouse for each level, dark matter ×mult (before its softcap)   // the Star Port: stars earned this void run for each level, stars ×mult (before their softcap)   // titles in the Alchemy Lab: elements earned this star run for each title, elements ×mult (before their softcap)   // inside: 1 = the grade multiplies volts before their softcap (full effect early, gentle late)   // the grid in Stormworks: volts earned this element run for each grade, volts ×mult per grade   // the shaft in the Deep Mine: ore you hold for each depth, ore ×mult per depth
-const fresh = () => ({ estate: 0, estateBest: 0, sapEarn: 0, horizon: 0, horizonBest: 0, sap: 0, sapLife: 0, sapRun: 0, plots: Array(25).fill(null), seeds: { sprout: 1, sun: 1 }, seedSel: 'sprout', pollen: {}, port: 0, portBest: 0, title: 0, titleBest: 0, grade: 0, gradeBest: 0, depth: 0, depthBest: 0, dev: 0, speed: 1, devUsed: 0, coins: 0, run: 0, life: 0, runT: 0, starT: 300, rank: 0, rankBest: 0, dm: 0, dmLife: 0, dmRun: 0, starsRun: 0, mass: 0, rad: 0, voidT: 0, pulseN: -1, gems: 0, gemsLife: 0, gemsRun: 0, ore: 0, volts: 0, voltsLife: 0, voltsRun: 0, elems: 0, elemsLife: 0, elemsRun: 0, stars: 0, starsLife: 0, ships: [], relics: {}, relicN: 0, found: {}, tried: {}, slots: [null, null], charge: 0, burst: 0, top: 0, tab: 0, u: {}, grid: Array(25).fill(null), tool: 'drill', dealT: 0, dealQ: 0, offer: null, rush: 0, rushM: 1, half: 0, veins: [], veinSide: 0, burstP: 1, aether: 0, ref: {}, arts: {}, artTry: 0, rob: {}, ocMode: 0, blue: null,
+const fresh = () => ({ nb: 0, nbDay: '', estate: 0, estateBest: 0, sapEarn: 0, horizon: 0, horizonBest: 0, sap: 0, sapLife: 0, sapRun: 0, plots: Array(25).fill(null), seeds: { sprout: 1, sun: 1 }, seedSel: 'sprout', pollen: {}, port: 0, portBest: 0, title: 0, titleBest: 0, grade: 0, gradeBest: 0, depth: 0, depthBest: 0, dev: 0, speed: 1, devUsed: 0, coins: 10, run: 0, life: 0, runT: 0, starT: 300, rank: 0, rankBest: 0, dm: 0, dmLife: 0, dmRun: 0, starsRun: 0, mass: 0, rad: 0, voidT: 0, pulseN: -1, gems: 0, gemsLife: 0, gemsRun: 0, ore: 0, volts: 0, voltsLife: 0, voltsRun: 0, elems: 0, elemsLife: 0, elemsRun: 0, stars: 0, starsLife: 0, ships: [], relics: {}, relicN: 0, found: {}, tried: {}, slots: [null, null], charge: 0, burst: 0, top: 0, tab: 0, u: {}, grid: Array(25).fill(null), tool: 'drill', dealT: 0, dealQ: 0, offer: null, rush: 0, rushM: 1, half: 0, veins: [], veinSide: 0, burstP: 1, aether: 0, ref: {}, arts: {}, artTry: 0, rob: {}, ocMode: 0, blue: null,
   muted: false, music: true, sci: false, ach: {}, st: { played: 0, ups: [0, 0, 0, 0, 0, 0, 0], estates: 0, collapses: 0, harvests: 0, hybrids: 0, ports: 0, titles: 0, grades: 0, digs: 0, feeds: 0, pfeeds: 0, bestD: 0, trips: 0, deep: 0, bursts: 0, reacts: 0, bestRate: 0, deals: 0, bestS: 0, ocb: 0, ocTop: 0, dust: 0, hole: 0, ranks: 0, born: Date.now() }, sel: {}, cam: {}, pane: {}, hints: {}, last: Date.now(), name: '', deviceId: '' });
 let S = Object.assign(fresh(), store.get(SAVE, {}));
 // older saves miss newer fields: fill them in
 function shape() {
   if (!(S.starT >= 0)) S.starT = 300;
-  if (!(S.rank >= 0)) S.rank = 0;
+  if (!(S.rank >= 0)) S.rank = 0; if (!(S.nb >= 0)) S.nb = 0; if (typeof S.nbDay !== 'string') S.nbDay = '';
   if (![1, 2, 5, 10, 50, 100].includes(S.speed)) S.speed = 1;
   if (!S.pane || typeof S.pane !== 'object') S.pane = {};
   if (!(S.rankBest >= S.rank)) S.rankBest = S.rank;
@@ -514,9 +539,9 @@ const DIRS = { N: [0, -1], E: [1, 0], S: [0, 1], W: [-1, 0] };
 const WEBCFG = {
   coin: { seed: 11, base: 20, grow: 8, arms: { N: [12, 0.75, 3], E: [11, 0.75, 3], S: [11, 0.7, 3], W: [10, 0.7, 3] }, theme: { N: 'raw', E: 'eco', S: 'grow', W: 'link', B: 'raw' } },
   gem: { seed: 23, base: 10, grow: 3.2, arms: { N: [14, 0.75, 3], E: [13, 0.75, 3], S: [12, 0.75, 3], W: [13, 0.75, 3] }, theme: { N: 'mine', E: 'gain', S: 'mem', W: 'syn', B: 'gain' } },
-  volt: { seed: 37, base: 5, grow: 2.2, arms: { N: [10, 0.75, 3], E: [9, 0.7, 3], S: [9, 0.7, 3], W: [9, 0.7, 3] }, theme: { N: 'burst', E: 'charge', S: 'keep', W: 'ore', B: 'charge' } },
-  lab: { seed: 53, base: 5, grow: 3.5, arms: { N: [13, 0.75, 3], E: [12, 0.75, 3], S: [12, 0.7, 3], W: [12, 0.75, 3] }, theme: { N: 'react', E: 'egain', S: 'auto', W: 'boost', B: 'egain' } },
-  star: { seed: 71, base: 3, grow: 3.2, arms: { N: [13, 0.75, 3], E: [12, 0.75, 3], S: [12, 0.75, 3], W: [12, 0.75, 3] }, theme: { N: 'voyage', E: 'sgain', S: 'keepl', W: 'cosmos', B: 'sgain' } },
+  volt: { seed: 37, base: 5, grow: 2.2, cg: 2.4, arms: { N: [10, 0.75, 3], E: [9, 0.7, 3], S: [9, 0.7, 3], W: [9, 0.7, 3] }, theme: { N: 'burst', E: 'charge', S: 'keep', W: 'ore', B: 'charge' } },
+  lab: { seed: 53, base: 5, grow: 2.98, cg: 2.2, arms: { N: [13, 0.75, 3], E: [12, 0.75, 3], S: [12, 0.7, 3], W: [12, 0.75, 3] }, theme: { N: 'react', E: 'egain', S: 'auto', W: 'boost', B: 'egain' } },
+  star: { seed: 71, base: 3, grow: 3.2, cg: 2.4, arms: { N: [13, 0.75, 3], E: [12, 0.75, 3], S: [12, 0.75, 3], W: [12, 0.75, 3] }, theme: { N: 'voyage', E: 'sgain', S: 'keepl', W: 'cosmos', B: 'sgain' } },
   void: { seed: 89, base: 3, grow: 3.3, arms: { N: [12, 0.75, 3], E: [12, 0.75, 3], S: [11, 0.75, 3], W: [12, 0.75, 3] }, theme: { N: 'decay', E: 'dgain', S: 'vmem', W: 'gravity', B: 'dgain' } },
   grow: { seed: 97, base: 3, grow: 3.3, arms: { N: [12, 0.75, 3], E: [12, 0.75, 3], S: [11, 0.75, 3], W: [12, 0.75, 3] }, theme: { N: 'bloom', E: 'sap', S: 'gmem', W: 'roots', B: 'sap' } },
 };
@@ -614,7 +639,7 @@ function genWeb(L) {
     n.icon = n.kind === 'key' ? I('star') : ICON[t] || I('diamond');
     const kf = { core: 0.5, small: 1, notable: 4, key: 30, inf: 3 }[n.kind];
     n.cost = Math.max(1, Math.round(cfg.base * Math.pow(cfg.grow, n.d) * kf));
-    n.cg = n.e.cg || ({ core: 6, small: 3, notable: 15, key: 1, inf: 1.6 }[n.kind]);
+    n.cg = n.e.cg || ({ core: 6, small: cfg.cg || 3, notable: 15, key: 1, inf: 1.6 }[n.kind]);
     n.max = n.e.max;
   });
   return nodes;
@@ -708,7 +733,7 @@ const RECIPES = [
 ];
 const AETHER = { id: 'aether', icon: I('bubbles'), name: 'Aether' };
 const bookOf = () => RECIPES.filter((r) => !r.ae || S.aether);
-const REQ = { gem: 3e14, volt: 1e8, elem: 1000, star: 2e4, dm: 3e6, sap: 1e11 }, GAIN = { gem: 10, volt: 25, elem: 80, star: 30, dm: 20, sap: 20, robo: 0.05 }, GCAP = { gem: 1000, volt: 200, elem: 400, star: 300, dm: 300, sap: 300 }, FORM = 300, GEXP = { gem: 0.35, volt: 0.25, elem: 0.25, star: 0.25, dm: 0.25, sap: 0.25 };
+const REQ = { gem: 3e14, volt: 1e8, elem: 2000, star: 1e6, dm: 2e8, sap: 1e12 }, GAIN = { gem: 10, volt: 25, elem: 250, star: 30, dm: 20, sap: 20, robo: 0.05 }, GCAP = { gem: 1000, volt: 200, elem: 1250, star: 300, dm: 300, sap: 300 }, FORM = 300, GEXP = { gem: 0.35, volt: 0.25, elem: 0.25, star: 0.25, dm: 0.25, sap: 0.25 };
 const KTXT = { coin: 'coins', gem: 'gems from a layer up', ore: 'ore', volt: 'volts from a layer up', charge: 'capacitor charge', burst: 'bursts', elem: 'elements from a layer up', star: 'stars from a layer up', deal: 'deals', vein: 'rich veins', all: 'coins, ore and all layer-up gains' };
 const recipeOf = (a, b) => RECIPES.find((r) => (r.in[0] === a && r.in[1] === b) || (r.in[0] === b && r.in[1] === a));
 const foundN = () => Object.keys(S.found).length;
@@ -865,6 +890,7 @@ function coinParts() {
   const rcp = recipeMult('coin'); if (rcp > 1.0005) parts.push({ t: I('alembic') + ' recipes', v: rcp, c: COL.lab });
   const rl = relicMult('coin'); if (rl > 1.0005) parts.push({ t: I('ship') + ' relics', v: rl, c: COL.star });
   if (has('mine')) parts.push({ t: 'ore', v: oreMult(), c: COL.ore });
+  if (S.nb > 0) parts.push({ t: I('house') + ' neighbours', v: nbMult(), c: COL.coin });
   if (S.rank > 0) parts.push({ t: `${rankIcon(S.rank)} business`, v: rankMult(), c: COL.coin });
   if (S.mass > 0) parts.push({ t: I('hole') + ' gravity', v: gravMult(), c: COL.void });
   const pcn = polMult('coin'); if (pcn > 1.0005) parts.push({ t: I('sunflower') + ' pollen', v: pcn, c: COL.grow });
@@ -925,6 +951,14 @@ function rankUp(quiet) {
     toast(`${rankIcon(S.rank)} ${rankName(S.rank)}`, `coins ×${fmt(rankMult())}${PERKS[S.rank - 1] ? ` · new: ${PERKS[S.rank - 1]}` : ''}`, COL.coin); checkAch(); render(true);
   }
   save();
+}
+// neighbours: on every day you play, somebody new moves into the street and stays. A missed day costs nothing
+const NB = [['A stray cat', 'sleeps on your crates'], ['The guitarist', 'knows three songs'], ['The baker', 'opens at four'], ['A dog', 'belongs to nobody'], ['The flower seller', 'never has change'], ['The balloon man', 'has lost two so far'], ['The juggler', 'drops things'], ['The chess players', 'have not finished yet'], ['The fortune teller', 'saw you coming'], ['The pigeon lady', 'and eleven pigeons'], ['The painter', 'paints only the dog'], ['The retired knight', 'still in uniform'], ['The accordionist', 'the guitarist is not happy'], ['A small dragon', 'lives on your roof now']];
+const nbMult = () => Math.pow(1.1, S.nb), today = () => { const d = new Date(); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; };
+let nbNote = '';
+function newDay() {
+  if (S.nb >= NB.length || !(S.st.ranks > 0 || S.top > 0) || S.nbDay === today()) return;
+  S.nbDay = today(); S.nb++; nbNote = NB[S.nb - 1][0]; later(() => toast(`${I('house')} ${NB[S.nb - 1][0]} moved in`, `${NB[S.nb - 1][1]} · coins ×1.1 for good${S.nb < NB.length ? ' · somebody else comes tomorrow' : ''}`, COL.coin)); save();
 }
 // Deals (coins): three offers at a time, pick one; up to three rounds wait for you
 const dealsOpen = () => S.rankBest >= 1 || S.top >= 1 || S.st.deals > 0;
@@ -1157,7 +1191,7 @@ function buy(n, el, many) {
   if (n.e.t === 'mine') toast('The Mine is open', 'place drills with gems in the ' + I('pick') + ' Mine panel', COL.gem);
   if (n.e.t === 'aether' && !S.aether) { S.aether = 1; toast(I('bubbles') + ' Aether unlocked', 'a fifth ingredient: 12 new recipes', COL.lab); }
   if (n.e.t.startsWith('auto') || n.e.t === 'robot' || n.e.t === 'blueprint') { const rl = Object.keys(ROBOTS).find((x) => ROBOTS[x].includes(n.e.t)); toast(`${I('robot')} ${n.name} is working`, rl ? `its switch: ${LAYERS[LIDX[rl]].name} → ${I('robot')} Robots` : 'the Mine robot got smarter', COL[n.L]); }
-  checkAch(); render(true); save(); nodeFx(n, el);
+  checkAch(); render(true); save(); nodeFx(n, el); Scene.hit();
   return k;
 }
 function nodeFx(n, el) {
@@ -1185,10 +1219,14 @@ function discharge() {
 }
 
 // ---------- layer up (memory nodes keep parts of the web)
+// opening a layer has to feel like arriving somewhere: the first resets into a layer pay a welcome bonus, so there is a handful of
+// nodes to choose from at once (it used to be a single node after 40 minutes, then 13 minutes of rebuilding)
+const PIONEER = { a: 8, b: 5, c: 3 };
+const pioneer = (i) => (i < 2 ? 1 : [PIONEER.a, PIONEER.b, PIONEER.c][S.st.ups[i] || 0] || 1);
 function layerUp(target, quiet) {
   const next = typeof target === 'number' ? target : S.tab + 1;
   if (next < 1 || next > 6) return;
-  const gain = [0, gemGain(), voltGain(), elemGain(), starGain(), dmGain(), sapGain()][next];
+  const gain = Math.floor([0, gemGain(), voltGain(), elemGain(), starGain(), dmGain(), sapGain()][next] * pioneer(next));
   if (gain < 1) return;
   if (!quiet) {
     Sound.init(); Sound.up();
@@ -1386,7 +1424,7 @@ function renderScreen() {
   const pane = (id, icon, label) => { const k = document.createElement('div'); k.className = 'pane'; k.setAttribute('data-pane', id); panes.push([id, icon, label]); box.appendChild(k); return k; };
   if (L === 'coin') {
     const k = pane('biz', I('shop'), 'Business');
-    k.innerHTML = `<h2><span data-k="bzn"></span><small data-k="bzm"></small></h2><div class="cap gold"><i data-k="bzf"></i><span data-k="bzt"></span></div><button class="wide" type="button" data-k="bzb"></button><div class="ladder" data-k="bzl"></div><p>Expanding trades your business for a bigger one: coins and the coin web start again, but every rank multiplies coins ×${RANK.mult} for good, opens more of the web and brings a perk. After a layer up, the ranks you reached before come back by themselves, without a reset.</p>`;
+    k.innerHTML = `<h2><span data-k="bzn"></span><small data-k="bzm"></small></h2><div class="cap gold"><i data-k="bzf"></i><span data-k="bzt"></span></div><button class="wide" type="button" data-k="bzb"></button><div class="ladder" data-k="bzl"></div><p>Expanding trades your business for a bigger one: coins and the coin web start again, but every rank multiplies coins ×${RANK.mult} for good, opens more of the web and brings a perk. After a layer up, the ranks you reached before come back by themselves, without a reset.</p><h3 class="nbh" data-k="nbh"></h3><div class="nbs" data-k="nbs"></div>`;
     k.querySelector('[data-k=bzb]').addEventListener('click', (e) => { const g = rankGain(); if (g < 1) return; Sound.init(); flyTo(e.currentTarget, rankIcon(S.rank + g), COL.coin); rankUp(); });
   }
   if (L === 'coin' && dealsOpen()) {
@@ -1579,12 +1617,34 @@ function render(force) {
   if (force || (key !== shownKey && !drag)) { shownKey = key; renderMap(); renderScreen(); }
   refresh();
 }
+// the next goal of the layer on show: [text, progress 0..1, ready]. Income grows by leaps, so "2 h 48 min" was often 20 seconds:
+// progress runs on a log scale (like the numbers do) and a time is only shown when it is really close
+const clamp01 = (v) => Math.max(0, Math.min(1, v || 0));
+function nextGoal(rate, until) {
+  const lg = (v, q) => clamp01(Math.log10(v + 1) / Math.log10(q + 1));
+  const go = (name, v, q, per) => { const p = lg(v, q), s = per > 0 ? (q - v) / per / (S.speed || 1) : Infinity; return [`${name} <b>${Math.min(99, Math.floor(p * 100))} %</b>${s < 240 ? ` in ${until(q - v, per)}` : ''}`, p, 0]; };
+  const ready = (txt) => [txt, 1, 1], up = (i) => `${LAYERS[i].icon} ${LAYERS[i].name}`;
+  if (S.tab === 0) { if (rankGain() >= 1) return ready('your business can expand: ' + I('shop') + ' Business'); if (S.run >= REQ.gem) return ready('the layer up is ready'); return rankReq(S.rank) < REQ.gem ? go(`${rankIcon(S.rank + 1)} ${rankName(S.rank + 1)}`, S.run, rankReq(S.rank), rate) : go(S.top >= 1 ? up(1) : `${I('gem')} a new layer`, S.run, REQ.gem, rate); }
+  if (S.tab === 1) { if (!has('mine')) return ['find the Mine in this web', 0, 0]; if (depthGain() >= 1) return ready('the mine can go deeper: ' + I('ladder') + ' Shaft'); if (S.ore >= REQ.volt) return ready('the layer up is ready'); return depthReq(S.depth) < REQ.volt ? go(`${depthIcon(S.depth + 1)} ${depthName(S.depth + 1)}`, S.ore, depthReq(S.depth), oreRate()) : go(S.top >= 2 ? up(2) : `${I('bolt')} a new layer`, S.ore, REQ.volt, oreRate()); }
+  if (S.tab === 2) { if (gradeGain() >= 1) return ready('the grid can be upgraded: ' + I('pylon') + ' Grid'); if (S.voltsRun >= REQ.elem) return ready('the layer up is ready'); return gradeReq(S.grade) < REQ.elem ? go(`${gradeIcon(S.grade + 1)} ${gradeName(S.grade + 1)}`, S.voltsRun, gradeReq(S.grade), 0) : go(S.top >= 3 ? up(3) : `${I('flask')} a new layer`, S.voltsRun, REQ.elem, 0); }
+  if (S.tab === 3) { if (titleGain() >= 1) return ready('a new title is ready: ' + I('cap') + ' Titles'); if (S.elemsRun >= REQ.star) return ready('the layer up is ready'); return titleReq(S.title) < REQ.star ? go(`${titleIcon(S.title + 1)} ${titleName(S.title + 1)}`, S.elemsRun, titleReq(S.title), 0) : go(S.top >= 4 ? up(4) : `${I('stars')} a new layer`, S.elemsRun, REQ.star, 0); }
+  if (S.tab === 4) { if (portGain() >= 1) return ready('the port can expand: ' + I('satellite') + ' Port'); if (S.starsRun >= REQ.dm) return ready('the layer up is ready'); return portReq(S.port) < REQ.dm ? go(`${portIcon(S.port + 1)} ${portName(S.port + 1)}`, S.starsRun, portReq(S.port), 0) : go(S.top >= 5 ? up(5) : `${I('orb')} a new layer`, S.starsRun, REQ.dm, 0); }
+  if (S.tab === 5) return horizonGain() >= 1 ? ready('the void can collapse: ' + I('spiral') + ' Horizon') : pulseOn() ? ready(`${I('pulse')} pulse: feed now ×${fmt(pulseX())}`) : [`next pulse in ${Math.ceil(pulseIn())} s · ${fmt(evapRate())} ${I('orb')}/s evaporating`, 1 - pulseIn() / VOID.every, 0];
+  const rn = S.plots.filter((x, i) => x && ripe(i)).length; if (estateGain() >= 1) return ready('the estate can expand: ' + I('house') + ' Estate'); if (rn) return ready(`${rn} ripe: harvest them`);
+  const left = S.plots.map((x) => (x ? SPX[x.s].t / growMult() - x.g : Infinity)).filter((v) => v < Infinity), m = Math.min(...left); return left.length ? [`a plant ripens in ${fmtT(m / (S.speed || 1))}`, 1 / (1 + m / 60), 0] : ['plant a seed in the ' + I('pot') + ' Bed', 0, 0];
+}
+// the first minutes: one line at a time, on the stage itself, gone as soon as it is done
+function coach() {
+  const st = $('stage'); if (!st || !st.appendChild) return; let txt = '';
+  if (S.top === 0 && !S.st.ranks) { const n = levelsIn('coin'); if (n === 0) txt = `<b>Layer <i>Up</i></b><span>Buy your first upgrade for 10 coins</span>`; else if (n < 3) txt = '<span>New upgrades appeared. The bright ones are affordable</span>'; else if (rankGain() >= 1) txt = `<span>Your stall got too small. Press Expand in ${I('shop')} Business</span>`; }
+  let e = $('coach'); if (!txt) { if (e) e.remove(); st.classList.remove('fresh'); return; } if (!e) { e = document.createElement('div'); e.id = 'coach'; e.className = 'coach'; st.appendChild(e); } setH(e, txt); st.classList.add('fresh');
+}
 function refresh() {
   const L = LAYERS[S.tab].id;
   setH($('main'), L === 'coin' ? `${I('coin')} ${fmt(S.coins)}` : L === 'gem' ? `${I('gem')} ${fmt(S.gems)}` : L === 'volt' ? `${I('bolt')} ${fmt(S.volts)}` : L === 'lab' ? `${I('flask')} ${fmt(S.elems)}` : L === 'star' ? `${I('stars')} ${fmt(S.stars)}` : L === 'void' ? `${I('orb')} ${fmt(S.dm)}` : `${I('leaf')} ${fmt(S.sap)}`);
   const parts = coinParts(), lr = coinLog(parts), rate = coinSoftL(lr), cut = lr - Math.log10(rate);
   if (cut > 0.0005) parts.push({ t: 'softcap', v: Math.pow(10, -cut), inv: fin(Math.pow(10, cut)), c: '#8f939c' });
-  setH($('rate'), L === 'coin' ? `${fmt(rate)} coins / s` : L === 'gem' ? `ore ${fmt(S.ore)} (+${fmt(oreRate())}/s) · ${fmt(rate)} coins/s` : L === 'volt' ? `charge ${Math.floor(S.charge * 100)} % · ${fmt(rate)} coins/s` : L === 'lab' ? `recipes ${foundN()}/${bookOf().length} · a reaction costs ${fmt(reactCost())} ${I('flask')} · ${fmt(rate)} coins/s` : L === 'star' ? `${shipCount()} ships · ${S.relicN || 0} relics · ${fmt(rate)} coins/s` : L === 'void' ? `mass ${fmt(S.mass)} · −${fmt(evapRate())} ${I('orb')}/s · ${fmt(rate)} coins/s` : `${Object.keys(S.seeds).length}/${SPECIES.length} species · ${S.plots.filter((x, i) => x && ripe(i)).length} ripe · ${fmt(rate)} coins/s`);
+  setH($('rate'), L === 'coin' ? `${fmt(rate)} coins / s` : L === 'gem' ? `ore ${fmt(S.ore)} · +${fmt(oreRate())}/s` : L === 'volt' ? (S.burst > 0 ? `burst ×${fmt(burstMult())} · ${Math.ceil(S.burst)} s` : `charge ${Math.floor(S.charge * 100)} %`) : L === 'lab' ? `recipes ${foundN()}/${bookOf().length} · reaction ${fmt(reactCost())}` : L === 'star' ? `${shipCount()} ship${shipCount() > 1 ? 's' : ''} · ${S.relicN || 0} relics` : L === 'void' ? `mass ${fmt(S.mass)} · −${fmt(evapRate())}/s` : `${Object.keys(S.seeds).length}/${SPECIES.length} species · ${S.plots.filter((x, i) => x && ripe(i)).length} ripe`);
   const html = parts.filter((p) => p.plus || p.v > 1.0005 || p.t === 'softcap').map((p) => `<span class="chip" style="--c:${p.c}">${p.plus ? `base ${fmt(p.v)}` : p.t === 'softcap' ? `softcap ÷${fmt(p.inv || 1 / p.v)}` : `${p.t} ×${fmt(p.v)}`}</span>`).join('');
   setH($('chips'), html);
   const w = wallet(L);
@@ -1627,8 +1687,10 @@ function refresh() {
   const PB = { biz: rankGain() >= 1 ? '!' : '', deal: S.dealQ > 0 ? String(S.dealQ) : '', cap: S.burst <= 0 && S.charge >= 1 ? '!' : '', grid: gradeGain() >= 1 ? '!' : '', ttl: titleGain() >= 1 ? '!' : '', port: portGain() >= 1 ? '!' : '', hzn: horizonGain() >= 1 ? '!' : '', est: estateGain() >= 1 ? '!' : '', ship: idle ? String(idle) : '', rift: pulseOn() ? I('pulse') : '', bed: S.plots.filter((x, i) => x && ripe(i)).length || '', shaft: depthGain() >= 1 ? '!' : '' };
   document.querySelectorAll('[data-pb]').forEach((e) => setH(e, String(PB[e.getAttribute('data-pb')] || '')));
   const until = (need, per) => (need <= 0 ? 'now' : per > 0 ? fmtT(need / per / (S.speed || 1)) : '–');   // real time, also with dev speed
-  setH($('goal'), (S.tab === 0 ? (rankGain() >= 1 ? 'your business can expand: ' + I('shop') + ' Business' : S.run >= REQ.gem ? 'the layer up is ready' : rankReq(S.rank) < REQ.gem ? `${rankName(S.rank + 1)} in ${until(rankReq(S.rank) - S.run, rate)}` : `gems in ${until(REQ.gem - S.run, rate)}`)
-    : S.tab === 1 ? (!has('mine') ? 'find the Mine in this web' : depthGain() >= 1 ? 'the mine can go deeper: ' + I('ladder') + ' Shaft' : S.ore >= REQ.volt ? 'the layer up is ready' : `volts in ${until(REQ.volt - S.ore, oreRate())}`) : S.tab === 2 ? (gradeGain() >= 1 ? 'the grid can be upgraded: ' + I('pylon') + ' Grid' : `${fmt(S.voltsRun)} / ${fmt(REQ.elem)} volts for elements`) : S.tab === 3 ? (titleGain() >= 1 ? 'a new title is ready: ' + I('cap') + ' Titles' : `${fmt(S.elemsRun)} / ${fmt(REQ.star)} elements for stars`) : S.tab === 4 ? (portGain() >= 1 ? 'the port can expand: ' + I('satellite') + ' Port' : S.starsRun >= REQ.dm ? 'the layer up is ready' : `${fmt(S.starsRun)} / ${fmt(REQ.dm)} stars for dark matter`) : S.tab === 5 ? (horizonGain() >= 1 ? 'the void can collapse: ' + I('spiral') + ' Horizon' : pulseOn() ? `${I('pulse')} pulse: feed now ×${fmt(pulseX())}` : `next pulse in ${Math.ceil(pulseIn())} s · ${fmt(evapRate())} ${I('orb')}/s evaporating`) : (() => { const rn = S.plots.filter((x, i) => x && ripe(i)).length; if (estateGain() >= 1) return 'the estate can expand: ' + I('house') + ' Estate'; if (rn) return `${rn} ripe: harvest them`; const left = S.plots.map((x) => (x ? SPX[x.s].t / growMult() - x.g : Infinity)).filter((v) => v < Infinity); return left.length ? `next plant ripe in ${fmtT(Math.min(...left) / (S.speed || 1))}` : 'plant a seed in the ' + I('pot') + ' Bed'; })()));
+  const near = (need, per) => (per > 0 && need / per / (S.speed || 1) < 240 ? ` · ${until(need, per)}` : '');   // a time only when it is close: income grows by leaps
+  const G = nextGoal(rate, until); setH($('goal'), G[0]); const gf = $('goalf'); if (gf) { gf.style.width = `${Math.round(clamp01(G[1]) * 1000) / 10}%`; gf.parentNode.classList.toggle('ready', !!G[2]); }
+  coach();
+  if (L === 'coin') { const open = S.st.ranks > 0 || S.top > 0; const a = document.querySelector('[data-k=nbh]'), b = document.querySelector('[data-k=nbs]'); if (a) setH(a, open ? `${I('house')} Neighbours ${S.nb}/${NB.length}<small>coins ×${fmt(nbMult())}</small>` : ''); if (b) setH(b, open ? NB.slice(0, S.nb).map((x) => `<span><b>${x[0]}</b> ${x[1]}</span>`).join('') + (S.nb < NB.length ? `<span class="nx"><b>???</b> ${S.nbDay === today() ? 'moves in tomorrow, if you are here' : 'is on the way'}</span>` : '<span class="nx">The street is full.</span>') : ''); }
   const html2 = (k, t) => { const e = document.querySelector(`[data-k=${k}]`); if (e && e._t !== t) { e._t = t; e.innerHTML = t; } };
   const bedEl = document.querySelector('[data-k=bed]');
   if (bedEl) {
@@ -1657,7 +1719,7 @@ function refresh() {
     const g = rankGain(), nx = S.rank + Math.max(1, g), q = rankReq(S.rank), rows = [1, 2, 3, 4, 5]; if (S.rank >= 5) rows.push(S.rank + 1);
     html2('bzn', `${rankIcon(S.rank)} ${rankName(S.rank)}`); html2('bzm', `rank ${S.rank} · coins ×${fmt(rankMult())}`); html2('bzt', `${fmt(S.run)} / ${fmt(q)} coins this run`);
     document.querySelector('[data-k=bzf]').style.width = `${Math.round(pr(S.run, q) * 100)}%`; bz.disabled = g < 1;
-    html2('bzb', g >= 1 ? `Expand: ${rankIcon(nx)} ${rankName(nx)}<small>coins ×${fmt(Math.pow(RANK.mult, g))} for good · coins and the coin web start again</small>` : `${S.rank < S.rankBest ? 'Comes back' : 'Next'}: ${rankIcon(nx)} ${rankName(nx)}<small>at ${fmt(q)} coins this run${S.rank < S.rankBest ? ', without a reset' : ''} · ${until(q - S.run, rate)}</small>`);
+    html2('bzb', g >= 1 ? `Expand: ${rankIcon(nx)} ${rankName(nx)}<small>coins ×${fmt(Math.pow(RANK.mult, g))} for good · coins and the coin web start again</small>` : `${S.rank < S.rankBest ? 'Comes back' : 'Next'}: ${rankIcon(nx)} ${rankName(nx)}<small>at ${fmt(q)} coins this run${S.rank < S.rankBest ? ', without a reset' : ''}${near(q - S.run, rate)}</small>`);
     html2('bzl', rows.map((r) => `<div class="rk${r <= S.rank ? ' on' : r === S.rank + 1 ? ' now' : ''}"><i>${rankIcon(r)}</i><b>${rankName(r)}${r <= S.rank ? ' ✓' : r <= S.rankBest ? ' ' + I('return') : ''}</b><em>${fmt(rankReq(r - 1))} ${I('coin')}<br>×${fmt(rankMult(r))}</em><span>${[PERKS[r - 1], ringTxt(r)].filter(Boolean).join(' · ') || `coins ×${RANK.mult} more`}</span></div>`).join(''));
   }
   const es = document.querySelector('[data-k=esb]');
@@ -1665,7 +1727,7 @@ function refresh() {
     const g = estateGain(), nx = S.estate + Math.max(1, g), q = estateReq(S.estate), rows = [1, 2, 3, 4, 5]; if (S.estate >= 5) rows.push(S.estate + 1);
     html2('esn', `${estateIcon(S.estate)} ${estateName(S.estate)}`); html2('esm', `level ${S.estate} · sap ×${fmt(estateMult())}`); html2('est', `${fmt(S.sapEarn)} / ${fmt(q)} sap earned`);
     document.querySelector('[data-k=esf]').style.width = `${Math.round(pr(S.sapEarn, q) * 100)}%`; es.disabled = g < 1;
-    html2('esb', g >= 1 ? `Expand: ${estateIcon(nx)} ${estateName(nx)}<small>sap ×${fmt(Math.pow(ESTATE.mult, g))} for good · the sap you hold is spent</small>` : `Next: ${estateIcon(nx)} ${estateName(nx)}<small>at ${fmt(q)} sap earned since the last expansion</small>`);
+    html2('esb', g >= 1 ? `Expand: ${estateIcon(nx)} ${estateName(nx)}<small>sap ×${fmt(Math.pow(ESTATE.mult, g))} for good · ${S.sap >= 1 ? `spend first: ${fmt(S.sap)} sap goes` : 'the sap you hold is spent'}</small>` : `Next: ${estateIcon(nx)} ${estateName(nx)}<small>at ${fmt(q)} sap earned since the last expansion</small>`);
     html2('esl', rows.map((r) => `<div class="rk${r <= S.estate ? ' on' : r === S.estate + 1 ? ' now' : ''}"><i>${estateIcon(r)}</i><b>${estateName(r)}${r <= S.estate ? ' ✓' : ''}</b><em>${fmt(estateReq(r - 1))} ${I('leaf')}<br>×${fmt(estateMult(r))}</em><span>${EPERKS[r - 1] || `sap ×${ESTATE.mult} more`}</span></div>`).join(''));
   }
   const hz = document.querySelector('[data-k=hzb]');
@@ -1673,7 +1735,7 @@ function refresh() {
     const g = horizonGain(), nx = S.horizon + Math.max(1, g), q = horizonReq(S.horizon), rows = [1, 2, 3, 4, 5]; if (S.horizon >= 5) rows.push(S.horizon + 1);
     html2('hzn', `${horizonIcon(S.horizon)} ${horizonName(S.horizon)}`); html2('hzm', `level ${S.horizon} · dark matter ×${fmt(horizonMult())}`); html2('hzt', `${fmt(S.dmRun)} / ${fmt(q)} dark matter this run`);
     document.querySelector('[data-k=hzf]').style.width = `${Math.round(pr(S.dmRun, q) * 100)}%`; hz.disabled = g < 1;
-    html2('hzb', g >= 1 ? `Collapse: ${horizonIcon(nx)} ${horizonName(nx)}<small>dark matter ×${fmt(Math.pow(HORIZON.mult, g))} for good · the dark matter of this run starts again</small>` : `${S.horizon < S.horizonBest ? 'Comes back' : 'Next'}: ${horizonIcon(nx)} ${horizonName(nx)}<small>at ${fmt(q)} dark matter earned this run${S.horizon < S.horizonBest ? ', without a reset' : ''}</small>`);
+    html2('hzb', g >= 1 ? `Collapse: ${horizonIcon(nx)} ${horizonName(nx)}<small>dark matter ×${fmt(Math.pow(HORIZON.mult, g))} for good · ${S.dm >= 1 ? `spend first: ${fmt(S.dm)} dark matter goes` : 'the dark matter of this run starts again'}</small>` : `${S.horizon < S.horizonBest ? 'Comes back' : 'Next'}: ${horizonIcon(nx)} ${horizonName(nx)}<small>at ${fmt(q)} dark matter earned this run${S.horizon < S.horizonBest ? ', without a reset' : ''}</small>`);
     html2('hzl', rows.map((r) => `<div class="rk${r <= S.horizon ? ' on' : r === S.horizon + 1 ? ' now' : ''}"><i>${horizonIcon(r)}</i><b>${horizonName(r)}${r <= S.horizon ? ' ✓' : r <= S.horizonBest ? ' ' + I('return') : ''}</b><em>${fmt(horizonReq(r - 1))} ${I('orb')}<br>×${fmt(horizonMult(r))}</em><span>${HPERKS[r - 1] || `dark matter ×${HORIZON.mult} more`}</span></div>`).join(''));
   }
   const pb2 = document.querySelector('[data-k=ptb]');
@@ -1681,7 +1743,7 @@ function refresh() {
     const g = portGain(), nx = S.port + Math.max(1, g), q = portReq(S.port), rows = [1, 2, 3, 4, 5]; if (S.port >= 5) rows.push(S.port + 1);
     html2('ptn', `${portIcon(S.port)} ${portName(S.port)}`); html2('ptm', `level ${S.port} · stars ×${fmt(portMult())}`); html2('ptt', `${fmt(S.starsRun)} / ${fmt(q)} stars this run`);
     document.querySelector('[data-k=ptf]').style.width = `${Math.round(pr(S.starsRun, q) * 100)}%`; pb2.disabled = g < 1;
-    html2('ptb', g >= 1 ? `Expand: ${portIcon(nx)} ${portName(nx)}<small>stars ×${fmt(Math.pow(PORT.mult, g))} for good · the stars of this run start again</small>` : `${S.port < S.portBest ? 'Comes back' : 'Next'}: ${portIcon(nx)} ${portName(nx)}<small>at ${fmt(q)} stars earned this run${S.port < S.portBest ? ', without a reset' : ''}</small>`);
+    html2('ptb', g >= 1 ? `Expand: ${portIcon(nx)} ${portName(nx)}<small>stars ×${fmt(Math.pow(PORT.mult, g))} for good · ${S.stars >= 1 ? `spend first: ${fmt(S.stars)} stars go` : 'the stars of this run start again'}</small>` : `${S.port < S.portBest ? 'Comes back' : 'Next'}: ${portIcon(nx)} ${portName(nx)}<small>at ${fmt(q)} stars earned this run${S.port < S.portBest ? ', without a reset' : ''}</small>`);
     html2('ptl', rows.map((r) => `<div class="rk${r <= S.port ? ' on' : r === S.port + 1 ? ' now' : ''}"><i>${portIcon(r)}</i><b>${portName(r)}${r <= S.port ? ' ✓' : r <= S.portBest ? ' ' + I('return') : ''}</b><em>${fmt(portReq(r - 1))} ${I('stars')}<br>×${fmt(portMult(r))}</em><span>${OPERKS[r - 1] || `stars ×${PORT.mult} more`}</span></div>`).join(''));
   }
   const tt = document.querySelector('[data-k=ttb]');
@@ -1705,18 +1767,19 @@ function refresh() {
     const g = depthGain(), nx = S.depth + Math.max(1, g), q = depthReq(S.depth), rows = [1, 2, 3, 4, 5]; if (S.depth >= 5) rows.push(S.depth + 1);
     html2('dpn', `${depthIcon(S.depth)} ${depthName(S.depth)}`); html2('dpm', `depth ${S.depth} · ore ×${fmt(depthMult())}`); html2('dpt', `${fmt(S.ore)} / ${fmt(q)} ore`);
     document.querySelector('[data-k=dpf]').style.width = `${Math.round(pr(S.ore, q) * 100)}%`; dp.disabled = g < 1;
-    html2('dpb', g >= 1 ? `Dig: ${depthIcon(nx)} ${depthName(nx)}<small>ore ×${fmt(Math.pow(DEPTH.mult, g))} for good · ore and the mine start again</small>` : `${S.depth < S.depthBest ? 'Comes back' : 'Next'}: ${depthIcon(nx)} ${depthName(nx)}<small>at ${fmt(q)} ore${S.depth < S.depthBest ? ', without a reset' : ''} · ${until(q - S.ore, oreRate())}</small>`);
+    html2('dpb', g >= 1 ? `Dig: ${depthIcon(nx)} ${depthName(nx)}<small>ore ×${fmt(Math.pow(DEPTH.mult, g))} for good · ore and the mine start again</small>` : `${S.depth < S.depthBest ? 'Comes back' : 'Next'}: ${depthIcon(nx)} ${depthName(nx)}<small>at ${fmt(q)} ore${S.depth < S.depthBest ? ', without a reset' : ''}${near(q - S.ore, oreRate())}</small>`);
     html2('dpl', rows.map((r) => `<div class="rk${r <= S.depth ? ' on' : r === S.depth + 1 ? ' now' : ''}"><i>${depthIcon(r)}</i><b>${depthName(r)}${r <= S.depth ? ' ✓' : r <= S.depthBest ? ' ' + I('return') : ''}</b><em>${fmt(depthReq(r - 1))} ore<br>×${fmt(depthMult(r))}</em><span>${DPERKS[r - 1] || `ore ×${DEPTH.mult} more`}</span></div>`).join(''));
   }
   const nm = document.querySelector('[data-k=nums]'); if (nm && nm.parentNode.style.display !== 'none') { const t = numbers(L, parts, rate); if (nm._t !== t) { nm._t = t; nm.innerHTML = t; } }
   const up = $('btnUp'); up.style.setProperty('--nx', LAYERS[Math.min(LAYERS.length - 1, S.tab + 1)].c); up.style.setProperty('--p', String(S.tab < 6 ? TI[S.tab][2] : 0));
+  const pn = pioneer(S.tab + 1), pioTxt = pn > 1 ? `<b>${['first', 'second', 'third'][S.st.ups[S.tab + 1] || 0]} time: ×${pn}</b> · ` : '';
   const bot = (t, g, ic) => (robOn(t) && g >= 1 ? `your robot already earns +${fmt(g * roboRate())} ${ic}/s without a reset · ` : '');
   if (S.tab === 0) { const g = gemGain(); up.disabled = g < 1; up.innerHTML = g < 1 ? `Layer up to ${I('gem')} gems<small>at ${fmt(REQ.gem)} coins this run (${fmt(S.run)})</small>` : `Layer up: +${fmt(g)} ${I('gem')}<small>${bot('autogem', g, I('gem'))}resets coins and the coin web${has('keepc-all') ? ' (kept: all)' : lvT('keepc') ? ` (kept: ${2 * lvT('keepc')} steps around the centre)` : ''}</small>`; }
-  else if (S.tab === 1) { const v = voltGain(); up.disabled = v < 1; up.innerHTML = !has('mine') ? 'Layer up to ' + I('bolt') + ' volts<small>open the Mine first (in the gem web)</small>' : v < 1 ? `Layer up to ${I('bolt')} volts<small>at ${fmt(REQ.volt)} ore (${fmt(S.ore)})</small>` : `Layer up: +${fmt(v)} ${I('bolt')}<small>${bot('autovolt', v, I('bolt'))}resets gems, the gem web, the mine and coins</small>`; }
-  else if (S.tab === 2) { const e = elemGain(); up.disabled = e < 1; up.innerHTML = e < 1 ? `Layer up to ${I('flask')} elements<small>at ${fmt(REQ.elem)} volts earned this run (${fmt(S.voltsRun)})</small>` : `Layer up: +${fmt(e)} ${I('flask')}<small>${bot('autoelem', e, I('flask'))}resets volts, the volt web, gems, the mine and coins${has('keepv-all') ? ' (volt web kept)' : ''}</small>`; }
-  else if (S.tab === 3) { const g = starGain(), f = starForm(), ft = f < 1 ? `${I('hourglass')} stars are still forming: ${Math.floor(f * 100)} % (full in ${fmtT(FORM - S.starT)}) · ` : ''; up.disabled = g < 1; up.innerHTML = g < 1 ? `Layer up to ${I('stars')} stars<small>${S.elemsRun < REQ.star ? `at ${fmt(REQ.star)} elements earned this run (${fmt(S.elemsRun)})` : `${I('hourglass')} new stars are forming: wait a moment`}</small>` : `Layer up: +${fmt(g)} ${I('stars')}<small>${ft}resets elements, the lab web and everything below (recipes and relics stay)</small>`; }
-  else if (S.tab === 4) { const g = dmGain(); up.disabled = g < 1; up.innerHTML = g < 1 ? `Layer up to ${I('orb')} dark matter<small>at ${fmt(REQ.dm)} stars earned since the last void (${fmt(S.starsRun)})</small>` : `Layer up: +${fmt(g)} ${I('orb')}<small>resets stars, the star web and everything below (ships, relics and recipes stay)</small>`; }
-  else if (S.tab === 5) { const g = sapGain(); up.disabled = g < 1; up.innerHTML = g < 1 ? `Layer up to ${I('leaf')} sap<small>at ${fmt(REQ.sap)} dark matter earned since the last greenhouse (${fmt(S.dmRun)})</small>` : `Layer up: +${fmt(g)} ${I('leaf')}<small>resets dark matter, mass, the void web and everything below (plants, ships, relics and recipes stay)</small>`; }
+  else if (S.tab === 1) { const v = Math.floor(voltGain() * pn); up.disabled = v < 1; up.innerHTML = !has('mine') ? 'Layer up to ' + I('bolt') + ' volts<small>open the Mine first (in the gem web)</small>' : v < 1 ? `Layer up to ${I('bolt')} volts<small>at ${fmt(REQ.volt)} ore (${fmt(S.ore)})</small>` : `Layer up: +${fmt(v)} ${I('bolt')}<small>${pioTxt}${bot('autovolt', v, I('bolt'))}resets gems, the gem web, the mine and coins</small>`; }
+  else if (S.tab === 2) { const e = Math.floor(elemGain() * pn); up.disabled = e < 1; up.innerHTML = e < 1 ? `Layer up to ${I('flask')} elements<small>at ${fmt(REQ.elem)} volts earned this run (${fmt(S.voltsRun)})</small>` : `Layer up: +${fmt(e)} ${I('flask')}<small>${pioTxt}${bot('autoelem', e, I('flask'))}resets volts, the volt web, gems, the mine and coins${has('keepv-all') ? ' (volt web kept)' : ''}</small>`; }
+  else if (S.tab === 3) { const g = Math.floor(starGain() * pn), f = starForm(), ft = f < 1 ? `${I('hourglass')} stars are still forming: ${Math.floor(f * 100)} % (full in ${fmtT(FORM - S.starT)}) · ` : ''; up.disabled = g < 1; up.innerHTML = g < 1 ? `Layer up to ${I('stars')} stars<small>${S.elemsRun < REQ.star ? `at ${fmt(REQ.star)} elements earned this run (${fmt(S.elemsRun)})` : `${I('hourglass')} new stars are forming: wait a moment`}</small>` : `Layer up: +${fmt(g)} ${I('stars')}<small>${pioTxt}${ft}resets elements, the lab web and everything below (recipes and relics stay)</small>`; }
+  else if (S.tab === 4) { const g = Math.floor(dmGain() * pn); up.disabled = g < 1; up.innerHTML = g < 1 ? `Layer up to ${I('orb')} dark matter<small>at ${fmt(REQ.dm)} stars earned since the last void (${fmt(S.starsRun)})</small>` : `Layer up: +${fmt(g)} ${I('orb')}<small>${pioTxt}resets stars, the star web and everything below (ships, relics and recipes stay)</small>`; }
+  else if (S.tab === 5) { const g = Math.floor(sapGain() * pn); up.disabled = g < 1; up.innerHTML = g < 1 ? `Layer up to ${I('leaf')} sap<small>at ${fmt(REQ.sap)} dark matter earned since the last greenhouse (${fmt(S.dmRun)})</small>` : `Layer up: +${fmt(g)} ${I('leaf')}<small>${pioTxt}resets dark matter, mass, the void web and everything below (plants, ships, relics and recipes stay)</small>`; }
   else if (S.st.finale) { up.disabled = false; up.innerHTML = `${I('trophy')} Layer Up complete<small>finished after ${fmtT(S.st.finale)} · tap to see it again · the webs and endless nodes keep going</small>`; }
   else { up.disabled = true; up.innerHTML = S.seeds.tree ? 'Finale: harvest the ' + I('tree') + ' World tree<small>plant it in the ' + I('pot') + ' Bed and wait for it to ripen (1 hour)</small>' : 'Finale: grow the ' + I('tree') + ' World tree<small>cross-breed your way to it in the ' + I('pot') + ' Bed: ' + I('lotus') + ' Lotus + ' + I('flower') + ' Hibiscus</small>'; }
   document.querySelectorAll('[data-ship]').forEach((r) => { const sh = S.ships[+r.getAttribute('data-ship')]; const f = r.querySelector('[data-k=sf]'); if (sh && f) { const d = DEST.find((x) => x.id === sh.dest) || DEST[0], tot = tripSecs(d); f.style.width = `${Math.round((1 - sh.left / tot) * 100)}%`; r.querySelector('[data-k=st]').textContent = `back in ${fmtT(sh.left)}`; if (sh.left <= 0) shownKey = ''; } });
@@ -1985,7 +2048,7 @@ const later = (fn) => setTimeout(() => { if (Title.open) Title.queue.push(fn); e
 function intro(first) {
   const o = document.createElement('div'); o.className = 'ttl'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true'); o.setAttribute('aria-label', 'Layer Up');
   const back = !first, chips = [];
-  if (back) { chips.push(`<span class="tchip" style="--tc:${LAYERS[S.top].c}">Layer <b>${S.top + 1}/7</b></span>`, `<span class="tchip" style="--tc:${COL.coin}">${I('coin')} earned <b>${fmt(S.life)}</b></span>`); if (awayNote) chips.push(`<span class="tchip" style="--tc:${COL.grow}">Away <b>${awayNote.mins} min</b></span>`); }
+  if (back) { chips.push(`<span class="tchip" style="--tc:${LAYERS[S.top].c}">Layer <b>${S.top + 1}/7</b></span>`, `<span class="tchip" style="--tc:${COL.coin}">${I('coin')} earned <b>${fmt(S.life)}</b></span>`); if (S.nb < NB.length && S.nbDay !== today() && (S.st.ranks > 0 || S.top > 0)) newDay(); if (nbNote) chips.push(`<span class="tchip" style="--tc:${COL.coin}">${I('house')} <b>${nbNote}</b> moved in</span>`); if (awayNote) chips.push(`<span class="tchip" style="--tc:${COL.grow}">Away <b>${awayNote.mins} min</b></span>`); }
   o.innerHTML = `<div class="tscene"><div class="fl"></div><div class="fl"></div><canvas aria-hidden="true"></canvas></div><div class="tcol"><h1>Layer<br><span>Up</span></h1>
     <p class="tpitch">A market stall, a hidden upgrade web and six layers above it. <strong>The numbers only go up.</strong></p>
     <div class="tchips">${chips.join('')}</div>
@@ -2011,6 +2074,210 @@ function intro(first) {
   Attract.start(o.querySelector('.tscene'));
 }
 
+// ---------- the place: a pixel-art strip behind the counter. Everything in it is read from the save (rank, owned nodes, drills,
+// charge, recipes, ships, plants), so it changes because of what you do. 1 art pixel = 1.5 to 3 screen pixels; the still parts are baked once.
+const Scene = (() => {
+  let Z = 2, BAR = 11; const TAU = Math.PI * 2;
+  let cv = null, g = null, w = 0, h = 0, GY = 0, t = 0, acc = 0, bg = null, bgKey = '', lay = -1, ppl = [], fx = [], dust = 0, lvWas = -1, bolt = 0, boltX = 0, strike = 2;
+  const R = rng(4242), px = (c, x, y, a, b, f) => { c.fillStyle = f; c.fillRect(Math.round(x), Math.round(y), a, b); };
+  const pick = (a) => a[Math.floor(R() * a.length)], clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const lay_ = () => LAYERS[S.tab].id;
+  const level = (L) => (L === 'coin' ? S.rank : L === 'gem' ? S.depth : L === 'volt' ? S.grade : L === 'lab' ? S.title : L === 'star' ? S.port : L === 'void' ? S.horizon : S.estate);
+  const frac = (L) => owned(L).length / WEB[L].length;
+  // sky in bands with a dithered edge between them
+  const sky = (c, cols, y1) => { const n = cols.length, b = y1 / n; for (let i = 0; i < n; i++) { const y = Math.round(i * b), y2 = Math.round((i + 1) * b); px(c, 0, y, w, y2 - y, cols[i]); if (i) for (let x = 0; x < w; x += 2) { px(c, x, y - 1, 1, 1, cols[i]); px(c, x + 1, y, 1, 1, cols[i - 1]); } } };
+  const speck = (c, r, x, y, a, b, n, cols) => { for (let i = 0; i < n; i++) px(c, x + r() * a, y + r() * b, 1, 1, cols[Math.floor(r() * cols.length)]); };
+  const disc = (c, x, y, r, f) => { for (let j = -r; j <= r; j++) { const k = Math.round(Math.sqrt(r * r - j * j)); px(c, x - k, y + j, k * 2 + 1, 1, f); } };
+  const brick = (c, x, y, a, b, base, line, lite) => { px(c, x, y, a, b, base); for (let j = 0; j < b; j += 3) { px(c, x, y + j + 2, a, 1, line); for (let i = (j / 3) % 2 ? 1 : 4; i < a; i += 6) px(c, x + i, y + j, 1, 2, line); } px(c, x, y, a, 1, lite); px(c, x, y, 1, b, lite); };
+  const win = (c, x, y, a, b, lit) => { px(c, x - 1, y - 1, a + 2, b + 2, '#17130f'); px(c, x, y, a, b, lit ? '#f0b94a' : '#2a3140'); if (lit) px(c, x, y, a, 1, '#ffe0a0'); else px(c, x, y, 1, b, '#46506a'); if (a > 4) px(c, x + (a >> 1), y, 1, b, '#17130f'); };
+  const awning = (c, x, y, a, c1, c2) => { px(c, x - 1, y - 1, a + 2, 1, '#17130f'); for (let i = 0; i < a; i++) { const k = Math.floor(i / 3) % 2 ? c1 : c2; px(c, x + i, y, 1, 4, k); if (i % 3 < 2) px(c, x + i, y + 4, 1, 1, k); } px(c, x, y + 3, a, 1, 'rgba(0,0,0,.25)'); px(c, x, y, a, 1, 'rgba(255,255,255,.25)'); };
+  const GOODS = ['#c8553a', '#e8a317', '#6f9a4a', '#8a5fa8', '#4f8ba8', '#d8c9a4'];
+
+  // ----- Bazaar: a street that fills up. Your own shop stands at X, every few nodes you own open another stall next to it
+  const shopX = () => Math.round(w * (w < 260 ? 0.6 : 0.5));
+  function stall(c, x, i, r) {
+    const cols = [['#a5432f', '#e6d6b4'], ['#3f6f7c', '#e6d6b4'], ['#5e7d3a', '#e2cf9a'], ['#7a4a80', '#e6d6b4'], ['#b87a22', '#efe0bd']][i % 5], y = GY - 15;
+    px(c, x + 1, y + 4, 1, 14, '#4a3524'); px(c, x + 14, y + 4, 1, 14, '#4a3524'); px(c, x + 2, y + 5, 12, 7, '#1b1612');
+    awning(c, x, y, 16, cols[0], cols[1]); px(c, x + 1, y + 12, 14, 6, '#5d4229'); px(c, x + 1, y + 12, 14, 1, '#8a6540'); px(c, x + 1, y + 15, 14, 1, '#3d2a1a');
+    for (let k = 0; k < 6; k++) px(c, x + 2 + k * 2, y + 10 + (r() < 0.5 ? 1 : 0), 2, 2, GOODS[(i + k + Math.floor(r() * 2)) % GOODS.length]);
+  }
+  function shop(c, x, lv, r) {
+    const G = GY + 3;
+    if (lv <= 0) { px(c, x - 9, G - 1, 18, 2, '#6d2f28'); px(c, x - 9, G - 1, 18, 1, '#9a4a3a'); for (let k = 0; k < 7; k++) px(c, x - 8 + k * 2, G - 3 + (k % 2), 2, 2, GOODS[k % 6]); px(c, x + 7, G - 6, 5, 5, '#7a5a34'); px(c, x + 7, G - 6, 5, 1, '#a88452'); px(c, x + 8, G - 8, 3, 2, '#c8553a'); return; }
+    if (lv === 1) { const y = G - 22; px(c, x - 12, y + 6, 2, 16, '#5a3f28'); px(c, x + 11, y + 6, 2, 16, '#5a3f28'); px(c, x - 10, y + 7, 21, 9, '#1d1713'); for (let i = 0; i < 5; i++) px(c, x - 3 - i * 2, y - 4 + i, 7 + i * 4, 1, i % 2 ? '#d39a22' : '#efe0bd'); awning(c, x - 14, y + 1, 29, '#c98d1c', '#efe0bd'); px(c, x - 12, y + 15, 25, 8, '#6b4a2c'); px(c, x - 12, y + 15, 25, 1, '#9c7343'); px(c, x - 12, y + 19, 25, 1, '#4a3220'); for (let k = 0; k < 11; k++) px(c, x - 11 + k * 2, y + 12 + (r() < 0.5 ? 1 : 0), 2, 3, GOODS[Math.floor(r() * 6)]); px(c, x, y - 8, 1, 4, '#8a6540'); px(c, x + 1, y - 8, 4, 3, '#c8553a'); return; }
+    if (lv === 2) { const y = G - 30; brick(c, x - 16, y, 33, 30, '#6e3d30', '#512b22', '#8d5443'); px(c, x - 18, y - 2, 37, 3, '#2c2a2e'); px(c, x - 18, y - 2, 37, 1, '#5a5860'); win(c, x - 12, y + 4, 6, 6, 1); win(c, x + 6, y + 4, 6, 6, 1); awning(c, x - 17, y + 13, 35, '#c98d1c', '#efe0bd'); win(c, x - 13, y + 20, 13, 7, 1); for (let k = 0; k < 6; k++) px(c, x - 13 + k * 2, y + 25, 2, 2, GOODS[k % 6]); px(c, x + 4, y + 19, 8, 11, '#17130f'); px(c, x + 5, y + 20, 6, 10, '#7a4a26'); px(c, x + 6, y + 21, 4, 4, '#f0b94a'); disc(c, x - 1, y + 7, 2, '#e8a317'); return; }
+    if (lv === 3) { const y = G - 38; px(c, x - 25, y, 51, 38, '#4b5260'); speck(c, r, x - 25, y, 51, 38, 90, ['#525a69', '#434956']); px(c, x - 27, y - 3, 55, 4, '#2b2f38'); px(c, x - 27, y - 3, 55, 1, '#787f90'); for (let f = 0; f < 2; f++) for (let k = 0; k < 6; k++) win(c, x - 22 + k * 8, y + 5 + f * 9, 5, 5, r() < 0.75); px(c, x - 25, y + 22, 51, 1, '#2b2f38'); awning(c, x - 24, y + 23, 20, '#a5432f', '#efe0bd'); awning(c, x + 5, y + 23, 20, '#a5432f', '#efe0bd'); win(c, x - 23, y + 30, 17, 7, 1); win(c, x + 7, y + 30, 17, 7, 1); px(c, x - 4, y + 24, 9, 14, '#17130f'); px(c, x - 3, y + 25, 3, 13, '#f0b94a'); px(c, x + 1, y + 25, 3, 13, '#f0b94a'); px(c, x - 8, y - 9, 17, 6, '#17130f'); disc(c, x, y - 6, 2, '#e8a317'); px(c, x - 6, y - 7, 3, 2, '#e8a317'); px(c, x + 4, y - 7, 3, 2, '#e8a317'); return; }
+    if (lv === 4) { const y = G - 36; px(c, x - 27, y + 8, 55, 28, '#a39a86'); speck(c, r, x - 27, y + 8, 55, 28, 80, ['#b0a792', '#948b78']); for (let i = 0; i < 9; i++) px(c, x - 3 - i * 3, y - 1 + i, 7 + i * 6, 1, i ? '#b8ae98' : '#d8cfb8'); px(c, x - 29, y + 8, 59, 2, '#d8cfb8'); px(c, x - 29, y + 10, 59, 1, '#6e6757'); px(c, x - 25, y + 11, 51, 21, '#3a3630'); for (let k = 0; k < 6; k++) { const X = x - 24 + k * 9; px(c, X, y + 11, 4, 22, '#cfc6b0'); px(c, X, y + 11, 1, 22, '#efe7d2'); px(c, X + 3, y + 11, 1, 22, '#8d8471'); px(c, X - 1, y + 11, 6, 1, '#efe7d2'); } px(c, x - 3, y + 18, 7, 15, '#f0b94a'); px(c, x, y + 18, 1, 15, '#7a4a26'); px(c, x - 30, y + 32, 61, 2, '#bdb49e'); px(c, x - 32, y + 34, 65, 2, '#d8cfb8'); disc(c, x, y + 4, 2, '#e8a317'); return; }
+    const n = Math.min(4, lv - 5), y = G - 40;
+    for (let k = 0; k < n; k++) { const s = k % 2 ? 1 : -1, X = x + s * (33 + 13 * (k >> 1)) - 6, H = 26 - 4 * (k >> 1); px(c, X, G - H, 13, H, '#5b4a35'); px(c, X, G - H, 1, H, '#8a7350'); px(c, X - 1, G - H - 2, 15, 2, '#c98d1c'); for (let j = 0; j < 3; j++) { win(c, X + 2, G - H + 3 + j * 7, 3, 4, r() < 0.8); win(c, X + 8, G - H + 3 + j * 7, 3, 4, r() < 0.8); } }
+    px(c, x - 27, y + 14, 55, 26, '#6a5638'); speck(c, r, x - 27, y + 14, 55, 26, 60, ['#75603f', '#5c4a30']); px(c, x - 29, y + 12, 59, 2, '#e8a317'); px(c, x - 29, y + 14, 59, 1, '#8a5f10'); for (let k = 0; k < 6; k++) { win(c, x - 24 + k * 9, y + 18, 4, 6, 1); win(c, x - 24 + k * 9, y + 28, 4, 8, 1); }
+    px(c, x - 11, y + 3, 23, 37, '#7d6642'); px(c, x - 11, y + 3, 1, 37, '#a88a5a'); px(c, x - 12, y + 2, 25, 2, '#e8a317'); for (let i = 0; i < 6; i++) { const k = [3, 6, 8, 9, 10, 10][i]; px(c, x - k, y - 4 + i, k * 2 + 1, 1, i < 2 ? '#ffd873' : i < 4 ? '#e8a317' : '#b87a12'); } px(c, x, y - 9, 1, 5, '#cfc6b0'); px(c, x + 1, y - 9, 5, 3, '#c8553a'); win(c, x - 6, y + 8, 4, 6, 1); win(c, x + 3, y + 8, 4, 6, 1); disc(c, x, y + 20, 3, '#e8a317'); disc(c, x, y + 20, 1, '#8a5f10'); px(c, x - 5, y + 28, 11, 12, '#17130f'); px(c, x - 4, y + 29, 4, 11, '#ffd873'); px(c, x + 1, y + 29, 4, 11, '#ffd873');
+  }
+  const halfW = (lv) => (lv <= 0 ? 13 : lv === 1 ? 17 : lv === 2 ? 20 : lv === 3 ? 29 : lv === 4 ? 34 : 32 + 13 * Math.ceil(Math.min(4, lv - 5) / 2));
+  function bgCoin(c, r) {
+    sky(c, ['#1a2036', '#262a45', '#3b3350', '#5a3f55', '#82504c', '#a9693f'], GY); speck(c, r, 0, 0, w, 14, w / 9, ['#8d93b8', '#565c80']);
+    for (let x = -4; x < w;) { const a = 8 + Math.floor(r() * 12), b = 10 + Math.floor(r() * 15); px(c, x, GY - b, a, b, '#2a2136'); px(c, x, GY - b, a, 1, '#3d2f47'); if (r() < 0.4) px(c, x + 2, GY - b - 3, 2, 3, '#2a2136'); for (let j = 3; j < b - 3; j += 4) for (let i = 2; i < a - 2; i += 3) if (r() < 0.3) px(c, x + i, GY - b + j, 1, 2, '#c98d3a'); x += a + (r() < 0.3 ? 3 : 0); }
+    px(c, 0, GY, w, h - GY, '#3a332f'); for (let y = GY; y < h; y += 3) for (let x = ((y - GY) / 3) % 2 ? -2 : 0; x < w; x += 5) { px(c, x, y, 4, 2, pick2(r, ['#4a413a', '#443b35', '#50463e', '#3f3732'])); px(c, x, y, 4, 1, 'rgba(255,220,170,.07)'); } px(c, 0, GY, w, 1, '#6a5a4a');
+    const lv = S.rank, X = shopX(), hw = halfW(lv), n = Math.round(frac('coin') * 1.15 * (w / 19)), slots = []; for (let k = 0; X + hw + 3 + k * 19 + 16 < w + 6; k++) slots.push(X + hw + 3 + k * 19); for (let k = 0; X - hw - 19 - k * 19 > -8; k++) slots.push(X - hw - 19 - k * 19);
+    slots.sort((a, b) => Math.abs(a + 8 - X) - Math.abs(b + 8 - X)); slots.slice(0, n).forEach((x, i) => stall(c, x, i, r));
+    shop(c, X, lv, r); if (S.rank >= 1) for (let x = 6; x < w; x += 44) { px(c, x, GY - 13, 1, 18, '#14161c'); px(c, x - 1, GY - 16, 3, 3, '#ffd98a'); px(c, x - 1, GY - 17, 3, 1, '#14161c'); }
+  }
+  const pick2 = (r, a) => a[Math.floor(r() * a.length)];
+  const SKIN = ['#e0b08a', '#b87f58', '#8a5a3c', '#f0c8a4'], COAT = ['#7c3f38', '#3f5f7c', '#6a7a3f', '#7a5a8a', '#a8853f', '#4a4f5a', '#8d6a4a', '#39706a'];
+  function person(x, y, p) { const s = Math.floor(p.a * 7) % 4, st = p.stop > 0; px(g, x - 2, y + 1, 5, 1, 'rgba(0,0,0,.35)'); px(g, x - 1, y - 3, 1, st || s % 2 ? 4 : s ? 3 : 4, '#1d1a1c'); px(g, x + 1, y - 3, 1, st || s % 2 ? 4 : s ? 4 : 3, '#1d1a1c'); px(g, x - 1, y - 7, 3, 5, p.c); px(g, x + (p.v > 0 ? -1 : 1), y - 7, 1, 5, 'rgba(0,0,0,.25)'); px(g, x - 1, y - 10, 3, 3, p.s); px(g, x - 1, y - 11, 3, 1, p.h); if (p.hat) px(g, x - 2, y - 10, 5, 1, p.h); if (p.bag) { px(g, x + (p.v > 0 ? 2 : -3), y - 5, 2, 3, '#d8b878'); px(g, x + (p.v > 0 ? 2 : -3), y - 5, 2, 1, '#8a6540'); } }
+  function coinPop(x, y) { fx.push({ k: 'coin', x, y, vx: (R() - 0.5) * 16, vy: -34 - R() * 14, a: 0, l: 0.9 }); }
+  function people(dt) {
+    const rate = Math.log10(coinRate() + 1), want = Math.round(clamp(1 + rate * 0.8 + S.rank * 0.7, 1, w / 11)), X = shopX(), sp = S.rush > 0 ? 2.6 : 1;
+    if (ppl.length > want + 3) ppl.length = want; while (ppl.length < want) { const v = (R() < 0.5 ? -1 : 1) * (7 + R() * 7); ppl.push({ x: t < 0.5 || ppl.length === 0 ? R() * w : v > 0 ? -6 - R() * 30 : w + 6 + R() * 30, y: GY + 4 + Math.floor(R() * 5), v, a: R() * 4, c: pick(COAT), s: pick(SKIN), h: pick(['#2a1c14', '#4a2f1c', '#8a8478', '#1a1a20', '#7a4a20']), hat: R() < 0.3, bag: 0, stop: 0, buy: R() < 0.7 }); }
+    for (const p of ppl) { const x0 = p.x; if (p.stop > 0) { p.stop -= dt * sp; if (p.stop <= 0) { p.bag = 1; p.buy = false; coinPop(p.x, p.y - 11); if (S.rush > 0) coinPop(p.x + 2, p.y - 11); } continue; } p.a += dt * sp; p.x += p.v * dt * sp; if (p.buy && (x0 - X) * (p.x - X) <= 0) { p.stop = 0.7 + R(); p.x += (R() - 0.5) * 8; } if (p.x < -40 || p.x > w + 40) { p.v = -p.v; p.bag = 0; p.buy = R() < 0.75; } }
+    neighbours(X);
+    ppl.sort((a, b) => a.y - b.y); for (const p of ppl) person(p.x, p.y, p);
+    if (S.dealQ > 0) { const x = Math.max(12, X - halfW(S.rank) - 12), y = GY + 6, b = Math.floor(t * 3) % 2; px(g, x - 3, y + 1, 8, 1, 'rgba(0,0,0,.35)'); px(g, x - 2, y - 8, 5, 9, '#5a3a78'); px(g, x - 2, y - 8, 1, 9, '#7d56a0'); px(g, x - 1, y - 11, 3, 3, '#c89a70'); px(g, x - 2, y - 13, 5, 2, '#5a3a78'); px(g, x + 3, y - 6, 2, 3, '#e8a317'); px(g, x - 2, y - 24 - b, 6, 8, '#ebe7df'); px(g, x, y - 16 - b, 2, 1, '#ebe7df'); px(g, x, y - 23 - b, 2, 4, '#c8553a'); px(g, x, y - 18 - b, 2, 1, '#c8553a'); }
+    else if (S.rank === 0) { const x = X - 13, y = GY + 4; person(x, y, { a: 0, c: '#c98d1c', s: '#e0b08a', h: '#4a2f1c', v: 1, stop: 1 }); }
+  }
+
+  // the neighbours who moved in, each with a spot of their own on the pavement
+  const NBX = [0.02, 0.12, 0.2, 0, 0.29, 0.85, 0.9, 0.36, 0.78, 0.95, 0.44, 0.73, 0.07, 0], who = (x, y, c, h, o) => person(x, y, Object.assign({ a: 0, c, s: '#e0b08a', h, v: 1, stop: 1 }, o));
+  function neighbours(X) {
+    const y = GY + 5, f = Math.floor(t * 4), hw = halfW(S.rank); for (let i = 0; i < Math.min(14, S.nb); i++) { let x = Math.round(NBX[i] * w); if (i !== 0 && i !== 3 && i !== 13 && Math.abs(x - X) < 9) x += 16;
+      if (i === 0) { const cx = X + hw + 1, tl = Math.floor(t * 1.5) % 4; px(g, cx - 1, y - 3, 7, 4, '#7a5a34'); px(g, cx - 1, y - 3, 7, 1, '#a88452'); px(g, cx, y - 6, 5, 3, '#c98d4a'); px(g, cx + 3, y - 8, 3, 3, '#c98d4a'); px(g, cx + 3, y - 9, 1, 1, '#c98d4a'); px(g, cx + 5, y - 9, 1, 1, '#c98d4a'); px(g, cx - 1, y - 7 - (tl === 1 ? 1 : 0), 1, 2, '#8f5f2c'); }
+      else if (i === 1 || i === 12) { who(x, y, i === 1 ? '#7c3f38' : '#39706a', '#2a1c14', { hat: i === 1 }); if (i === 1) { px(g, x - 1, y - 6, 4, 2, '#c98d3a'); px(g, x + 3, y - 7, 3, 1, '#5a3f28'); } else { px(g, x - 1, y - 6, 2 + (f % 3), 3, '#c8553a'); px(g, x + 1 + (f % 3), y - 6, 1, 3, '#efe0bd'); } if (f % 3 === 0) px(g, x + 4 + (f % 2), y - 14 - (f % 4), 2, 1, '#ffd98a'); }
+      else if (i === 2) { who(x, y, '#efe7d2', '#ffffff'); px(g, x - 1, y - 13, 3, 2, '#ffffff'); px(g, x + 3, y - 4, 7, 4, '#6b4a2c'); px(g, x + 3, y - 6, 3, 2, '#d8a050'); px(g, x + 7, y - 6, 3, 2, '#b87a32'); }
+      else if (i === 3) { const L = w + 30, q = (t * 22) % (L * 2), r = q < L, dx = Math.round((r ? q : L * 2 - q) - 15), s = r ? 1 : -1, b = Math.floor(t * 9) % 2; px(g, dx - 3, y, 7, 3, '#8a5f3c'); px(g, dx + s * 4 - (s < 0 ? 1 : 0), y - 2, 3, 3, '#8a5f3c'); px(g, dx + s * 4, y - 3, 1, 1, '#5a3a22'); px(g, dx - s * 4, y - 1 - b, 1, 2, '#8a5f3c'); px(g, dx - 2 + b, y + 3, 1, 2, '#5a3a22'); px(g, dx + 2 - b, y + 3, 1, 2, '#5a3a22'); }
+      else if (i === 4) { who(x, y, '#6a7a3f', '#8a8478'); px(g, x + 3, y - 3, 6, 4, '#4a505c'); for (let k = 0; k < 6; k++) px(g, x + 3 + k, y - 5 - (k % 2), 1, 2, k % 3 ? '#e05a86' : '#ffd98a'); }
+      else if (i === 5) { who(x, y, '#3f5f7c', '#2a1c14', { hat: true }); const s = Math.round(Math.sin(t * 1.3)); px(g, x + 2, y - 17, 1, 11, '#8d93b8'); for (let k = 0; k < 3; k++) { disc(g, x + 1 + s + (k - 1) * 4, y - 20 - (k === 1 ? 4 : 0), 2, ['#c8553a', '#e8a317', '#46a0b8'][k]); } }
+      else if (i === 6) { who(x, y, '#a8853f', '#7a4a20'); for (let k = 0; k < 3; k++) { const a = t * 4 + k * 2.1; px(g, x + Math.cos(a) * 4, y - 15 + Math.sin(a) * 3, 2, 2, ['#c8553a', '#efe0bd', '#46a0b8'][k]); } }
+      else if (i === 7) { px(g, x + 1, y - 4, 7, 1, '#a88452'); px(g, x + 4, y - 3, 1, 4, '#5a3f28'); who(x - 2, y, '#4a4f5a', '#c9cbd0'); who(x + 11, y, '#7a5a8a', '#c9cbd0', { v: -1 }); for (let k = 0; k < 3; k++) px(g, x + 2 + k * 2, y - 6 + (k % 2), 1, 2, k % 2 ? '#17130f' : '#efe7d2'); }
+      else if (i === 8) { who(x, y, '#5a3a78', '#5a3a78', { hat: true }); px(g, x + 3, y - 3, 6, 4, '#7a2f4a'); disc(g, x + 6, y - 5, 2, f % 6 < 3 ? '#9a8cf2' : '#c0b6ff'); }
+      else if (i === 9) { who(x, y, '#8d6a4a', '#c9cbd0'); for (let k = 0; k < 5; k++) { const p = (f + k * 3) % 5 === 0 ? 1 : 0; px(g, x - 13 + k * 5 - (k > 2 ? -4 : 0), y + 1 + (k % 2), 3, 2, '#8d93a0'); px(g, x - 11 + k * 5 - (k > 2 ? -4 : 0), y + p + (k % 2), 1, 1, '#c5ccd6'); } }
+      else if (i === 10) { who(x, y, '#efe0bd', '#7c3f38', { hat: true }); px(g, x + 4, y - 9, 7, 6, '#efe7d2'); px(g, x + 5, y - 6, 4, 2, '#8a5f3c'); px(g, x + 5, y - 3, 1, 4, '#5a3f28'); px(g, x + 9, y - 3, 1, 4, '#5a3f28'); }
+      else if (i === 11) { who(x, y, '#8b929c', '#c5ccd6'); px(g, x - 1, y - 8, 3, 1, '#23282e'); px(g, x + 3, y - 14, 1, 15, '#c5ccd6'); px(g, x - 1, y - 13, 1, 2, '#c8553a'); }
+      else { const ry = GY + 3 - [6, 24, 32, 41, 31, 28][Math.min(5, S.rank)], dx = X - (S.rank < 1 ? 16 : Math.min(hw - 6, 16)), b = Math.floor(t * 2) % 2; px(g, dx, ry - 4, 7, 4, '#5e9a4a'); px(g, dx + 6, ry - 7, 4, 4, '#5e9a4a'); px(g, dx + 8, ry - 6, 1, 1, '#ffd98a'); px(g, dx + 1, ry - 7 - b, 4, 3 + b, '#3f7a4a'); px(g, dx - 4, ry - 2, 4, 2, '#5e9a4a'); px(g, dx - 5, ry - 3, 1, 1, '#e8a317'); if (t % 5 < 0.6) { px(g, dx + 10, ry - 5, 3, 1, '#f6a93a'); px(g, dx + 13, ry - 6, 2, 2, '#e0592c'); } }
+    }
+  }
+
+  // ----- Deep Mine: the gallery at the depth you reached; one machine per drill you placed, the cage goes up and down
+  const ROCK = [['#5a4632', '#4b3a29', '#6b553d'], ['#4d4036', '#40352d', '#5e4f43'], ['#3d3c42', '#323138', '#4c4b53'], ['#27404a', '#1f343d', '#34545f'], ['#46292a', '#381f21', '#5b3532'], ['#54301c', '#442414', '#6e4225']];
+  function bgGem(c, r) {
+    const lv = Math.min(5, S.depth), K = ROCK[lv], T = GY - 30; px(c, 0, 0, w, h, K[1]); for (let i = 0; i < w * h / 26; i++) { const x = r() * w, y = r() * h, a = 2 + Math.floor(r() * 6); px(c, x, y, a, 1 + Math.floor(r() * 2), pick2(r, K)); }
+    if (lv === 0) { sky(c, ['#141a26', '#1b2432', '#243142'], 13); speck(c, r, 0, 0, w, 11, w / 7, ['#8d93b8', '#565c80']); px(c, 0, 13, w, 2, '#4a5a34'); for (let x = 0; x < w; x += 2) px(c, x, 12, 1, 1, r() < 0.5 ? '#5f7342' : '#4a5a34'); }
+    px(c, 0, T + 8, w, GY - T - 5, '#15120f'); speck(c, r, 0, T + 9, w, GY - T - 9, w * 1.4, ['#1f1a16', '#1a1613', '#241e19']); for (let x = 0; x < w; x += 3) { const j = Math.floor(r() * 3); px(c, x, T + 8, 3, j, K[0]); px(c, x, T + 8 + j, 3, 1, 'rgba(0,0,0,.5)'); }
+    if (lv === 3) for (let i = 0; i < w / 9; i++) { const x = r() * w, H = 3 + Math.floor(r() * 9), up = r() < 0.5, y = up ? T + 10 : GY + 3 - H; for (let j = 0; j < H; j++) { const k = up ? H - j : j; px(c, x - (k >> 2), y + j, 1 + (k >> 1), 1, j % 3 ? '#3fa9bc' : '#8fe4ef'); } }
+    if (lv >= 4) for (let i = 0; i < w / 22; i++) { let x = r() * w; for (let y = x < w * 0.42 ? T + 9 : 0; y < GY + 3; y++) { x += Math.floor(r() * 3) - 1; px(c, x, y, 2, 1, lv === 4 ? '#e0592c' : '#f6a93a'); px(c, x, y, 1, 1, '#ffd873'); if (y > T + 8) y += 2; } }
+    if (lv === 5) { for (const [q, f] of [[17, '#7a3512'], [13, '#b85a18'], [9, '#f0a030'], [5, '#ffe39a']]) disc(c, w * 0.6, T + 21, q, f); }
+    for (let x = 10; x < w; x += 34) { px(c, x, T + 9, 3, GY - T - 6, '#6b4a2c'); px(c, x, T + 9, 1, GY - T - 6, '#94683f'); px(c, x - 6, T + 8, 15, 3, '#5a3d24'); px(c, x - 6, T + 8, 15, 1, '#94683f'); }
+    px(c, 0, GY + 3, w, h, K[0]); speck(c, r, 0, GY + 4, w, h - GY, w, K); px(c, 0, GY + 5, w, 1, '#8b929c'); for (let x = 1; x < w; x += 5) px(c, x, GY + 6, 3, 1, '#4a3524');
+    const n = Math.round(frac('gem') * w / 5); for (let i = 0; i < n; i++) { const x = r() * w, y = r() < 0.6 ? r() * (T + 6) + 2 : GY + 8; px(c, x, y, 2, 2, '#46c2d6'); px(c, x, y, 1, 1, '#d5f6fb'); px(c, x + 2, y + 1, 1, 1, '#2c7886'); }
+  }
+  function actGem(dt) {
+    const drills = S.grid.filter((q) => q === 'drill').length, amps = S.grid.filter((q) => q === 'amp').length, cr = S.grid.filter((q) => q === 'crystal').length, room = Math.floor((w - 30) / 15), n = Math.min(room, drills), T = GY - 22, X0 = 8, gap = Math.max(13, Math.min(30, (w - X0 - 12) / Math.max(1, n)));
+    // the cage
+    const cy = 2 + (Math.sin(t * 0.7) * 0.5 + 0.5) * (GY - 14); const CX = Math.round(w * 0.43); px(g, CX - 6, 0, 13, GY + 3, 'rgba(8,7,6,.55)'); px(g, CX, 0, 1, cy, '#8b929c'); px(g, CX - 4, cy, 9, 12, '#2c313c'); px(g, CX - 3, cy + 2, 7, 8, '#e8a317'); px(g, CX - 1, cy + 2, 1, 8, '#2c313c'); px(g, CX + 1, cy + 2, 1, 8, '#2c313c');
+    if (!has('mine') || !drills) { const a = Math.floor(t * 3) % 2, x = w * 0.6, y = GY + 3; person(x, y, { a: 0, c: '#5f6a78', s: '#e0b08a', h: '#e8a317', hat: true, v: 1, stop: 1 }); px(g, x + 2, y - 9 + a * 3, 1, 6, '#94683f'); px(g, x + 1 + a, y - 10 + a * 4, 4, 1, '#c5ccd6'); if (a && R() < 0.4) fx.push({ k: 'dust', x: x + 6, y: y - 3, vx: 8, vy: -10, a: 0, l: 0.4, c: '#8b7a66' }); }
+    for (let i = 0; i < n; i++) { const x = X0 + i * gap, sh = Math.floor(t * 14 + i * 2) % 2, y = GY + 3; px(g, x - 1, y - 9, 9, 7, '#2f6f7c'); px(g, x - 1, y - 9, 9, 1, '#6fc4d2'); px(g, x + 1, y - 7, 3, 2, '#ffd98a'); px(g, x, y - 2, 2, 2, '#15120f'); px(g, x + 5, y - 2, 2, 2, '#15120f'); px(g, x + 8 + sh, y - 7, 2, 3, '#c5ccd6'); px(g, x + 10 + sh, y - 6, 2, 1, '#eef2f6'); if (R() < dt * 1.6) fx.push({ k: 'dust', x: x + 12, y: y - 5, vx: (R() - 0.3) * 14, vy: -8 - R() * 12, a: 0, l: 0.6, c: R() < 0.25 ? '#46c2d6' : '#8b7a66' }); }
+    for (let i = 0; i < Math.min(6, amps); i++) { const x = X0 + 6 + i * 22, y = T - 1; px(g, x, y, 1, 5, '#c5ccd6'); px(g, x - 1, y + 4, 3, 2, Math.floor(t * 4 + i) % 2 ? '#e8a317' : '#5a4632'); }
+    for (let i = 0; i < Math.min(6, cr); i++) { const x = X0 + 16 + i * 22, y = T + 2; px(g, x, y, 3, 5, '#46c2d6'); px(g, x + 1, y - 2, 1, 2, '#9fe3ee'); px(g, x, y, 1, 5, '#9fe3ee'); }
+    if (drills) { const L = w + 40, sp = 14 + Math.min(40, Math.log10(oreRate() + 1) * 6); for (let k = 0; k < 1 + Math.min(3, Math.floor(drills / 5)); k++) { const x = L - ((t * sp + k * L / 3) % L) - 20, y = GY + 5; px(g, x, y - 7, 11, 5, '#4a505c'); px(g, x, y - 7, 11, 1, '#8b929c'); for (let j = 0; j < 4; j++) px(g, x + 1 + j * 2, y - 9 + (j % 2), 2, 2, j % 3 ? '#8fb8cc' : '#46c2d6'); px(g, x + 1, y - 2, 2, 2, '#15120f'); px(g, x + 8, y - 2, 2, 2, '#15120f'); } }
+  }
+
+  // ----- Stormworks: a storm over the town you power. Pylons = grade, the coil fills with the capacitor's charge
+  function bgVolt(c, r) {
+    sky(c, ['#14181d', '#1a2026', '#222a30', '#2c363a', '#38443f'], GY); for (let i = 0; i < 26; i++) { const x = r() * w, y = r() * 15, a = 14 + r() * 30; px(c, x, y, a, 3 + r() * 3, pick2(r, ['#1f262c', '#262f36', '#2d373e'])); px(c, x + 3, y - 1, a - 6, 1, '#36424a'); }
+    for (let x = 0; x < w; x++) { const y = GY - 6 - Math.round(Math.sin(x * 0.045) * 4 + Math.sin(x * 0.11 + 2) * 2); px(c, x, y, 1, h, '#1b2420'); px(c, x, y, 1, 1, '#2f3d34'); }
+    px(c, 0, GY + 2, w, h, '#222a25'); speck(c, r, 0, GY + 2, w, h - GY, w * 2, ['#2a342d', '#1c231f', '#334036']);
+    const lit = Math.min(1, 0.12 + S.grade * 0.16 + frac('volt') * 0.4); for (let x = 2; x < w; x += 13) if (Math.abs(x + 5 - w * 0.6) > 16) { const H = 7 + Math.floor(r() * 7); px(c, x, GY + 3 - H, 10, H, '#2c3238'); px(c, x, GY + 3 - H, 1, H, '#434b54'); for (let k = 0; k < 4; k++) px(c, x - 1 + k, GY + 2 - H - k, 12 - k * 2, 1, '#171b1f'); for (let j = 2; j < H - 2; j += 4) for (let i = 2; i < 9; i += 4) { const on = r() < lit; px(c, x + i, GY + 3 - H + j, 2, 2, on ? '#f0d050' : '#171b1f'); } }
+    const n = Math.min(Math.floor(w / 40), S.grade + 1); for (let k = 0; k < n; k++) { const x = Math.round(16 + k * (w - 24) / Math.max(1, n - 1 || 1)); if (Math.abs(x - w * 0.6) < 14) continue; const y = GY - 25; for (let j = 0; j < 28; j++) { const a = 1 + Math.floor(j / 6); px(c, x - a, y + j, 1, 1, '#7d8790'); px(c, x + a, y + j, 1, 1, '#59626b'); if (j % 5 === 0) px(c, x - a, y + j, a * 2, 1, '#59626b'); } px(c, x - 7, y + 3, 15, 1, '#7d8790'); px(c, x - 5, y + 9, 11, 1, '#7d8790'); px(c, x - 7, y + 4, 1, 2, '#c8dc3c'); px(c, x + 7, y + 4, 1, 2, '#c8dc3c'); }
+  }
+  function actVolt(dt) {
+    const x = Math.round(w * 0.6), y = GY + 4, ch = clamp(S.charge / Math.max(1, capMax()), 0, 1), on = S.burst > 0, H = 30, k = Math.round(ch * 10);
+    px(g, x - 9, y - 4, 19, 5, '#4a505c'); px(g, x - 9, y - 4, 19, 1, '#8b929c'); px(g, x - 2, y - H, 5, H - 4, '#23282e'); for (let i = 0; i < 10; i++) { const yy = y - 6 - i * 2.2, f = i < k || on; px(g, x - 4, yy, 9, 1, f ? '#c8dc3c' : '#59626b'); if (f) px(g, x - 3, yy, 3, 1, '#f4ffa0'); } disc(g, x, y - H - 2, 4, '#8b929c'); px(g, x - 3, y - H - 4, 4, 1, '#d8dee6'); if (ch >= 0.999 || on) disc(g, x, y - H - 2, 2, '#f4ffa0');
+    for (let i = 0; i < w / 5; i++) { const rx = (i * 37 + t * -30) % (w + 10), ry = (i * 53 + t * 95) % GY; px(g, (rx + w + 10) % (w + 10), ry, 1, 3, 'rgba(160,190,200,.28)'); }
+    strike -= dt * (on ? 9 : 0.4 + ch * 0.8); if (strike <= 0) { strike = 0.7 + R() * 1.6; bolt = 0.16; boltX = Math.floor(R() * 1e6); } if (bolt > 0) { bolt -= dt; const q = rng(boltX); px(g, 0, 0, w, GY, 'rgba(230,240,190,.07)'); if (on) for (let a = 0; a < 3; a++) { let X = x, Y = y - H - 2; const d = q() * TAU; for (let j = 0; j < 14; j++) { X += Math.cos(d) * 3 + (q() - 0.5) * 4; Y += Math.sin(d) * 2 + (q() - 0.5) * 4; px(g, X, Y, 2, 1, '#f4ffa0'); } } let X = on ? x : x + (q() - 0.5) * 20; for (let Y = 0; Y < y - H - 4; Y++) { const f = 1 - Y / (y - H - 4); X += Math.round((q() - 0.5) * 3 * (f + 0.3)) + (x - X) * (1 - f) * 0.3; px(g, X, Y, 2, 1, '#eef6b0'); } }
+  }
+
+  // ----- Alchemy Lab: every recipe you found is a bottle on the shelf, every title brings a new machine
+  const LIQ = ['#e05a86', '#46c2d6', '#c8dc3c', '#e8a317', '#9a8cf2', '#4cc47a', '#e0592c', '#d8cfb8'];
+  function bgLab(c, r) {
+    brick(c, 0, 0, w, h, '#33272f', '#281e25', '#33272f'); speck(c, r, 0, 0, w, GY, w * 2, ['#3b2e37', '#2c2129']); px(c, 0, GY + 3, w, h, '#3d2d28'); for (let x = 0; x < w; x += 17) px(c, x, GY + 3, 1, h, '#251b18'); px(c, 0, GY + 3, w, 1, '#6a4e42');
+    const f = Object.keys(S.found), gap = Math.max(5, Math.min(8, (w - 16) / Math.max(1, f.length))), y = GY - 15; px(c, 4, y, w - 8, 2, '#7a5636'); px(c, 4, y, w - 8, 1, '#a87c50'); for (let x = 12; x < w; x += 40) px(c, x, y + 2, 2, 3, '#5a3f28'); { f.forEach((id, i) => { const X = Math.round(w - 12 - i * gap), L = LIQ[(id.length * 3 + id.charCodeAt(0) + i) % 8]; px(c, X + 1, y - 7, 2, 2, '#c9cbd0'); px(c, X, y - 5, 4, 5, '#5a5866'); px(c, X, y - 3, 4, 3, L); px(c, X, y - 3, 1, 1, '#ffffff'); }); }
+    const lv = S.title, T = GY + 3, slot = []; for (let x = w - 16; x > w * 0.6 + 14; x -= 21) slot.push(x); for (let x = Math.round(w * 0.6) - 26; x > 4; x -= 21) slot.push(x);
+    const M = [(x) => { px(c, x, T - 9, 14, 2, '#7a5636'); px(c, x + 1, T - 7, 2, 7, '#5a3f28'); px(c, x + 11, T - 7, 2, 7, '#5a3f28'); px(c, x + 3, T - 14, 3, 5, '#c9cbd0'); px(c, x + 3, T - 12, 3, 3, '#46c2d6'); px(c, x + 8, T - 12, 4, 3, '#efe0bd'); px(c, x + 8, T - 11, 4, 1, '#a89a78'); }, (x) => { px(c, x + 2, T - 13, 8, 11, '#a8642c'); px(c, x + 2, T - 13, 2, 11, '#d89a5a'); px(c, x + 4, T - 17, 4, 4, '#a8642c'); px(c, x + 8, T - 17, 6, 1, '#d89a5a'); px(c, x + 13, T - 16, 1, 10, '#d89a5a'); px(c, x + 11, T - 6, 5, 6, '#c9cbd0'); px(c, x + 11, T - 3, 5, 3, '#e05a86'); }, (x) => { px(c, x + 2, T - 2, 11, 2, '#59626b'); px(c, x + 4, T - 14, 3, 10, '#8b929c'); px(c, x + 6, T - 17, 3, 5, '#c5ccd6'); px(c, x + 10, T - 12, 2, 10, '#59626b'); px(c, x + 3, T - 5, 7, 1, '#c5ccd6'); }, (x) => { px(c, x, T - 16, 16, 16, '#4a3222'); for (let q = 0; q < 2; q++) { px(c, x + 1, T - 15 + q * 8, 14, 6, '#1d1512'); for (let i = 0; i < 7; i++) px(c, x + 1 + i * 2, T - 14 + q * 8 + (r() < 0.4 ? 1 : 0), 2, 5, pick2(r, ['#7c3f38', '#3f5f7c', '#6a7a3f', '#a8853f', '#5a3a78'])); } }, (x) => { px(c, x + 4, T - 6, 8, 6, '#5a3f28'); disc(c, x + 7, T - 11, 5, '#6a5aa8'); disc(c, x + 7, T - 11, 3, '#9a8cf2'); px(c, x + 5, T - 14, 2, 2, '#ebe7df'); }, (x) => { px(c, x + 2, T - 5, 12, 5, '#a39a86'); px(c, x + 2, T - 5, 12, 1, '#d8cfb8'); for (let j = 0; j < 12; j++) { const k = j < 6 ? j : 11 - j; px(c, x + 7 - k, T - 18 + j, k * 2 + 2, 1, k < 2 ? '#ffb0c8' : '#e05a86'); } }]; for (let i = 0; i <= Math.min(5, lv) && i < slot.length; i++) M[i](slot[i]);
+  }
+  function actLab(dt) {
+    const x = Math.round(w * 0.6), y = GY + 5, q = Math.floor(t * 8) % 3; px(g, x - 7, y - 2, 15, 2, '#5a3f28'); for (let i = 0; i < 5; i++) px(g, x - 5 + i * 2, y - 4 - ((i + q) % 3), 2, 3 + ((i + q) % 3), i % 2 ? '#e0592c' : '#f6a93a'); disc(g, x, y - 10, 7, '#23262d'); px(g, x - 7, y - 17, 15, 7, '#33272f'); px(g, x - 8, y - 12, 17, 2, '#4a505c'); px(g, x - 6, y - 12, 13, 1, '#e05a86'); px(g, x - 5, y - 9, 1, 5, '#4a505c');
+    if (R() < dt * (3 + S.title)) fx.push({ k: 'bub', x: x - 5 + R() * 11, y: y - 13, vx: (R() - 0.5) * 4, vy: -9 - R() * 8, a: 0, l: 1.3, c: pick(['#e05a86', '#f08aae', '#9a8cf2']) });
+    const m = x - 16, b = Math.floor(t * 2) % 2; person(m, y, { a: 0, c: '#5a3a78', s: '#e0b08a', h: '#c9cbd0', v: 1, stop: 1 }); px(g, m - 2, y - 11, 5, 1, '#5a3a78'); px(g, m - 1, y - 13, 3, 2, '#5a3a78'); px(g, m, y - 15, 1, 2, '#7d56a0'); px(g, m + 2, y - 7 - b, 6, 1, '#94683f'); px(g, m + 7, y - 13 - b, 1, 7, '#94683f');
+  }
+
+  // ----- Star Port: your ships stand on their pads and are gone while they fly
+  function bgStar(c, r) {
+    sky(c, ['#0b0c16', '#10111f', '#15162a', '#1c1b36', '#272146'], GY + 3); speck(c, r, 0, 0, w, GY, w * (0.35 + frac('star') * 1.2), ['#ebe7df', '#9a8cf2', '#8d93b8', '#565c80']);
+    const lv = S.port; if (lv >= 5) { const X = w * 0.3; disc(c, X, 34, 8, '#a8743c'); disc(c, X - 2, 32, 5, '#c89452'); for (let i = -15; i <= 15; i++) px(c, X + i, 34 + Math.round(i * 0.25), 1, 1, '#e6d6b4'); }
+    px(c, 0, GY + 1, w, h, '#3b3a48'); speck(c, r, 0, GY + 2, w, h, w * 2.5, ['#45445a', '#33323f', '#525068']); px(c, 0, GY + 1, w, 1, '#6a6884'); for (let i = 0; i < w / 24; i++) { const x = r() * w; px(c, x, GY + 6, 5, 1, '#2a2935'); }
+    const B = [(x) => { px(c, x + 3, GY - 5, 8, 7, '#59606f'); disc(c, x + 7, GY - 6, 5, '#8b929c'); px(c, x + 2, GY - 3, 11, 5, '#4a505c'); px(c, x + 7, GY - 12, 2, 6, '#23282e'); px(c, x + 6, GY - 14, 4, 3, '#c5ccd6'); }, (x) => { px(c, x + 6, GY - 8, 2, 10, '#8b929c'); for (let i = 0; i < 5; i++) px(c, x + 1 + i, GY - 15 + i * 2, 11 - i, 1, i % 2 ? '#8b929c' : '#d8dee6'); px(c, x + 9, GY - 17, 1, 4, '#e0592c'); }, (x) => { px(c, x, GY - 22, 2, 24, '#a8563a'); px(c, x + 7, GY - 22, 2, 24, '#a8563a'); for (let j = 0; j < 22; j += 5) px(c, x, GY - 22 + j, 9, 1, '#d0785a'); px(c, x + 9, GY - 18, 5, 1, '#d0785a'); }, (x) => { px(c, x - 1, GY - 9, 17, 11, '#59606f'); for (let i = 0; i < 4; i++) px(c, x + 1 + i, GY - 10 - i, 13 - i * 2, 1, '#8b929c'); px(c, x + 2, GY - 6, 11, 8, '#15161f'); px(c, x + 2, GY - 6, 11, 1, '#9a8cf2'); }]; const X0 = [w - 18, Math.round(w * 0.6) - 24, w - 38, 6]; for (let i = 0; i <= Math.min(3, lv); i++) B[i](X0[i]);
+  }
+  function rocket(x, y, f, i) { const col = ['#9a8cf2', '#46c2d6', '#e8a317', '#e05a86'][i % 4]; px(g, x - 2, y - 13, 5, 11, '#d8dee6'); px(g, x + 1, y - 13, 2, 11, '#9aa2ae'); px(g, x - 1, y - 16, 3, 3, col); px(g, x, y - 18, 1, 2, col); px(g, x - 1, y - 11, 2, 2, '#23282e'); px(g, x - 4, y - 5, 2, 4, col); px(g, x + 3, y - 5, 2, 4, col); if (f) { const q = Math.floor(t * 20) % 3; px(g, x - 1, y - 2, 3, 4 + q, '#f6a93a'); px(g, x, y - 2, 1, 6 + q, '#ffe39a'); } }
+  function actStar(dt) {
+    const n = Math.min(shipCount(), Math.floor(w / 30)), x0 = w * 0.6; for (let i = 0; i < n; i++) { const x = Math.round(x0 + (i - (n - 1) / 2) * 17), s = S.ships[i], y = GY + 5; px(g, x - 6, y, 13, 2, '#8b929c'); px(g, x - 6, y, 13, 1, '#c5ccd6'); const away = s && s.left > 0, p = (fly[i] = clamp((fly[i] === undefined ? (away ? 1 : 0) : fly[i]) + (away ? dt * 0.55 : -dt * 0.8), 0, 1)); if (p < 1) rocket(x, y - p * p * (GY + 24), p > 0, i); if (p > 0 && p < 0.5 && R() < dt * 30) fx.push({ k: 'dust', x: x - 4 + R() * 9, y: y - 1, vx: (R() - 0.5) * 30, vy: -4, a: 0, l: 0.7, c: '#8b929c' }); else if (away) { px(g, x - 1, y - 3, 3, 1, Math.floor(t * 2) % 2 ? '#e0592c' : '#4a505c'); if (p >= 1) { const tot = Math.max(s.left, s.t || s.total || (DEST.find((d) => d.id === s.dest) || {}).t || s.left), X = Math.round(6 + (1 - clamp(s.left / tot, 0, 1)) * (w - 22)), Y = 34 + i * 4, c = ['#9a8cf2', '#46c2d6', '#e8a317', '#e05a86'][i % 4]; px(g, X, Y, 6, 2, '#d8dee6'); px(g, X + 6, Y, 2, 2, c); px(g, X - 2, Y, 2, 1, '#f6a93a'); for (let k = 0; k < 4; k++) px(g, X - 5 - k * 3, Y, 1, 1, 'rgba(235,231,223,.35)'); } } }
+    const m = Math.min(5, S.port >= 4 ? S.port - 2 : 0); for (let k = 0; k < m; k++) { const x = (t * (5 + k) + k * 53) % (w + 30) - 15, y = 22 + k * 4; px(g, x, y, 6, 2, '#59606f'); px(g, x + 1, y - 1, 3, 1, '#8b929c'); px(g, x - 2, y, 2, 1, '#9a8cf2'); }
+  }
+  const fly = [];
+
+  // ----- Event Horizon: the hole grows with its mass, pulses on the beat, and what you hold evaporates
+  function bgVoid(c, r) { px(c, 0, 0, w, h, '#0c0b0e'); speck(c, r, 0, 0, w, h, w * 0.4, ['#6a4a3a', '#ebe7df', '#3a2a24', '#8a5a40']); const X = w * 0.6, Y = (h - BAR) * 0.62; for (let i = 0; i < 260; i++) { const d = 22 + r() * 70, a = r() * TAU; px(c, X + Math.cos(a) * d * 1.9, Y + Math.sin(a) * d * 0.5, 2, 1, `rgba(232,106,44,${(0.3 * (1 - d / 95)).toFixed(2)})`); } }
+  function actVoid(dt) {
+    const x = Math.round(w * 0.6), y = Math.round((h - BAR) * 0.62), pl = pulseOn(), rr = Math.round(clamp(5 + Math.log10(S.mass + 1) * 0.9, 5, 14)) + (pl && Math.floor(t * 6) % 2 ? 1 : 0), q = rng(99), n = 90 + Math.min(120, S.horizon * 18);
+    const ring = (front) => { const z = rng(7); for (let i = 0; i < n; i++) { const d = rr + 3 + Math.pow(z(), 1.4) * (14 + rr), a = z() * TAU + t * (26 / d) * 1.3, X = x + Math.cos(a) * d * 1.9, Y = y + Math.sin(a) * d * 0.36; if ((Math.sin(a) > 0) !== front) continue; const k = (d - rr) / (17 + rr); px(g, X, Y, k < 0.4 ? 2 : 1, 1, k < 0.25 ? '#ffe2c0' : k < 0.55 ? '#f08c3c' : '#a84a22'); } };
+    ring(false); for (let i = 0; i < 46; i++) { const a = i / 46 * TAU; px(g, x + Math.cos(a) * (rr + 1.5), y + Math.sin(a) * (rr + 1.5), 1, 1, pl ? '#ffe2c0' : '#e86a2c'); } disc(g, x, y, rr, '#000000'); ring(true);
+    if (S.dm > 0 && R() < dt * 9) fx.push({ k: 'bub', x: x + (R() - 0.5) * rr * 3, y: y - rr * 0.5, vx: (R() - 0.5) * 8, vy: -12, a: 0, l: 1.2, c: pick(['#e86a2c', '#ffb070', '#8a5a40']) });
+    for (let k = 0; k < Math.min(5, S.horizon); k++) { const a = t * 0.35 + k * TAU / 5, X = x + Math.cos(a) * (rr + 24) * 1.9, Y = y + Math.sin(a) * (rr + 24) * 0.3; px(g, X - 2, Y, 5, 2, '#8b929c'); px(g, X - 4, Y, 2, 2, '#46c2d6'); px(g, X + 3, Y, 2, 2, '#46c2d6'); }
+    q();
+  }
+
+  // ----- Greenhouse: the plants in your bed, at the size they have right now
+  const LEAF = { sprout: '#6fcf7a', sun: '#e8b830', fern: '#46c2d6', cactus: '#7aa05a', pine: '#3f7a4a', mush: '#e05a86', blossom: '#d79ac0', rose: '#a8324a', clover: '#4cc47a', lotus: '#d8a0e0', hibiscus: '#e0592c', tree: '#ffe39a' };
+  function bgGrow(c, r) {
+    sky(c, ['#152027', '#1c2d31', '#25403c', '#335244'], GY); for (let i = 0; i < w / 6; i++) { const x = r() * w, y = GY - 4 - r() * 9; disc(c, x, y, 3 + Math.floor(r() * 4), pick2(r, ['#22392f', '#284536', '#1f332b'])); }
+    if (S.estate >= 3) for (let x = 8; x < w; x += 27) { px(c, x, GY - 10, 2, 12, '#5a3f28'); disc(c, x + 1, GY - 14, 6, '#2f5a3a'); disc(c, x - 1, GY - 16, 3, '#437a4c'); for (let k = 0; k < 4; k++) px(c, x - 4 + r() * 10, GY - 18 + r() * 8, 1, 1, '#e0592c'); }
+    if (S.estate >= 1) { const a = Math.min(4, S.estate) * 0.22 + 0.12, x0 = Math.round(w * (0.6 - a / 2)), x1 = Math.min(w - 2, Math.round(w * (0.6 + a / 2 + 0.1))); px(c, x0, 24, x1 - x0, GY - 22, 'rgba(160,215,205,.10)'); for (let x = x0; x <= x1; x += 13) { px(c, x, 20, 1, GY - 17, '#a9b8b4'); } px(c, x0, 24, x1 - x0, 1, '#a9b8b4'); for (let i = 0; i < 8; i++) px(c, x0 + i * 2, 23 - i, x1 - x0 - i * 4, 1, i === 7 ? '#d5e0dc' : 'rgba(170,215,205,.16)'); px(c, x0, GY + 1, x1 - x0, 2, '#7a6a58'); }
+    px(c, 0, GY + 2, w, h, '#33271c'); speck(c, r, 0, GY + 2, w, h, w * 3, ['#3f3123', '#2a2017', '#4a3a2a', '#5a4836']); px(c, 0, GY + 2, w, 1, '#5a7a42');
+  }
+  function plant1(x, y, id, k) {
+    const c = LEAF[id] || '#6fcf7a', H = Math.max(2, Math.round(3 + k * (id === 'tree' ? 26 : 13))), sw = k > 0.3 ? Math.round(Math.sin(t * 1.4 + x) * 0.6) : 0; px(g, x, y - H, 1, H, '#4f8a4a'); for (let j = 3; j < H; j += 3) { px(g, x - 2, y - j, 2, 1, '#6fae5a'); px(g, x + 1, y - j - 1, 2, 1, '#6fae5a'); }
+    if (k >= 0.35) { const q = id === 'tree' ? Math.round(k * 7) : k >= 1 ? 3 : 2; disc(g, x + sw, y - H - 1, q, c); px(g, x + sw - 1, y - H - 2, 1, 1, '#ffffff'); if (id === 'sun') px(g, x + sw, y - H - 1, 1, 1, '#6b4a2c'); }
+    if (k >= 1 && Math.floor(t * 2 + x) % 3 === 0) px(g, x + 3, y - H - 5, 1, 1, '#ffffff');
+  }
+  function actGrow(dt) {
+    const pl = S.plots.filter(Boolean), m = Math.min(pl.length, Math.floor((w - 24) / 9)), x0 = clamp(w * 0.6 - m * 4.5, 8, w); for (let i = 0; i < m; i++) { const p = pl[i], sp = SPX[p.s]; if (sp) plant1(Math.round(x0 + i * 9), GY + 5 + (i % 2) * 2, p.s, clamp(p.g / sp.t, 0, 1)); }
+    if (!m) { const x = Math.round(w * 0.6); px(g, x - 4, GY - 1, 9, 6, '#a8563a'); px(g, x - 5, GY - 2, 11, 2, '#d0785a'); px(g, x - 3, GY - 2, 7, 1, '#33271c'); }
+    for (let k = 0; k < Math.min(6, 1 + S.estate); k++) { const x = w * 0.6 + Math.sin(t * 0.5 + k * 2.1) * (18 + k * 9), y = GY - 14 + Math.sin(t * 1.7 + k) * 6; px(g, x, y, 2, 1, '#e8b830'); px(g, x, y - 1, 1, 1, Math.floor(t * 16) % 2 ? '#ffffff' : '#8f9ca0'); }
+    if (S.pollen && R() < dt * 2) fx.push({ k: 'bub', x: R() * w, y: GY, vx: 5, vy: -6, a: 0, l: 2, c: 'rgba(232,220,150,.7)' });
+  }
+
+  const BG = { coin: bgCoin, gem: bgGem, volt: bgVolt, lab: bgLab, star: bgStar, void: bgVoid, grow: bgGrow }, ACT = { coin: people, gem: actGem, volt: actVolt, lab: actLab, star: actStar, void: actVoid, grow: actGrow };
+  function size() {
+    if (!cv) { cv = $('scene'); g = cv && cv.getContext ? cv.getContext('2d') : null; if (!g) return false; }
+    const b = cv.parentNode.getBoundingClientRect(); Z = b.height < 100 ? 1.5 : Math.max(2, Math.floor(b.height / 57)); BAR = Math.ceil((b.height < 100 ? 18 : 22) / Z); const W = Math.max(60, Math.ceil(b.width / Z)), H = Math.max(36, Math.ceil(b.height / Z)); if (W !== w || H !== h) { w = cv.width = W; h = cv.height = H; GY = h - BAR - 9; bgKey = ''; ppl = []; t = 0; } return true;
+  }
+  function draw(dt) {
+    const L = lay_(), lv = level(L); if (lay !== S.tab) { lay = S.tab; fx = []; ppl = []; t = 0; lvWas = lv; } t += dt;
+    if (lv > lvWas) dust = 1; lvWas = lv;
+    const key = [L, w, h, lv, Math.round(frac(L) * 24), L === 'lab' ? foundN() : 0].join('|'); if (key !== bgKey) { bgKey = key; bg = bg || document.createElement('canvas'); bg.width = w; bg.height = h; BG[L](bg.getContext('2d'), rng(LIDX[L] * 31 + 5)); }
+    g.drawImage(bg, 0, 0); ACT[L](dt);
+    if (dust > 0) { dust -= dt * 0.9; const X = L === 'coin' ? shopX() : w * 0.6, k = 1 - dust; for (let i = 0; i < 26; i++) { const a = i / 26 * TAU, d = 6 + k * 34; disc(g, X + Math.cos(a) * d, GY - 2 + Math.sin(a) * d * 0.4, Math.max(0, Math.round((1 - k) * 5)), i % 2 ? '#cfc6b0' : '#a39a86'); } }
+    for (const p of fx) { p.a += dt; p.x += p.vx * dt; p.y += p.vy * dt; if (p.k !== 'bub') p.vy += 90 * dt; const al = p.a / p.l; if (p.k === 'coin') { px(g, p.x - 1, p.y - 1, 3, 3, '#e8a317'); px(g, p.x - 1, p.y - 1, 1, 2, '#ffe39a'); } else if (p.k === 'spark') px(g, p.x, p.y, al < 0.5 ? 2 : 1, al < 0.5 ? 2 : 1, p.c); else px(g, p.x, p.y, al < 0.5 ? 2 : 1, 1, p.c); }
+    fx = fx.filter((p) => p.a < p.l); if (fx.length > 160) fx.splice(0, fx.length - 160);
+  }
+  return {
+    tick(dt) { acc += dt; if (acc < (RM ? 1 : 0.045)) return; const d = Math.min(0.1, acc); acc = 0; try { if (size()) draw(RM ? 0.001 : d); } catch (e) { if (!Scene.err) { Scene.err = 1; console.warn('scene', e); } } },
+    // a purchase shows up in the picture too
+    hit() { if (!g || RM) return; const c = LAYERS[S.tab].c, X = w * 0.6; for (let i = 0; i < 12; i++) fx.push({ k: 'spark', x: X + (R() - 0.5) * 30, y: GY - 6 - R() * 16, vx: (R() - 0.5) * 60, vy: -20 - R() * 40, a: 0, l: 0.5 + R() * 0.4, c: i % 3 ? c : '#ffffff' }); },
+    // where money comes in, in screen pixels: the income pop rises from there
+    spot() { if (!g) return null; const b = cv.getBoundingClientRect(), coin = lay_() === 'coin', X = coin ? shopX() + halfW(S.rank) + 2 : w * 0.6; return { x: Math.min(b.left + X * Z, b.right - 180), y: Math.max(b.top + 34, b.top + (coin ? GY - 12 : GY - 8) * Z) }; },
+    err: 0,
+  };
+})();
+
 // ---------- loop, offline time, first-time hints
 let last = performance.now(), saveT = 0, uiT = 0, achT = 0, tickT = 0, tickL = -1, tickV = 0;
 const LIFE = { coin: 'life', gem: 'gemsLife', volt: 'voltsLife', lab: 'elemsLife', star: 'starsLife', void: 'dmLife', grow: 'sapLife' };
@@ -2018,16 +2285,17 @@ function incomeTick() {
   const L = LAYERS[S.tab], v = Number(S[LIFE[L.id]]) || 0, d = v - tickV, same = tickL === S.tab; tickL = S.tab; tickV = v;
   if (!same || !(d > 0) || Title.open || document.hidden || RM) return;
   const m = $('main'); if (!m || !m.getBoundingClientRect) return; let r = m.getBoundingClientRect(); if (document.createRange) { const g = document.createRange(); g.selectNodeContents(m); const q = g.getBoundingClientRect(); if (q.width) r = q; }
-  const e = document.createElement('div'); e.className = 'ipop'; e.innerHTML = `+${fmt(d)} ${L.icon}`; e.style.left = `${Math.round(r.left + r.width + 10)}px`; e.style.top = `${Math.round(r.top + r.height * 0.5 - 4)}px`; document.body.appendChild(e); setTimeout(() => e.remove(), 1250);
+  const e = document.createElement('div'); e.className = 'ipop'; e.innerHTML = `+${fmt(d)} ${L.icon}`; const sp = Scene.spot(); e.style.left = `${Math.round(sp ? sp.x + 14 : r.left + r.width + 10)}px`; e.style.top = `${Math.round(sp ? sp.y - 18 : r.top + r.height * 0.5 - 4)}px`; document.body.appendChild(e); setTimeout(() => e.remove(), 1250);
 }
 function frame(now) {
   requestAnimationFrame(frame);
   const dt = Math.min(1, (now - last) / 1000); last = now;
   let g = dt * (S.speed || 1); const part = Math.max(0.5, g / 40);
   while (g > 1e-9) { const d = Math.min(part, g); step(d); automate(d); g -= d; }
+  Scene.tick(dt);
   uiT += dt; if (uiT > 0.2) { uiT = 0; render(false); }
   tickT += dt; if (tickT > 2.5) { tickT = 0; incomeTick(); }
-  achT += dt; if (achT > 1) { achT = 0; checkAch(); }
+  achT += dt; if (achT > 1) { achT = 0; checkAch(); newDay(); }
   saveT += dt; if (saveT > 5) { saveT = 0; save(); }
 }
 // time away and the dev skip: run the game forward in n steps, then show what came in
@@ -2047,8 +2315,12 @@ function catchUp(sec, title, n = 400) {
   awayNote = { mins: Math.round(away / 60) };
   catchUp(away, `Welcome back: ${Math.round(away / 60)} min`);
 })();
-{ const first = !S.hints.first; S.hints.first = 1; intro(first); }
-document.addEventListener('visibilitychange', () => { if (document.hidden) save(); });
+{ const first = !S.hints.first; S.hints.first = 1; if (!first) intro(false); }   // a new player lands in the game at once; the start screen greets people who come back
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) { save(); return; }
+  const away = Math.min(8 * 3600, (Date.now() - (S.last || Date.now())) / 1000); last = performance.now(); S.last = Date.now();
+  if (away >= 30) catchUp(away, `Welcome back: ${away >= 90 ? `${Math.round(away / 60)} min` : `${Math.round(away)} s`}`); else if (away > 1) { step(away); automate(away); }
+});
 addEventListener('pagehide', save);
 document.querySelectorAll('a[data-hub]').forEach((a) => { if (location.hostname === 'lennify44.github.io') a.removeAttribute('target'); });
 $('btnMute').innerHTML = S.muted ? I('mute') : I('sound');

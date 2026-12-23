@@ -26,7 +26,7 @@ On iPhone: open a game in Safari, tap Share, then "Add to Home Screen" to get it
 | [Deflector](https://lennify44.github.io/arcade/deflector/) | Swing the shield around your core, bounce the bots' shots back and blow them up. Perfect parries hit twice as hard. |
 | [Paper Plane Post](https://lennify44.github.io/arcade/paper-plane/) | Fly paper planes across a street canyon into the lit windows before your inbox overflows. |
 | [Magnet Core](https://lennify44.github.io/arcade/magnet-core/) | Drag your magnet core through a junkyard, grow a blob of scrap, ram the robots and blow it all up. |
-| [Layer Up](https://lennify44.github.io/arcade/layer-up/) | An incremental where every new currency is a new game: machines, a mine, a capacitor, and more layers to come. |
+| [Layer Up](https://lennify44.github.io/arcade/layer-up/) | An incremental where every new currency is a new game: a bazaar, a mine, a storm, a lab, a star port, a black hole and a greenhouse, each with its own little living scene. |
 | [Demolition Day](https://lennify44.github.io/arcade/demolition-day/) | Swing a two-tonne ball from a crane, knock out the ground floor and let gravity flatten the rest before the clock runs out. |
 | [Fire Escape](https://lennify44.github.io/fire-escape/) | Lennify's hard platformer (own repo: [fire-escape](https://github.com/lennify44/fire-escape)). |
 
