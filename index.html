@@ -22,76 +22,85 @@ img { max-width: 100%; }
 <title>Lennify Arcade</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Semi+Condensed:wght@400;600;700&family=Saira+Stencil+One&family=Spline+Sans+Mono:wght@500;700&display=swap">
 <style>
 :root {
-  /* Layout: a night-time arcade shelf; a big sign on top, then one card per game (art, pitch, your best, world #1, play) */
-  --night: #110e22;
-  --card: #1a1630;
-  --chalk: #f3eee5;
-  --haze: #a99fbe;
-  --sodium: #ffa23e;
-  --font-display: "Big Shoulders Display", Impact, "Arial Narrow", sans-serif;
-  --font-body: "Barlow", -apple-system, "Segoe UI", system-ui, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  /* Layout: the front door of the arcade. A stencil sign, then one card per game (drawn scene, pitch, your best, world #1, play).
+     House style = Fire Escape: dark concrete base, paper text, one hi-vis accent, every card in its own game's colour. */
+  --night: #101217;
+  --wall: #15181e;
+  --card: #171a20;
+  --line: #2c313c;
+  --line2: #484e5b;
+  --key: #1d2129;
+  --paper: #ebe7df;
+  --dim: #8f939c;
+  --hivis: #f6c21c;
+  --exit: #2fd46b;
+  --font-display: "Saira Stencil One", Impact, "Arial Narrow", sans-serif;
+  --font-body: "Saira Semi Condensed", -apple-system, "Segoe UI", system-ui, sans-serif;
+  --font-mono: "Spline Sans Mono", ui-monospace, Menlo, Consolas, monospace;
   color-scheme: dark;
 }
-html { box-sizing: border-box; background: var(--night); }
+html { box-sizing: border-box; background-color: var(--night); background-size: 256px 256px; }
 *, *::before, *::after { box-sizing: inherit; }
-body {
-  margin: 0; min-height: 100vh; background: radial-gradient(ellipse at 20% 0%, #2a1f4a 0%, var(--night) 55%) fixed, var(--night); color: var(--chalk);
-  font-family: var(--font-body); font-size: 15px; line-height: 1.45; -webkit-tap-highlight-color: transparent;
-}
-.wrap { max-width: 1120px; margin-inline: auto; padding: max(20px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(28px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)); }
-header { display: grid; gap: 6px; margin-bottom: 22px; }
-.eyebrow { margin: 0; font-family: var(--font-mono); font-weight: 500; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--haze); }
-h1 { margin: 0; font-family: var(--font-display); font-weight: 900; font-size: clamp(54px, 12vw, 112px); line-height: 0.86; text-transform: uppercase; }
-h1 span { color: var(--sodium); text-shadow: 0 0 24px rgba(255, 162, 62, 0.45); }
-.lede { margin: 6px 0 0; max-width: 52ch; opacity: 0.92; }
-.lede small { display: block; margin-top: 4px; color: var(--haze); font-size: 13px; }
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 16px; }
-.game { position: relative; display: grid; grid-template-rows: auto 1fr; overflow: hidden; border-radius: 14px; background: var(--card); border: 2px solid rgba(243, 238, 229, 0.15); border-color: color-mix(in srgb, var(--accent) 45%, transparent); }
-.art { position: relative; display: block; aspect-ratio: 16 / 8; overflow: hidden; background: #000; }
+body { margin: 0; min-height: 100vh; color: var(--paper); font-family: var(--font-body); font-size: 15px; line-height: 1.45; -webkit-tap-highlight-color: transparent; }
+.wrap { max-width: 1120px; margin-inline: auto; padding: max(22px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(28px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)); }
+header { display: grid; gap: 8px; margin-bottom: 24px; max-width: 720px; }
+.kicker { margin: 0; font-size: 13px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--hivis); }
+h1 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(56px, 13vw, 118px); line-height: 0.86; letter-spacing: -0.01em; }
+h1 span { color: var(--hivis); }
+.lede { margin: 6px 0 0; max-width: 56ch; color: #c9c5bd; font-size: 16px; }
+.lede b { color: var(--paper); font-weight: 700; }
+.tip { margin: 0; color: var(--dim); font-size: 13px; }
+kbd { font: 500 12px var(--font-mono); color: var(--paper); border: 1px solid var(--line2); border-bottom-width: 2px; border-radius: 3px; padding: 1px 6px; background: var(--key); white-space: nowrap; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 14px; }
+.game { position: relative; display: grid; grid-template-rows: auto 1fr; overflow: hidden; border-radius: 4px; background: var(--card); border: 1px solid var(--line); }
+.art { position: relative; display: block; aspect-ratio: 2 / 1; overflow: hidden; background: #0b0d11; border-bottom: 2px solid var(--accent); }
 .art svg { display: block; width: 100%; height: 100%; }
-.badge { position: absolute; top: 10px; left: 10px; padding: 2px 8px; border-radius: 6px; background: var(--accent); color: #140f22; font-family: var(--font-mono); font-weight: 600; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; }
+.badge { position: absolute; top: 8px; left: 8px; padding: 1px 6px; border-radius: 2px; background: var(--hivis); color: #15130c; font: 700 11px var(--font-body); letter-spacing: 0.14em; text-transform: uppercase; }
+.badge.upd { background: var(--exit); color: #0b1a10; }
 .body { display: grid; gap: 8px; align-content: start; padding: 14px 16px 16px; }
-.name { margin: 0; font-family: var(--font-display); font-weight: 900; font-size: 32px; line-height: 0.95; text-transform: uppercase; }
+.name { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: 30px; line-height: 0.95; }
 .name span { color: var(--accent); }
-.pitch { margin: 0; color: var(--chalk); opacity: 0.9; }
+.pitch { margin: 0; color: #c9c5bd; }
 .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
-.tags li { padding: 2px 8px; border: 1px solid rgba(243, 238, 229, 0.25); border-radius: 999px; font-family: var(--font-mono); font-size: 11px; color: var(--haze); }
-.scores { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 2px 0 0; }
+.tags li { padding: 1px 7px; border: 1px solid var(--line); border-radius: 2px; font: 500 11px var(--font-mono); color: var(--dim); text-transform: uppercase; letter-spacing: 0.06em; }
+.scores { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 4px 0 0; padding-top: 8px; border-top: 1px solid var(--line); }
 .scores div { min-width: 0; }
-.scores dt { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--haze); }
-.scores dd { margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--font-display); font-weight: 900; font-size: 20px; line-height: 1.15; font-variant-numeric: tabular-nums; }
-.scores dd small { font-family: var(--font-body); font-weight: 500; font-size: 12px; color: var(--haze); }
-.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-top: 4px; }
-.play { display: inline-block; padding: 0.3em 1.3em; color: #140f22; background: var(--accent); font-family: var(--font-display); font-weight: 900; font-size: 24px; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; transform: skewX(-12deg); box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.35); }
-.play > span { display: inline-block; transform: skewX(12deg); }
-.alt { color: var(--chalk); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
-.play:focus-visible, .alt:focus-visible, .art:focus-visible { outline: 3px solid var(--chalk); outline-offset: 3px; }
-.saved { color: var(--accent); font-family: var(--font-mono); font-size: 12px; }
-footer { margin-top: 26px; color: var(--haze); font-size: 13px; }
-@media (prefers-reduced-motion: no-preference) { .game { transition: transform 0.15s; } .game:hover { transform: translateY(-3px); } }
+.scores dt { font: 500 11px var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--dim); }
+.scores dd { margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 700 17px var(--font-mono); line-height: 1.3; color: var(--accent); font-variant-numeric: tabular-nums; }
+.scores dd small { font: 400 12px var(--font-body); color: var(--dim); }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 4px; }
+.play, .alt { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 22px; border-radius: 3px; font: 700 15px var(--font-body); letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none; }
+.play { background: var(--accent); border: 1px solid var(--accent); color: #12110d; }
+.alt { border: 1px solid var(--line2); color: var(--paper); }
+.play:focus-visible, .alt:focus-visible, .art:focus-visible { outline: 2px solid var(--paper); outline-offset: 2px; }
+.saved { color: var(--accent); font: 500 12px var(--font-mono); text-transform: uppercase; letter-spacing: 0.08em; }
+footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 16px; margin-top: 26px; padding-top: 8px; border-top: 1px solid var(--line); color: var(--dim); font-size: 13px; }
+.fb { min-height: 44px; padding: 0; border: 0; background: none; color: var(--paper); font: 600 13px var(--font-body); letter-spacing: 0.14em; text-transform: uppercase; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+@media (hover: hover) { .game:hover { border-color: color-mix(in srgb, var(--accent) 55%, var(--line)); } .alt:hover { border-color: var(--paper); } }
 .game.hero { grid-column: 1 / -1; }
-@media (min-width: 700px) { .game.hero { display: grid; grid-template-columns: 1.3fr 1fr; align-items: stretch; } .game.hero .art { aspect-ratio: auto; min-height: 260px; } }
-.game.hero .name { font-size: 1.6em; }
-.badge.new { background: #ff4fa3; color: #fff; } .badge.upd { background: #46e0a4; color: #140f22; }
+@media (min-width: 700px) { .game.hero { display: grid; grid-template-columns: 1.3fr 1fr; grid-template-rows: none; align-items: stretch; } .game.hero .art { aspect-ratio: auto; min-height: 280px; border-bottom: 0; border-right: 2px solid var(--accent); } .game.hero .body { align-content: center; padding: 20px 22px; } }
+.game.hero .name { font-size: 46px; }
+.hero-tag { margin: 0; font-size: 12px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--accent); }
 /* phones: a compact header and a 2-column grid of game tiles under the featured game (2026-11-23: one huge card per game meant 17 screens of scrolling) */
 @media (max-width: 699px) {
-  header { margin-bottom: 14px; gap: 2px; } h1 { font-size: 44px; } h1 br { display: none; } h1 span { margin-left: 0.25em; }
-  .lede { font-size: 14px; } .lede small { display: none; }
+  header { margin-bottom: 16px; gap: 6px; } h1 { font-size: 58px; }
+  .lede { font-size: 14px; } .tip { display: none; }
   .grid { grid-template-columns: 1fr 1fr; gap: 10px; }
-  .game:not(.hero) .body { gap: 4px; padding: 8px 10px 10px; }
-  .game:not(.hero) .name { font-size: 20px; }
+  .game:not(.hero) .body { gap: 6px; padding: 8px 9px 10px; }
+  .game:not(.hero) .name { font-size: 19px; }
   .game:not(.hero) .pitch, .game:not(.hero) .tags, .game:not(.hero) .alt, .game:not(.hero) .saved, .game:not(.hero) .scores dt { display: none; }
-  .game:not(.hero) .scores { grid-template-columns: 1fr; gap: 0; }
-  .game:not(.hero) .scores dd { font-size: 14px; }
-  .game:not(.hero) .play { font-size: 16px; padding: 0.2em 0.9em; }
-  .game:not(.hero) .badge { top: 6px; left: 6px; font-size: 9px; padding: 1px 5px; }
+  .game:not(.hero) .scores { grid-template-columns: 1fr; gap: 0; margin: 0; padding-top: 6px; }
+  .game:not(.hero) .scores dd { font-size: 13px; }
+  .game:not(.hero) .scores dd small { font-size: 11px; }
+  .game:not(.hero) .play { width: 100%; padding: 0 8px; font-size: 13px; }
+  .game:not(.hero) .badge { top: 5px; left: 5px; font-size: 11px; letter-spacing: 0.08em; padding: 0 4px; }
+  .game.hero .name { font-size: 34px; }
   .game.hero .pitch { font-size: 14px; }
 }
-.hero-tag { display: inline-block; margin: 0 0 6px; padding: 2px 8px; border-radius: 6px; background: #ff4fa3; color: #fff; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; }
+@media (max-height: 500px) and (orientation: landscape) { header { margin-bottom: 16px; } h1 { font-size: 64px; } .lede { font-size: 14px; } }
 </style>
 <!-- /source:head -->
 </head>
@@ -99,12 +108,13 @@ footer { margin-top: 26px; color: var(--haze); font-size: 13px; }
 <!-- source:body -->
 <div id="arcade" class="wrap">
   <header>
-    <p class="eyebrow">Games by Lennify44 · free · made for phones</p>
+    <p class="kicker" id="kicker">Free games · no ads · one thumb</p>
     <h1>Lennify<br><span>Arcade</span></h1>
-    <p class="lede">Every game in one place. Tap one to play; your best scores stay on this phone.<small>Tip: in Safari tap Share → “Add to Home Screen” to keep a game like an app.</small></p>
+    <p class="lede">Every game Lennify made, on one shelf. Tap a card to play. Your best scores stay on this phone, the world records go on the shared board. <b>None of the money is real.</b></p>
+    <p class="tip">In Safari: <kbd>Share</kbd> then <kbd>Add to Home Screen</kbd> keeps a game like an app.</p>
   </header>
   <main class="grid" id="grid" aria-label="Games"></main>
-  <footer>All money in these games is pretend. World leaderboards are kept on the public site.</footer>
+  <footer><span>Made by Lennify44. World leaderboards only answer on the public site; everything else stays on this phone.</span><button class="fb" type="button" data-feedback data-feedback-btn>Feedback</button></footer>
 </div>
 
 <script>
@@ -118,192 +128,343 @@ const fmt = (n) => String(Math.floor(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
 const mmss = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 const read = (k) => { try { const v = localStorage.getItem(k); return v === null ? null : JSON.parse(v); } catch (e) { return null; } };
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-
-// one simple drawing per game, in that game's colours (viewBox 320 x 160)
 function fmtShort(n) { const u = ['', 'K', 'M', 'B', 'T', 'Qa', 'Qi']; let i = 0; while (n >= 1000 && i < u.length - 1) { n /= 1000; i++; } return (n >= 100 ? n.toFixed(0) : n.toFixed(1)) + u[i]; }
+
+// ---------- baked textures (seeded, generated once) ----------
+function rng(seed) { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+
+// the page base: dark concrete panels with speckle, seams and a few bolts, like the walls in Fire Escape
+(function bakeBase() {
+  const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d'), r = rng(7);
+  g.fillStyle = '#101217'; g.fillRect(0, 0, 256, 256);
+  for (let i = 0; i < 2600; i++) { g.fillStyle = r() < 0.5 ? `rgba(255,255,255,${0.012 + r() * 0.03})` : `rgba(0,0,0,${0.08 + r() * 0.16})`; g.fillRect((r() * 256) | 0, (r() * 256) | 0, 1, 1); }
+  for (let i = 0; i < 6; i++) { g.fillStyle = 'rgba(0,0,0,0.06)'; g.beginPath(); g.ellipse(r() * 256, r() * 256, 10 + r() * 26, 6 + r() * 14, r() * 3, 0, 7); g.fill(); }
+  g.fillStyle = '#0b0d11'; g.fillRect(0, 127, 256, 1); g.fillRect(127, 0, 1, 127); g.fillRect(63, 128, 1, 128); g.fillRect(191, 128, 1, 128); g.fillRect(0, 255, 256, 1);
+  g.fillStyle = '#171a20'; g.fillRect(0, 128, 256, 1); g.fillRect(128, 0, 1, 127); g.fillRect(64, 129, 1, 127); g.fillRect(192, 129, 1, 127); g.fillRect(0, 0, 256, 1);
+  for (const [x, y] of [[6, 6], [121, 6], [134, 6], [249, 6], [6, 121], [249, 121], [70, 134], [185, 134], [198, 134]]) { g.fillStyle = '#1c2027'; g.fillRect(x, y, 2, 2); g.fillStyle = '#08090c'; g.fillRect(x + 1, y + 2, 2, 1); }
+  try { document.documentElement.style.backgroundImage = `url(${c.toDataURL()})`; } catch (e) { /* plain colour is fine */ }
+})();
+
+// SVG patterns shared by every card's scene (one hidden <svg>, referenced by id)
+const O = '#0b0d11';
+function speck(id, size, n, col, a0, a1, seed) {
+  const r = rng(seed); let s = `<pattern id="${id}" width="${size}" height="${size}" patternUnits="userSpaceOnUse">`;
+  for (let i = 0; i < n; i++) s += `<rect x="${(r() * size) | 0}" y="${(r() * size) | 0}" width="${r() < 0.2 ? 2 : 1}" height="1" fill="${col}" opacity="${(a0 + r() * (a1 - a0)).toFixed(2)}"/>`;
+  return s + '</pattern>';
+}
+function stars(id, seed) {
+  const r = rng(seed); let s = `<pattern id="${id}" width="160" height="90" patternUnits="userSpaceOnUse">`;
+  for (let i = 0; i < 16; i++) s += `<rect x="${(r() * 160) | 0}" y="${(r() * 90) | 0}" width="1" height="1" fill="#ebe7df" opacity="${(0.25 + r() * 0.6).toFixed(2)}"/>`;
+  s += '<path d="M40 20h3M41.5 18.5v3M120 62h3M121.5 60.5v3" stroke="#ebe7df" stroke-opacity=".55" stroke-width="1"/>';
+  return s + '</pattern>';
+}
+const DEFS = `<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+  ${speck('sd', 40, 70, '#000', 0.14, 0.34, 11)}${speck('sl', 40, 45, '#fff', 0.04, 0.12, 12)}${speck('fl', 20, 60, '#000', 0.1, 0.24, 13)}${stars('st', 14)}
+  <pattern id="br" width="24" height="12" patternUnits="userSpaceOnUse"><path d="M0 5.5H24M0 11.5H24M6 0V5.5M18 6V12" stroke="#000" stroke-opacity=".38" stroke-width="1"/><path d="M0 .5H5M7 .5H17M19 .5H24M0 6.5H17M19 6.5H24" stroke="#fff" stroke-opacity=".05" stroke-width="1"/></pattern>
+  <pattern id="pn" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M0 39.5H40M39.5 0V40" stroke="#000" stroke-opacity=".45"/><path d="M0 .5H40M.5 0V40" stroke="#fff" stroke-opacity=".035"/><rect x="4" y="4" width="2" height="2" fill="#000" opacity=".35"/></pattern>
+  <pattern id="dz" width="2" height="2" patternUnits="userSpaceOnUse"><rect width="1" height="1" fill="#000" opacity=".3"/><rect x="1" y="1" width="1" height="1" fill="#000" opacity=".3"/></pattern>
+  <pattern id="gr" width="64" height="8" patternUnits="userSpaceOnUse"><path d="M0 2.5Q16 1 32 2.5T64 2.5M0 6.5Q20 7.5 38 6T64 6.5" stroke="#000" stroke-opacity=".28" fill="none"/><path d="M10 4.5h9M44 4.5h12" stroke="#fff" stroke-opacity=".06"/></pattern>
+  <pattern id="stl" width="5" height="40" patternUnits="userSpaceOnUse"><path d="M.5 0V40" stroke="#fff" stroke-opacity=".07"/><path d="M3.5 0V40" stroke="#000" stroke-opacity=".18"/></pattern>
+  <pattern id="rn" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M6 0l-3 9M24 14l-3 9M15 26l-3 9M33 4l-3 9" stroke="#c8d6e6" stroke-opacity=".3" stroke-width="1"/></pattern>
+  <pattern id="hz" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" fill="#e3a52a"/><rect width="5" height="10" fill="#15181e"/></pattern>
+  <pattern id="wp" width="16" height="20" patternUnits="userSpaceOnUse"><path d="M8 3l4 7-4 7-4-7z" fill="none" stroke="#000" stroke-opacity=".28"/><rect x="7.5" y="9.5" width="1" height="1" fill="#d9a74a" opacity=".25"/></pattern>
+  <pattern id="cp" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 4h8M4 0v8" stroke="#000" stroke-opacity=".22"/><rect x="1" y="1" width="2" height="2" fill="#fff" opacity=".05"/></pattern>
+</defs></svg>`;
+
+// ---------- small drawing kit for the scenes (viewBox 320 x 160) ----------
+function hexRgb(h) { return [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)); }
+function tone(h, k) { const c = hexRgb(h).map((v) => Math.round(k >= 0 ? v + (255 - v) * k : v * (1 + k))); return '#' + c.map((v) => v.toString(16).padStart(2, '0')).join(''); }
+const R = (x, y, w, h, f, a = '') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}"${a}/>`;
+const tex = (x, y, w, h, ...ids) => ids.map((id) => R(x, y, w, h, `url(#${id})`)).join('');
+const T = (x, y, s, size, fill, font = 'mono', anchor = 'start', extra = '') => `<text x="${x}" y="${y}" text-anchor="${anchor}" font-family="${font === 'mono' ? 'Spline Sans Mono, monospace' : font === 'stencil' ? 'Saira Stencil One, Impact, sans-serif' : 'Saira Semi Condensed, sans-serif'}" font-weight="${font === 'stencil' ? 400 : 700}" font-size="${size}" fill="${fill}"${extra}>${s}</text>`;
+// a textured block: base, speckle, lit top edge, dark underside
+function blk(x, y, w, h, c, extra = ['sd', 'sl']) { return R(x, y, w, h, c) + tex(x, y, w, h, ...extra) + R(x, y, w, 2, tone(c, 0.22)) + R(x, y + h - 2, w, 2, tone(c, -0.45)); }
+// horizontal colour bands for skies (no gradients)
+function bands(list) { let y = 0, s = ''; for (const [c, h] of list) { s += R(0, y, 320, h, c); y += h; } return s; }
+// pixel sprite: rows of characters, '.' = empty; merges runs into rects
+function pix(rows, pal, x, y, s = 2, flip = false) {
+  let o = ''; const w = Math.max(...rows.map((r) => r.length));
+  rows.forEach((row, j) => { let i = 0; while (i < row.length) { const ch = row[i]; let k = i; while (k < row.length && row[k] === ch) k++; if (ch !== '.' && pal[ch]) { const xi = flip ? w - k : i; o += R(x + xi * s, y + j * s, (k - i) * s, s, pal[ch]); } i = k; } });
+  return `<g shape-rendering="crispEdges">${o}</g>`;
+}
+const svg = (inner) => `<svg viewBox="0 0 320 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">${inner}</svg>`;
+
+// shared sprites
+const RUN = ['..hhhh...', '.hhhhhh..', '.hhsses..', '..sssss..', '...ss....', '..ttTt...', '.tttTtss.', 'ss.tTt...', '...tTt...', '..pppp...', '.pp..pp..', 'oo....oo.'];
+const JUMP = ['..hhhh...', '.hhhhhh..', '.hhsses..', '..sssss..', '...ss..ss', '..ttTtts.', 'sstttTt..', '...tTt...', '...tTt...', '..ppppp..', '..pp..pp.', '.oo...oo.'];
+const WORKER = ['..yyyy...', '.yyyyyy..', 'yyYyyyyy.', '..sses...', '..ssss...', '.vvVvvv..', 'svvVvvvs.', '.vvVvvv..', '..pppp...', '.pp..pp..', '.oo..oo..'];
+const CLING = ['...yyyy..', '..yyyyyy.', '.yyyyyYyy', '...sess..', 's..ssss.s', 'vv.vVvv.v', '.vvvVvvv.', '..vvVvv..', '..pppp...', '..pp.pp..', '.oo...pp.', '......oo.'];
+const BIRD = ['.k...k.', 'kkk.kkk', '...k...'];
+const coin = (x, y, r = 4, c = '#e8b64a') => `<ellipse cx="${x}" cy="${y}" rx="${r * 0.8}" ry="${r}" fill="${c}" stroke="${O}" stroke-width="1.2"/><path d="M${x - r * 0.25} ${y - r * 0.55}v${r * 1.1}" stroke="${tone(c, -0.35)}" stroke-width="1.2"/><rect x="${x - r * 0.6}" y="${y - r * 0.7}" width="1.2" height="1.2" fill="#fff" opacity=".7"/>`;
+function pixCloud(x, y, w, c, sh) { const h = 6; return `<g shape-rendering="crispEdges">${R(x + w * 0.2, y - h, w * 0.35, h, c)}${R(x + w * 0.45, y - h * 1.7, w * 0.3, h * 1.7, c)}${R(x, y, w, h, c)}${R(x + w * 0.1, y + h, w * 0.8, 3, sh)}</g>`; }
+function building(x, y, w, h, c, win, lit, seed, opt = {}) {
+  const r = rng(seed); let s = blk(x, y, w, h, c, ['br', 'sd', 'sl']) + R(x - 2, y - 4, w + 4, 4, tone(c, 0.15)) + R(x - 2, y - 4, w + 4, 1, tone(c, 0.35));
+  const cw = opt.cw || 14, ch = opt.ch || 16;
+  for (let yy = y + 8; yy < y + h - 10; yy += ch) for (let xx = x + 5; xx < x + w - 8; xx += cw) {
+    const on = r() < (opt.p || 0.18); s += R(xx, yy, 7, 9, on ? lit : win) + R(xx, yy + 9, 7, 1, tone(c, 0.2));
+    if (on) s += R(xx, yy, 7, 2, tone(lit, -0.3)) + R(xx + 3, yy, 1, 9, tone(lit, -0.25));
+  }
+  return s;
+}
+function spikes(x, y, n, c = '#c4502a', w = 6) { let d = ''; for (let i = 0; i < n; i++) d += `M${x + i * w} ${y}l${w / 2} -${w * 0.9}l${w / 2} ${w * 0.9}z`; return `<path d="${d}" fill="${c}" stroke="${O}" stroke-width="1"/>`; }
+
+// ---------- one crafted scene per game, in that game's new look and accent ----------
 const ART = {
-  layer: `<svg viewBox="0 0 320 160" aria-hidden="true"><defs><linearGradient id="a22" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a1f6a"/><stop offset="1" stop-color="#0f0b1e"/></linearGradient></defs><rect width="320" height="160" fill="url(#a22)"/>
-    ${[['#ffc93c', '🪙', 118], ['#3ef2ff', '💎', 84], ['#d4ff3b', '⚡', 50], ['#ff4fa3', '🧪', 16]].map(([c, e, y], i) => `<g transform="translate(${70 + i * 10} ${y})"><rect width="${180 - i * 20}" height="30" rx="8" fill="${c}" opacity="${0.9 - i * 0.12}" stroke="#0f0b1e" stroke-width="3"/><text x="14" y="22" font-size="18">${e}</text></g>`).join('')}
-    <path d="M268 120 L268 30 M258 42 L268 28 L278 42" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/>
-    <text x="300" y="150" text-anchor="end" font-family="Big Shoulders Display, Impact, sans-serif" font-weight="900" font-size="18" fill="#ff4fa3">LAYER UP!</text></svg>`,
-  fire: `<svg viewBox="0 0 320 160" aria-hidden="true"><defs><linearGradient id="a21" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14162a"/><stop offset="1" stop-color="#3a2a3a"/></linearGradient></defs><rect width="320" height="160" fill="url(#a21)"/>
-    <circle cx="270" cy="34" r="16" fill="#f4e6b8" opacity="0.85"/>
-    <rect x="70" y="10" width="150" height="160" fill="#2a2c3c" stroke="#0c0d16" stroke-width="3"/>
-    ${Array.from({ length: 12 }, (_, i) => `<rect x="${84 + (i % 4) * 32}" y="${22 + Math.floor(i / 4) * 34}" width="18" height="16" fill="${i === 5 ? '#ffb02e' : '#151726'}"/>`).join('')}
-    <path d="M220 30 h40 l-40 34 h40 l-40 34 h40 l-40 34" fill="none" stroke="#8a8fa8" stroke-width="4"/>
-    <path d="M60 128 l8 -12 l8 12 l8 -12 l8 12 l8 -12 l8 12" fill="#e5484d" stroke="#0c0d16" stroke-width="2"/>
-    <rect x="92" y="110" width="52" height="20" rx="3" fill="#1fb46a" stroke="#0c0d16" stroke-width="2"/><text x="118" y="125" text-anchor="middle" font-family="Big Shoulders Display, Impact, sans-serif" font-weight="900" font-size="15" fill="#eafff2">EXIT</text>
-    <path d="M70 70 h150" stroke="#ffd23f" stroke-width="5" stroke-dasharray="14 10"/>
-    <g transform="translate(244 74) rotate(-12)"><path d="M-20 4 h-24" stroke="#ffd23f" stroke-width="4" stroke-linecap="round" opacity="0.6"/><rect x="-8" y="-14" width="16" height="18" rx="5" fill="#ffd23f" stroke="#0c0d16" stroke-width="2.5"/><circle cx="2" cy="-21" r="7" fill="#e0b088" stroke="#0c0d16" stroke-width="2.5"/><path d="M-6 4 l-6 12 M6 4 l8 10" stroke="#0c0d16" stroke-width="5" stroke-linecap="round"/></g>
-    <text x="300" y="150" text-anchor="end" font-family="Big Shoulders Display, Impact, sans-serif" font-weight="900" font-size="20" fill="#ffd23f">24 FLOORS</text></svg>`,
-  deflect: `<svg viewBox="0 0 320 160" aria-hidden="true"><defs><radialGradient id="a20" cx="0.5" cy="0.55" r="0.7"><stop offset="0" stop-color="#3a1a78"/><stop offset="1" stop-color="#0c0618"/></radialGradient></defs><rect width="320" height="160" fill="url(#a20)"/>
-    ${Array.from({ length: 26 }, (_, i) => `<rect x="${(i * 97) % 320}" y="${(i * 53) % 160}" width="2" height="2" fill="#fff" opacity="${0.3 + (i % 4) * 0.15}"/>`).join('')}
-    <ellipse cx="160" cy="84" rx="140" ry="64" fill="none" stroke="#ff4fa3" stroke-width="2" stroke-dasharray="8 6" opacity="0.6"/>
-    ${[[40, 70, '#3ef2ff'], [268, 54, '#b48aff'], [232, 134, '#ff9a3b'], [84, 136, '#3ef2ff']].map(([x, y, c]) => `<g transform="translate(${x} ${y})"><circle r="13" fill="${c}" stroke="#0c0618" stroke-width="3"/><circle cx="2" r="5" fill="#0c0618"/><circle cx="3" r="2.4" fill="#ff4fa3"/></g>`).join('')}
-    <path d="M196 92 L262 58" stroke="#3ef2ff" stroke-width="7" stroke-linecap="round" opacity="0.45"/><circle cx="246" cy="66" r="7" fill="#3ef2ff"/>
-    <path d="M60 76 L128 84" stroke="#ff9a3b" stroke-width="5" stroke-linecap="round" opacity="0.4"/><circle cx="118" cy="83" r="6" fill="#ff9a3b"/>
-    <circle cx="160" cy="86" r="34" fill="#ffd23f" opacity="0.18"/><circle cx="160" cy="86" r="24" fill="#ffb02e" stroke="#0c0618" stroke-width="3"/>
-    <ellipse cx="152" cy="82" rx="3" ry="4" fill="#0c0618"/><ellipse cx="168" cy="82" rx="3" ry="4" fill="#0c0618"/><path d="M153 92 Q160 98 167 92" stroke="#0c0618" stroke-width="2.5" fill="none"/>
-    <path d="M196 64 A42 42 0 0 1 200 104" stroke="#3ef2ff" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M199 78 A42 42 0 0 1 200 90" stroke="#fff" stroke-width="7" fill="none"/>
-    <text x="300" y="30" text-anchor="end" font-family="Big Shoulders Display, Impact, sans-serif" font-weight="900" font-size="22" fill="#3ef2ff">PERFECT!</text></svg>`,
-  rooftop: `<svg viewBox="0 0 320 160" aria-hidden="true"><defs><linearGradient id="a1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1d52"/><stop offset="1" stop-color="#6b2f5a"/></linearGradient></defs><rect width="320" height="160" fill="url(#a1)"/>
-    <g transform="translate(250 42)">${Array.from({ length: 9 }, (_, i) => `<path d="M0 0 L${(Math.cos(i * 0.698) * 26).toFixed(1)} ${(Math.sin(i * 0.698) * 26).toFixed(1)} A26 26 0 0 1 ${(Math.cos((i + 1) * 0.698) * 26).toFixed(1)} ${(Math.sin((i + 1) * 0.698) * 26).toFixed(1)}Z" fill="${['#b9c6ff', '#ff5a4e', '#c08bff', '#ffe08a', '#f3eee5', '#5fe0a8', '#8fd8ff', '#ff9ad5', '#ffc23d'][i]}"/>`).join('')}<circle r="7" fill="#110e22"/><circle r="27" fill="none" stroke="#ffa23e" stroke-width="3"/></g>
-    <path d="M0 160 V100 H40 V80 H70 V110 H95 V70 H140 V105 H170 V88 H215 V112 H240 V92 H280 V118 H320 V160Z" fill="#110e22"/>
-    <g transform="translate(150 50) rotate(-12)" fill="#f3eee5"><circle cx="0" cy="0" r="6"/><path d="M-3 6 L4 6 L8 22 L2 22Z"/><path d="M4 10 L18 4 L19 8 L6 15Z"/><path d="M2 21 L-10 30 L-7 33 L6 25Z"/><path d="M6 21 L14 34 L18 32 L10 20Z"/></g></svg>`,
-  pigeon: `<svg viewBox="0 0 320 160" aria-hidden="true"><defs><linearGradient id="a2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f08a4b"/><stop offset="1" stop-color="#4b2a55"/></linearGradient></defs><rect width="320" height="160" fill="url(#a2)"/>
-    <rect y="126" width="320" height="34" fill="#2a1d33"/><rect x="40" y="56" width="5" height="70" fill="#1a1222"/><circle cx="42" cy="54" r="8" fill="#ffd27a"/>
-    <g transform="translate(170 64)"><ellipse cx="0" cy="0" rx="30" ry="15" fill="#9fb0c8"/><circle cx="26" cy="-10" r="11" fill="#9fb0c8"/><path d="M35 -10 L46 -7 L35 -5Z" fill="#ffb02e"/><circle cx="29" cy="-12" r="2" fill="#111"/><path d="M-8 -6 Q-30 -40 -50 -22 Q-30 -18 -10 4Z" fill="#7d8ea6"/><rect x="18" y="-30" width="16" height="9" fill="#2a1d33"/><rect x="14" y="-22" width="24" height="3" fill="#2a1d33"/></g>
-    <g fill="#1a1222"><circle cx="250" cy="104" r="7"/><rect x="245" y="111" width="10" height="16"/><circle cx="90" cy="108" r="6"/><rect x="85" y="114" width="10" height="13"/></g></svg>`,
-  elevator: `<svg viewBox="0 0 320 160" aria-hidden="true"><rect width="320" height="160" fill="#22212e"/><rect x="70" y="14" width="180" height="26" fill="#0c0b14" stroke="#45445a" stroke-width="3"/><text x="160" y="34" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-weight="600" font-size="18" fill="#ffb02e">▲ 07 · VIP</text>
-    <rect x="80" y="48" width="160" height="112" fill="#0c0b14"/><rect x="80" y="48" width="56" height="112" fill="#4a4960"/><rect x="184" y="48" width="56" height="112" fill="#4a4960"/>
-    <g transform="translate(160 104)"><circle r="22" fill="#e5484d" stroke="#f3eee5" stroke-width="4" stroke-dasharray="6 5"/><text y="7" text-anchor="middle" font-family="Big Shoulders Display, Impact, sans-serif" font-weight="900" font-size="20" fill="#fff">×2.5</text></g>
-    <circle cx="275" cy="80" r="9" fill="#ffb02e"/><circle cx="275" cy="104" r="9" fill="#45445a"/></svg>`,
-  volcano: `<svg viewBox="0 0 320 160" aria-hidden="true"><defs><linearGradient id="a4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a0f2e"/><stop offset="1" stop-color="#7a2a2a"/></linearGradient><radialGradient id="g4"><stop offset="0" stop-color="rgba(255,120,40,0.7)"/><stop offset="1" stop-color="rgba(255,80,20,0)"/></radialGradient></defs><rect width="320" height="160" fill="url(#a4)"/>
-    <circle cx="160" cy="92" r="80" fill="url(#g4)"/><path d="M70 140 L140 92 Q160 98 180 92 L250 140Z" fill="#2a1726"/><ellipse cx="160" cy="93" rx="20" ry="5" fill="#ffb84a"/><rect y="138" width="320" height="22" fill="#1f3f66"/>
-    ${[[96, 52, '#3d8bff', 'B', 7], [150, 30, '#ff4d5e', 'I', 23], [214, 46, '#3fd28a', 'G', 52], [252, 82, '#ff8a1f', 'O', 68]].map(([x, y, c, l, n]) => `<g transform="translate(${x} ${y})"><circle r="17" fill="${c}" stroke="#fff" stroke-width="2.5"/><text y="-6" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="7" fill="#fff">${l}</text><text y="8" text-anchor="middle" font-family="Big Shoulders Display, Impact, sans-serif" font-weight="900" font-size="16" fill="#fff">${n}</text></g>`).join('')}</svg>`,
-  empire: `<svg viewBox="0 0 320 160" aria-hidden="true"><defs><radialGradient id="a16" cx="0.5" cy="0" r="1"><stop offset="0" stop-color="#5a2a6a"/><stop offset="1" stop-color="#1b1030"/></radialGradient></defs><rect width="320" height="160" fill="url(#a16)"/>
-    <circle cx="96" cy="82" r="52" fill="#fff"/><circle cx="96" cy="82" r="52" fill="none" stroke="#c8bedd" stroke-width="8"/><text x="96" y="100" text-anchor="middle" font-size="52">🍣</text>
-    ${[['🥢', 210, 40], ['🏮', 250, 40], ['🍱', 290, 40], ['🏬', 210, 90], ['🌃', 250, 90], ['🚀', 290, 90]].map(([e, x, y], i) => `<rect x="${x - 18}" y="${y - 20}" width="36" height="36" rx="8" fill="${i < 4 ? '#2a1a48' : '#2a1a4888'}" stroke="#ffffff22"/><text x="${x}" y="${y + 6}" text-anchor="middle" font-size="20" opacity="${i < 4 ? 1 : 0.5}">${e}</text>`).join('')}
-    <text x="200" y="138" font-family="Big Shoulders Display, Impact, sans-serif" font-weight="900" font-size="26" fill="#ffd23f">$12.4M</text><text x="302" y="155" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="11" fill="#46e0a4">+$8.1K/s</text></svg>`,
-  air: `<svg viewBox="0 0 320 160" aria-hidden="true"><defs><linearGradient id="a15" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#58b8ff"/><stop offset="1" stop-color="#c8f0ff"/></linearGradient></defs><rect width="320" height="160" fill="url(#a15)"/>
-    <rect x="0" y="0" width="22" height="160" fill="#5a1e7a" opacity="0.55"/>
-    ${[[40, 112, 110], [190, 86, 90], [270, 124, 60]].map(([x, y, w]) => `<path d="M${x} ${y + 6} L${x + w} ${y + 6} L${x + w * 0.75} ${y + 30} L${x + w * 0.45} ${y + 42} L${x + w * 0.2} ${y + 26}Z" fill="#9a6a3a" stroke="#1a1238" stroke-width="2.5"/><rect x="${x - 3}" y="${y - 3}" width="${w + 6}" height="11" rx="5" fill="#5fcf6a" stroke="#1a1238" stroke-width="2.5"/>`).join('')}
-    <path d="M110 104 Q150 30 196 82" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="5 6"/>
-    <g transform="translate(150 50)"><circle r="15" fill="#ff9ad0" stroke="#1a1238" stroke-width="2.5"/><circle cy="2" r="6" fill="#1a1238"/></g>
-    <g transform="translate(150 30)"><path d="M-6 -8 L-12 4 M6 -8 L12 4" stroke="#1a1238" stroke-width="5" stroke-linecap="round"/><ellipse cy="-18" rx="9" ry="10" fill="#ff5aa8" stroke="#1a1238" stroke-width="2.5"/><circle cx="1" cy="-32" r="7" fill="#ffd9b0" stroke="#1a1238" stroke-width="2.5"/><path d="M-7 -34 A8 8 0 0 1 9 -34Z" fill="#ffb52e"/></g>
-    <text x="300" y="30" text-anchor="end" font-family="Big Shoulders Display, Impact, sans-serif" font-weight="900" font-size="22" fill="#fff" stroke="#1a1238" stroke-width="1">CHAIN ×3</text></svg>`,
-  sky: `<svg viewBox="0 0 320 160" aria-hidden="true"><defs><linearGradient id="a14" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2a8a"/><stop offset="1" stop-color="#ff7a7a"/></linearGradient></defs><rect width="320" height="160" fill="url(#a14)"/>
-    <path d="M0 150 Q40 130 80 146 T160 140 T240 148 T320 138 L320 160 L0 160Z" fill="#2a1048"/>
-    ${[[70, 46, '#3ef2ff'], [250, 40, '#ffd23f'], [214, 104, '#ff7ad8']].map(([x, y, c]) => `<g transform="translate(${x} ${y})"><circle r="17" fill="${c}" stroke="#1a1030" stroke-width="3"/><circle r="8" fill="#1a1030"/><circle cx="2" cy="1" r="4" fill="#ff4fa3"/><rect x="-11" y="-24" width="22" height="3" rx="1.5" fill="#fff" opacity="0.7"/></g>`).join('')}
-    <g transform="translate(110 70)"><circle r="34" fill="none" stroke="#fff" stroke-width="4" opacity="0.8"/>${Array.from({ length: 10 }, (_, i) => { const a = (i / 10) * Math.PI * 2; return `<circle cx="${(Math.cos(a) * 44).toFixed(1)}" cy="${(Math.sin(a) * 44).toFixed(1)}" r="4" fill="${i % 2 ? '#3ef2ff' : '#ffffff'}"/>`; }).join('')}</g>
-    <path d="M150 118 L120 82" stroke="#3ef2ff" stroke-width="10" stroke-linecap="round" opacity="0.5"/>
-    <g transform="translate(156 122)"><path d="M-4 -4 Q-24 -12 -36 0" stroke="#ff4fa3" stroke-width="5" fill="none"/><ellipse cy="6" rx="12" ry="13" fill="#ff7a2f" stroke="#1a1030" stroke-width="2.5"/><circle cy="-10" r="11" fill="#fff" stroke="#1a1030" stroke-width="2.5"/><ellipse cx="3" cy="-10" rx="7" ry="4.5" fill="#3ef2ff"/></g>
-    <text x="300" y="30" text-anchor="end" font-family="Big Shoulders Display, Impact, sans-serif" font-weight="900" font-size="22" fill="#ff4fa3">×7</text></svg>`,
-  shutter: `<svg viewBox="0 0 320 160" aria-hidden="true"><defs><linearGradient id="a13" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8805a"/><stop offset="1" stop-color="#ffd08a"/></linearGradient></defs><rect width="320" height="160" fill="url(#a13)"/>
-    <rect x="0" y="118" width="180" height="42" fill="#8a4a4a"/><rect x="230" y="104" width="90" height="56" fill="#8a4a4a"/>
-    <path d="M196 52 q10 -10 20 0 q10 -10 20 0" fill="none" stroke="#2a2a34" stroke-width="4" stroke-linecap="round"/><path d="M250 36 q7 -7 14 0 q7 -7 14 0" fill="none" stroke="#2a2a34" stroke-width="3" stroke-linecap="round"/>
-    <g fill="none" stroke="#fff" stroke-width="3"><path d="M150 28 h-14 v14 M286 28 h14 v14 M150 100 h-14 v-14 M286 100 h14 v-14"/></g><path d="M211 58 h10 M216 53 v10" stroke="#fff" stroke-width="2"/>
-    <g transform="translate(96 96) rotate(-8)" stroke="#1a1420" stroke-width="5" stroke-linecap="round" fill="#1a1420"><path d="M0 0 L-8 16 M0 0 L10 12 M0 0 L2 -14 M2 -12 L14 -18 M2 -12 L12 -16" fill="none"/><circle cx="3" cy="-20" r="6"/><rect x="10" y="-24" width="11" height="8" fill="#e8763a" stroke="none"/></g>
-    <rect x="240" y="120" width="54" height="34" rx="2" fill="#fbf6ec" transform="rotate(6 267 137)"/><text x="267" y="143" text-anchor="middle" font-size="16" transform="rotate(6 267 137)">🕊️</text></svg>`,
-  echo: `<svg viewBox="0 0 320 160" aria-hidden="true"><rect width="320" height="160" fill="#05070d"/>${[[30, 20], [90, 34], [150, 14], [230, 28], [290, 18]].map(([x, y]) => `<rect x="${x}" y="${y}" width="2" height="2" fill="#fff" opacity="0.5"/>`).join('')}
-    <circle cx="80" cy="96" r="60" fill="none" stroke="#5ff2ff" stroke-width="2" opacity="0.7"/><circle cx="80" cy="96" r="120" fill="none" stroke="#5ff2ff" stroke-width="2" opacity="0.35"/>
-    <rect x="0" y="116" width="150" height="3" fill="#5ff2ff"/><rect x="0" y="119" width="150" height="40" fill="#5ff2ff" opacity="0.1"/><rect x="148" y="116" width="3" height="44" fill="#5ff2ff"/>
-    <rect x="200" y="100" width="120" height="3" fill="#5ff2ff" opacity="0.55"/><rect x="200" y="100" width="3" height="60" fill="#5ff2ff" opacity="0.55"/><rect x="236" y="70" width="22" height="30" fill="none" stroke="#ff6b6b" stroke-width="2" opacity="0.6"/>
-    <g stroke="#eef3f6" stroke-width="4" stroke-linecap="round" fill="#eef3f6"><path d="M80 98 L74 116 M80 98 L88 114 M80 98 L82 84 M82 86 L92 78 M82 86 L72 80" fill="none"/><circle cx="83" cy="78" r="5"/></g>
-    <path d="M60 64 l-6 -6 M64 60 l-2 -8 M70 60 l2 -8" stroke="#5ff2ff" stroke-width="2" stroke-linecap="round"/></svg>`,
-  ghost: `<svg viewBox="0 0 320 160" aria-hidden="true"><defs><linearGradient id="a12" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b3a6b"/><stop offset="1" stop-color="#e9a07a"/></linearGradient></defs><rect width="320" height="160" fill="url(#a12)"/>
-    <rect x="0" y="112" width="200" height="48" fill="#2a2f45"/><rect x="0" y="112" width="200" height="5" fill="#4a4f6a"/><rect x="236" y="62" width="84" height="98" fill="#2a2f45"/><rect x="236" y="62" width="84" height="5" fill="#4a4f6a"/>
-    <rect x="40" y="108" width="40" height="4" fill="#4dd8ff"/><rect x="150" y="30" width="12" height="82" fill="#5a6078" opacity="0.35"/><rect x="150" y="28" width="12" height="5" fill="#4dd8ff"/>
-    <g opacity="0.55" stroke="#7fe3ff" stroke-width="5" stroke-linecap="round" fill="#7fe3ff"><path d="M60 94 L60 80 M60 94 L54 108 M60 94 L66 108 M60 84 L68 92 M60 84 L52 92" fill="none"/><circle cx="60" cy="74" r="6"/></g>
-    <g opacity="0.55" stroke="#b6a4ff" stroke-width="5" stroke-linecap="round" fill="#b6a4ff"><path d="M224 94 L224 80 M224 94 L218 108 M224 94 L230 108 M224 84 L232 92 M224 84 L216 92" fill="none"/><circle cx="224" cy="74" r="6"/></g>
-    <g stroke="#ffb347" stroke-width="5" stroke-linecap="round" fill="#ffb347"><path d="M226 56 L226 42 M226 56 L218 66 M226 56 L234 64 M226 46 L236 38 M226 46 L216 40" fill="none"/><circle cx="227" cy="35" r="6"/></g>
-    <rect x="300" y="18" width="3" height="44" fill="#ddd"/>${[0, 1, 2].map((j) => [0, 1].map((i) => `<rect x="${303 + i * 8}" y="${18 + j * 8}" width="8" height="8" fill="${(i + j) % 2 ? '#111' : '#fff'}"/>`).join('')).join('')}</svg>`,
-  crane: `<svg viewBox="0 0 320 160" aria-hidden="true"><defs><linearGradient id="a11" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a6aa8"/><stop offset="1" stop-color="#f0c8a0"/></linearGradient></defs><rect width="320" height="160" fill="url(#a11)"/>
-    <rect x="96" y="0" width="128" height="160" fill="rgba(20,24,36,0.5)"/><rect x="88" y="0" width="12" height="160" fill="#4a5068"/><rect x="220" y="0" width="12" height="160" fill="#4a5068"/>
-    ${[0, 1, 2, 3, 4].map((i) => `<rect x="100" y="${18 + i * 32}" width="40" height="9" fill="${i === 2 ? '#a0522d' : '#e0a83a'}"/>${i === 1 ? '' : `<rect x="180" y="${34 + i * 32 - 16}" width="40" height="9" fill="${i === 3 ? 'rgba(180,230,255,0.85)' : '#e0a83a'}"/>`}`).join('')}
-    <path d="M128 98 Q160 70 192 66" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="5 5"/>
-    <g transform="translate(160 76)"><rect x="-7" y="-22" width="14" height="16" fill="#ff8a3d"/><line x1="-4" y1="-6" x2="-8" y2="6" stroke="#1b1f2e" stroke-width="4" stroke-linecap="round"/><line x1="4" y1="-6" x2="10" y2="4" stroke="#1b1f2e" stroke-width="4" stroke-linecap="round"/><line x1="6" y1="-18" x2="16" y2="-28" stroke="#1b1f2e" stroke-width="4" stroke-linecap="round"/><circle cx="0" cy="-28" r="6" fill="#f0c8a0"/><path d="M-8 -30 A8 8 0 0 1 8 -30Z" fill="#ffd23f"/></g>
-    <text x="200" y="26" font-size="20">🔨</text><path d="M196 4 L210 4 L203 14Z" fill="#ff5a3c"/><line x1="268" y1="0" x2="268" y2="50" stroke="#333" stroke-width="2"/><text x="256" y="66" font-size="22">🪝</text>
-    <path d="M0 140 Q40 118 80 136 T160 132 T240 138 T320 130 L320 160 L0 160Z" fill="rgba(190,160,120,0.9)"/></svg>`,
-  fragile: `<svg viewBox="0 0 320 160" aria-hidden="true"><defs><linearGradient id="a10" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9f7a"/><stop offset="1" stop-color="#ffd8b0"/></linearGradient></defs><rect width="320" height="160" fill="url(#a10)"/>
-    <rect x="0" y="70" width="120" height="90" fill="#9a5a4a"/><rect x="180" y="112" width="140" height="48" fill="#8a4a3a"/><rect x="0" y="70" width="120" height="5" fill="rgba(0,0,0,0.25)"/><rect x="180" y="112" width="140" height="5" fill="rgba(0,0,0,0.25)"/>
-    <path d="M110 60 Q160 10 205 100" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="5 5"/>
-    <g transform="translate(170 46) rotate(15)"><line x1="0" y1="-14" x2="6" y2="0" stroke="#1b1630" stroke-width="4"/><line x1="0" y1="-14" x2="-8" y2="-2" stroke="#1b1630" stroke-width="4"/><rect x="-6" y="-32" width="12" height="18" fill="#2a6aa0"/><circle cx="0" cy="-38" r="6" fill="#f0c8a0"/><rect x="-12" y="-62" width="24" height="18" fill="#e8d0a0"/><text x="0" y="-48" text-anchor="middle" font-size="13">🎂</text></g>
-    <circle cx="205" cy="104" r="14" fill="none" stroke="#ffc94d" stroke-width="3"/><text x="270" y="104" text-anchor="middle" font-size="26">🙋</text></svg>`,
-  shadow: `<svg viewBox="0 0 320 160" aria-hidden="true"><defs><linearGradient id="a9" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb38a"/><stop offset="1" stop-color="#ffe0c0"/></linearGradient></defs><rect width="320" height="160" fill="url(#a9)"/>
-    <circle cx="44" cy="40" r="18" fill="#fff3b0"/><rect x="70" y="40" width="90" height="82" fill="#c8875a"/><rect x="200" y="58" width="70" height="64" fill="#a8604a"/>
-    <path d="M196 74 h82 l6 12 h-94z" fill="#d6283a"/>
-    <rect y="122" width="320" height="38" fill="#f2e0b8"/><rect x="70" y="122" width="150" height="14" fill="rgba(40,30,60,0.55)"/><rect x="238" y="122" width="70" height="14" fill="rgba(40,30,60,0.55)"/>
-    <g transform="translate(150 122)"><path d="M-4 -40 L-22 -12 L6 -16Z" fill="#1a1424"/><rect x="-7" y="-40" width="14" height="24" fill="#2a1e36"/><line x1="0" y1="-16" x2="8" y2="0" stroke="#1a1424" stroke-width="4"/><line x1="0" y1="-16" x2="-8" y2="0" stroke="#1a1424" stroke-width="4"/><circle cx="0" cy="-47" r="8" fill="#e8e4f0"/><rect x="-12" y="-55" width="24" height="3" fill="#1a1424"/><rect x="-7" y="-63" width="14" height="8" fill="#1a1424"/><rect x="5" y="-36" width="12" height="10" fill="#c8a070"/></g>
-    <text x="250" y="40" font-family="IBM Plex Mono, monospace" font-weight="600" font-size="16" fill="#1a1424">10:45</text></svg>`,
-  bakery: `<svg viewBox="0 0 320 160" aria-hidden="true"><rect width="320" height="160" fill="#4a2f20"/><rect y="108" width="320" height="52" fill="#c98a4b"/><rect y="104" width="320" height="6" fill="#a06a35"/>
-    <circle cx="70" cy="56" r="34" fill="#fbf1e1" stroke="#2e1d13" stroke-width="5"/><line x1="70" y1="56" x2="70" y2="34" stroke="#2e1d13" stroke-width="4"/><line x1="70" y1="56" x2="54" y2="56" stroke="#2e1d13" stroke-width="4"/>
-    <path d="M108 30 A40 40 0 1 1 100 84" fill="none" stroke="#ffb347" stroke-width="4" stroke-dasharray="6 5"/><path d="M100 84 l-10 -2 l6 -8z" fill="#ffb347"/>
-    <text x="150" y="100" font-size="30">🥐</text><text x="190" y="100" font-size="30">🎂</text><text x="234" y="100" font-size="30">🍞</text><text x="270" y="64" font-size="34">👵</text>
-    <rect x="132" y="22" width="120" height="26" rx="8" fill="#fbf1e1"/><text x="192" y="40" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-weight="600" font-size="14" fill="#4a2e1f">LOOP 3 · 7:16</text></svg>`,
-  weather: `<svg viewBox="0 0 320 160" aria-hidden="true"><defs><linearGradient id="a7" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7ec4f2"/><stop offset="1" stop-color="#cfeaff"/></linearGradient></defs><rect width="320" height="160" fill="url(#a7)"/>
-    <path d="M0 160 V122 Q80 108 160 120 T320 116 V160Z" fill="#6cbf5a"/>
-    <g fill="#7d8796"><circle cx="78" cy="44" r="16"/><circle cx="98" cy="36" r="20"/><circle cx="118" cy="46" r="15"/></g>${Array.from({ length: 7 }, (_, i) => `<line x1="${84 + i * 6}" y1="62" x2="${80 + i * 6}" y2="${100 + (i % 2) * 6}" stroke="#7fb8ff" stroke-width="2"/>`).join('')}
-    <path d="M214 30 L246 30 L262 112 L198 112Z" fill="rgba(255,220,100,0.45)"/><circle cx="230" cy="30" r="14" fill="#ffc93c"/>
-    <text x="92" y="128" text-anchor="middle" font-size="22">🥕</text><text x="160" y="128" text-anchor="middle" font-size="22">👕</text><text x="230" y="128" text-anchor="middle" font-size="22">👕</text><text x="286" y="128" text-anchor="middle" font-size="22">🪁</text>
-    <circle cx="160" cy="92" r="11" fill="#fff"/><text x="160" y="97" text-anchor="middle" font-size="12">☀️</text><text x="168" y="84" font-size="12">😠</text></svg>`,
-  sushi: `<svg viewBox="0 0 320 160" aria-hidden="true"><rect width="320" height="160" fill="#3a221c"/>${[0, 1, 2, 3, 4].map((i) => `<rect x="${i * 64 + 2}" y="0" width="60" height="30" fill="${i % 2 ? '#a82b29' : '#b8312f'}"/>`).join('')}
-    <rect y="74" width="320" height="56" fill="#3b3b44"/><rect y="74" width="320" height="4" fill="#9a9aa6"/><rect y="126" width="320" height="4" fill="#9a9aa6"/>
-    ${[[50, '#f2efe8', 'K', '♥', '#d22d2d'], [130, '#d9443f', 'K', '♠', '#1b1424'], [210, '#f0c03a', '★', '', '#c98f00'], [290, '#4f8fe0', '9', '♦', '#d22d2d']].map(([x, c, r, s, tc]) => `<g transform="translate(${x} 102)"><circle r="24" fill="${c}"/><circle r="19" fill="#fff" opacity="0.85"/><rect x="-10" y="-15" width="22" height="28" rx="3" fill="#fbf8f2" stroke="rgba(0,0,0,0.25)"/><text x="1" y="-1" text-anchor="middle" font-family="Big Shoulders Display, Impact, sans-serif" font-weight="900" font-size="15" fill="${tc}">${r}</text><text x="1" y="11" text-anchor="middle" font-size="10" fill="${tc}">${s}</text></g>`).join('')}
-    <rect x="96" y="36" width="128" height="26" rx="10" fill="#f6efe2"/><text x="160" y="54" text-anchor="middle" font-family="Big Shoulders Display, Impact, sans-serif" font-weight="900" font-size="16" fill="#1b1424">FULL HOUSE</text>
-    <text x="250" y="62" font-size="26">👸</text></svg>`,
-  room404: `<svg viewBox="0 0 320 160" aria-hidden="true"><rect width="320" height="160" fill="#2c2235"/><rect y="128" width="320" height="32" fill="#4a2228"/>
-    <rect x="118" y="26" width="84" height="104" fill="#5d3f2a" stroke="#2a1a10" stroke-width="4"/><rect x="128" y="36" width="64" height="36" fill="none" stroke="#3e2a1b" stroke-width="3"/><rect x="128" y="80" width="64" height="40" fill="none" stroke="#3e2a1b" stroke-width="3"/><rect x="183" y="76" width="9" height="9" fill="#140d08"/>
-    <rect x="140" y="10" width="40" height="14" rx="3" fill="#d9a74a"/><text x="160" y="21" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="11" fill="#2a1a10">404</text>
-    <text x="252" y="58" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-weight="600" font-size="22" fill="#ff5a4e">11:47</text><rect x="222" y="38" width="60" height="28" rx="4" fill="none" stroke="#3a3040" stroke-width="3"/>
-    <g transform="translate(58 96) rotate(-30)"><circle r="9" fill="none" stroke="#d9a74a" stroke-width="4"/><rect x="8" y="-2" width="26" height="4" fill="#d9a74a"/><rect x="26" y="0" width="4" height="8" fill="#d9a74a"/></g></svg>`,
-  rogue: `<svg viewBox="0 0 320 160" aria-hidden="true"><rect width="320" height="160" fill="#0f3d2a"/>
-    <g transform="translate(160 80)"><circle r="74" fill="#3b2414"/><circle r="64" fill="#8a5a32"/>${Array.from({ length: 25 }, (_, i) => { const a0 = (i * Math.PI * 2) / 25, a1 = ((i + 1) * Math.PI * 2) / 25; return `<path d="M${(Math.cos(a0) * 34).toFixed(1)} ${(Math.sin(a0) * 34).toFixed(1)} L${(Math.cos(a0) * 50).toFixed(1)} ${(Math.sin(a0) * 50).toFixed(1)} A50 50 0 0 1 ${(Math.cos(a1) * 50).toFixed(1)} ${(Math.sin(a1) * 50).toFixed(1)} L${(Math.cos(a1) * 34).toFixed(1)} ${(Math.sin(a1) * 34).toFixed(1)} A34 34 0 0 0 ${(Math.cos(a0) * 34).toFixed(1)} ${(Math.sin(a0) * 34).toFixed(1)}Z" fill="${i === 0 ? '#18925a' : i % 2 ? '#c8323a' : '#18181c'}"/>`; }).join('')}<circle r="33" fill="#7a4e22"/><circle r="6" fill="#e8c27a"/>
-    <g transform="translate(40 -36)"><circle r="11" fill="#f2f4f6"/><circle cx="-4" cy="-2" r="1.8" fill="#111"/><circle cx="4" cy="-2" r="1.8" fill="#111"/><path d="M-4 4 Q0 7 4 4" stroke="#111" stroke-width="1.5" fill="none"/></g></g>
-    <rect x="18" y="16" width="56" height="10" rx="5" fill="#000" opacity="0.5"/><rect x="18" y="16" width="38" height="10" rx="5" fill="#ff7a3d"/></svg>`,
-  magnet: `<svg viewBox="0 0 320 160" aria-hidden="true"><defs><radialGradient id="a30" cx="0.5" cy="0.6" r="0.8"><stop offset="0" stop-color="#2b3c46"/><stop offset="1" stop-color="#0f1418"/></radialGradient><radialGradient id="a31" cx="0.35" cy="0.35" r="0.7"><stop offset="0" stop-color="#ffffff"/><stop offset="0.35" stop-color="#4ad8ff"/><stop offset="1" stop-color="#1a5a8a"/></radialGradient></defs><rect width="320" height="160" fill="url(#a30)"/><g stroke="#ffffff" stroke-opacity="0.05" stroke-width="2"><path d="M0 40h320M0 80h320M0 120h320M40 0v160M120 0v160M200 0v160M280 0v160"/></g><g transform="translate(128 84)"><g fill="#c9d3d8" stroke="#0f1418" stroke-width="2"><rect x="-44" y="-10" width="16" height="12" rx="2" transform="rotate(20 -36 -4)"/><circle cx="38" cy="-14" r="8"/><rect x="26" y="14" width="18" height="10" rx="2" fill="#ffb02e"/><circle cx="-30" cy="24" r="7" fill="#ff6a2b"/><rect x="-10" y="-46" width="14" height="14" rx="2" fill="#9aa8b0"/><circle cx="8" cy="38" r="8" fill="#8aff6a"/><rect x="-46" y="8" width="12" height="16" rx="2" fill="#ffd23f"/><circle cx="24" cy="-38" r="7" fill="#ff6a2b"/><rect x="40" y="-2" width="12" height="12" rx="2"/><circle cx="-22" cy="-34" r="8" fill="#ffb02e"/></g><circle r="26" fill="url(#a31)" stroke="#0f1418" stroke-width="3"/><ellipse cx="-8" cy="-4" rx="3.5" ry="5" fill="#0f1418"/><ellipse cx="8" cy="-4" rx="3.5" ry="5" fill="#0f1418"/><path d="M-8 8 Q0 15 8 8" stroke="#0f1418" stroke-width="3" fill="none"/></g><g stroke="#ffd23f" stroke-width="5" stroke-linecap="round"><path d="M196 58 L232 40"/><path d="M200 84 L246 84"/><path d="M196 110 L232 128"/></g><g transform="translate(266 44)"><circle r="14" fill="#8aff6a" stroke="#0f1418" stroke-width="3"/><circle cx="3" r="5" fill="#0f1418"/></g><g transform="translate(276 96)"><circle r="16" fill="#ff4fa3" stroke="#0f1418" stroke-width="3"/><circle cx="-3" r="6" fill="#0f1418"/></g><g fill="#ffd23f"><circle cx="250" cy="70" r="5"/><circle cx="262" cy="122" r="4"/><circle cx="244" cy="112" r="3"/></g><text x="306" y="150" text-anchor="end" font-family="Big Shoulders Display, Impact, sans-serif" font-weight="900" font-size="22" fill="#ff6a2b">MEGA BLAST!</text></svg>`,
-  plane: `<svg viewBox="0 0 320 160" aria-hidden="true"><defs><linearGradient id="a32" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2f6a"/><stop offset="0.7" stop-color="#ff9a6a"/><stop offset="1" stop-color="#ffd58a"/></linearGradient></defs><rect width="320" height="160" fill="url(#a32)"/><rect x="0" y="40" width="60" height="120" fill="#3a3550"/><rect x="40" y="92" width="20" height="22" fill="#ffd58a"/><rect x="236" y="10" width="84" height="150" fill="#4a3f66"/><g fill="#2a2440"><rect x="236" y="26" width="14" height="18"/><rect x="236" y="62" width="14" height="18"/><rect x="236" y="134" width="14" height="18"/></g><rect x="236" y="98" width="14" height="18" fill="#ffe27a"/><rect x="236" y="98" width="14" height="18" fill="none" stroke="#fff" stroke-width="2"/><circle cx="243" cy="107" r="22" fill="#ffe27a" opacity="0.25"/><path d="M62 98 Q120 40 170 70 T228 104" stroke="#fff" stroke-width="2.5" stroke-dasharray="6 6" fill="none" opacity="0.8"/><g transform="translate(206 92) rotate(18)"><path d="M0 0 L-26 -8 L-20 0 L-26 8 Z" fill="#fff" stroke="#2a2440" stroke-width="2"/><path d="M0 0 L-20 0" stroke="#9aa8d0" stroke-width="1.5"/></g><g fill="#2a2440"><path d="M150 36 q6 -6 12 0 q6 -6 12 0" stroke="#2a2440" stroke-width="2.5" fill="none"/></g><rect y="146" width="320" height="14" fill="#2a2440"/><g fill="#ffd23f"><circle cx="270" cy="96" r="4"/><circle cx="280" cy="112" r="3"/><circle cx="262" cy="120" r="3"/></g><text x="306" y="40" text-anchor="end" font-family="Big Shoulders Display, Impact, sans-serif" font-weight="900" font-size="24" fill="#ffe27a">PERFECT!</text></svg>`,
+  layer: svg(`${R(0, 0, 320, 160, '#15181e')}${tex(0, 0, 320, 160, 'pn', 'sd')}
+    ${[[0, '#e8a317', 'coin'], [1, '#46c2d6', 'gem'], [2, '#c8dc3c', 'volt'], [3, '#e05a86', 'lab']].map(([i, c, k]) => { const y = 14 + i * 34; return `${R(10, y, 82, 28, '#171a20', ` stroke="${i === 0 ? c : '#2c313c'}"`)}${R(10, y, 3, 28, c)}
+      <g transform="translate(26 ${y + 14})" fill="none" stroke="${c}" stroke-width="1.75" stroke-linejoin="round">${k === 'coin' ? '<circle r="7"/><circle r="3.5"/>' : k === 'gem' ? '<path d="M-7 -2l3 -5h8l3 5-7 8z M-7 -2h14"/>' : k === 'volt' ? '<path d="M2 -8l-7 9h5l-2 7 7 -9h-5z"/>' : '<path d="M-3 -8h6M-2 -8v5l-5 9h14l-5 -9v-5"/>'}</g>
+      ${R(40, y + 9, 44, 3, '#2c313c')}${R(40, y + 9, [40, 30, 18, 10][i], 3, c)}${R(40, y + 16, [26, 20, 30, 14][i], 3, '#2c313c')}`; }).join('')}
+    <g stroke="#e8a317" stroke-width="2" opacity=".75" fill="none"><path d="M150 80H120V36M150 80h44M194 80v-44h44M194 80v44h50M120 80v44"/></g>
+    ${[[120, 36, '#46c2d6', 'gem'], [238, 36, '#e8a317', 'coin'], [194, 36, '#c8dc3c', 'volt'], [120, 124, '#e05a86', 'lab'], [244, 124, '#9a8cf2', 'star']].map(([x, y, c, k], i) => `${R(x - 14, y - 14, 28, 28, '#171a20', ` stroke="${i < 3 ? c : '#484e5b'}" stroke-width="1.5"`)}${tex(x - 14, y - 14, 28, 28, 'sl')}
+      <g transform="translate(${x} ${y})" fill="none" stroke="${i < 3 ? c : '#5a606c'}" stroke-width="1.75" stroke-linejoin="round">${k === 'coin' ? '<circle r="7"/><circle r="3.5"/>' : k === 'gem' ? '<path d="M-7 -2l3 -5h8l3 5-7 8z M-7 -2h14"/>' : k === 'volt' ? '<path d="M2 -8l-7 9h5l-2 7 7 -9h-5z"/>' : k === 'lab' ? '<path d="M-3 -8h6M-2 -8v5l-5 9h14l-5 -9v-5"/>' : '<path d="M0 -8l2.4 5 5.6 .8-4 4 1 5.6L0 4.7-5 7.4l1-5.6-4-4 5.6-.8z"/>'}</g>`).join('')}
+    <circle cx="172" cy="80" r="21" fill="#171a20" stroke="#e8a317" stroke-width="2.5"/><circle cx="172" cy="80" r="16" fill="none" stroke="#e8a317" stroke-opacity=".35" stroke-dasharray="3 3"/>
+    <g transform="translate(172 81)" fill="none" stroke="#ebe7df" stroke-width="1.75" stroke-linejoin="round"><path d="M-4 -9h8l-2 3c5 2 7 6 7 9 0 4-3 6-9 6s-9-2-9-6c0-3 2-7 7-9z"/></g>
+    ${T(304, 152, '6.99B', 24, '#e8a317', 'stencil', 'end')}`),
+
+  fire: svg(`${R(0, 0, 320, 160, '#15181e')}${tex(0, 0, 320, 160, 'pn', 'sd')}
+    ${blk(0, 70, 118, 16, '#3b404b')}${blk(0, 126, 150, 34, '#3b404b')}${blk(196, 126, 124, 34, '#3b404b')}${blk(276, 0, 44, 126, '#353a45')}
+    ${R(150, 150, 46, 10, '#0e1014')}${spikes(150, 150, 8, '#c4502a', 5.75)}${spikes(40, 126, 6, '#c4502a')}
+    ${R(14, 50, 30, 14, 'rgba(47,212,107,0.14)')}${R(18, 53, 22, 9, '#2fd46b', ` stroke="${O}" stroke-width="1"`)}${T(29, 60.5, 'EXIT', 7, '#0b1a10', 'mono', 'middle')}
+    <path d="M96 70V50" stroke="#8f939c" stroke-width="1.5"/><path d="M96 50h10l-3 3 3 3H96" fill="#f6c21c" stroke="${O}" stroke-width="1"/>
+    <g transform="translate(240 92)"><path d="M-7 3a7 6 0 0 1 14 0z" fill="#e8a317" stroke="${O}" stroke-width="1.2"/><rect x="-9" y="2" width="18" height="3" fill="#e8a317" stroke="${O}" stroke-width="1"/><rect x="-3" y="-2" width="3" height="2" fill="#fff" opacity=".7"/></g>
+    <g opacity=".45" stroke="#ebe7df" stroke-width="1.5"><path d="M220 56h-14M222 64h-20M218 72h-10"/></g>
+    ${pix(JUMP, { h: '#f6c21c', s: '#d9a27a', e: O, t: '#e0592c', T: '#f0c84a', p: '#2a2f3a', o: O }, 226, 50, 2.4)}
+    ${T(10, 20, '12', 18, '#ebe7df', 'stencil')}${T(268, 150, '24 FLOORS', 14, '#f6c21c', 'stencil', 'end')}`),
+
+  deflect: svg(`${R(0, 0, 320, 160, '#0d0f14')}${tex(0, 0, 320, 160, 'st', 'sd')}
+    <ellipse cx="160" cy="82" rx="132" ry="58" fill="none" stroke="#2c313c" stroke-width="1.5" stroke-dasharray="4 4"/>
+    <ellipse cx="160" cy="82" rx="70" ry="34" fill="none" stroke="#2c313c" stroke-width="1" stroke-dasharray="2 5"/>
+    ${[[38, 70, 0], [272, 52, 1], [236, 132, 2], [86, 134, 3]].map(([x, y, i]) => `<g transform="translate(${x} ${y}) rotate(${i * 50})"><path d="M-10 -6l10 -5 10 5v12l-10 5-10 -5z" fill="#4a505c" stroke="${O}" stroke-width="1.5"/><path d="M-10 -6l10 -5 10 5-10 5z" fill="#5f6672"/><rect x="-10" y="-1" width="20" height="2" fill="#2c313c"/><circle cy="3" r="3.2" fill="#e0503c" stroke="${O}"/></g>`).join('')}
+    <path d="M62 76L124 82" stroke="#e0503c" stroke-width="1.5" stroke-dasharray="2 3" opacity=".7"/><circle cx="124" cy="82" r="3.5" fill="#e0503c" stroke="${O}"/>
+    <path d="M196 90L262 56" stroke="#58d0c0" stroke-width="2" opacity=".55"/><path d="M220 78L262 56" stroke="#ebe7df" stroke-width="1"/><circle cx="246" cy="64" r="4.5" fill="#58d0c0" stroke="${O}"/>
+    <circle cx="160" cy="84" r="23" fill="#2a2f38" stroke="${O}" stroke-width="2"/>${tex(137, 61, 46, 46, 'sl')}
+    ${Array.from({ length: 8 }, (_, i) => { const a = i * Math.PI / 4; return `<rect x="${(160 + Math.cos(a) * 18 - 1).toFixed(1)}" y="${(84 + Math.sin(a) * 18 - 1).toFixed(1)}" width="2" height="2" fill="#6a717d"/>`; }).join('')}
+    <circle cx="160" cy="84" r="12" fill="#f0a83a" stroke="${O}" stroke-width="1.5"/><circle cx="160" cy="84" r="7" fill="#c47a1e"/><circle cx="157" cy="81" r="2.5" fill="#f8d58a"/>
+    <path d="M192 62A38 38 0 0 1 196 104" stroke="${O}" stroke-width="9" fill="none"/><path d="M192 62A38 38 0 0 1 196 104" stroke="#58d0c0" stroke-width="6" fill="none"/><path d="M194 70A36 36 0 0 1 196 90" stroke="#bff3ea" stroke-width="1.5" fill="none"/>
+    ${T(306, 26, 'PERFECT', 13, '#58d0c0', 'stencil', 'end')}`),
+
+  rooftop: svg(`${bands([['#14111c', 48], ['#181424', 34], ['#1d1729', 30], ['#221a30', 48]])}${tex(0, 0, 320, 96, 'st')}
+    <circle cx="270" cy="30" r="11" fill="#d9d2c4"/><circle cx="266" cy="27" r="2.5" fill="#b8b0a2"/><circle cx="273" cy="34" r="1.8" fill="#b8b0a2"/><path d="M270 19a11 11 0 0 1 0 22a8 11 0 0 0 0-22" fill="#14111c" opacity=".35"/>
+    <g fill="#1c1727">${R(0, 74, 26, 40, '#1c1727')}${R(30, 62, 20, 52, '#1c1727')}${R(168, 70, 30, 44, '#1c1727')}${R(206, 58, 22, 56, '#1c1727')}${R(236, 78, 40, 36, '#1c1727')}${R(286, 66, 34, 48, '#1c1727')}</g>
+    ${[[34, 70], [40, 84], [210, 66], [218, 80], [292, 74], [300, 90], [12, 84]].map(([x, y]) => R(x, y, 2, 3, '#b0507f', ' opacity=".55"')).join('')}
+    <g transform="translate(96 44)"><rect x="-1.5" y="22" width="3" height="40" fill="#2a2333"/>${Array.from({ length: 9 }, (_, i) => `<path d="M0 0L${(Math.cos(i * 0.698 - 1.57) * 21).toFixed(1)} ${(Math.sin(i * 0.698 - 1.57) * 21).toFixed(1)}A21 21 0 0 1 ${(Math.cos((i + 1) * 0.698 - 1.57) * 21).toFixed(1)} ${(Math.sin((i + 1) * 0.698 - 1.57) * 21).toFixed(1)}Z" fill="${['#5a6aa8', '#b8463b', '#7a5aa8', '#d9b45a', '#cfc8ba', '#4f9a72', '#5f8fb0', '#b0607f', '#d9a845'][i]}" stroke="${O}" stroke-width=".8"/>`).join('')}<circle r="21" fill="url(#sd)"/><circle r="23" fill="none" stroke="#d9a845" stroke-width="3"/><circle r="23" fill="none" stroke="${O}" stroke-width="1" transform="scale(1.07)"/><circle r="6" fill="#14111c" stroke="#d9a845" stroke-width="1.5"/><path d="M-4 -27h8l-4 7z" fill="#f29a38" stroke="${O}"/></g>
+    ${building(-4, 112, 146, 60, '#2a2333', '#191420', '#e0569a', 3, { p: 0.22 })}${building(178, 100, 146, 70, '#2e2638', '#191420', '#f29a38', 5, { p: 0.2 })}
+    <g transform="translate(272 86)">${blk(0, 0, 26, 14, '#4a4552')}<circle cx="9" cy="7" r="5" fill="#2a2630" stroke="${O}"/><path d="M5 7h8M9 3v8" stroke="#5a5562" stroke-width="1.2"/></g>
+    ${[200, 214, 228].map((x) => `<circle cx="${x}" cy="92" r="3.2" fill="#f29a38" stroke="${O}"/>`).join('')}
+    <g opacity=".4" stroke="#ebe7df" stroke-width="1.5"><path d="M138 66h-16M136 74h-22M140 82h-12"/></g>
+    ${pix(JUMP, { h: '#2a1d14', s: '#d9a27a', e: O, t: '#3a9a6a', T: '#2a7a52', p: '#2a2f45', o: O }, 146, 52, 2.4)}
+    ${T(14, 24, '105', 20, '#ebe7df', 'stencil')}`),
+
+  pigeon: svg(`${bands([['#101219', 44], ['#141722', 38], ['#191c28', 36], ['#1d2030', 42]])}${tex(0, 0, 320, 90, 'st')}
+    <circle cx="264" cy="30" r="12" fill="#d9d2c4"/><circle cx="260" cy="27" r="2.6" fill="#b8b0a2"/><circle cx="268" cy="35" r="2" fill="#b8b0a2"/>
+    ${building(8, 64, 62, 80, '#232733', '#161922', '#f2a33a', 21, { p: 0.3, cw: 13 })}${building(86, 84, 70, 60, '#262a36', '#161922', '#f2a33a', 22, { p: 0.25 })}${building(212, 56, 56, 90, '#21252f', '#161922', '#f2a33a', 23, { p: 0.28, cw: 13 })}${building(278, 76, 46, 70, '#262a36', '#161922', '#e0c070', 24, { p: 0.3 })}
+    <path d="M188 60L164 144H214Z" fill="#f2a33a" opacity=".16"/><rect x="180" y="56" width="3" height="92" fill="#3a3f4a"/><path d="M178 56h16v-3h-16z" fill="#4a505c"/><rect x="186" y="56" width="9" height="4" fill="#f2a33a" stroke="${O}"/>
+    ${blk(0, 144, 320, 16, '#2a2d35', ['sd', 'sl'])}${R(0, 142, 320, 3, '#4a4e58')}<path d="M10 154h20M60 154h20M110 154h20M160 154h20M210 154h20M260 154h20" stroke="#8f939c" stroke-opacity=".35" stroke-width="2"/>
+    ${pix(RUN, { h: '#3a2a20', s: '#d9a27a', e: O, t: '#5a6a9a', T: '#46547a', p: '#2a2f3a', o: O }, 236, 118, 2)}${pix(RUN, { h: '#c8b088', s: '#e0b088', e: O, t: '#b8463b', T: '#8e352d', p: '#3a3540', o: O }, 112, 118, 2, true)}
+    ${pix(['..........hh..', '.........hhhek', '....ww...nn...', '....www..nn...', '.....wwwwgn...', 'tt.ggwwwwgg...', '.ttggggggg....', '..tGGgggg.....', '....GGGG......', '.....f..f.....'], { w: '#b4bcc8', g: '#8a929e', G: '#5e6672', n: '#4fb79a', h: '#9aa2ae', k: '#f2a33a', e: O, t: '#4a505c', f: '#d9804a' }, 128, 34, 3)}
+    <g transform="translate(160 66)"><rect x="-8" y="-6" width="16" height="7" fill="#2a2630" stroke="${O}"/><rect x="-12" y="0" width="24" height="3" fill="#2a2630" stroke="${O}"/><rect x="-8" y="-3" width="16" height="2" fill="#b8463b"/></g>
+    ${T(14, 24, '$0', 20, '#ebe7df', 'stencil')}`),
+
+  elevator: svg(`${R(0, 0, 320, 160, '#241d17')}${tex(0, 0, 320, 160, 'pn', 'sd', 'sl')}
+    ${R(70, 10, 180, 30, '#100d0b', ` stroke="#6e5124" stroke-width="2"`)}${R(74, 14, 172, 22, '#16110d')}
+    <path d="M110 31l7-12 7 12z" fill="#e0a53e"/>${T(132, 32, '07', 19, '#e0a53e', 'mono')}${T(170, 31, 'FLOOR', 10, '#9c9384', 'mono', 'start', ' letter-spacing="2"')}
+    ${R(76, 46, 168, 100, '#6e5124')}${R(78, 48, 164, 98, '#f3cf7a')}${R(80, 50, 160, 96, '#8a6a34')}
+    ${R(84, 54, 152, 92, '#0d0b09')}${R(84, 54, 74, 92, '#5a554e')}${tex(84, 54, 74, 92, 'stl', 'sd')}${R(162, 54, 74, 92, '#5a554e')}${tex(162, 54, 74, 92, 'stl', 'sd')}
+    ${R(155, 54, 3, 92, '#3a3631')}${R(162, 54, 2, 92, '#7a746b')}${R(84, 54, 152, 3, '#2a2622')}
+    <g transform="translate(272 92)">${R(-12, -26, 24, 52, '#8a6a34', ` stroke="${O}"`)}${R(-10, -24, 20, 48, '#c89a4a')}${tex(-10, -24, 20, 48, 'sl')}<circle cy="-11" r="6" fill="#ffb43c" stroke="${O}" stroke-width="1.5"/><path d="M-3 -10l3-4 3 4" stroke="#5a3a10" stroke-width="1.5" fill="none"/><circle cy="11" r="6" fill="#4b3d2c" stroke="${O}" stroke-width="1.5"/><path d="M-3 10l3 4 3-4" stroke="#9c9384" stroke-width="1.5" fill="none"/></g>
+    ${R(0, 146, 320, 14, '#5a2020')}${tex(0, 146, 320, 14, 'cp', 'sd')}${R(0, 146, 320, 2, '#3a1414')}
+    <g transform="translate(40 88) rotate(-6)">${R(-22, -12, 44, 24, '#e9dfc8', ` stroke="${O}"`)}${R(-22, -12, 44, 5, '#e0a53e')}${T(0, 9, '×1.45', 11, '#2a1d10', 'mono', 'middle')}</g>`),
+
+  volcano: svg(`${bands([['#121013', 40], ['#161215', 34], ['#1c1518', 30], ['#22191b', 56]])}${tex(0, 0, 320, 80, 'st')}
+    ${pixCloud(130, 40, 40, '#3a3236', '#2a2427')}${pixCloud(172, 26, 30, '#342d31', '#2a2427')}
+    <path d="M60 140L140 82Q160 88 180 82L260 140Z" fill="#2a2024"/><path d="M60 140L140 82Q150 86 160 87L150 140Z" fill="#33282c"/><path d="M60 140L140 82Q160 88 180 82L260 140Z" fill="url(#sd)"/><path d="M60 140L140 82Q160 88 180 82L260 140Z" fill="url(#sl)"/>
+    <ellipse cx="160" cy="84" rx="20" ry="4.5" fill="#f2b33d" stroke="${O}"/><ellipse cx="160" cy="84" rx="12" ry="2.2" fill="#f0642a"/>
+    <path d="M150 88l-8 14 3 8-6 12M170 88l6 12-4 10 8 14M160 89l1 10" stroke="#f0642a" stroke-width="2.2" fill="none" stroke-linejoin="round"/>
+    ${R(0, 136, 320, 24, '#142030')}${tex(0, 136, 320, 24, 'sd')}<path d="M10 144h14M60 150h18M120 143h12M200 148h16M262 144h14M296 152h12" stroke="#6fb3d6" stroke-opacity=".35" stroke-width="1.5"/>
+    ${[[92, 52, 7], [128, 30, 23], [204, 44, 52]].map(([x, y, n], i) => `<g transform="translate(${x} ${y}) rotate(${i * 25 - 20})"><path d="M-13 -5l5 -9 10 -1 7 6 2 9-6 8-10 2-8 -6z" fill="#5a5256" stroke="${O}" stroke-width="1.5"/><path d="M-13 -5l5 -9 10 -1 7 6 2 9-6 8-10 2-8 -6z" fill="url(#sd)"/><path d="M-8 -14l10 -1 7 6" stroke="#7a7276" stroke-width="1.5" fill="none"/>${i === 1 ? '<circle r="15" fill="none" stroke="#f2b33d" stroke-width="1.5" stroke-dasharray="3 3"/>' : ''}</g>${T(x, y + 4, n, 11, '#ebe3d8', 'mono', 'middle')}`).join('')}
+    <g transform="translate(252 60)">${R(0, 0, 58, 58, '#1a1618', ` stroke="#352d31"`)}${[0, 1, 2].map((r) => [0, 1, 2].map((c) => { const n = [[7, 25, 41], [1, 18, 44], [9, 22, 35]][r][c], on = r === 2 && c === 2; return `${R(2 + c * 18.5, 2 + r * 18.5, 17, 17, on ? '#3a2a12' : '#221d20', ` stroke="${on ? '#f2b33d' : '#352d31'}"`)}${T(10.5 + c * 18.5, 14.5 + r * 18.5, n, 9, on ? '#f2b33d' : '#ebe3d8', 'mono', 'middle')}`; }).join('')).join('')}</g>
+    ${T(14, 24, 'BINGO', 16, '#f0642a', 'stencil')}`),
+
+  empire: svg(`${R(0, 0, 320, 160, '#1a1512')}${tex(0, 0, 320, 160, 'gr', 'sd')}
+    ${[0, 1, 2, 3, 4].map((i) => `${R(i * 64 + 2, 0, 60, 34, i % 2 ? '#7e2b27' : '#8a2f2a')}${tex(i * 64 + 2, 0, 60, 34, 'sd', 'sl')}${R(i * 64 + 2, 31, 60, 3, '#5a1e1b')}`).join('')}${R(0, 0, 320, 5, '#3a2a1e')}
+    <path d="M150 17q8 -8 16 0q-8 8 -16 0zM166 17l6 -5v10z" fill="none" stroke="#ebe7df" stroke-opacity=".75" stroke-width="1.75" stroke-linejoin="round"/><rect x="153" y="15" width="2" height="2" fill="#ebe7df" opacity=".75"/>
+    ${R(0, 88, 320, 4, '#8f939c')}${R(0, 92, 320, 28, '#2a2d35')}${tex(0, 92, 320, 28, 'sd')}${[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((i) => R(i * 34 + 10, 92, 1, 28, '#1d2026')).join('')}${R(0, 120, 320, 3, '#5a5e68')}
+    ${[[46, '#c0473b', 'n'], [118, '#3f6fa8', 'm'], [190, '#d9a845', 't'], [262, '#4f8a4a', 'n']].map(([x, c, k]) => `<ellipse cx="${x}" cy="108" rx="26" ry="8" fill="${O}"/><ellipse cx="${x}" cy="106" rx="26" ry="8" fill="#ebe7df"/><ellipse cx="${x}" cy="106" rx="19" ry="5" fill="none" stroke="${c}" stroke-width="2"/>
+      ${k === 'n' ? `<rect x="${x - 12}" y="96" width="24" height="9" rx="4" fill="#f4efe4" stroke="${O}"/><path d="M${x - 13} 98q13 -10 26 0v2q-13 -4 -26 0z" fill="#f08a5d" stroke="${O}"/><path d="M${x - 6} 95l3 3M${x} 93l3 4M${x + 6} 94l2 3" stroke="#fbd0b8" stroke-width="1.2"/>`
+      : k === 'm' ? `<rect x="${x - 11}" y="92" width="10" height="12" fill="#1f2a1e" stroke="${O}"/><rect x="${x + 1}" y="92" width="10" height="12" fill="#1f2a1e" stroke="${O}"/><rect x="${x - 9}" y="94" width="6" height="5" fill="#f4efe4"/><rect x="${x - 7}" y="95" width="2" height="2" fill="#f08a5d"/><rect x="${x + 3}" y="94" width="6" height="5" fill="#f4efe4"/><rect x="${x + 5}" y="95" width="2" height="2" fill="#9cc25a"/>`
+      : `<rect x="${x - 12}" y="95" width="24" height="9" rx="2" fill="#f4efe4" stroke="${O}"/><rect x="${x - 13}" y="92" width="26" height="6" rx="1" fill="#e8b84a" stroke="${O}"/><rect x="${x - 3}" y="91" width="6" height="13" fill="#1f2a1e"/>`}`).join('')}
+    ${blk(0, 123, 320, 37, '#5a3a24', ['gr', 'sd', 'sl'])}
+    <g transform="translate(292 58)"><path d="M-12 -14h24M-12 14h24" stroke="${O}" stroke-width="3"/><ellipse rx="13" ry="14" fill="#c0473b" stroke="${O}" stroke-width="1.5"/><path d="M-13 -5h26M-13 0h26M-13 5h26" stroke="#8e352d" stroke-width="1"/><path d="M0 -24v10" stroke="#3a2a1e" stroke-width="1.5"/></g>
+    ${T(16, 66, '$2.65M', 26, '#ebe7df', 'stencil')}${T(18, 80, '+$29.5K / S', 10, '#9cc25a', 'mono', 'start', ' letter-spacing="1"')}`),
+
+  air: svg(`${bands([['#5d9ccc', 42], ['#67a6d4', 38], ['#72b0dc', 40], ['#80bae2', 40]])}
+    <circle cx="276" cy="30" r="14" fill="#f3e7b0"/><circle cx="276" cy="30" r="14" fill="url(#sl)"/>
+    ${pixCloud(60, 30, 50, '#e8eef4', '#c2d4e2')}${pixCloud(196, 50, 40, '#e8eef4', '#c2d4e2')}${pixCloud(250, 110, 46, '#dfe8f0', '#bccfde')}
+    <path d="M0 0H30L36 20L28 40L38 62L30 84L38 106L30 130L36 160H0Z" fill="#3a2a4a"/><path d="M0 0H30L36 20L28 40L38 62L30 84L38 106L30 130L36 160H0Z" fill="url(#rn)"/><path d="M0 0H30L36 20L28 40L38 62L30 84L38 106L30 130L36 160H0Z" fill="url(#sd)"/>
+    ${[[56, 112, 100], [186, 86, 86], [270, 124, 56]].map(([x, y, w], i) => `<path d="M${x} ${y + 8}H${x + w}L${x + w * 0.78} ${y + 26}L${x + w * 0.5} ${y + 38}L${x + w * 0.24} ${y + 24}Z" fill="#7a5232" stroke="${O}" stroke-width="1.5"/><path d="M${x} ${y + 8}H${x + w}L${x + w * 0.78} ${y + 26}L${x + w * 0.5} ${y + 38}L${x + w * 0.24} ${y + 24}Z" fill="url(#sd)"/><path d="M${x + w * 0.5} ${y + 38}L${x + w * 0.78} ${y + 26}L${x + w} ${y + 8}H${x + w * 0.6}Z" fill="#000" opacity=".18"/>
+      ${R(x - 2, y, w + 4, 9, '#5fa84a', ` stroke="${O}" stroke-width="1.5"`)}${R(x - 1, y + 1, w + 2, 2, '#86c862')}${Array.from({ length: Math.floor(w / 12) }, (_, j) => R(x + 4 + j * 12, y - 3, 2, 3, '#5fa84a')).join('')}${R(x + w * 0.3, y + 14, 6, 4, '#5a3a24')}${R(x + w * 0.6, y + 20, 4, 3, '#9a7a52')}`).join('')}
+    <path d="M108 104Q144 22 196 80" fill="none" stroke="#ebe7df" stroke-width="1.5" stroke-dasharray="4 5" opacity=".85"/>
+    ${[[124, 66], [136, 52], [150, 46], [164, 48]].map(([x, y]) => coin(x, y, 4, '#f0c24a')).join('')}
+    <g transform="translate(252 58)"><path d="M-12 -14h24" stroke="#2a2f3a" stroke-width="2"/><rect x="-1" y="-14" width="2" height="5" fill="#2a2f3a"/><circle r="10" fill="#8a929e" stroke="${O}" stroke-width="1.5"/><circle r="10" fill="url(#sd)"/><circle cx="1" cy="1" r="5" fill="#ebe7df" stroke="${O}"/><circle cx="2" cy="1" r="2.5" fill="#5fd6a6"/></g>
+    ${pix(JUMP, { h: '#5a3a24', s: '#e0b088', e: O, t: '#ec6a9e', T: '#c04c7e', p: '#3a3f5a', o: O }, 132, 14, 2.4)}
+    ${T(14, 26, '8', 22, '#ebe7df', 'stencil', 'start', ` stroke="${O}" stroke-width=".6"`)}`),
+
+  sky: svg(`${bands([['#28262f', 40], ['#2e2b36', 40], ['#35313d', 40], ['#3c3744', 40]])}${tex(0, 0, 320, 160, 'rn')}
+    ${pixCloud(20, 120, 60, '#4a4452', '#3a3542')}${pixCloud(220, 140, 70, '#4a4452', '#3a3542')}${pixCloud(240, 30, 44, '#433d4b', '#36313e')}
+    <g fill="none" stroke="#5ec8dc"><circle cx="126" cy="78" r="26" stroke-opacity=".55" stroke-width="1.5"/><circle cx="126" cy="78" r="38" stroke-opacity=".25"/></g>
+    ${[[70, 42], [250, 66], [212, 110], [126, 78]].map(([x, y], i) => `<g transform="translate(${x} ${y})"><rect x="-13" y="-14" width="26" height="2" fill="#2a2f3a"/><rect x="-1" y="-13" width="2" height="5" fill="#2a2f3a"/><circle r="10" fill="${i === 3 ? '#6a717d' : '#8a929e'}" stroke="${O}" stroke-width="1.5"/><circle r="10" fill="url(#sd)"/><rect x="-10" y="-1" width="20" height="2" fill="#5e6672"/><circle r="4.5" fill="#1a2a30" stroke="#5ec8dc" stroke-width="1.5"/>${i === 3 ? '<path d="M-12 -10l24 20M12 -10l-24 20" stroke="#ebe7df" stroke-width="1.5" opacity=".8"/>' : ''}</g>`).join('')}
+    <path d="M178 136L134 86" stroke="#5ec8dc" stroke-width="6" opacity=".35"/><path d="M174 132L136 88" stroke="#ebe7df" stroke-width="1.5"/>
+    <g transform="translate(180 132) rotate(-40)">${pix(['..www...', '.wwwww..', '.wiiiw..', '..www...', '.oooooo.', 'ooOoooo.', '.oooooo.', '..o..o..', '.oo..oo.'], { w: '#ebe7df', i: '#5ec8dc', o: '#e0703c', O: '#f0a070' }, -8, -9, 2.2)}</g>
+    ${T(306, 30, '×5', 26, '#e8a317', 'stencil', 'end')}${T(14, 24, '441', 20, '#ebe7df', 'stencil')}`),
+
+  shutter: svg(`${bands([['#33283a', 30], ['#4a3442', 26], ['#6a4446', 24], ['#8e5a4a', 22], ['#a8704e', 58]])}
+    <circle cx="232" cy="96" r="20" fill="#f0b44a"/><g fill="#a8704e">${R(208, 98, 50, 2, '#a8704e')}${R(208, 104, 50, 3, '#a8704e')}${R(208, 110, 50, 4, '#a8704e')}</g>
+    <g fill="#5a3e46">${R(0, 92, 30, 30, '#5a3e46')}${R(36, 82, 22, 40, '#5a3e46')}${R(150, 88, 34, 34, '#5a3e46')}${R(270, 84, 26, 40, '#5a3e46')}</g><path d="M180 88l12 -10 12 10z" fill="#5a3e46"/>
+    ${building(-4, 118, 188, 50, '#5a3a34', '#2a1d1c', '#f0b44a', 31, { p: 0.08 })}${building(232, 104, 92, 60, '#62403a', '#2a1d1c', '#f0b44a', 32, { p: 0.1 })}
+    <g fill="none" stroke="#ebe7df" stroke-width="2"><path d="M176 26h-10v10M246 26h10v10M176 78h-10v-10M246 78h10v-10"/></g><path d="M206 52h10M211 47v10" stroke="#ebe7df" stroke-width="1.2" opacity=".8"/>
+    ${pix(BIRD, { k: '#2a2230' }, 198, 46, 3)}${pix(BIRD, { k: '#2a2230' }, 252, 34, 2)}
+    ${pix(JUMP, { h: '#2a1d14', s: '#d9a27a', e: O, t: '#3a7a7a', T: '#e8813a', p: '#2a2f3a', o: O }, 92, 76, 2.4)}<rect x="110" y="88" width="6" height="4" fill="#1a1a1a" stroke="${O}"/>
+    <g transform="translate(276 124) rotate(7)">${R(-26, -20, 52, 44, '#ebe7df', ` stroke="${O}"`)}${R(-21, -15, 42, 28, '#8e5a4a')}${R(-21, -15, 42, 10, '#4a3442')}<circle cx="8" cy="6" r="5" fill="#f0b44a"/>${pix(BIRD, { k: '#2a2230' }, -8, -6, 2)}</g>
+    ${T(14, 24, '0', 20, '#ebe7df', 'stencil')}`),
+
+  echo: svg(`${R(0, 0, 320, 160, '#0a0c11')}${tex(0, 0, 320, 160, 'st')}
+    ${R(0, 116, 150, 44, '#10141b')}${tex(0, 116, 150, 44, 'br', 'sd')}${R(196, 100, 124, 60, '#0e1218')}${tex(196, 100, 124, 60, 'br', 'sd')}
+    <g opacity=".9"><path d="M250 100V78h22v22" fill="none" stroke="#63dfe9" stroke-opacity=".35"/><rect x="246" y="62" width="30" height="16" fill="none" stroke="#63dfe9" stroke-opacity=".35"/></g>
+    <circle cx="80" cy="98" r="58" fill="none" stroke="#63dfe9" stroke-opacity=".7" stroke-width="1.5"/><circle cx="80" cy="98" r="112" fill="none" stroke="#63dfe9" stroke-opacity=".3"/><circle cx="80" cy="98" r="168" fill="none" stroke="#63dfe9" stroke-opacity=".12"/>
+    ${R(0, 116, 150, 2, '#63dfe9')}${R(0, 118, 150, 22, 'rgba(99,223,233,0.07)')}${R(148, 116, 2, 30, '#63dfe9', ' opacity=".8"')}
+    ${R(196, 100, 124, 2, '#63dfe9', ' opacity=".5"')}${R(196, 100, 2, 40, '#63dfe9', ' opacity=".4"')}${spikes(220, 100, 5, 'none', 7).replace('fill="none" stroke="' + O + '"', 'fill="none" stroke="#e0592c"')}
+    <path d="M60 66l-5 -6M66 62l-1 -7M73 63l3 -6" stroke="#63dfe9" stroke-width="1.5"/>
+    ${pix(RUN, { h: '#8fa3b5', s: '#b8c4cc', e: O, t: '#3a4a5a', T: '#63dfe9', p: '#2a3440', o: '#0a0c11' }, 70, 92, 2)}
+    ${T(14, 24, '53', 20, '#ebe7df', 'stencil')}${T(48, 23, 'M · OLD TOWN', 9, '#63dfe9', 'mono', 'start', ' letter-spacing="1"')}${[0, 1, 2, 3].map((i) => R(14 + i * 12, 32, 9, 4, i < 3 ? '#63dfe9' : '#2c313c')).join('')}`),
+
+  crane: svg(`${R(0, 0, 320, 160, '#14161b')}${tex(0, 0, 320, 160, 'st')}
+    ${[[10, 120, 16, 40], [30, 104, 12, 56], [250, 112, 20, 48], [276, 96, 14, 64], [296, 118, 24, 42]].map(([x, y, w, h]) => R(x, y, w, h, '#1c1f26')).join('')}${[[14, 126], [34, 110], [280, 104], [300, 124]].map(([x, y]) => R(x, y, 2, 2, '#f1c93b', ' opacity=".6"')).join('')}
+    ${R(96, 0, 128, 160, '#1d2027')}${tex(96, 0, 128, 160, 'pn', 'sd')}
+    ${[86, 222].map((x) => `${R(x, 0, 12, 160, '#3a404c')}${tex(x, 0, 12, 160, 'sd', 'sl')}${R(x, 0, 2, 160, '#5a606c')}${Array.from({ length: 10 }, (_, i) => R(x + 5, 6 + i * 16, 2, 2, '#1d2027')).join('')}`).join('')}
+    ${[[98, 18, 1], [180, 34, 1], [98, 66, 2], [180, 98, 3], [98, 114, 1]].map(([x, y, k]) => k === 3 ? `${R(x, y, 42, 8, 'rgba(160,210,235,0.35)', ` stroke="#a0d2eb" stroke-opacity=".6"`)}` : `${blk(x, y, 42, 8, k === 2 ? '#8a4a2a' : '#e0a83a')}${R(x === 98 ? x + 34 : x, y, 8, 8, 'url(#hz)')}`).join('')}
+    <path d="M150 74Q176 50 196 34" fill="none" stroke="#ebe7df" stroke-width="1.5" stroke-dasharray="3 4" opacity=".7"/>
+    ${pix(CLING, { y: '#f1c93b', Y: '#fff1a0', s: '#d9a27a', e: O, v: '#e0702c', V: '#f0d050', p: '#2a3440', o: O }, 124, 42, 2.4)}
+    <g transform="translate(196 14) rotate(20)"><path d="M-6 -3.5l3 -5.2h6l3 5.2-3 5.2h-6z" fill="#8a929e" stroke="${O}" stroke-width="1.2"/><circle r="2" fill="#1d2027"/></g>
+    <g transform="translate(250 50) rotate(-30)">${R(-2, -2, 4, 18, '#7a5232', ` stroke="${O}"`)}${R(-7, -6, 14, 6, '#8a929e', ` stroke="${O}"`)}</g>
+    <g transform="translate(160 88)"><path d="M0 -10l11 19h-22z" fill="#f1c93b" stroke="${O}" stroke-width="1.5"/><path d="M0 -4v7M0 5.5v1.5" stroke="${O}" stroke-width="2"/></g>
+    <path d="M0 160V136Q14 124 28 134Q40 120 56 132Q70 118 88 130Q104 116 122 130Q138 118 154 132Q170 120 186 130Q204 116 220 132Q236 122 252 132Q268 118 286 130Q302 122 320 134V160Z" fill="#8a7458"/><path d="M0 160V136Q14 124 28 134Q40 120 56 132Q70 118 88 130Q104 116 122 130Q138 118 154 132Q170 120 186 130Q204 116 220 132Q236 122 252 132Q268 118 286 130Q302 122 320 134V160Z" fill="url(#sd)"/><path d="M0 146Q30 138 60 146T120 146T180 146T240 146T320 144V160H0Z" fill="#6e5c46"/>
+    ${T(14, 26, '4', 22, '#ebe7df', 'stencil')}${T(36, 24, 'FLOOR', 9, '#f0a92a', 'mono', 'start', ' letter-spacing="1.5"')}`),
+
+  weather: svg(`${bands([['#18202e', 40], ['#1d2636', 34], ['#232d40', 30], ['#2a3448', 56]])}${tex(0, 0, 320, 70, 'st')}
+    <path d="M0 116Q60 92 130 108T260 100T320 104V160H0Z" fill="#283a34"/><path d="M0 126Q80 112 160 122T320 118V160H0Z" fill="#344f3a"/><path d="M0 126Q80 112 160 122T320 118V160H0Z" fill="url(#sd)"/>
+    ${R(0, 140, 320, 20, '#3a2e24')}${tex(0, 140, 320, 20, 'sd', 'sl')}${R(0, 140, 320, 2, '#4a3e30')}${[[20, 150], [90, 148], [150, 154], [230, 150], [290, 152]].map(([x, y]) => R(x, y, 4, 2, '#5a4a3a')).join('')}
+    ${pixCloud(52, 36, 66, '#6a7280', '#4a505c')}${tex(52, 24, 66, 18, 'sd')}${Array.from({ length: 8 }, (_, i) => `<path d="M${60 + i * 7} ${48 + (i % 3) * 4}l-2 8" stroke="#6fb3d6" stroke-width="1.5"/>`).join('')}${Array.from({ length: 7 }, (_, i) => `<path d="M${63 + i * 7} ${66 + (i % 2) * 6}l-2 8" stroke="#6fb3d6" stroke-width="1.5"/>`).join('')}
+    ${blk(58, 120, 50, 8, '#4a3424')}${[64, 74, 84, 94, 102].map((x) => `<path d="M${x} 120v-6M${x} 116l-3 -3M${x} 116l3 -3" stroke="#4fc27a" stroke-width="1.5"/>`).join('')}
+    <circle cx="83" cy="100" r="7" fill="none" stroke="#4fc27a" stroke-width="2"/>
+    <path d="M226 40L238 40L262 118L198 118Z" fill="#f2c230" opacity=".2"/><circle cx="232" cy="32" r="12" fill="#f2c230" stroke="${O}" stroke-width="1.5"/><circle cx="232" cy="32" r="12" fill="url(#sl)"/>
+    <path d="M200 98v22M258 98v22" stroke="#5a4a3a" stroke-width="2.5"/><path d="M200 100Q229 108 258 100" stroke="#8f939c" stroke-width="1" fill="none"/>
+    ${[[208, '#b8463b'], [222, '#6fb3d6'], [238, '#ebe7df'], [248, '#d9a845']].map(([x, c]) => `<rect x="${x - 4}" y="103" width="9" height="11" fill="${c}" stroke="${O}"/>`).join('')}
+    <g transform="translate(150 106)">${blk(0, 0, 26, 18, '#8a7a68')}<path d="M-4 1L13 -12L30 1Z" fill="#8a3a2e" stroke="${O}"/><rect x="5" y="6" width="6" height="6" fill="#f2c230"/><rect x="16" y="8" width="6" height="10" fill="#3a2a20"/></g>
+    <g transform="translate(290 104)"><path d="M-4 30L-2 0h4l2 30z" fill="#8a7a68" stroke="${O}"/><g stroke="#ebe7df" stroke-width="2.5" opacity=".9"><path d="M0 0l-14 -10M0 0l14 10M0 0l10 -14M0 0l-10 14"/></g><circle r="2.5" fill="#3a2e24"/></g>
+    ${T(14, 24, 'SPRING', 13, '#f2c230', 'stencil')}`),
+
+  room404: svg(`${R(0, 0, 320, 160, '#2e2333')}${tex(0, 0, 320, 160, 'wp', 'sd')}
+    ${R(0, 104, 320, 26, '#3a2a2a')}${tex(0, 104, 320, 26, 'gr', 'sd')}${R(0, 104, 320, 2, '#5a4038')}
+    ${R(0, 130, 320, 30, '#4a2228')}${tex(0, 130, 320, 30, 'cp', 'sd')}${R(0, 130, 320, 2, '#2a1214')}
+    ${R(114, 24, 92, 108, '#2a1a10')}${R(118, 28, 84, 104, '#5d3f2a')}${tex(118, 28, 84, 104, 'gr', 'sd', 'sl')}
+    ${[[126, 36, 68, 38], [126, 82, 68, 42]].map(([x, y, w, h]) => `${R(x, y, w, h, 'none', ` stroke="#3e2a1b" stroke-width="2"`)}${R(x + 1, y + h - 1, w, 1, '#7a5638')}${R(x + w - 1, y + 1, 1, h, '#7a5638')}`).join('')}
+    <circle cx="190" cy="80" r="4" fill="#140d08" stroke="#8a6420" stroke-width="1.5"/>
+    ${R(140, 8, 40, 14, '#d9a74a', ` stroke="#8a6420"`)}${R(141, 9, 38, 2, '#f0d080')}${T(160, 19, '404', 11, '#2a1a10', 'stencil', 'middle')}
+    <g transform="translate(36 34)">${R(0, 0, 46, 34, '#8a6420', ` stroke="${O}"`)}${R(4, 4, 38, 26, '#1e2240')}<path d="M10 22l6 -10 5 6 4 -4 9 8z" fill="#2e3460"/>${R(30, 9, 2, 2, '#ebe7df')}${R(14, 12, 1, 1, '#ebe7df')}</g>
+    <g transform="translate(236 72)">${blk(0, 20, 56, 38, '#3a2a20', ['gr', 'sd'])}${R(4, 0, 48, 20, '#1a1618', ` stroke="${O}"`)}${R(8, 4, 40, 12, '#0e0b0c')}${T(28, 14, '11:47', 10, '#f0553f', 'mono', 'middle')}${R(24, 36, 8, 3, '#d9a74a')}</g>
+    <g transform="translate(70 140) rotate(-24)"><circle r="6" fill="none" stroke="#d9a74a" stroke-width="2.5"/><rect x="5" y="-1.5" width="18" height="3" fill="#d9a74a" stroke="#8a6420" stroke-width=".6"/><rect x="17" y="1" width="3" height="5" fill="#d9a74a"/><rect x="12" y="1" width="2" height="4" fill="#d9a74a"/></g>`),
+
+  rogue: svg(`${R(0, 0, 320, 160, '#143d31')}${tex(0, 0, 320, 160, 'fl', 'sl')}
+    <g transform="translate(160 80)"><circle r="76" fill="#2a1a0e" stroke="${O}" stroke-width="2"/><circle r="72" fill="#4a2c18"/><circle r="72" fill="url(#gr)"/><circle r="72" fill="url(#sd)"/><circle r="62" fill="none" stroke="#d9a441" stroke-width="3"/><circle r="63.5" fill="none" stroke="#7d5a1e" stroke-width="1"/>
+      ${Array.from({ length: 25 }, (_, i) => { const a0 = (i * Math.PI * 2) / 25 - 1.57, a1 = ((i + 1) * Math.PI * 2) / 25 - 1.57, p = (a, r) => `${(Math.cos(a) * r).toFixed(1)} ${(Math.sin(a) * r).toFixed(1)}`; return `<path d="M${p(a0, 44)}L${p(a0, 59)}A59 59 0 0 1 ${p(a1, 59)}L${p(a1, 44)}A44 44 0 0 0 ${p(a0, 44)}Z" fill="${i === 0 ? '#1f8a55' : i % 2 ? '#b8392f' : '#18181c'}" stroke="#d9a441" stroke-width=".8"/>`; }).join('')}
+      <circle r="44" fill="#7a4e22" stroke="#d9a441" stroke-width="1.5"/><circle r="44" fill="url(#gr)"/><circle r="44" fill="url(#sl)"/><circle r="34" fill="none" stroke="#5a3814" stroke-width="1"/>
+      <g stroke="#d9a441" stroke-width="3" stroke-linecap="round"><path d="M-22 0H22M0 -22V22"/></g><g fill="#f1cf7e" stroke="${O}"><circle cx="-22" r="3"/><circle cx="22" r="3"/><circle cy="-22" r="3"/><circle cy="22" r="3"/></g><circle r="7" fill="#d9a441" stroke="${O}" stroke-width="1.5"/><circle cx="-2" cy="-2" r="2" fill="#f1cf7e"/>
+      <g transform="rotate(${(360 / 25) * 0.5 - 90 + 3})"><path d="M44 -6.5H59V6.5H44Z" fill="none" stroke="#e9dfc8" stroke-width="1.5"/></g>
+      <circle cx="${(Math.cos(-1.32) * 52).toFixed(1)}" cy="${(Math.sin(-1.32) * 52).toFixed(1)}" r="5" fill="#e9dfc8" stroke="${O}" stroke-width="1.2"/><circle cx="${(Math.cos(-1.32) * 52 - 1.5).toFixed(1)}" cy="${(Math.sin(-1.32) * 52 - 1.5).toFixed(1)}" r="1.6" fill="#fff"/></g>
+    <g transform="translate(36 132)">${[0, 1, 2, 3].map((i) => `<ellipse cy="${-i * 4}" rx="13" ry="5" fill="${i % 2 ? '#b8392f' : '#d9a441'}" stroke="${O}"/>`).join('')}<ellipse cy="-14" rx="8" ry="2.8" fill="none" stroke="#f1cf7e" stroke-dasharray="2 2"/></g>
+    <g transform="translate(14 14)">${R(0, 0, 60, 10, '#0c1311', ` stroke="#7d5a1e"`)}${[0, 1, 2, 3, 4, 5, 6, 7, 8].map((i) => R(2 + i * 6.3, 2, 5, 6, i < 5 ? '#d9a441' : '#1d2a25')).join('')}</g>`),
+
+  magnet: svg(`${R(0, 0, 320, 160, '#1a1c20')}${tex(0, 0, 320, 160, 'pn', 'sd', 'sl')}
+    <ellipse cx="60" cy="130" rx="30" ry="9" fill="#000" opacity=".25"/><ellipse cx="250" cy="34" rx="22" ry="7" fill="#000" opacity=".2"/>
+    ${R(292, 0, 10, 160, 'url(#hz)')}${R(290, 0, 2, 160, O)}${R(302, 0, 2, 160, O)}
+    <g fill="none" stroke="#5ec8dc" stroke-opacity=".4" stroke-dasharray="3 4"><circle cx="128" cy="84" r="54"/><circle cx="128" cy="84" r="68" stroke-opacity=".2"/></g>
+    <g transform="translate(128 84)">${(() => { const r = rng(41); let s = ''; for (let i = 0; i < 16; i++) { const a = (i / 16) * Math.PI * 2 + r() * 0.2, d = 30 + r() * 12, x = (Math.cos(a) * d).toFixed(1), y = (Math.sin(a) * d).toFixed(1), k = i % 4, c = ['#8a929a', '#9a5a34', '#d8a22a', '#6a7278'][(i * 3) % 4]; s += k === 0 ? `<rect x="${x - 7}" y="${y - 5}" width="14" height="10" fill="${c}" stroke="${O}" stroke-width="1.2" transform="rotate(${(a * 57).toFixed(0)} ${x} ${y})"/><rect x="${x - 4}" y="${y - 2}" width="1.5" height="1.5" fill="${O}"/>` : k === 1 ? `<circle cx="${x}" cy="${y}" r="7" fill="${c}" stroke="${O}" stroke-width="2.5" stroke-dasharray="2.2 1.6"/><circle cx="${x}" cy="${y}" r="2.5" fill="#1a1c20"/>` : k === 2 ? `<path d="M${x - 5} ${y}l2.5 -4.3h5l2.5 4.3-2.5 4.3h-5z" fill="${c}" stroke="${O}" stroke-width="1.2"/><circle cx="${x}" cy="${y}" r="1.6" fill="#1a1c20"/>` : `<rect x="${x - 2}" y="${y - 8}" width="4" height="16" fill="${c}" stroke="${O}" transform="rotate(${(a * 80).toFixed(0)} ${x} ${y})"/>`; } return s; })()}
+      <circle r="22" fill="#2a2f36" stroke="${O}" stroke-width="2"/><circle r="22" fill="url(#sl)"/><circle r="15" fill="#123038" stroke="#5ec8dc" stroke-width="3"/><circle r="7" fill="#5ec8dc"/><circle cx="-2" cy="-2" r="2.5" fill="#d8f6fb"/>${[0, 1, 2, 3].map((i) => `<rect x="-1.5" y="-21" width="3" height="4" fill="#8a929a" transform="rotate(${i * 90 + 45})"/>`).join('')}</g>
+    ${[[240, 48, 0], [256, 112, 1]].map(([x, y, i]) => `<g transform="translate(${x} ${y})"><rect x="-1" y="-20" width="2" height="7" fill="#8a929a"/><circle cy="-21" r="2" fill="#e0503c"/><rect x="-12" y="-13" width="24" height="22" rx="3" fill="${i ? '#5a6a3a' : '#4a6a5a'}" stroke="${O}" stroke-width="1.5"/>${tex(-12, -13, 24, 22, 'sd')}<rect x="-9" y="-8" width="18" height="7" fill="#15181e"/><rect x="${i ? -6 : 1}" y="-7" width="5" height="5" fill="#e0503c"/><rect x="-10" y="9" width="6" height="4" fill="#2a2f36"/><rect x="4" y="9" width="6" height="4" fill="#2a2f36"/></g>`).join('')}
+    <g stroke="#e2732f" stroke-width="2" opacity=".7"><path d="M200 70l16 -8M204 94l18 4"/></g>
+    ${T(14, 24, '1 350', 20, '#ebe7df', 'stencil')}${T(282, 150, 'BLAST READY', 11, '#e2732f', 'stencil', 'end')}`),
+
+  plane: svg(`${bands([['#11131b', 40], ['#141722', 40], ['#181b28', 40], ['#1c1f2e', 40]])}${tex(0, 0, 320, 90, 'st')}
+    ${building(-4, 40, 66, 120, '#2b2a33', '#17161c', '#f0b84a', 51, { p: 0.12 })}${building(236, 10, 88, 150, '#33303a', '#17161c', '#e0c070', 52, { p: 0.06, cw: 16 })}
+    <g fill="#181b26">${R(70, 70, 34, 80, '#181b26')}${R(110, 92, 26, 58, '#181b26')}${R(142, 60, 30, 90, '#181b26')}${R(178, 84, 44, 66, '#181b26')}</g>${[[78, 80], [90, 96], [148, 70], [160, 92], [186, 96], [204, 110]].map(([x, y]) => R(x, y, 3, 4, '#6a5a3a', ' opacity=".6"')).join('')}
+    <path d="M241 98H262L298 160H222Z" fill="#f0b84a" opacity=".1"/>
+    ${R(240, 96, 20, 22, '#3a2a12', ` stroke="#f0b84a" stroke-width="2"`)}${R(242, 98, 16, 18, '#f0b84a')}${R(242, 98, 16, 18, 'url(#sl)')}${R(249, 98, 2, 18, '#8a5a1a')}${R(242, 106, 16, 2, '#8a5a1a')}${R(238, 118, 24, 3, '#5a5562')}
+    <path d="M60 100Q120 40 170 72T226 104" stroke="#ebe7df" stroke-width="1.5" stroke-dasharray="4 5" fill="none" opacity=".6"/>
+    <g transform="translate(212 96) rotate(22)"><path d="M0 0L-30 -9L-22 0Z" fill="#ebe7df" stroke="${O}" stroke-width="1.2"/><path d="M0 0L-22 0L-30 9Z" fill="#b9b4aa" stroke="${O}" stroke-width="1.2"/><path d="M0 0L-22 0L-26 3Z" fill="#8f8a80"/></g>
+    ${pix(BIRD, { k: '#4a505c' }, 118, 54, 3)}
+    ${blk(0, 148, 320, 12, '#24262e')}<path d="M80 154h18M130 154h18M180 154h18" stroke="#8f939c" stroke-opacity=".3" stroke-width="2"/>
+    ${T(80, 26, '800', 20, '#ebe7df', 'stencil')}${[0, 1, 2].map((i) => `<path d="M${160 + i * 14} 22l-4 -4a3 3 0 0 1 4 -4a3 3 0 0 1 4 4z" fill="#d8809a" stroke="${O}" stroke-width=".8" transform="translate(-4 4)"/>`).join('')}`),
 };
 
 // best scores live in each game's own storage (same site, so the arcade can read them)
 const GAMES = [
-  { id: 'rooftop', name: 'Rooftop <span>Roulette</span>', url: 'rooftop-roulette/', accent: '#ffa23e', board: '', tags: ['runner', 'gambling', 'shop'],
+  { id: 'rooftop', name: 'Rooftop <span>Roulette</span>', url: 'rooftop-roulette/', accent: '#f29a38', board: '', tags: ['runner', 'gambling', 'shop'],
     pitch: 'Freerun across the rooftops while roulette wheels change the rules. Pests and bosses can’t be beaten, only outrun.',
     best: () => { const b = read('rooftop-roulette-best'); return b && b.score ? [`$${fmt(b.score)}`, `${fmt(b.dist)} m`] : null; },
     world: (e) => [`$${fmt(e.score)}`, `${fmt(e.dist)} m`] },
-  { id: 'empire', name: 'Sushi <span>Empire</span>', url: 'sushi-empire/', accent: '#ff7a59', board: 'empire', badge: 'New · idle', tags: ['idle', 'business', 'numbers go up'],
+  { id: 'empire', name: 'Sushi <span>Empire</span>', url: 'sushi-empire/', accent: '#f08a5d', board: 'empire', badge: 'New · idle', tags: ['idle', 'business', 'numbers go up'],
     pitch: 'Build a sushi chain that runs itself. Open stores, hire head chefs, send scooters on delivery runs, take catering orders, franchise for stars.',
-    best: () => { const p = read('sushi-empire-save'); return p && p.lifetime ? [`$${p.lifetime >= 1e6 ? (p.lifetime / 1e6).toFixed(1) + 'M' : Math.floor(p.lifetime)}`, `${p.stars || 0} ⭐`] : null; },
-    world: (e) => [`${Math.floor((e.score - e.dist * 5) / 100)} zeros`, `${e.dist} ⭐`] },
-  { id: 'air', name: 'Air<span>borne</span>', url: 'airborne/', accent: '#ffb52e', board: 'air', badge: 'New · air parkour', tags: ['parkour', 'platformer', 'stomp combos'],
+    best: () => { const p = read('sushi-empire-save'); return p && p.lifetime ? [`$${p.lifetime >= 1e6 ? (p.lifetime / 1e6).toFixed(1) + 'M' : Math.floor(p.lifetime)}`, `${p.stars || 0} stars`] : null; },
+    world: (e) => [`${Math.floor((e.score - e.dist * 5) / 100)} zeros`, `${e.dist} stars`] },
+  { id: 'air', name: 'Air<span>borne</span>', url: 'airborne/', accent: '#ec6a9e', board: 'air', badge: 'New · air parkour', tags: ['parkour', 'platformer', 'stomp combos'],
     pitch: 'The sky keeps scrolling. Run and jump across floating islands, stomp drones to bounce higher and never let the storm catch you.',
     best: () => { const p = read('airborne-profile'); return p && p.best ? [fmt(p.best), `${fmt(p.bestDist)} m`] : null; },
     world: (e) => [fmt(e.score), `${fmt(e.dist)} m`] },
-  { id: 'layer', name: 'Layer <span>Up</span>', url: 'layer-up/', accent: '#ff4fa3', board: 'layer', badge: 'New · idle', tags: ['incremental', 'idle', 'layers'],
+  { id: 'layer', name: 'Layer <span>Up</span>', url: 'layer-up/', accent: '#e8a317', board: 'layer', badge: 'New · idle', tags: ['incremental', 'idle', 'layers'],
     pitch: 'Seven layers from a street stall to the World tree: hidden 2D upgrade webs, a ladder of small resets in every layer, a mine, a capacitor, a reactor, space expeditions, a black hole and a greenhouse. Now with an ending.',
-    best: () => { const p = read('layer-up-save-v3'); return p && p.life ? [`${p.st && p.st.finale ? '🌳 finished' : `${['🪙', '💎', '⚡', '🧪', '🌌', '🌑', '🍃'][p.top || 0]} layer ${(p.top || 0) + 1}`}`, `${fmtShort(p.life)} coins ever`] : null; },
+    best: () => { const p = read('layer-up-save-v3'); return p && p.life ? [`${p.st && p.st.finale ? 'finished' : `layer ${(p.top || 0) + 1}`}`, `${fmtShort(p.life)} coins ever`] : null; },
     world: (e) => [fmtShort(e.score), `layer ${e.dist}`] },
-  { id: 'fire', name: 'Fire <span>Escape</span>', url: 'https://lennify44.github.io/fire-escape/', accent: '#ffd23f', board: null, badge: 'New · platformer', tags: ['platformer', 'hard', 'wall-jump'],
+  { id: 'fire', name: 'Fire <span>Escape</span>', url: 'https://lennify44.github.io/fire-escape/', accent: '#f6c21c', board: null, badge: 'New · platformer', tags: ['platformer', 'hard', 'wall-jump'],
     pitch: 'The tower comes down tonight and you are still on the top floor. Run, wall-jump and dash down 24 floors to the river.',
     best: () => { const p = read('fire-escape-progress-v1'); if (!p) return null; const hats = p.hats ? p.hats.filter(Boolean).length : 0; return [`floor ${(p.reached | 0) + 1} of 24`, `${hats} hard hat${hats === 1 ? '' : 's'}`]; },
     world: () => null },
-  { id: 'plane', name: 'Paper Plane <span>Post</span>', url: 'paper-plane/', accent: '#ffe27a', board: 'plane', badge: 'New · skill', tags: ['flying', 'aiming', 'streaks'],
+  { id: 'plane', name: 'Paper Plane <span>Post</span>', url: 'paper-plane/', accent: '#f0b84a', board: 'plane', badge: 'New · skill', tags: ['flying', 'aiming', 'streaks'],
     pitch: 'Fly paper planes across a street canyon into the lit windows. Hold to climb, let go to dive, and keep the inbox from overflowing.',
     best: () => { const p = read('paper-plane-profile'); return p && p.best ? [fmt(p.best), `${p.bestLetters} letters`] : null; },
     world: (e) => [fmt(e.score), `${e.dist} letters`] },
-  { id: 'magnet', name: 'Magnet <span>Core</span>', url: 'magnet-core/', accent: '#ff6a2b', board: 'magnet', badge: 'New · action', tags: ['action', 'arena', 'big blasts'],
-    pitch: 'Drag your magnet core through a junkyard. Every piece of scrap sticks, and so do the robots. Let them pile on, then blow the whole blob up for a MEGA BLAST.',
+  { id: 'magnet', name: 'Magnet <span>Core</span>', url: 'magnet-core/', accent: '#e2732f', board: 'magnet', badge: 'New · action', tags: ['action', 'arena', 'big blasts'],
+    pitch: 'Drag your magnet core through a junkyard. Every piece of scrap sticks, and so do the robots. Let them pile on, then blow the whole blob up.',
     best: () => { const p = read('magnet-core-profile'); return p && p.best ? [fmt(p.best), `wave ${p.bestWave}`] : null; },
     world: (e) => [fmt(e.score), `wave ${e.dist}`] },
-  { id: 'deflect', name: 'De<span>flector</span>', url: 'deflector/', accent: '#3ef2ff', board: 'deflect', badge: 'New · action', tags: ['action', 'reflex', 'bosses'],
+  { id: 'deflect', name: 'De<span>flector</span>', url: 'deflector/', accent: '#58d0c0', board: 'deflect', badge: 'New · action', tags: ['action', 'reflex', 'bosses'],
     pitch: 'Bots circle your core and fire. Swing the shield, bounce their shots back and blow them up. Perfect parries fire straight back.',
     best: () => { const p = read('deflector-profile'); return p && p.best ? [fmt(p.best), `wave ${p.bestWave}`] : null; },
     world: (e) => [fmt(e.score), `wave ${e.dist}`] },
-  { id: 'sky', name: 'Sky<span>breaker</span>', url: 'skybreaker/', accent: '#3ef2ff', board: 'sky', badge: 'New · action', tags: ['action', 'combo', 'bosses'],
+  { id: 'sky', name: 'Sky<span>breaker</span>', url: 'skybreaker/', accent: '#5ec8dc', board: 'sky', badge: 'New · action', tags: ['action', 'combo', 'bosses'],
     pitch: 'Tap to dash. Smash a drone and your dash comes back. Chain them into the sky before the storm eats you.',
     best: () => { const p = read('skybreaker-profile'); return p && p.best ? [fmt(p.best), `${fmt(p.bestHeight)} m`] : null; },
     world: (e) => [fmt(e.score), `${fmt(e.dist)} m`] },
-  { id: 'shutter', name: 'Shutter <span>Run</span>', url: 'shutter-run/', accent: '#e8763a', board: 'shutter', badge: 'New · parkour', tags: ['parkour', 'photography', 'album'],
+  { id: 'shutter', name: 'Shutter <span>Run</span>', url: 'shutter-run/', accent: '#e8813a', board: 'shutter', badge: 'New · parkour', tags: ['parkour', 'photography', 'album'],
     pitch: 'A parkour photographer at golden hour. Slow time, frame the bird, catch it at its best moment, ideally mid-jump.',
     best: () => { const p = read('shutter-run-profile'); const n = p && p.album ? Object.keys(p.album).length : 0; return p && p.best ? [`${fmt(p.best)} pts`, `${n} of 10 in the album`] : null; },
     world: (e) => [`${fmt(e.score)} pts`, ['', 'Market', 'Harbour', 'Park', 'Old Town', 'Fireworks'][e.dist] || ''] },
-  { id: 'echo', name: 'Echo <span>Run</span>', url: 'echo-run/', accent: '#5ff2ff', board: 'echo', badge: 'New · parkour', tags: ['parkour', 'runner', 'in the dark'],
+  { id: 'echo', name: 'Echo <span>Run</span>', url: 'echo-run/', accent: '#63dfe9', board: 'echo', badge: 'New · parkour', tags: ['parkour', 'runner', 'in the dark'],
     pitch: 'Freerun the rooftops in a blackout. Clap, and the echo draws roofs, gaps and hazards for a moment. Claps cost breath.',
     best: () => { const p = read('echo-run-profile'); return p && p.best ? [`${fmt(p.best)} m`, ['', 'Old Town', 'Harbour Fog', 'Rain Quarter', 'Bell Hill', 'Storm'][p.bestDistrict] || ''] : null; },
     world: (e) => [`${fmt(e.score)} m`, ['', 'Old Town', 'Harbour Fog', 'Rain Quarter', 'Bell Hill', 'Storm'][e.dist] || ''] },
-  { id: 'crane', name: 'Crane <span>Climb</span>', url: 'crane-climb/', accent: '#e0a83a', board: 'crane', badge: 'New · parkour', tags: ['parkour', 'climbing', 'reflex'],
+  { id: 'crane', name: 'Crane <span>Climb</span>', url: 'crane-climb/', accent: '#f0a92a', board: 'crane', badge: 'New · parkour', tags: ['parkour', 'climbing', 'reflex'],
     pitch: 'Wall-jump up a skyscraper under construction. Dodge falling tools, ride crane hooks and stay ahead of the dust storm.',
     best: () => { const p = read('crane-climb-profile'); return p && p.best ? [`floor ${fmt(p.best)}`, ['', 'Foundations', 'Steel', 'Glass', 'Wind', 'Spire'][p.bestStage] || ''] : null; },
     world: (e) => [`floor ${fmt(e.score)}`, ['', 'Foundations', 'Steel', 'Glass', 'Wind', 'Spire'][e.dist] || ''] },
-  { id: 'weather', name: 'Weather <span>Machine</span>', url: 'weather-machine/', accent: '#ffc93c', board: 'weather', badge: 'New', tags: ['aiming', 'juggling', 'seasons'],
+  { id: 'weather', name: 'Weather <span>Machine</span>', url: 'weather-machine/', accent: '#f2c230', board: 'weather', badge: 'New', tags: ['aiming', 'juggling', 'seasons'],
     pitch: 'Be the weather above a tiny hill town. Gardens want rain, laundry wants sun, and they all live next door to each other.',
-    best: () => { const p = read('weather-machine-profile'); const b = p && p.best ? Math.max(0, ...Object.values(p.best)) : 0; const st = p && p.stars ? Object.values(p.stars).reduce((a, n) => a + n, 0) : 0; return b ? [`${fmt(b)} ☀`, `${st} ★`] : null; },
-    world: (e) => [`${fmt(e.score)} ☀`, ['', 'Spring', 'Summer', 'Autumn', 'Winter', 'Chaos'][e.dist] || ''] },
-  { id: 'rogue', name: 'Rogue <span>Ball</span>', url: 'rogue-ball/', accent: '#e8b64c', board: 'rogue2', badge: 'New', tags: ['timing', 'casino', 'roguelite'],
+    best: () => { const p = read('weather-machine-profile'); const b = p && p.best ? Math.max(0, ...Object.values(p.best)) : 0; const st = p && p.stars ? Object.values(p.stars).reduce((a, n) => a + n, 0) : 0; return b ? [`${fmt(b)} pts`, `${st} stars`] : null; },
+    world: (e) => [`${fmt(e.score)} pts`, ['', 'Spring', 'Summer', 'Autumn', 'Winter', 'Chaos'][e.dist] || ''] },
+  { id: 'rogue', name: 'Rogue <span>Ball</span>', url: 'rogue-ball/', accent: '#d9a441', board: 'rogue2', badge: 'New', tags: ['timing', 'casino', 'roguelite'],
     pitch: 'You are the roulette ball and you want out. Time your drop, break the bank in five casinos, pick charms and buy your freedom.',
-    best: () => { const p = read('rogue-ball-profile'); return p && p.best ? [`◉ ${fmt(p.best)}`, `${p.bestCasino || 0} banks`] : null; },
-    world: (e) => [`◉ ${fmt(e.score)}`, `${e.dist} banks`] },
-  { id: 'volcano', name: 'Volcano <span>Bingo</span>', url: 'volcano-bingo/', accent: '#ff6a2b', board: 'volcano', badge: 'New', tags: ['reflexes', 'bingo', 'tap'],
+    best: () => { const p = read('rogue-ball-profile'); return p && p.best ? [fmt(p.best), `${p.bestCasino || 0} banks`] : null; },
+    world: (e) => [fmt(e.score), `${e.dist} banks`] },
+  { id: 'volcano', name: 'Volcano <span>Bingo</span>', url: 'volcano-bingo/', accent: '#f0642a', board: 'volcano', badge: 'New', tags: ['reflexes', 'bingo', 'tap'],
     pitch: 'The volcano spits numbered lava rocks. Tap the ones on your card, defuse the bombs, pick hotter cards.',
     best: () => { const p = read('volcano-bingo-profile'); return p && p.best ? [fmt(p.best), `${p.bestBingos || 0} bingos`] : null; },
     world: (e) => [fmt(e.score), `${e.dist} bingos`] },
@@ -313,11 +474,11 @@ const GAMES = [
     saved: () => { const s = read('room-404-save'); return s && !s.done ? 'Game in progress' : ''; },
     world: (e) => [mmss(e.score), `${e.dist} hint${e.dist === 1 ? '' : 's'}`],
     alt: { label: 'Auf Deutsch', url: 'room-404/?lang=de' } },
-  { id: 'elevator', name: 'Elevator <span>Roulette</span>', url: 'elevator-roulette/', accent: '#ffb02e', board: 'elevator', tags: ['mini-games', 'push your luck'],
+  { id: 'elevator', name: 'Elevator <span>Roulette</span>', url: 'elevator-roulette/', accent: '#e0a53e', board: 'elevator', tags: ['mini-games', 'push your luck'],
     pitch: 'Fifteen mini-games, a twist dial and a cable that can snap. Ride up, take the express, or cash out.',
     best: () => { const p = read('elevator-roulette-profile'); return p && p.best ? [`$${fmt(p.best)}`, `floor ${p.floor || 0}`] : null; },
     world: (e) => [`$${fmt(e.score)}`, `floor ${e.dist}`] },
-  { id: 'pigeon', name: 'Pigeon <span>Revenge</span>', url: 'pigeon-revenge/', accent: '#9fb0c8', board: 'pigeon', tags: ['flying', 'chaos'],
+  { id: 'pigeon', name: 'Pigeon <span>Revenge</span>', url: 'pigeon-revenge/', accent: '#f2a33a', board: 'pigeon', tags: ['flying', 'chaos'],
     pitch: 'Play a pigeon and snatch hats, fries and phones from the people below.',
     best: () => { const b = read('pigeon-revenge-best'); return b ? [`$${fmt(b)}`, 'best flight'] : null; },
     world: (e) => [`$${fmt(e.score)}`, `${fmt(e.dist)} m`] },
@@ -340,6 +501,7 @@ for (const g of GAMES) {
 const newest = GAMES.reduce((a, b) => (b.added > a.added ? b : a), GAMES[0]);
 newest.hero = true;
 GAMES.sort((a, b) => ((b.hero ? 1 : 0) - (a.hero ? 1 : 0)) || (b.fresh - a.fresh));
+$('kicker').textContent = `${GAMES.length} games · 0 ads · 1 thumb`;
 function card(g) {
   const el = document.createElement('article');
   el.className = 'game' + (g.hero ? ' hero' : ''); el.style.setProperty('--accent', g.accent); el.id = `g-${g.id}`;
@@ -361,6 +523,7 @@ function card(g) {
   return el;
 }
 const grid = $('grid');
+grid.insertAdjacentHTML('beforebegin', DEFS);
 for (const g of GAMES) grid.appendChild(card(g));
 
 // world #1 per game from the shared leaderboard (it only answers the public site)

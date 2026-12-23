@@ -29,17 +29,17 @@
   const game = (parts[1] || 'arcade').replace(/[^a-z0-9-]/g, '').slice(0, 30) || 'arcade';
   const de = /lang=de/.test(location.search) || /^de\b/i.test(navigator.language || '');
   const T = de ? {
-    btn: '💬 Feedback', title: 'Wie findest du', sub: 'Ehrlich sein hilft. Was nervt, was fehlt, was macht Spaß?',
+    btn: 'Feedback', title: 'Wie findest du', sub: 'Ehrlich sein hilft. Was nervt, was fehlt, was macht Spaß?',
     rates: ['Langweilig', 'Naja', 'Okay', 'Gut', 'Mega'], ph: 'Was soll besser werden? (keine Namen oder Daten)',
     send: 'Senden', cancel: 'Schließen', thanks: 'Danke! Das landet direkt beim Entwickler.', pick: 'Erst eine Bewertung antippen.',
     fail: 'Hat nicht geklappt, versuch es gleich nochmal.', slow: 'Kurz warten, dann nochmal senden.', offline: 'Feedback geht nur auf der öffentlichen Seite:',
   } : {
-    btn: '💬 Feedback', title: 'How is', sub: 'Be honest. What is boring, what is missing, what is fun?',
+    btn: 'Feedback', title: 'How is', sub: 'Be honest. What is boring, what is missing, what is fun?',
     rates: ['Boring', 'Meh', 'OK', 'Good', 'Awesome'], ph: 'What should be better? (no names or personal info)',
     send: 'Send', cancel: 'Close', thanks: 'Thanks! This goes straight to the developer.', pick: 'Tap a rating first.',
     fail: 'That did not work, try again in a moment.', slow: 'Wait a few seconds, then send again.', offline: 'Feedback only works on the public site:',
   };
-  const FACES = ['😴', '😐', '🙂', '😀', '🔥'];
+  const FACES = ['1', '2', '3', '4', '5'];   // rating 1-5 (house style: no emoji)
   const name = (document.title || game).replace(/\s*[·|–-].*$/, '').trim();
 
   function best() {
@@ -61,20 +61,20 @@
     host.style.cssText = 'position:fixed;inset:0;z-index:2147483000;';
     const root = host.attachShadow({ mode: 'open' });
     root.innerHTML = `<style>
-      .bg{position:absolute;inset:0;background:rgba(10,8,20,.72);display:grid;place-items:center;padding:16px;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
-      .card{color-scheme:light;width:min(420px,100%);background:#fff;color:#1a1420;border-radius:16px;padding:18px 18px 14px;box-shadow:0 18px 50px rgba(0,0,0,.5)}
-      h2{margin:0 0 4px;font-size:22px;line-height:1.15}
-      p{margin:0 0 12px;font-size:14px;color:#5a5260}
+      .bg{position:absolute;inset:0;background:rgba(8,9,12,.78);display:grid;place-items:center;padding:16px;font-family:"Saira Semi Condensed","Arial Narrow",system-ui,sans-serif}
+      .card{color-scheme:dark;width:min(420px,100%);background:#15181e;color:#ebe7df;border:1px solid #2c313c;border-top:2px solid #f6c21c;border-radius:4px;padding:18px 18px 14px;box-shadow:0 18px 50px rgba(0,0,0,.6)}
+      h2{margin:0 0 4px;font:400 24px/1.1 "Saira Stencil One",Impact,sans-serif;letter-spacing:.01em}
+      p{margin:0 0 12px;font-size:15px;color:#8f939c}
       .rates{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:12px}
-      .rates button{min-height:64px;border:2px solid #e3dde8;border-radius:12px;background:#f7f4fa;cursor:pointer;font-size:26px;display:grid;place-items:center;gap:2px;padding:4px 0;color:#1a1420}
-      .rates button span{font-size:11px;font-weight:600}
-      .rates button[aria-pressed="true"]{border-color:#ff7a2f;background:#fff1e6}
-      textarea{background:#fff;color:#1a1420;width:100%;box-sizing:border-box;min-height:84px;border:2px solid #e3dde8;border-radius:12px;padding:10px;font:16px system-ui,sans-serif;resize:vertical}
+      .rates button{min-height:64px;border:1px solid #2c313c;border-radius:3px;background:#1b1f26;color:#ebe7df;cursor:pointer;font:700 24px "Spline Sans Mono",ui-monospace,monospace;display:grid;place-items:center;gap:2px;padding:6px 2px}
+      .rates button span{font:600 10px "Saira Semi Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#8f939c}
+      .rates button[aria-pressed="true"]{border-color:#f6c21c;background:#2a2512;color:#f6c21c}
+      textarea{background:#101217;color:#ebe7df;width:100%;box-sizing:border-box;min-height:84px;border:1px solid #2c313c;border-radius:3px;padding:10px;font:16px "Saira Semi Condensed",system-ui,sans-serif}
       .row{display:flex;gap:10px;justify-content:flex-end;align-items:center;margin-top:12px;flex-wrap:wrap}
-      .row button{min-height:44px;padding:0 18px;border-radius:22px;border:0;font-weight:700;font-size:16px;cursor:pointer}
-      .send{background:#ff7a2f;color:#fff}.cancel{background:#eee;color:#1a1420}
-      .msg{flex:1;font-size:13px;color:#5a5260;min-width:140px}
-      a{color:#ff7a2f}
+      .row button{min-height:44px;padding:0 18px;border-radius:3px;font:700 14px "Saira Semi Condensed",sans-serif;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+      .send{background:#f6c21c;color:#101217;border:1px solid #f6c21c}.cancel{background:transparent;color:#ebe7df;border:1px solid #484e5b}
+      .msg{flex:1;font-size:13px;color:#8f939c;min-width:140px}
+      a{color:#f6c21c}
       button:focus-visible,textarea:focus-visible{outline:3px solid #ff7a2f;outline-offset:2px}
     </style>
     <div class="bg"><div class="card" role="dialog" aria-modal="true" aria-label="Feedback">
@@ -134,7 +134,7 @@
     document.querySelectorAll('[data-feedback]').forEach((el) => { el.addEventListener('click', open); placed++; });
     if (!placed) {
       const b = makeButton(null);
-      b.style.cssText = 'position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));z-index:2147482000;min-height:44px;padding:0 16px;border:0;border-radius:22px;background:#ff7a2f;color:#fff;font:700 15px system-ui,sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.35);cursor:pointer';
+      b.style.cssText = 'position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));z-index:2147482000;min-height:44px;padding:0 16px;border:1px solid #484e5b;border-radius:3px;background:rgba(21,24,30,.92);color:#ebe7df;font:700 13px "Saira Semi Condensed","Arial Narrow",sans-serif;letter-spacing:.14em;text-transform:uppercase;cursor:pointer';
       document.body.appendChild(b);
     }
   }

@@ -22,90 +22,120 @@ img { max-width: 100%; }
 <title>Crane Climb</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Semi+Condensed:wght@400;600;700&family=Saira+Stencil+One&family=Spline+Sans+Mono:wght@500;700&display=swap">
 <style>
 :root {
-  /* Layout: a vertical shaft of steel beams on canvas; height and storm distance on top; tap the left or right half to leap to that wall */
-  --night: #161c2a;
-  --chalk: #f4f1ea;
-  --haze: #aab4c4;
-  --steel: #e0a83a;
-  --good: #5fe0a8;
-  --bad: #ff6b5b;
-  --font-display: "Big Shoulders Display", Impact, "Arial Narrow", sans-serif;
-  --font-body: "Barlow", -apple-system, "Segoe UI", system-ui, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  /* Layout: a vertical shaft of steel beams on canvas; height and storm distance on top; tap the left or right half to leap to that wall.
+     House style: dark muted site at night, girder amber as the one action colour, dust tan and rust red as the threats. */
+  --night: #101217;
+  --wall: #15181e;
+  --paper: #ebe7df;
+  --dim: #8f939c;
+  --line: #2c313c;
+  --amber: #f0a92a;
+  --dust: #c9a77a;
+  --rust: #e0592c;
+  --coin: #f1c93b;
+  --sheet: rgba(11, 13, 17, 0.84);
+  --sheet2: rgba(11, 13, 17, 0.5);
+  --font-display: "Saira Stencil One", Impact, "Arial Narrow", sans-serif;
+  --font-body: "Saira Semi Condensed", "Arial Narrow", system-ui, sans-serif;
+  --font-mono: "Spline Sans Mono", ui-monospace, Menlo, Consolas, monospace;
   color-scheme: dark;
 }
 html { height: 100%; box-sizing: border-box; overflow: hidden; background: var(--night); }
 *, *::before, *::after { box-sizing: inherit; }
 body {
-  height: 100%; margin: 0; overflow: hidden; background: var(--night); color: var(--chalk); font-family: var(--font-body); font-size: 15px; line-height: 1.45;
+  height: 100%; margin: 0; overflow: hidden; background: var(--night); color: var(--paper); font-family: var(--font-body); font-size: 16px; line-height: 1.5;
   -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; overscroll-behavior: none;
 }
 #stage { position: relative; width: 100%; height: 100%; overflow: hidden; }
-#game { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+#game { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; background: var(--wall); }
 .hud { position: absolute; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; pointer-events: none;
-  padding: max(8px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) 0 max(12px, env(safe-area-inset-left)); }
-.height { font-family: var(--font-display); font-weight: 900; font-size: 32px; line-height: 1; font-variant-numeric: tabular-nums; text-shadow: 0 2px 0 rgba(0, 0, 0, 0.45); }
-.height small { font-size: 16px; color: var(--steel); }
-.sub { font-family: var(--font-mono); font-size: 12px; color: #fff; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7); font-variant-numeric: tabular-nums; }
-.storm { margin-top: 4px; font-family: var(--font-mono); font-size: 12px; }
-.storm.close { color: var(--bad); }
+  padding: max(8px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) 0 max(12px, env(safe-area-inset-left)); text-shadow: 0 1px 0 #000, 0 0 6px rgba(0, 0, 0, 0.6); }
+.height { display: flex; align-items: baseline; gap: 0.45em; white-space: nowrap; }
+.height #floor { font-family: var(--font-display); font-size: 40px; line-height: 0.95; color: var(--paper); font-variant-numeric: tabular-nums; }
+.height small { font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--dim); }
+.height .stg::before { content: '\00b7'; margin-right: 0.45em; color: var(--dim); }
+.height .stg { font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--amber); }
+.sub { display: flex; gap: 1.3em; margin-top: 2px; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--dim); font-variant-numeric: tabular-nums; }
+.sub b { font-weight: 700; color: var(--paper); }
+.sub .c b { color: var(--coin); }
+.storm { margin-top: 3px; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--dust); }
+.storm.close { color: var(--rust); }
 .hud-btns { display: flex; gap: 8px; pointer-events: auto; }
-.icon-btn { width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; color: var(--chalk); background: rgba(0, 0, 0, 0.45); cursor: pointer; }
+.icon-btn { width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border: 1px solid rgba(235, 231, 223, 0.25); border-radius: 6px; color: var(--paper); background: rgba(16, 18, 23, 0.6); cursor: pointer; }
 .icon-btn svg { width: 18px; height: 18px; }
 .zones { position: absolute; inset: auto 0 0 0; height: 22%; display: grid; grid-template-columns: 1fr 1fr; pointer-events: none; transition: opacity 0.8s; }
 .zones.fade { opacity: 0; }
-.zone { display: grid; place-content: end center; padding-block: 14px; font-family: var(--font-display); font-weight: 900; font-size: 20px; letter-spacing: 0.12em; color: rgba(244, 241, 234, 0.9); text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6); }
-.zone-l { background: linear-gradient(0deg, rgba(224, 168, 58, 0.18), transparent); border-right: 1px dashed rgba(244, 241, 234, 0.3); }
-.zone-r { background: linear-gradient(0deg, rgba(224, 168, 58, 0.18), transparent); }
-.toast { position: absolute; left: 50%; top: 22%; transform: translateX(-50%); max-width: 90%; padding: 6px 14px; background: rgba(22, 28, 42, 0.9); border: 2px solid var(--steel); border-radius: 10px; font-family: var(--font-display); font-weight: 900; font-size: 20px; text-align: center; pointer-events: none; }
+.zone { display: flex; align-items: flex-end; justify-content: center; gap: 8px; padding-block: 16px; font: 700 13px var(--font-body); letter-spacing: 0.2em; text-transform: uppercase; color: rgba(235, 231, 223, 0.85); text-shadow: 0 1px 0 #000; background: rgba(11, 13, 17, 0.28); }
+.zone svg { width: 16px; height: 16px; margin-bottom: 2px; }
+.zone-l { border-right: 1px solid rgba(235, 231, 223, 0.16); }
+.toast { position: absolute; left: 50%; top: 22%; transform: translateX(-50%); max-width: 90%; padding: 0.35em 1em; background: rgba(8, 9, 12, 0.78); border-radius: 3px; font: 600 15px var(--font-body); color: var(--paper); text-align: center; pointer-events: none; }
 .screen {
   position: absolute; inset: 0; display: grid; align-items: center; overflow-y: auto; touch-action: pan-y; z-index: 3;
-  padding-block: max(18px, env(safe-area-inset-top)) max(18px, env(safe-area-inset-bottom)); padding-inline: max(18px, env(safe-area-inset-left)) max(18px, env(safe-area-inset-right));
-  background: linear-gradient(90deg, rgba(22, 28, 42, 0.96) 0%, rgba(22, 28, 42, 0.86) 60%, rgba(22, 28, 42, 0.6) 100%);
+  padding-block: max(22px, env(safe-area-inset-top)) max(22px, env(safe-area-inset-bottom)); padding-inline: max(18px, env(safe-area-inset-left)) max(18px, env(safe-area-inset-right));
+  background: linear-gradient(90deg, var(--sheet) 0%, var(--sheet) 45%, var(--sheet2) 100%); -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px);
 }
-.menu { width: 100%; max-width: 980px; margin-inline: auto; display: grid; align-items: center; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 18px 44px; }
+.menu { width: 100%; max-width: 940px; margin-inline: auto; display: grid; align-items: start; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 22px 48px; }
 .menu > * { min-width: 0; }
-.eyebrow, .label { margin: 0; font-family: var(--font-mono); font-weight: 500; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--haze); }
-.logo { margin: 4px 0 10px; font-family: var(--font-display); font-weight: 900; text-transform: uppercase; font-size: clamp(48px, 10vw, 96px); line-height: 0.86; text-wrap: balance; }
-.logo span { color: var(--steel); text-shadow: 0 0 22px rgba(224, 168, 58, 0.45); }
-.lede { margin: 0 0 16px; max-width: 46ch; opacity: 0.92; }
-.hero-art { display: block; overflow: hidden; width: 100%; max-width: 460px; height: auto; aspect-ratio: 2 / 1; margin: 0 0 14px; border-radius: 18px; box-shadow: 0 10px 34px rgba(0, 0, 0, 0.45), 0 0 0 2px rgba(255, 255, 255, 0.12); }
-.cta-row, .sub-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; }
-.sub-row { margin-top: 10px; }
-.btn { border: 0; cursor: pointer; padding: 0.4em 1.4em; color: #161c2a; background: var(--steel); font-family: var(--font-display); font-weight: 900; font-size: 26px; letter-spacing: 0.08em; text-transform: uppercase; transform: skewX(-12deg); box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.35); }
-.btn > span { display: inline-block; transform: skewX(12deg); }
-.btn.ghost { background: var(--chalk); }
-.link-btn, a.link-btn { border: 0; background: none; padding: 6px 0; cursor: pointer; color: var(--chalk); font-family: var(--font-body); font-weight: 600; font-size: 16px; text-decoration: underline; text-underline-offset: 4px; }
-.side { display: grid; gap: 8px; align-content: start; }
-.rules { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; font-size: 14px; }
-.items { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
-.item { display: grid; gap: 6px; align-content: start; padding: 12px 14px; border-radius: 12px; background: rgba(22, 28, 42, 0.8); border: 2px solid rgba(244, 241, 234, 0.2); }
-.item .nm { font-family: var(--font-display); font-weight: 900; font-size: 22px; line-height: 1; text-transform: uppercase; }
-.item p { margin: 0; font-size: 14px; color: var(--haze); }
-.item button { justify-self: start; padding: 6px 14px; border: 0; border-radius: 8px; cursor: pointer; background: var(--steel); color: #161c2a; font-family: var(--font-display); font-weight: 900; font-size: 18px; letter-spacing: 0.05em; text-transform: uppercase; }
-.item button:disabled { opacity: 0.4; cursor: default; }
-.stats { margin: 12px 0 0; display: flex; flex-wrap: wrap; gap: 10px 28px; }
-.stats dt { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--haze); }
-.stats dd { margin: 0; font-family: var(--font-display); font-weight: 900; font-size: 30px; line-height: 1.05; font-variant-numeric: tabular-nums; }
+.menu > div:first-child { display: grid; gap: 16px; align-content: start; }
+.eyebrow { margin: 0; font-size: 13px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--amber); }
+.label { margin: 0; font: 600 12px var(--font-body); letter-spacing: 0.24em; text-transform: uppercase; color: var(--dim); }
+.logo { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(56px, min(16vw, 20vh), 116px); line-height: 0.86; letter-spacing: -0.01em; text-wrap: balance; color: var(--paper); }
+.logo span { color: var(--amber); }
+.logo.sm { font-size: clamp(42px, min(11vw, 15vh), 80px); }
+.lede { margin: 0; max-width: 54ch; color: var(--dim); text-wrap: pretty; }
+.lede strong, .lede b { color: var(--paper); font-weight: 600; }
+.keys { display: grid; grid-template-columns: max-content 1fr; gap: 8px 16px; margin: 0; font-size: 15px; }
+.keys dt { display: flex; gap: 4px; flex-wrap: wrap; align-items: flex-start; }
+.keys dd { margin: 0; color: var(--dim); }
+kbd { font: 500 12px var(--font-mono); color: var(--paper); border: 1px solid #484e5b; border-bottom-width: 2px; border-radius: 3px; padding: 1px 6px; background: #1d2129; white-space: nowrap; }
+.cta-row, .sub-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.sub-row { gap: 4px 22px; }
+.btn { display: inline-flex; align-items: center; gap: 8px; min-height: 46px; border: 1px solid var(--amber); border-radius: 3px; cursor: pointer; padding: 12px 22px; color: #15130c; background: var(--amber); font: 700 15px var(--font-body); letter-spacing: 0.14em; text-transform: uppercase; }
+.btn.ghost, .btn.out { background: transparent; color: var(--paper); border-color: #4a505c; }
+.btn svg { width: 15px; height: 15px; }
+.btn:hover { filter: brightness(1.08); }
+.link-btn, a.link-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; border: 0; background: none; padding: 0; cursor: pointer; color: var(--dim); font: 600 14px var(--font-body); letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; }
+.link-btn:hover { color: var(--paper); }
+.cta-row .link-btn { border: 1px solid #4a505c; border-radius: 3px; padding: 0 18px; color: var(--paper); font-weight: 700; letter-spacing: 0.14em; }
+.coin-ic { width: 14px; height: 14px; vertical-align: -2px; color: var(--coin); }
+.side { display: grid; gap: 12px; align-content: start; }
+.rules { display: grid; grid-template-columns: max-content 1fr; gap: 8px 14px; margin: 0; font-size: 15px; }
+.rules dt { font: 700 12px var(--font-body); letter-spacing: 0.16em; text-transform: uppercase; color: var(--paper); padding-top: 2px; }
+.rules dt.r { color: var(--rust); } .rules dt.a { color: var(--amber); } .rules dt.d { color: var(--dust); }
+.rules dd { margin: 0; color: var(--dim); }
+.items { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 8px; }
+.item { display: grid; gap: 6px; align-content: start; padding: 12px 14px; border-radius: 4px; background: #171a20; border: 1px solid var(--line); }
+.item .nm { font-family: var(--font-display); font-size: 24px; line-height: 1; color: var(--paper); }
+.item p { margin: 0; font-size: 14px; color: var(--dim); }
+.item button { justify-self: start; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 16px; border: 1px solid var(--amber); border-radius: 3px; cursor: pointer; background: var(--amber); color: #15130c; font: 700 13px var(--font-body); letter-spacing: 0.14em; text-transform: uppercase; }
+.item button .coin-ic { color: #15130c; }
+.item button:disabled { opacity: 0.35; cursor: default; }
+.stats { margin: 0; display: flex; flex-wrap: wrap; gap: 10px 28px; }
+.stats dt { font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--dim); }
+.stats dd { margin: 0; font: 700 30px var(--font-mono); line-height: 1.1; font-variant-numeric: tabular-nums; }
+.stats div:nth-child(2) dd { color: var(--coin); }
 .lb-tabs { display: flex; gap: 6px; }
-.lb-tabs button { padding: 3px 10px; border: 1.5px solid rgba(244, 241, 234, 0.35); background: transparent; color: var(--chalk); cursor: pointer; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; }
-.lb-tabs button[aria-pressed="true"] { background: var(--chalk); color: var(--night); border-color: var(--chalk); }
-.toplist { list-style: none; margin: 0 0 6px; padding: 0; display: grid; gap: 3px; font-variant-numeric: tabular-nums; }
-.toplist li { display: grid; grid-template-columns: 22px 1.2fr 1fr 1fr; gap: 8px; align-items: baseline; font-size: 14px; }
-.toplist b { font-family: var(--font-display); font-size: 17px; color: var(--steel); }
-.toplist li span:last-child { font-family: var(--font-mono); font-size: 11px; color: var(--haze); }
-.toplist li.me span:nth-child(2) { color: var(--steel); font-weight: 600; }
-.toplist .none { display: block; color: var(--haze); }
-.toplist a { color: var(--chalk); }
-.lb-post { display: grid; gap: 4px; margin: 10px 0 0; font-size: 13px; color: var(--haze); }
+.lb-tabs button { min-height: 36px; padding: 0 12px; border: 1px solid #4a505c; border-radius: 3px; background: transparent; color: var(--dim); cursor: pointer; font: 600 12px var(--font-body); letter-spacing: 0.16em; text-transform: uppercase; }
+.lb-tabs button[aria-pressed="true"] { background: #1d2129; color: var(--paper); border-color: var(--amber); }
+.toplist { list-style: none; margin: 0; padding: 0; display: grid; font-variant-numeric: tabular-nums; }
+.toplist li { display: grid; grid-template-columns: 26px 1.2fr 1fr 1fr; gap: 8px; align-items: baseline; padding: 4px 0; border-bottom: 1px solid #1d2129; font-size: 14px; }
+.toplist b { font-family: var(--font-display); font-weight: 400; font-size: 17px; color: var(--amber); }
+.toplist li span:nth-child(3) { font-family: var(--font-mono); font-size: 13px; }
+.toplist li span:last-child { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--dim); }
+.toplist li.me span:nth-child(2) { color: var(--amber); font-weight: 600; }
+.toplist .none { display: block; color: var(--dim); border: 0; }
+.toplist a { color: var(--paper); }
+.lb-post { display: grid; gap: 6px; font-size: 13px; color: var(--dim); }
 .lb-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-.lb-row input { width: 12em; max-width: 100%; padding: 6px 8px; border: 1.5px solid rgba(244, 241, 234, 0.4); background: rgba(22, 28, 42, 0.6); color: var(--chalk); font: 600 16px var(--font-body); }
-.tip { margin: 6px 0 0; font-size: 14px; opacity: 0.9; }
-.icon-btn:focus-visible, .btn:focus-visible, .link-btn:focus-visible, .item button:focus-visible, .lb-tabs button:focus-visible, .lb-row input:focus-visible { outline: 3px solid var(--chalk); outline-offset: 3px; }
-@media (max-height: 520px) { .logo { font-size: clamp(42px, 8vw, 64px); } .lede { font-size: 14px; } .btn { font-size: 22px; } }
+.lb-row .link-btn { border: 1px solid #4a505c; border-radius: 3px; padding: 0 16px; color: var(--paper); }
+.lb-row input { width: 12em; max-width: 100%; min-height: 44px; padding: 6px 10px; border: 1px solid #4a505c; border-radius: 3px; background: #171a20; color: var(--paper); font: 600 16px var(--font-body); }
+.tip { margin: 0; font-size: 14px; color: var(--dim); }
+#bestStart { font: 500 13px var(--font-mono); color: var(--amber); font-variant-numeric: tabular-nums; }
+.icon-btn:focus-visible, .btn:focus-visible, .link-btn:focus-visible, .item button:focus-visible, .lb-tabs button:focus-visible, .lb-row input:focus-visible { outline: 2px solid var(--paper); outline-offset: 3px; }
+@media (max-height: 520px) { .logo { font-size: clamp(44px, 7vw, 60px); } .logo.sm { font-size: clamp(36px, 6vw, 54px); } .lede { font-size: 15px; max-width: 64ch; } .menu > div:first-child { gap: 11px; } .screen { padding-block: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-bottom)); } }
 </style>
 <!-- /source:head -->
 </head>
@@ -115,45 +145,42 @@ body {
   <canvas id="game" aria-label="The building shaft"></canvas>
   <div class="hud" id="hud" hidden>
     <div>
-      <div class="height"><span id="floor">0</span> <small>floors</small></div>
-      <div class="sub">🪙 <span id="coins">0</span> · <span id="stageName">Foundations</span> · ⛑️ <span id="helmet">0</span></div>
+      <div class="height"><span id="floor">0</span><small>Floor</small><span class="stg" id="stageName">Foundations</span></div>
+      <div class="sub"><span class="c">Coins <b id="coins">0</b></span><span>Hat <b id="helmet">0</b></span></div>
       <div class="storm" id="storm">Dust storm: 6 floors below</div>
     </div>
     <div class="hud-btns">
-      <button class="icon-btn" id="btnMute" type="button" aria-label="Sound on" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path id="muteWave" d="M17 9a4 4 0 0 1 0 6"/><path id="muteX" d="M17 9l5 6M22 9l-5 6" hidden/></svg></button>
-      <button class="icon-btn" id="btnPause" type="button" aria-label="Pause"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button>
+      <button class="icon-btn" id="btnMute" type="button" aria-label="Sound on" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path id="muteWave" d="M17 9a4 4 0 0 1 0 6"/><path id="muteX" d="M17 9l5 6M22 9l-5 6" hidden/></svg></button>
+      <button class="icon-btn" id="btnPause" type="button" aria-label="Pause"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><rect x="6.5" y="5" width="3.5" height="14" rx="0.5"/><rect x="14" y="5" width="3.5" height="14" rx="0.5"/></svg></button>
     </div>
   </div>
-  <div class="zones" id="zones" hidden><div class="zone zone-l">◀ LEFT WALL</div><div class="zone zone-r">RIGHT WALL ▶</div></div>
+  <div class="zones" id="zones" hidden><div class="zone zone-l"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg>Left wall</div><div class="zone zone-r">Right wall<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></div></div>
   <div class="toast" id="toast" hidden></div>
 
   <section class="screen" id="screenStart" aria-label="Start">
     <div class="menu">
       <div>
-        <p class="eyebrow">From the makers of Rooftop Roulette</p>
+        <p class="eyebrow">5 stages · 1 dust storm · no net</p>
         <h1 class="logo">Crane<br><span>Climb</span></h1>
-        <svg viewBox="0 0 320 160" aria-hidden="true" class="hero-art"><defs><linearGradient id="a11" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a6aa8"/><stop offset="1" stop-color="#f0c8a0"/></linearGradient></defs><rect width="320" height="160" fill="url(#a11)"/>
-    <rect x="96" y="0" width="128" height="160" fill="rgba(20,24,36,0.5)"/><rect x="88" y="0" width="12" height="160" fill="#4a5068"/><rect x="220" y="0" width="12" height="160" fill="#4a5068"/>
-    <rect x="100" y="18" width="40" height="9" fill="#e0a83a"/><rect x="180" y="18" width="40" height="9" fill="#e0a83a"/><rect x="100" y="50" width="40" height="9" fill="#e0a83a"/><rect x="100" y="82" width="40" height="9" fill="#a0522d"/><rect x="180" y="82" width="40" height="9" fill="#e0a83a"/><rect x="100" y="114" width="40" height="9" fill="#e0a83a"/><rect x="180" y="114" width="40" height="9" fill="rgba(180,230,255,0.85)"/><rect x="100" y="146" width="40" height="9" fill="#e0a83a"/><rect x="180" y="146" width="40" height="9" fill="#e0a83a"/>
-    <path d="M128 98 Q160 70 192 66" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="5 5"/>
-    <g transform="translate(160 76)"><rect x="-7" y="-22" width="14" height="16" fill="#ff8a3d"/><line x1="-4" y1="-6" x2="-8" y2="6" stroke="#1b1f2e" stroke-width="4" stroke-linecap="round"/><line x1="4" y1="-6" x2="10" y2="4" stroke="#1b1f2e" stroke-width="4" stroke-linecap="round"/><line x1="6" y1="-18" x2="16" y2="-28" stroke="#1b1f2e" stroke-width="4" stroke-linecap="round"/><circle cx="0" cy="-28" r="6" fill="#f0c8a0"/><path d="M-8 -30 A8 8 0 0 1 8 -30Z" fill="#ffd23f"/></g>
-    <text x="200" y="26" font-size="20">🔨</text><path d="M196 4 L210 4 L203 14Z" fill="#ff5a3c"/><line x1="268" y1="0" x2="268" y2="50" stroke="#333" stroke-width="2"/><text x="256" y="66" font-size="22">🪝</text>
-    <path d="M0 140 Q40 118 80 136 T160 132 T240 138 T320 130 L320 160 L0 160Z" fill="rgba(190,160,120,0.9)"/></svg>
-        <p class="lede">Leap wall to wall up a skyscraper. Dodge the falling tools. Beat the dust storm.</p>
-        <div class="cta-row"><button class="btn" id="btnPlay" type="button"><span>Climb</span></button><button class="link-btn" id="btnShop" type="button">Gear · 🪙 <span id="bankStart">0</span></button></div>
-        <div class="sub-row"><a class="link-btn" data-hub href="https://lennify44.github.io/arcade/" target="_blank" rel="noopener">All games</a></div>
+        <p class="lede">The crew went down at six. You stayed up on the steel, and now a dust storm is climbing the shaft behind you. Leap wall to wall, keep out from under whatever the crane drops, and stay above the dust. <strong>There is no net.</strong></p>
+        <dl class="keys">
+          <dt><kbd>Left half</kbd><kbd>Left</kbd></dt><dd>Leap to the left wall</dd>
+          <dt><kbd>Right half</kbd><kbd>Right</kbd></dt><dd>Leap to the right wall</dd>
+        </dl>
+        <div class="cta-row"><button class="btn" id="btnPlay" type="button"><span>Climb</span></button><button class="link-btn" id="btnShop" type="button">Gear <svg class="coin-ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><circle cx="8" cy="8" r="6"/><circle cx="8" cy="8" r="2.25"/></svg><span id="bankStart">0</span></button></div>
+        <div class="sub-row"><a class="link-btn" data-hub href="https://lennify44.github.io/arcade/" target="_blank" rel="noopener">All games</a><button class="link-btn" type="button" data-feedback data-feedback-btn>Feedback</button></div>
         <p class="tip" id="bestStart"></p>
       </div>
       <div class="side">
         <h2 class="label">How to climb</h2>
-        <ul class="rules">
-          <li>👆 Tap the left half to leap to the left wall, the right half for the right wall. Each move climbs one floor; tapping the wall you’re on hops straight up.</li>
-          <li>⚠️ A red marker at the top shows where something will fall. Move out of that lane.</li>
-          <li>🕳️ Missing beams make you slide down to the next one. Rusty beams crack if you stay. Glass is slippery.</li>
-          <li>🪝 Tap the side a crane hook is on as it swings past to ride it up.</li>
-          <li>🌪️ Keep ahead of the dust storm.</li>
-        </ul>
-        <h2 class="label" style="margin-top:8px">World leaderboard <span id="lbWho"></span></h2>
+        <dl class="rules">
+          <dt>Same wall</dt><dd>Tap the wall you are on and you hop straight up one floor.</dd>
+          <dt class="r">Red lane</dt><dd>Something is about to drop down it. Get out of that lane.</dd>
+          <dt>No beam</dt><dd>You slide down to the next one. Rust cracks if you hang on, glass slips.</dd>
+          <dt class="a">Hook</dt><dd>Tap the side a crane hook is on as it swings past and ride it six floors up.</dd>
+          <dt class="d">Dust</dt><dd>It never stops rising. Stay ahead of it.</dd>
+        </dl>
+        <h2 class="label" style="margin-top:10px">World leaderboard <span id="lbWho"></span></h2>
         <div class="lb-tabs" id="lbTabs"><button type="button" data-lb="alltime" aria-pressed="true">All time</button><button type="button" data-lb="daily" aria-pressed="false">Today</button></div>
         <ol class="toplist" id="lbList"><li class="none">Loading…</li></ol>
       </div>
@@ -163,10 +190,10 @@ body {
   <section class="screen" id="screenShop" aria-label="Gear" hidden>
     <div class="menu">
       <div>
-        <p class="eyebrow">Gear · paid with coins from the beams</p>
-        <h1 class="logo" style="font-size: clamp(40px, 8vw, 76px)">Climbing<br><span>gear</span></h1>
-        <p class="lede">Coins: <b>🪙 <span id="shopBank">0</span></b>.</p>
-        <button class="btn ghost" id="btnShopBack" type="button"><span>Back</span></button>
+        <p class="eyebrow">Gear · paid in coins off the beams</p>
+        <h1 class="logo sm">Climbing<br><span>gear</span></h1>
+        <p class="lede">In the bank: <b><svg class="coin-ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><circle cx="8" cy="8" r="6"/><circle cx="8" cy="8" r="2.25"/></svg> <span id="shopBank">0</span></b> coins. Gear stays bought.</p>
+        <div class="cta-row"><button class="btn ghost" id="btnShopBack" type="button"><span>Back</span></button></div>
       </div>
       <div class="items" id="shopItems"></div>
     </div>
@@ -175,7 +202,8 @@ body {
   <section class="screen" id="screenPause" aria-label="Paused" hidden>
     <div class="menu"><div>
       <p class="eyebrow">Paused</p>
-      <h1 class="logo" style="font-size: clamp(40px, 8vw, 76px)">Hanging<br><span>on</span></h1>
+      <h1 class="logo sm">Hanging<br><span>on</span></h1>
+      <p class="lede">The storm waits while you do.</p>
       <div class="cta-row"><button class="btn" id="btnResume" type="button"><span>Resume</span></button><button class="link-btn" id="btnQuit" type="button">Climb down</button></div>
     </div></div>
   </section>
@@ -184,14 +212,15 @@ body {
     <div class="menu">
       <div>
         <p class="eyebrow" id="overEyebrow">Climb over</p>
-        <h1 class="logo" id="overTitle" style="font-size: clamp(40px, 8vw, 80px)">Swallowed by dust</h1>
+        <h1 class="logo sm" id="overTitle">Swallowed by dust</h1>
         <p class="lede" id="overText"></p>
-        <div class="cta-row"><button class="btn" id="btnAgain" type="button"><span>Climb again</span></button><button class="link-btn" id="btnMenu" type="button">Menu</button><button class="link-btn" id="btnShop3" type="button">Gear</button></div>
         <dl class="stats">
           <div><dt>Height</dt><dd id="overFloor">0</dd></div>
           <div><dt>Coins</dt><dd id="overCoins">0</dd></div>
           <div><dt>Best</dt><dd id="overBest">0</dd></div>
         </dl>
+        <div class="cta-row"><button class="btn" id="btnAgain" type="button"><span>Climb again</span></button><button class="link-btn" id="btnMenu" type="button">Menu</button><button class="link-btn" id="btnShop3" type="button">Gear</button></div>
+        <div class="sub-row"><button class="link-btn" type="button" data-feedback data-feedback-btn>Feedback</button></div>
       </div>
       <div class="side">
         <div class="lb-post" id="lbPost" hidden>
@@ -221,6 +250,7 @@ const PROFILE_KEY = 'crane-climb-profile';
 const profile = Object.assign({ bank: 0, best: 0, bestStage: 0, up: {}, name: '', deviceId: '', muted: false }, store.get(PROFILE_KEY, {}));
 if (!profile.name) profile.name = (store.get('rooftop-roulette-profile', {}) || {}).name || '';
 const saveProfile = () => store.set(PROFILE_KEY, profile);
+const COIN_SVG = '<svg class="coin-ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><circle cx="8" cy="8" r="6"/><circle cx="8" cy="8" r="2.25"/></svg>';
 function mk(tag, cls, html) { const e = document.createElement(tag); if (cls) e.className = cls; if (html !== undefined) e.innerHTML = html; if (tag === 'button') e.type = 'button'; return e; }
 
 // ---------- stages by height
@@ -300,7 +330,7 @@ function startRun() {
   Object.assign(game, { id: game.id + 1, running: true, paused: false, t: 0, floor: 0, side: 0, from: null, moveT: 0, queued: null, beams: [], storm: -6, coins: 0, helmet: has('helmet') ? 1 : 0, hazards: [], hooks: [], riding: null, clingT: 0, maxFloor: 0, nextHazard: 2, nextHook: rnd(10, 16), stage: STAGES[0], parts: [], floats: [], ended: false, shake: 0, spring: 0, lastStage: 0, streak: 0, lastStreakFloor: 0, call: null, flash: 0 });
   ['screenStart', 'screenOver', 'screenPause', 'screenShop'].forEach((id) => { $(id).hidden = true; });
   $('hud').hidden = false; $('zones').hidden = false; $('zones').classList.remove('fade'); setTimeout(() => $('zones').classList.add('fade'), 5000);
-  layout(); beam(30, 0); updateHud(); toast('Climb! The dust storm is coming');
+  layout(); beam(30, 0); updateHud(); toast('The dust storm is coming. Climb.');
 }
 function endRun(why) {
   if (game.ended) return;
@@ -308,7 +338,7 @@ function endRun(why) {
   const isBest = game.maxFloor > profile.best, stageNo = STAGES.indexOf(stageAt(game.maxFloor)) + 1;
   profile.best = Math.max(profile.best, game.maxFloor); profile.bestStage = Math.max(profile.bestStage, stageNo); profile.bank += game.coins; saveProfile();
   $('overEyebrow').textContent = `${stageAt(game.maxFloor).name} · ${why === 'storm' ? 'the dust storm caught you' : 'climbed down'}`;
-  $('overTitle').textContent = isBest && game.maxFloor > 0 ? 'New record!' : why === 'storm' ? 'Swallowed by dust' : 'Climb over';
+  $('overTitle').textContent = isBest && game.maxFloor > 0 ? 'New record' : why === 'storm' ? 'Swallowed by dust' : 'Climb over';
   $('overText').textContent = `You reached floor ${game.maxFloor} in ${game.t.toFixed(0)} seconds and picked up ${game.coins} coins.`;
   $('overFloor').textContent = game.maxFloor; $('overCoins').textContent = game.coins; $('overBest').textContent = profile.best;
   $('hud').hidden = true; $('zones').hidden = true; $('screenOver').hidden = false;
@@ -328,14 +358,14 @@ function tap(side) {
   if (!game.running || game.paused) return;
   // a crane hook passing on that side is grabbed instead of jumping
   const hk = game.hooks.find((h) => !h.used && Math.abs(h.floor - game.floor) <= 1.2 && (side === 0 ? h.x < 0.5 : h.x >= 0.5));
-  if (hk && !game.riding && game.moveT <= 0) { hk.used = true; game.riding = { hook: hk, t: 0, from: game.floor, to: game.floor + 6 }; Sound.hook(); toast('🪝 Riding the crane!'); return; }
+  if (hk && !game.riding && game.moveT <= 0) { hk.used = true; game.riding = { hook: hk, t: 0, from: game.floor, to: game.floor + 6 }; Sound.hook(); toast('Riding the crane'); return; }
   if (game.moveT > 0 || game.riding) { game.queued = side; return; }
   move(side);
 }
 function move(side) {
   const S = game.stage;
   // gusts sometimes push a leap across back onto the same wall
-  if (S.wind && side !== game.side && Math.random() < S.wind) { side = game.side; floatText('Gust!', L.W / 2, L.H * 0.4, '#cfe8ff', 0.8); }
+  if (S.wind && side !== game.side && Math.random() < S.wind) { side = game.side; floatText('Gust', L.W / 2, L.H * 0.4, '#cfe8ff', 0.8); }
   const climb = game.spring > 0 ? 2 : 1; if (game.spring > 0) game.spring--;
   game.from = { floor: game.floor, side: game.side }; game.floor += climb; game.side = side; game.moveT = MOVE_T; game.clingT = 0;
   Sound.clang();
@@ -346,21 +376,21 @@ function arrive() {
   while (b.type === 'missing' && game.floor > 0) { game.floor--; slid++; b = beam(game.floor, game.side); }
   if (slid) { Sound.slide(); floatText(`Slid down ${slid}`, wallX(game.side), L.H * 0.5, '#ffb0a0', 0.9); }
   if (b.coin) { b.coin = false; const n = 1 + Math.floor(game.streak / 10); game.coins += n; Sound.coin(); coinBurst(wallX(game.side), fy(game.floor) - 18, n); }
-  if (b.jet) { b.jet = false; game.riding = { hook: { x: game.side ? 0.85 : 0.15, used: true, jet: true }, t: 0, from: game.floor, to: game.floor + 6 }; Sound.hook(); game.call = { text: 'JETPACK!', t: 0 }; game.shake = 8; }
-  if (!slid && game.floor > (game.lastStreakFloor || 0)) { game.lastStreakFloor = game.floor; game.streak++; const CALLS = { 10: 'CLIMBER!', 25: 'SKY WALKER!', 50: 'SPIDER MODE!', 100: 'CRANE KING!' }; if (CALLS[game.streak] || (game.streak > 100 && game.streak % 50 === 0)) { game.call = { text: CALLS[game.streak] || `STREAK ${game.streak}!`, t: 0 }; Sound.stage(); game.shake = 6; } }
+  if (b.jet) { b.jet = false; game.riding = { hook: { x: game.side ? 0.85 : 0.15, used: true, jet: true }, t: 0, from: game.floor, to: game.floor + 6 }; Sound.hook(); game.call = { text: 'JETPACK', t: 0, sub: 'SIX FLOORS UP' }; game.shake = 8; }
+  if (!slid && game.floor > (game.lastStreakFloor || 0)) { game.lastStreakFloor = game.floor; game.streak++; const CALLS = { 10: 'CLIMBER', 25: 'SKY WALKER', 50: 'SPIDER MODE', 100: 'CRANE KING' }; if (CALLS[game.streak] || (game.streak > 100 && game.streak % 50 === 0)) { game.call = { text: CALLS[game.streak] || `STREAK ${game.streak}`, t: 0, sub: `${game.streak} FLOORS CLEAN` }; Sound.stage(); game.shake = 6; } }
   if (has('magnet')) { const o = beam(game.floor, 1 - game.side); if (o.coin) { o.coin = false; game.coins++; } }
   if (game.floor > game.maxFloor) {
     game.maxFloor = game.floor;
     if (has('boots') && game.maxFloor % 15 === 0) { game.spring = 3; toast('Spring boots charged'); }
   }
 }
-function coinBurst(x, y, n) { for (let i = 0; i < 6 + n * 4; i++) { const a = rnd(0, Math.PI * 2), v = rnd(80, 260); game.parts.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 120, life: rnd(0.4, 0.8), c: i % 3 ? '#ffd23f' : '#fff6c0', r: rnd(2.5, 5) }); } if (n > 1) floatText(`+${n} 🪙`, x, y - 20, '#ffd23f', 0.8); }
+function coinBurst(x, y, n) { for (let i = 0; i < 6 + n * 4; i++) { const a = rnd(0, Math.PI * 2), v = rnd(80, 260); game.parts.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 120, life: rnd(0.4, 0.8), c: i % 3 ? '#f1c93b' : '#fff3b8', r: rnd(2.5, 5) }); } if (n > 1) floatText(`+${n}`, x, y - 20, '#f1c93b', 0.8); }
 function knockDown(n, why) {
   if (game.streak >= 10) floatText(`streak ×${game.streak} lost`, L.W / 2, L.H * 0.4, '#ff9a8a', 1);
   game.streak = 0; game.lastStreakFloor = game.floor;
-  if (game.helmet > 0) { game.helmet--; floatText('Hard hat saved you!', L.W / 2, L.H * 0.45, '#ffd27a', 1); Sound.clang(); return; }
+  if (game.helmet > 0) { game.helmet--; floatText('Hard hat took it', L.W / 2, L.H * 0.45, '#ffd27a', 1); Sound.clang(); return; }
   game.floor = Math.max(0, game.floor - n); let b = beam(game.floor, game.side); while (b.type === 'missing' && game.floor > 0) { game.floor--; b = beam(game.floor, game.side); }
-  game.shake = 12; Sound.hit(); floatText(`${why}! −${n}`, L.W / 2, L.H * 0.45, '#ff6b5b', 1);
+  game.shake = 12; Sound.hit(); floatText(`${why} −${n}`, L.W / 2, L.H * 0.45, '#ff6b5b', 1);
 }
 
 // ---------- update
@@ -368,7 +398,7 @@ function update(dt) {
   if (!game.running || game.paused) return;
   game.t += dt; game.shake = Math.max(0, game.shake - dt * 30);
   const S = stageAt(game.floor); game.stage = S;
-  const si = STAGES.indexOf(S); if (si > game.lastStage) { game.lastStage = si; Sound.stage(); game.call = { text: S.name.toUpperCase() + '!', t: 0, big: true }; game.shake = 10; game.flash = 0.6; coinBurst(L.W / 2, L.H * 0.4, 30); }
+  const si = STAGES.indexOf(S); if (si > game.lastStage) { game.lastStage = si; Sound.stage(); game.call = { text: S.name.toUpperCase(), t: 0, big: true }; game.shake = 10; game.flash = 0.6; coinBurst(L.W / 2, L.H * 0.4, 30); }
   game.flash = Math.max(0, (game.flash || 0) - dt);
   for (let i = game.parts.length - 1; i >= 0; i--) { const p = game.parts[i]; p.life -= dt; p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 700 * dt; if (p.life <= 0) game.parts.splice(i, 1); }
   // the storm rises and never falls more than 10 floors behind, so the pressure stays on
@@ -388,21 +418,21 @@ function update(dt) {
     if (b.type === 'rusty' || b.type === 'glass') {
       game.clingT += dt;
       const limit = (b.type === 'rusty' ? 1.4 : 1.0) * (has('gloves') ? 2 : 1);
-      if (game.clingT > limit) { game.clingT = 0; if (b.type === 'rusty') b.type = 'missing'; game.floor = Math.max(0, game.floor - 1); let nb = beam(game.floor, game.side); while (nb.type === 'missing' && game.floor > 0) { game.floor--; nb = beam(game.floor, game.side); } Sound.slide(); floatText(b.type === 'missing' ? 'Crack!' : 'Slip!', wallX(game.side), L.H * 0.5, '#ffb0a0', 0.8); }
+      if (game.clingT > limit) { game.clingT = 0; if (b.type === 'rusty') b.type = 'missing'; game.floor = Math.max(0, game.floor - 1); let nb = beam(game.floor, game.side); while (nb.type === 'missing' && game.floor > 0) { game.floor--; nb = beam(game.floor, game.side); } Sound.slide(); floatText(b.type === 'missing' ? 'Crack' : 'Slip', wallX(game.side), L.H * 0.5, '#ffb0a0', 0.8); }
     }
   }
   // falling hazards: lane 0 = left wall, 1 = middle, 2 = right wall; a warning shows first
   if (game.t >= game.nextHazard) {
     const lane = Math.random() < 0.35 ? 1 : (Math.random() < 0.5 ? 0 : 2);
-    game.hazards.push({ lane, floor: game.floor + 9, warn: 0.9, kind: pick(['🔨', '🔩', '🪣', '🧱']), speed: rnd(7, 10) });
-    if (game.floor > 80 && Math.random() < 0.25) game.hazards.push({ lane: lane === 0 ? 2 : 0, floor: game.floor + 11, warn: 1.1, kind: pick(['🔨', '🔩']), speed: rnd(7, 10) });
+    game.hazards.push({ lane, floor: game.floor + 9, warn: 0.9, kind: pick(['hammer', 'nut', 'bucket', 'brick']), speed: rnd(7, 10) });
+    if (game.floor > 80 && Math.random() < 0.25) game.hazards.push({ lane: lane === 0 ? 2 : 0, floor: game.floor + 11, warn: 1.1, kind: pick(['hammer', 'nut']), speed: rnd(7, 10) });
     game.nextHazard = game.t + S.hazard * rnd(0.7, 1.2); Sound.warn();
   }
   for (const h of game.hazards) {
     if (h.warn > 0) { h.warn -= dt; continue; }
     h.floor -= h.speed * dt;
     const myLane = game.moveT > 0 && game.from && game.from.side !== game.side ? 1 : game.side === 0 ? 0 : 2;
-    if (!h.hit && Math.abs(h.floor - game.floor) < 0.55 && h.lane === myLane && !game.riding) { h.hit = true; knockDown(h.kind === '🧱' ? 4 : 3, 'Hit'); }
+    if (!h.hit && Math.abs(h.floor - game.floor) < 0.55 && h.lane === myLane && !game.riding) { h.hit = true; knockDown(h.kind === 'brick' ? 4 : 3, 'Hit'); }
   }
   game.hazards = game.hazards.filter((h) => h.floor > game.floor - 8);
   // crane hooks swing across the shaft
@@ -414,86 +444,452 @@ function update(dt) {
   updateHud();
 }
 
+// ---------- art: every texture and sprite is baked once per layout into offscreen canvases (seeded, no per-frame noise)
+const INK = '#121419';
+const SKIES = [
+  // top, bottom, haze, stars: muted versions of each stage's own sky (overcast day, warm afternoon, clear blue, late sun, sunset)
+  { top: '#56647e', bot: '#a3abb7', haze: 'rgba(200,196,186,0.14)', stars: 0 },
+  { top: '#515f80', bot: '#b3a590', haze: 'rgba(214,180,130,0.14)', stars: 0 },
+  { top: '#46608c', bot: '#a1b8c8', haze: 'rgba(190,214,228,0.14)', stars: 0 },
+  { top: '#3d5486', bot: '#c09c7e', haze: 'rgba(226,170,126,0.14)', stars: 0 },
+  { top: '#323c72', bot: '#c07c72', haze: 'rgba(232,140,124,0.14)', stars: 12 },
+];
+function mulberry(a) { return () => { a |= 0; a = a + 0x6d2b79f5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function surface(w, h, scale) { const s = scale || L.dpr, c = document.createElement('canvas'); c.width = Math.max(1, Math.ceil(w * s)); c.height = Math.max(1, Math.ceil(h * s)); const g = c.getContext('2d'); g.setTransform(s, 0, 0, s, 0, 0); return { c, g, w, h }; }
+// a light (or coloured) rim around a baked sprite so it stands off the textured background; pad = rim width
+function rimmed(src, color, d) {
+  const s = surface(src.w + d * 2, src.h + d * 2, src.s), g = s.g, sil = surface(src.w, src.h, src.s);
+  sil.g.drawImage(src.c, 0, 0, src.w, src.h); sil.g.globalCompositeOperation = 'source-in'; sil.g.fillStyle = color; sil.g.fillRect(0, 0, src.w, src.h);
+  for (const [dx, dy] of [[-1, 0], [1, 0], [0, -1], [0, 1], [-0.7, -0.7], [0.7, -0.7], [-0.7, 0.7], [0.7, 0.7]]) g.drawImage(sil.c, d + dx * d, d + dy * d, src.w, src.h);
+  g.drawImage(src.c, d, d, src.w, src.h); s.pad = d; return s;
+}
+function speckle(g, x, y, w, h, n, rnd, lite = 0.05, dark = 0.22) { for (let i = 0; i < n; i++) { g.fillStyle = rnd() < 0.5 ? `rgba(255,255,255,${lite})` : `rgba(0,0,0,${dark})`; g.fillRect(x + Math.floor(rnd() * w), y + Math.floor(rnd() * h), rnd() < 0.15 ? 2 : 1, 1); } }
+const ART = { key: '', sky: [] };
+function bakeArt() {
+  const key = [L.W, L.H, L.dpr, L.fh].join('x');
+  if (ART.key === key) return;
+  ART.key = key; ART.sky = [];
+  const sw = Math.ceil(L.wallR - L.wallL), fh = L.fh;
+  ART.wall = bakeWall(sw, fh);
+  ART.col = bakeColumn(fh);
+  ART.beams = {};
+  for (const t of ['steel', 'rusty', 'glass', 'missing']) ART.beams[t] = [bakeBeam(t, 0), bakeBeam(t, 1)];
+  ART.coin = rimmed(bakeCoin(), 'rgba(255,226,140,0.8)', 1.25);
+  ART.haz = { hammer: bakeHammer(), nut: bakeNut(), bucket: bakeBucket(), brick: bakeBrick() };
+  for (const k in ART.haz) ART.haz[k] = rimmed(ART.haz[k], '#e0592c', 1.75);
+  ART.sign = bakeSign(); ART.tape = bakeTape(); ART.hook = bakeHook(); ART.jet = bakeJet();
+  ART.city = [bakeCity(1), bakeCity(2)];
+  ART.dust = [bakeDust(0), bakeDust(1)]; ART.grain = bakeGrain();
+  ART.px = Math.max(2, Math.round(fh / 22));
+  ART.climber = {};
+  for (const pose of ['cling', 'jump', 'ride']) for (const hat of [0, 1]) ART.climber[pose + hat] = rimmed(bakeClimber(pose, hat, ART.px), 'rgba(240,236,228,0.95)', Math.max(1.25, ART.px * 0.5));
+}
+function skyFor(i) {
+  if (ART.sky[i]) return ART.sky[i];
+  const { W, H } = L, P = SKIES[i] || SKIES[0], s = surface(W, H), g = s.g, rnd = mulberry(101 + i * 31);
+  const gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, P.top); gr.addColorStop(1, P.bot); g.fillStyle = gr; g.fillRect(0, 0, W, H);
+  // long thin cloud streaks and a haze band low over the city
+  for (let k = 0; k < 9; k++) { const y = rnd() * H * 0.8, w = 80 + rnd() * 220, x = rnd() * W; g.fillStyle = 'rgba(255,255,255,0.025)'; g.fillRect(x, y, w, 2 + rnd() * 3); g.fillRect(x + 12, y + 4, w * 0.6, 1); }
+  g.fillStyle = P.haze; g.fillRect(0, H * 0.7, W, H * 0.3); g.fillRect(0, H * 0.82, W, H * 0.18);
+  for (let k = 0; k < P.stars; k++) { g.fillStyle = `rgba(235,231,223,${0.2 + rnd() * 0.5})`; g.fillRect(Math.floor(rnd() * W), Math.floor(rnd() * H * 0.6), 1, 1); }
+  speckle(g, 0, 0, W, H, Math.floor(W * H / 90), rnd, 0.02, 0.08);
+  ART.sky[i] = s; return s;
+}
+// the core wall of the building: poured concrete in formwork panels, six floors per tile, one open floor slot per tile
+function bakeWall(w, fh) {
+  const h = fh * 6, s = surface(w, h), g = s.g, rnd = mulberry(7919);
+  g.fillStyle = '#1a1d23'; g.fillRect(0, 0, w, h);
+  const pw = Math.max(48, Math.round(w / 4));
+  g.fillStyle = '#1f2229';
+  for (let r = 0; r < 6; r++) { const y = Math.round(r * fh + fh / 2); g.fillRect(0, y, w, 1); for (let x = (r % 2) * pw / 2; x < w; x += pw) g.fillRect(Math.round(x), y, 1, fh); }
+  g.fillStyle = '#16181d'; for (let r = 0; r < 6; r++) g.fillRect(0, Math.round(r * fh + fh / 2) + 1, w, 1);
+  g.fillStyle = 'rgba(0,0,0,0.18)';
+  for (let y = Math.round(fh / 4); y < h; y += Math.round(fh / 2)) for (let x = 12; x < w; x += 24) g.fillRect(x, y, 2, 2);
+  speckle(g, 0, 0, w, h, Math.floor(w * h / 50), rnd, 0.02, 0.12);
+  for (let k = 0; k < 9; k++) { const x0 = Math.floor(rnd() * w), top = Math.floor(rnd() * h), n = 3 + Math.floor(rnd() * 6); for (let j = 0; j < n; j++) { const len = fh * (0.4 + rnd() * 1.6); g.fillStyle = `rgba(0,0,0,${0.04 + rnd() * 0.06})`; g.fillRect(x0 + j * 2 + Math.floor(rnd() * 2), top, 1 + (rnd() < 0.3), len); } }
+  // a conduit with brackets
+  const cx = Math.round(w * (0.3 + rnd() * 0.4));
+  g.fillStyle = '#23262d'; g.fillRect(cx, 0, 4, h); g.fillStyle = '#2c3038'; g.fillRect(cx, 0, 1, h); g.fillStyle = '#16181d'; g.fillRect(cx + 4, 0, 1, h);
+  for (let y = Math.round(fh * 0.3); y < h; y += fh) { g.fillStyle = '#2c3038'; g.fillRect(cx - 2, y, 8, 3); g.fillStyle = '#121419'; g.fillRect(cx - 2, y + 3, 8, 1); }
+  // the open floor slot: night sky shows through, with a slab edge, rebar stubs and a strip of caution paint
+  const oy = Math.round(fh * 3.5 - fh * 0.32), oh = Math.round(fh * 0.64), ox = 16, ow = w - 32;
+  g.clearRect(ox, oy, ow, oh);
+  g.fillStyle = '#2c3039'; g.fillRect(ox - 2, oy + oh, ow + 4, 4); g.fillStyle = '#454a55'; g.fillRect(ox - 2, oy + oh, ow + 4, 1);
+  g.fillStyle = '#0f1114'; g.fillRect(ox - 2, oy - 3, ow + 4, 3);
+  g.fillStyle = '#7a3a22'; for (let x = ox + 6; x < ox + ow - 4; x += 11 + Math.floor(rnd() * 6)) g.fillRect(x, oy + oh - 3, 1, 3);
+  for (let x = ox; x < ox + ow; x += 8) { g.fillStyle = (x / 8) % 2 ? '#c88a22' : '#17181b'; g.fillRect(x, oy + oh + 4, Math.min(8, ox + ow - x), 2); }
+  g.fillStyle = 'rgba(0,0,0,0.5)'; g.fillRect(ox - 2, oy, 2, oh); g.fillRect(ox + ow, oy, 2, oh);
+  // ambient shadow where the wall meets the steel columns
+  for (const [x0, dir] of [[0, 1], [w, -1]]) { const gr = g.createLinearGradient(x0, 0, x0 + dir * 18, 0); gr.addColorStop(0, 'rgba(0,0,0,0.45)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(Math.min(x0, x0 + dir * 18), 0, 18, h); }
+  return s;
+}
+// steel H-column: painted flange, a lit edge, rivet pairs at every floor
+function bakeColumn(fh) {
+  const w = 14, h = fh * 6, s = surface(w, h), g = s.g, rnd = mulberry(4242);
+  g.fillStyle = '#3a3f4a'; g.fillRect(0, 0, w, h);
+  g.fillStyle = '#555b67'; g.fillRect(0, 0, 2, h); g.fillStyle = '#6b7280'; g.fillRect(0, 0, 1, h);
+  g.fillStyle = '#272b33'; g.fillRect(w - 3, 0, 3, h); g.fillStyle = '#30353e'; g.fillRect(5, 0, 1, h);
+  speckle(g, 0, 0, w, h, Math.floor(h * 1.2), rnd, 0.06, 0.25);
+  for (let r = 0; r < 6; r++) {
+    const y = Math.round(r * fh);
+    g.fillStyle = '#2e333c'; g.fillRect(1, y - 9, w - 2, 18); g.fillStyle = '#4a505c'; g.fillRect(1, y - 9, w - 2, 1); g.fillStyle = '#1b1e24'; g.fillRect(1, y + 8, w - 2, 1);
+    for (const ry of [y - 5, y + 3]) for (const rx of [3, 9]) { g.fillStyle = '#1b1e24'; g.fillRect(rx, ry + 1, 2, 2); g.fillStyle = '#7a818e'; g.fillRect(rx, ry, 2, 1); }
+    if (rnd() < 0.5) { g.fillStyle = 'rgba(160,80,40,0.35)'; g.fillRect(2 + Math.floor(rnd() * 8), y + 10 + Math.floor(rnd() * fh * 0.5), 2, 3 + Math.floor(rnd() * 6)); }
+  }
+  return s;
+}
+// one beam sprite: 52 x 12 plus a soft shadow on the wall below it; side 0 = bolted to the left column
+function bakeBeam(type, side) {
+  const w = 52, s = surface(w, 20), g = s.g, rnd = mulberry(type.length * 97 + side * 13 + 5);
+  const flip = (x, bw) => (side ? w - x - bw : x);
+  const R = (x, y, bw, bh, c) => { g.fillStyle = c; g.fillRect(flip(x, bw), y, bw, bh); };
+  if (type === 'missing') {
+    // two sheared bolts and a ghost outline where the beam used to be
+    g.strokeStyle = 'rgba(235,231,223,0.16)'; g.setLineDash([3, 3]); g.lineWidth = 1; g.strokeRect(0.5, 0.5, w - 1, 11); g.setLineDash([]);
+    R(0, 1, 5, 10, '#2e333c'); R(0, 1, 5, 1, '#4a505c');
+    R(5, 3, 3, 2, '#6b7280'); R(5, 7, 3, 2, '#6b7280'); R(8, 4, 1, 1, '#7a3a22');
+    return s;
+  }
+  g.fillStyle = 'rgba(0,0,0,0.32)'; g.fillRect(2, 12, w - 2, 4); g.fillStyle = 'rgba(0,0,0,0.16)'; g.fillRect(4, 16, w - 4, 2);
+  if (type === 'glass') {
+    R(0, 0, w, 12, '#1f2a33');
+    g.fillStyle = 'rgba(140,196,222,0.55)'; g.fillRect(1, 1, w - 2, 10);
+    g.fillStyle = 'rgba(230,248,255,0.55)'; for (const x0 of [8, 14, 33]) { g.beginPath(); g.moveTo(x0, 11); g.lineTo(x0 + 6, 1); g.lineTo(x0 + 8, 1); g.lineTo(x0 + 2, 11); g.fill(); }
+    R(0, 0, w, 1, '#d7eef8'); R(0, 11, w, 1, '#0f161c'); R(0, 0, 4, 12, '#5d6470'); R(0, 0, 4, 1, '#8a919c');
+    g.fillStyle = 'rgba(255,255,255,0.08)'; g.fillRect(1, 2, w - 2, 2);
+    return s;
+  }
+  const P = type === 'rusty' ? { base: '#7a3e22', top: '#9a5630', lip: '#b8703f', bot: '#4a2414', web: '#5e2e18' } : { base: '#d6962a', top: '#efb345', lip: '#ffd27a', bot: '#8a5a16', web: '#b27a1e' };
+  g.fillStyle = P.base; g.fillRect(0, 0, w, 12);
+  g.fillStyle = P.web; g.fillRect(0, 4, w, 4);
+  g.fillStyle = P.top; g.fillRect(0, 0, w, 3); g.fillStyle = P.lip; g.fillRect(0, 0, w, 1);
+  g.fillStyle = P.bot; g.fillRect(0, 9, w, 3); g.fillStyle = '#1a1206'; g.fillRect(0, 11, w, 1);
+  for (let x = 9; x < w - 4; x += 12) { g.fillStyle = 'rgba(0,0,0,0.35)'; g.fillRect(flip(x, 3), 5, 3, 2); g.fillStyle = 'rgba(255,255,255,0.18)'; g.fillRect(flip(x, 3), 4, 3, 1); }
+  speckle(g, 0, 0, w, 12, 46, rnd, 0.12, 0.2);
+  // end plate bolted to the column
+  R(0, 0, 6, 12, '#3a3f4a'); R(0, 0, 6, 1, '#6b7280'); R(2, 2, 2, 2, '#9aa1ad'); R(2, 8, 2, 2, '#9aa1ad');
+  if (type === 'rusty') {
+    g.fillStyle = '#c4672f'; for (let k = 0; k < 9; k++) g.fillRect(8 + Math.floor(rnd() * 40), Math.floor(rnd() * 10), 1 + Math.floor(rnd() * 3), 1 + Math.floor(rnd() * 2));
+    g.fillStyle = '#1e0e06'; const cx = side ? 18 : 33; g.fillRect(cx, 0, 1, 4); g.fillRect(cx + 1, 3, 1, 4); g.fillRect(cx, 6, 1, 4); g.fillRect(cx - 1, 9, 1, 3);
+    g.fillStyle = 'rgba(214,150,42,0.5)'; g.fillRect(side ? 30 : 10, 1, 8, 1);
+  } else {
+    g.fillStyle = 'rgba(0,0,0,0.25)'; for (let k = 0; k < 3; k++) g.fillRect(8 + Math.floor(rnd() * 40), 1 + Math.floor(rnd() * 9), 2, 1);
+  }
+  return s;
+}
+function bakeCoin() {
+  const s = surface(24, 24), g = s.g;
+  g.fillStyle = INK; g.beginPath(); g.arc(12, 12, 11, 0, Math.PI * 2); g.fill();
+  g.fillStyle = '#9a6a10'; g.beginPath(); g.arc(12, 12, 9.5, 0, Math.PI * 2); g.fill();
+  g.fillStyle = '#f1c93b'; g.beginPath(); g.arc(11.5, 11.5, 8.5, 0, Math.PI * 2); g.fill();
+  g.fillStyle = '#c8961e'; g.beginPath(); g.arc(12.5, 12.5, 5.5, 0, Math.PI * 2); g.fill();
+  g.fillStyle = '#f1c93b'; g.beginPath(); g.arc(12, 12, 4.5, 0, Math.PI * 2); g.fill();
+  g.fillStyle = '#7a5208'; g.fillRect(10, 11, 4, 2);
+  g.fillStyle = '#fff3b8'; g.fillRect(7, 6, 3, 2); g.fillRect(6, 8, 2, 2);
+  return s;
+}
+// falling tools, 48 x 48 sprites drawn around their centre, outlined and shaded from the top left
+function bakeHammer() {
+  const s = surface(48, 48), g = s.g; g.translate(24, 24);
+  g.fillStyle = INK; g.fillRect(-5, -8, 10, 33); g.fillRect(-19, -22, 38, 18);
+  g.fillStyle = '#8a5a2e'; g.fillRect(-3, -6, 6, 29); g.fillStyle = '#b07a42'; g.fillRect(-3, -6, 2, 29); g.fillStyle = '#5e3a1c'; g.fillRect(2, -6, 1, 29);
+  g.fillStyle = '#3b2412'; g.fillRect(-3, 14, 6, 9); g.fillStyle = '#56361c'; g.fillRect(-3, 14, 2, 9);
+  g.fillStyle = '#7d8592'; g.fillRect(-17, -20, 34, 14); g.fillStyle = '#a9b0bb'; g.fillRect(-17, -20, 34, 3); g.fillStyle = '#545b67'; g.fillRect(-17, -9, 34, 3);
+  g.fillStyle = '#5e6570'; g.fillRect(-17, -20, 5, 14); g.fillStyle = INK; g.fillRect(12, -14, 6, 2); g.fillRect(14, -12, 4, 2);
+  return s;
+}
+function bakeNut() {
+  const s = surface(48, 48), g = s.g; g.translate(24, 24);
+  const hex = (r) => { g.beginPath(); for (let i = 0; i < 6; i++) { const a = (i / 6) * Math.PI * 2 + Math.PI / 6; g.lineTo(Math.cos(a) * r, Math.sin(a) * r); } g.closePath(); };
+  g.fillStyle = INK; hex(20); g.fill();
+  g.fillStyle = '#7d8592'; hex(17.5); g.fill();
+  g.fillStyle = '#a9b0bb'; g.beginPath(); for (let i = 3; i < 7; i++) { const a = (i / 6) * Math.PI * 2 + Math.PI / 6; g.lineTo(Math.cos(a) * 17.5, Math.sin(a) * 17.5); } g.lineTo(0, 0); g.closePath(); g.fill();
+  g.fillStyle = '#8f97a3'; g.beginPath(); g.arc(0, 0, 11, 0, Math.PI * 2); g.fill();
+  g.fillStyle = INK; g.beginPath(); g.arc(0, 0, 6.5, 0, Math.PI * 2); g.fill();
+  g.fillStyle = '#3a3f4a'; g.beginPath(); g.arc(1, 1, 4.5, 0, Math.PI * 2); g.fill();
+  g.fillStyle = 'rgba(255,255,255,0.35)'; g.fillRect(-9, -9, 4, 2);
+  return s;
+}
+function bakeBucket() {
+  const s = surface(48, 48), g = s.g; g.translate(24, 24);
+  g.strokeStyle = INK; g.lineWidth = 4; g.beginPath(); g.arc(0, -14, 15, Math.PI, 0); g.stroke();
+  g.strokeStyle = '#9aa1ad'; g.lineWidth = 1.75; g.beginPath(); g.arc(0, -14, 15, Math.PI, 0); g.stroke();
+  g.fillStyle = INK; g.beginPath(); g.moveTo(-19, -17); g.lineTo(19, -17); g.lineTo(14, 21); g.lineTo(-14, 21); g.closePath(); g.fill();
+  g.fillStyle = '#7d8592'; g.beginPath(); g.moveTo(-16, -15); g.lineTo(16, -15); g.lineTo(12, 19); g.lineTo(-12, 19); g.closePath(); g.fill();
+  g.fillStyle = '#a2a9b4'; g.beginPath(); g.moveTo(-16, -15); g.lineTo(-8, -15); g.lineTo(-6, 19); g.lineTo(-12, 19); g.closePath(); g.fill();
+  g.fillStyle = '#4e5560'; for (const y of [-6, 6]) g.fillRect(-15, y, 30, 2);
+  g.fillStyle = '#c9cfd8'; g.fillRect(-17, -17, 34, 2);
+  g.fillStyle = 'rgba(214,150,42,0.8)'; g.fillRect(4, -13, 6, 4); g.fillRect(6, -9, 3, 6);
+  return s;
+}
+function bakeBrick() {
+  const s = surface(48, 48), g = s.g, rnd = mulberry(77); g.translate(24, 24);
+  g.fillStyle = INK; g.fillRect(-23, -14, 46, 28);
+  g.fillStyle = '#9a4128'; g.fillRect(-21, -12, 42, 24);
+  g.fillStyle = '#bd5a37'; g.fillRect(-21, -12, 42, 4); g.fillStyle = '#6a2a18'; g.fillRect(-21, 8, 42, 4);
+  for (const x of [-12, 0, 12]) { g.fillStyle = INK; g.fillRect(x - 3, -4, 6, 6); g.fillStyle = '#4a1c10'; g.fillRect(x - 2, -3, 4, 1); }
+  speckle(g, -21, -12, 42, 24, 70, rnd, 0.12, 0.25);
+  g.fillStyle = 'rgba(200,190,170,0.5)'; g.fillRect(-21, -12, 3, 24);
+  return s;
+}
+function bakeSign() {
+  const s = surface(60, 54), g = s.g;
+  g.fillStyle = INK; g.beginPath(); g.moveTo(30, 1); g.lineTo(59, 52); g.lineTo(1, 52); g.closePath(); g.fill();
+  g.fillStyle = '#f2b52a'; g.beginPath(); g.moveTo(30, 6); g.lineTo(54, 48); g.lineTo(6, 48); g.closePath(); g.fill();
+  g.fillStyle = '#ffd36a'; g.beginPath(); g.moveTo(30, 6); g.lineTo(33, 11); g.lineTo(11, 48); g.lineTo(6, 48); g.closePath(); g.fill();
+  g.fillStyle = INK; g.fillRect(27, 19, 6, 17); g.fillRect(27, 39, 6, 5);
+  return s;
+}
+function bakeTape() {
+  const s = surface(68, 12), g = s.g;
+  g.fillStyle = '#17181b'; g.fillRect(0, 0, 68, 12);
+  g.fillStyle = '#e0a52a'; for (let x = -12; x < 80; x += 12) { g.beginPath(); g.moveTo(x, 12); g.lineTo(x + 6, 0); g.lineTo(x + 12, 0); g.lineTo(x + 6, 12); g.closePath(); g.fill(); }
+  g.fillStyle = 'rgba(255,255,255,0.25)'; g.fillRect(0, 0, 68, 1); g.fillStyle = 'rgba(0,0,0,0.5)'; g.fillRect(0, 11, 68, 1);
+  return s;
+}
+function bakeHook() {
+  const s = surface(32, 50), g = s.g;
+  // pulley block
+  g.fillStyle = INK; g.fillRect(6, 0, 20, 18);
+  g.fillStyle = '#d6962a'; g.fillRect(8, 2, 16, 14); g.fillStyle = '#efb345'; g.fillRect(8, 2, 16, 2); g.fillStyle = '#8a5a16'; g.fillRect(8, 13, 16, 3);
+  g.fillStyle = '#2a2e36'; g.beginPath(); g.arc(16, 8, 4, 0, Math.PI * 2); g.fill(); g.fillStyle = '#9aa1ad'; g.fillRect(15, 7, 2, 2);
+  g.fillStyle = INK; g.fillRect(13, 18, 6, 6); g.fillStyle = '#7d8592'; g.fillRect(14, 18, 4, 6);
+  // the hook itself
+  g.lineCap = 'round';
+  g.strokeStyle = INK; g.lineWidth = 7; g.beginPath(); g.moveTo(16, 24); g.lineTo(16, 34); g.arc(10, 36, 6, 0, Math.PI * 0.95); g.stroke();
+  g.strokeStyle = '#8f97a3'; g.lineWidth = 4; g.beginPath(); g.moveTo(16, 24); g.lineTo(16, 34); g.arc(10, 36, 6, 0, Math.PI * 0.95); g.stroke();
+  g.strokeStyle = '#c9cfd8'; g.lineWidth = 1.25; g.beginPath(); g.moveTo(15, 25); g.lineTo(15, 33); g.stroke();
+  return s;
+}
+function bakeJet() {
+  const s = surface(26, 28), g = s.g;
+  g.fillStyle = INK; g.fillRect(2, 1, 22, 24);
+  for (const x of [4, 14]) { g.fillStyle = '#9aa1ad'; g.fillRect(x, 3, 8, 20); g.fillStyle = '#c9cfd8'; g.fillRect(x, 3, 2, 20); g.fillStyle = '#5e6570'; g.fillRect(x + 6, 3, 2, 20); g.fillStyle = '#c0392b'; g.fillRect(x, 7, 8, 3); }
+  g.fillStyle = '#3a3f4a'; g.fillRect(12, 6, 2, 14);
+  g.fillStyle = INK; g.fillRect(4, 23, 8, 4); g.fillRect(14, 23, 8, 4); g.fillStyle = '#545b67'; g.fillRect(6, 23, 4, 3); g.fillRect(16, 23, 4, 3);
+  return s;
+}
+// skyline far below, two silhouette layers with lit windows and a tower crane on the near one
+function bakeCity(layer) {
+  const { W, H } = L, h = Math.round(H * 0.6), s = surface(W, h), g = s.g, rnd = mulberry(300 + layer * 17);
+  const body = layer === 1 ? '#6a7489' : '#465063', lit = layer === 1 ? 'rgba(230,220,200,0.18)' : 'rgba(225,215,195,0.22)';
+  let x = -10;
+  while (x < W + 10) {
+    const bw = (layer === 1 ? 26 : 38) + rnd() * (layer === 1 ? 40 : 60), bh = h * (layer === 1 ? 0.35 + rnd() * 0.5 : 0.2 + rnd() * 0.45), top = h - bh;
+    g.fillStyle = body; g.fillRect(x, top, bw, bh);
+    g.fillStyle = 'rgba(255,255,255,0.035)'; g.fillRect(x, top, bw, 1); g.fillRect(x, top, 1, bh);
+    if (rnd() < 0.4) { g.fillStyle = body; g.fillRect(x + bw * 0.3, top - 6, bw * 0.3, 6); }
+    if (rnd() < 0.3) { g.fillStyle = body; g.fillRect(x + bw * 0.6, top - 18, 1, 18); g.fillStyle = 'rgba(224,89,44,0.8)'; g.fillRect(x + bw * 0.6 - 1, top - 19, 3, 2); }
+    for (let wy = top + 6; wy < h - 4; wy += layer === 1 ? 7 : 9) for (let wx = x + 4; wx < x + bw - 4; wx += layer === 1 ? 5 : 7) if (rnd() < (layer === 1 ? 0.12 : 0.18)) { g.fillStyle = rnd() < 0.15 ? 'rgba(170,200,230,0.4)' : lit; g.fillRect(wx, wy, layer === 1 ? 2 : 3, layer === 1 ? 2 : 3); }
+    x += bw + (layer === 1 ? 0 : rnd() * 10);
+  }
+  speckle(g, 0, 0, W, h, Math.floor(W * h / 60), rnd, 0.02, 0.15);
+  if (layer === 2) {
+    // tower crane: lattice mast and jib
+    const mx = Math.round(W * 0.78), top = Math.round(h * 0.18);
+    g.strokeStyle = '#0d0f13'; g.lineWidth = 1;
+    g.fillStyle = '#0d0f13'; g.fillRect(mx, top, 2, h - top); g.fillRect(mx + 8, top, 2, h - top);
+    for (let y = top; y < h; y += 8) { g.beginPath(); g.moveTo(mx, y); g.lineTo(mx + 10, y + 8); g.moveTo(mx + 10, y); g.lineTo(mx, y + 8); g.stroke(); }
+    g.fillRect(mx - W * 0.35, top - 2, W * 0.45, 3); g.fillRect(mx - 4, top - 12, 18, 10);
+    g.beginPath(); g.moveTo(mx + 5, top - 22); g.lineTo(mx - W * 0.33, top - 2); g.moveTo(mx + 5, top - 22); g.lineTo(mx + W * 0.1, top - 2); g.stroke();
+    g.fillRect(mx + 4, top - 24, 2, 12); g.fillStyle = 'rgba(224,89,44,0.9)'; g.fillRect(mx + 3, top - 26, 4, 2);
+    g.fillStyle = '#0d0f13'; g.fillRect(mx - W * 0.25, top + 1, 1, 30); g.fillRect(mx - W * 0.25 - 3, top + 31, 7, 4);
+  }
+  return s;
+}
+// the dust storm front: a band that tiles sideways, billows with lit tops, grain baked in
+function bakeDust(layer) {
+  const w = 256, h = 150, s = surface(w, h), g = s.g, rnd = mulberry(900 + layer * 7);
+  const T = Math.PI * 2 / w, ph = [rnd() * 6, rnd() * 6, rnd() * 6];
+  const edge = (x, o) => 38 + o + Math.sin(x * T * 2 + ph[0]) * 12 + Math.sin(x * T * 5 + ph[1]) * 7 + Math.sin(x * T * 11 + ph[2]) * 3.5;
+  const C = layer ? ['#6f5a40', '#8f7553', '#b39672', '#d2b78f'] : ['#5a4936', '#75614a', '#93795a', '#ae9572'];
+  for (let i = 0; i < 3; i++) for (let x = 0; x < w; x += 2) { const e = edge(x + i * 37, i * 14); g.fillStyle = C[i]; g.fillRect(x, e, 2, h - e); g.fillStyle = C[i + 1]; g.fillRect(x, e, 2, 2); }
+  for (let k = 0; k < 900; k++) { const x = rnd() * w, y = rnd() * h; if (y < edge(x, 0)) continue; g.fillStyle = rnd() < 0.5 ? 'rgba(255,240,210,0.08)' : 'rgba(40,28,16,0.18)'; g.fillRect(Math.floor(x), Math.floor(y), 1 + (rnd() < 0.2), 1); }
+  return s;
+}
+function bakeGrain() {
+  const s = surface(128, 128), g = s.g, rnd = mulberry(55);
+  g.fillStyle = '#93795a'; g.fillRect(0, 0, 128, 128);
+  speckle(g, 0, 0, 128, 128, 1400, rnd, 0.07, 0.16);
+  return s;
+}
+// the climber: a small pixel construction worker (hi-vis vest, hard hat, gloves), 16 x 22 cells, facing right
+const CLIMBER_PAL = { o: INK, H: '#dfe3e8', h: '#a9b0bb', L: '#ffffff', s: '#d8a07a', S: '#a66e4e', V: '#ff8a2e', v: '#c85a1e', R: '#f4f7f8', B: '#5f88cc', b: '#3a5a92', G: '#e8c23a', g: '#a8861c', P: '#323f5c', p: '#20283b', W: '#7a4f2a', w: '#4a301a' };
+const CLIMBER_POSES = {
+  cling: [
+    '................',
+    '.....oooo....ooo',
+    '....oHHHLo..oGGo',
+    '...oHHHHHLo.oGGo',
+    '...oHHHHHHo.oBbo',
+    '..oohhhhhhoooBbo',
+    '..oooooooooooBbo',
+    '....ossssso.oBbo',
+    '....osssoSooBbo.',
+    '....oSssssoBBbo.',
+    '.....oSSSoBBbo..',
+    '....oVVVVVBBo...',
+    '...oVVVVVVVVo...',
+    '...oRRRRRRRRo...',
+    '...oVVVVVVVvo...',
+    '...oRRRRRRRRo...',
+    '...ovvvvvvvvo...',
+    '...oPPPPPPPpo...',
+    '...oPPPoopPPPo..',
+    '...oPPpo..oPPpo.',
+    '..oWWWwo..oWWWwo',
+    '..oooooo..oooooo',
+  ],
+  jump: [
+    '.............ooo',
+    '.....oooo...oGGo',
+    '....oHHHLo..oBbo',
+    '...oHHHHHLo.oBbo',
+    '...oHHHHHHooBbo.',
+    '..oohhhhhhooBbo.',
+    '..oooooooooBbo..',
+    '....ossssooBbo..',
+    '....osssoSoBbo..',
+    '....oSssssBBo...',
+    '.ooo.oSSSoBbo...',
+    'oGGBooVVVVVBo...',
+    'oGbBBBVVVVVVo...',
+    '.oooRRRRRRRRo...',
+    '...oVVVVVVVvo...',
+    '...oRRRRRRRRo...',
+    '...ovvvvvvvvo...',
+    '...oPPPPPPPPPPo.',
+    '...oPPPppoPPPPPo',
+    '..oPPpo...ooWWWo',
+    '..oWWWwo...oWWwo',
+    '..oooooo....oooo',
+  ],
+  ride: [
+    '..oooo....oooo..',
+    '..oGGo....oGGo..',
+    '..oBbo....oBbo..',
+    '..oBbo....oBbo..',
+    '..oBbooooooBbo..',
+    '..oBbHHHHLHBbo..',
+    '..oBHHHHHHHLBo..',
+    '..oohhhhhhhhoo..',
+    '..oooooooooooo..',
+    '....osssssso....',
+    '....osossoso....',
+    '....oSssssSo....',
+    '...oVVoSSoVVo...',
+    '...oRRRRRRRRo...',
+    '...oVVVVVVVVo...',
+    '...oRRRRRRRRo...',
+    '...ovvvvvvvvo...',
+    '...oPPPPPPPPo...',
+    '...oPPpooPPpo...',
+    '...oPPo..oPPo...',
+    '...oWWWo.oWWWo..',
+    '...ooooo.ooooo..',
+  ],
+};
+function bakeClimber(pose, hat, px) {
+  const rows = CLIMBER_POSES[pose], pal = Object.assign({}, CLIMBER_PAL, hat ? { H: '#f2b52a', h: '#b07a12', L: '#ffe08a' } : {});
+  const s = surface(16 * px, rows.length * px, L.dpr), g = s.g;
+  rows.forEach((row, y) => { for (let x = 0; x < row.length; x++) { const c = row[x]; if (c === '.') continue; g.fillStyle = pal[c] || '#f0f'; g.fillRect(x * px, y * px, px, px); } });
+  return s;
+}
+
 // ---------- drawing
-// falling tools: big outlined shapes with a speed streak, readable at a glance
+const HAZ_SPRITE = { hammer: 'hammer', nut: 'nut', bucket: 'bucket', brick: 'brick' };
 function drawHazard(kind, x, y, speed) {
-  ctx.strokeStyle = 'rgba(255,255,255,0.55)'; ctx.lineWidth = 3;
-  for (let i = -1; i <= 1; i++) { ctx.beginPath(); ctx.moveTo(x + i * 10, y - 26); ctx.lineTo(x + i * 10, y - 26 - speed * 6); ctx.stroke(); }
-  ctx.save(); ctx.translate(x, y); ctx.lineWidth = 3; ctx.strokeStyle = '#1b1f2e';
-  if (kind === '🔨') { ctx.rotate(Math.sin(game.t * 9) * 0.5); ctx.fillStyle = '#b07a3a'; ctx.fillRect(-4, -6, 8, 30); ctx.strokeRect(-4, -6, 8, 30); ctx.fillStyle = '#8a93a8'; ctx.fillRect(-18, -20, 36, 16); ctx.strokeRect(-18, -20, 36, 16); }
-  else if (kind === '🔩') { ctx.rotate(game.t * 6); ctx.fillStyle = '#c8ced8'; ctx.beginPath(); for (let i = 0; i < 6; i++) { const a = (i / 6) * Math.PI * 2; ctx.lineTo(Math.cos(a) * 18, Math.sin(a) * 18); } ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#5a6070'; ctx.beginPath(); ctx.arc(0, 0, 6, 0, Math.PI * 2); ctx.fill(); }
-  else if (kind === '🪣') { ctx.rotate(Math.sin(game.t * 5) * 0.3); ctx.fillStyle = '#3a8aff'; ctx.beginPath(); ctx.moveTo(-17, -16); ctx.lineTo(17, -16); ctx.lineTo(12, 18); ctx.lineTo(-12, 18); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.arc(0, -16, 15, Math.PI, 0); ctx.stroke(); }
-  else { ctx.rotate(Math.sin(game.t * 4) * 0.2); ctx.fillStyle = '#e0582a'; ctx.fillRect(-22, -13, 44, 26); ctx.strokeRect(-22, -13, 44, 26); ctx.strokeStyle = 'rgba(0,0,0,0.35)'; ctx.beginPath(); ctx.moveTo(-22, 0); ctx.lineTo(22, 0); ctx.moveTo(0, -13); ctx.lineTo(0, 0); ctx.moveTo(-11, 0); ctx.lineTo(-11, 13); ctx.moveTo(11, 0); ctx.lineTo(11, 13); ctx.stroke(); }
-  ctx.restore();
+  // speed lines above the tool, then the tool turning as it falls
+  ctx.fillStyle = 'rgba(235,231,223,0.22)';
+  for (let i = -1; i <= 1; i++) ctx.fillRect(x + i * 9 - 1, y - 26 - speed * 6, 2, speed * 6);
+  const rot = kind === 'hammer' ? Math.sin(game.t * 9) * 0.5 : kind === 'nut' ? game.t * 6 : kind === 'bucket' ? Math.sin(game.t * 5) * 0.3 : Math.sin(game.t * 4) * 0.2;
+  const sp = ART.haz[HAZ_SPRITE[kind]] || ART.haz.nut;
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.drawImage(sp.c, -sp.w / 2, -sp.h / 2, sp.w, sp.h); ctx.restore();
 }
 const wallX = (side) => (side === 0 ? L.wallL + 26 : L.wallR - 26);
 let camF = 0;
 function fy(f) { return L.H * 0.62 - (f - camF) * L.fh; }
-// the climber: a construction worker in a hi-vis vest, outlined, sized to the floor height (bigger in portrait)
+// the climber sprite, feet on the beam line, mirrored to face the wall it is on
 function drawClimber(x, y, flip, pose) {
-  const ink = '#1b1f2e', sc = clamp(L.fh / 48, 0.8, 1.45), wig = Math.sin(game.t * 10) * 2;
-  ctx.save(); ctx.translate(x, y); ctx.scale(flip * sc, sc); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-  const limb = (x0, y0, x1, y1, x2, y2, c) => { for (const [w, col] of [[8, ink], [5, c]]) { ctx.strokeStyle = col; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke(); } };
-  const blob = (bx, by, r, c) => { ctx.fillStyle = c; ctx.strokeStyle = ink; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(bx, by, r, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); };
-  // legs and boots
-  const legs = pose === 'jump' ? [[-3, -8, -9, 0, -14, 4], [3, -8, 8, -2, 12, 6]] : [[-3, -8, -6, -1, -9, 6], [3, -8, 8, -1, 10, 5]];
-  for (const [x0, y0, x1, y1, x2, y2] of legs) { limb(x0, y0, x1, y1, x2, y2, '#3a5a9a'); ctx.fillStyle = '#5a3a20'; ctx.strokeStyle = ink; ctx.lineWidth = 2; ctx.beginPath(); ctx.ellipse(x2 + 2, y2, 5, 3.5, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); }
-  // arms: reaching up to grip, spread mid-jump, both up on a crane hook
-  const arms = pose === 'ride' ? [[-5, -24, -4, -36, -2, -46], [5, -24, 4, -36, 2, -46]] : pose === 'jump' ? [[-6, -24, -15, -28, -22, -34], [6, -24, 15, -30, 21, -38]] : [[-6, -24, -12, -32, -15, -40 + wig], [6, -24, 12, -30, 15, -36 - wig]];
-  for (const [x0, y0, x1, y1, x2, y2] of arms) { limb(x0, y0, x1, y1, x2, y2, '#4a7ad0'); blob(x2, y2, 3.6, '#ffd23f'); }
-  // torso: shirt under an orange hi-vis vest with reflective stripes
-  ctx.fillStyle = '#ff8a3d'; ctx.strokeStyle = ink; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(-8, -27); ctx.quadraticCurveTo(0, -31, 8, -27); ctx.lineTo(7, -8); ctx.quadraticCurveTo(0, -5, -7, -8); ctx.closePath(); ctx.fill(); ctx.stroke();
-  ctx.fillStyle = '#eef6ff'; ctx.fillRect(-7, -20, 14, 2.5); ctx.fillRect(-7, -14, 14, 2.5);
-  ctx.fillStyle = '#4a7ad0'; ctx.fillRect(-1.5, -28, 3, 20);
-  // head and hard hat (gold while the hard-hat upgrade still has a hit left)
-  blob(0, -34, 7, '#e0b088');
-  ctx.fillStyle = ink; ctx.beginPath(); ctx.arc(3, -34, 1.4, 0, Math.PI * 2); ctx.fill();
-  ctx.fillStyle = game.helmet ? '#ffd23f' : '#d8dde6'; ctx.strokeStyle = ink; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(0, -37, 8.5, Math.PI, 0); ctx.closePath(); ctx.fill(); ctx.stroke();
-  ctx.fillRect(-11, -38, 22, 3); ctx.strokeRect(-11, -38, 22, 3); ctx.fillStyle = 'rgba(255,255,255,0.5)'; ctx.fillRect(-4, -44, 3, 5);
-  ctx.restore();
+  const sp = ART.climber[pose + (game.helmet ? 1 : 0)], w = sp.w, h = sp.h, pad = sp.pad || 0;
+  const bob = pose === 'cling' ? Math.round(Math.sin(game.t * 3) * 0.6) : 0;
+  ctx.save(); ctx.imageSmoothingEnabled = false; ctx.translate(Math.round(x), Math.round(y + 7 + bob)); ctx.scale(flip, 1);
+  ctx.fillStyle = 'rgba(0,0,0,0.3)'; ctx.fillRect(-w / 2 + ART.px, -ART.px * 0.5, w - ART.px * 2, ART.px * 0.8);
+  ctx.drawImage(sp.c, -w / 2, -h + pad, w, h); ctx.restore();
+}
+// tiles a baked vertical strip so it moves with the floors (tile height is a whole number of floors)
+function tileV(sp, x, base) {
+  const th = sp.h; let y0 = base % th; if (y0 > 0) y0 -= th;
+  for (let y = y0; y < L.H; y += th) ctx.drawImage(sp.c, x, y, sp.w, th);
 }
 function drawFrame() {
   const { W, H } = L, S = game.stage;
   ctx.setTransform(L.dpr, 0, 0, L.dpr, 0, 0);
+  bakeArt();
   // smooth camera on the climber
   let pf = game.floor;
   if (game.moveT > 0 && game.from) pf = game.from.floor + (game.floor - game.from.floor) * (1 - game.moveT / MOVE_T);
   camF += (pf - camF) * 0.15;
-  const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, S.sky[0]); g.addColorStop(1, S.sky[1]); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-  // city far below
-  ctx.fillStyle = 'rgba(30,40,60,0.35)'; for (let i = 0; i < 12; i++) { const bx = (i * 97) % W, bh = 60 + (i * 41) % 90; ctx.fillRect(bx, H - bh + camF * 3, 50, bh + 400); }
+  ctx.drawImage(skyFor(Math.max(0, STAGES.indexOf(S))).c, 0, 0, W, H);
+  // city far below, sinking as you climb
+  const c1 = ART.city[0], c2 = ART.city[1];
+  const y1 = H - c1.h * 0.75 + camF * 1.2, y2 = H - c2.h * 0.55 + camF * 3;
+  if (y1 < H) ctx.drawImage(c1.c, 0, y1, c1.w, c1.h);
+  if (y2 < H) { ctx.drawImage(c2.c, 0, y2, c2.w, c2.h); if (y2 + c2.h < H) { ctx.fillStyle = '#465063'; ctx.fillRect(0, y2 + c2.h, W, H - y2 - c2.h); } }
   ctx.save(); if (game.shake) ctx.translate(rnd(-game.shake, game.shake) * 0.4, rnd(-game.shake, game.shake) * 0.4);
-  // shaft walls and beams
-  ctx.fillStyle = 'rgba(20,24,36,0.5)'; ctx.fillRect(L.wallL, 0, L.wallR - L.wallL, H);
-  ctx.fillStyle = '#4a5068'; ctx.fillRect(L.wallL - 10, 0, 14, H); ctx.fillRect(L.wallR - 4, 0, 14, H);
+  // core wall and steel columns, locked to the floors
+  const base = H * 0.62 + camF * L.fh;
+  ctx.globalAlpha = 0.5; tileV(ART.wall, L.wallL, base); ctx.globalAlpha = 1; // the core wall is a dim screen: the stage's sky still shows through the shaft
+  tileV(ART.col, L.wallL - 10, base); tileV(ART.col, L.wallR - 4, base);
   const top = Math.ceil(camF + H * 0.62 / L.fh) + 1, bottom = Math.max(0, Math.floor(camF - H * 0.38 / L.fh) - 1);
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  for (let f = bottom; f <= top; f++) {
+    if (f % 10 === 0) {
+      // floor marks sprayed on the core wall
+      const y = fy(f), sz = Math.round(clamp(L.fh * 0.7, 22, 44));
+      ctx.fillStyle = 'rgba(240,169,42,0.14)'; ctx.fillRect(L.wallL + 56, y - 1, L.wallR - L.wallL - 112, 2);
+      ctx.font = `${sz}px "Saira Stencil One", Impact, sans-serif`; ctx.fillStyle = 'rgba(235,231,223,0.13)'; ctx.fillText(String(f), W / 2, y - sz * 0.62);
+      ctx.font = '600 11px "Spline Sans Mono", monospace'; ctx.fillStyle = 'rgba(235,231,223,0.22)'; ctx.fillText('FL', W / 2 - sz * 0.5 - 14 - String(f).length * sz * 0.16, y - sz * 0.75);
+    }
+  }
   for (let f = bottom; f <= top; f++) {
     for (const side of [0, 1]) {
       const b = beam(f, side), y = fy(f), x0 = side === 0 ? L.wallL : L.wallR - 52;
-      if (b.type === 'missing') { ctx.strokeStyle = 'rgba(255,255,255,0.15)'; ctx.setLineDash([4, 4]); ctx.strokeRect(x0, y - 6, 52, 12); ctx.setLineDash([]); continue; }
-      ctx.fillStyle = b.type === 'rusty' ? '#a0522d' : b.type === 'glass' ? 'rgba(180,230,255,0.85)' : '#e0a83a';
-      ctx.fillRect(x0, y - 6, 52, 12);
-      ctx.fillStyle = 'rgba(0,0,0,0.25)'; for (let i = 0; i < 4; i++) ctx.fillRect(x0 + 6 + i * 12, y - 2, 4, 4);
-      if (b.jet) { const jy = y - 26 + Math.sin(game.t * 5) * 3; ctx.fillStyle = 'rgba(255,154,61,0.35)'; ctx.beginPath(); ctx.arc(x0 + 26, jy, 20, 0, Math.PI * 2); ctx.fill(); ctx.fillStyle = '#c0c8d8'; ctx.strokeStyle = '#1b1f2e'; ctx.lineWidth = 2.5; ctx.fillRect(x0 + 16, jy - 12, 9, 22); ctx.fillRect(x0 + 27, jy - 12, 9, 22); ctx.strokeRect(x0 + 16, jy - 12, 9, 22); ctx.strokeRect(x0 + 27, jy - 12, 9, 22); ctx.fillStyle = '#ff9a3d'; ctx.beginPath(); ctx.moveTo(x0 + 16, jy + 10); ctx.lineTo(x0 + 20, jy + 20 + Math.random() * 6); ctx.lineTo(x0 + 25, jy + 10); ctx.moveTo(x0 + 27, jy + 10); ctx.lineTo(x0 + 31, jy + 20 + Math.random() * 6); ctx.lineTo(x0 + 36, jy + 10); ctx.fill(); }
-      if (b.coin) { const cx2 = x0 + 26, cy2 = y - 18, sq = Math.abs(Math.cos(game.t * 4 + f)); ctx.fillStyle = '#ffd23f'; ctx.strokeStyle = '#a8701a'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.ellipse(cx2, cy2, 10 * (0.35 + 0.65 * sq), 10, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); }
+      const sp = ART.beams[b.type] ? ART.beams[b.type][side] : ART.beams.steel[side];
+      ctx.drawImage(sp.c, x0, y - 6, 52, 20);
+      if (b.type === 'missing') continue;
+      if (b.jet) {
+        const jy = y - 26 + Math.sin(game.t * 5) * 3, jx = x0 + 26;
+        ctx.fillStyle = 'rgba(240,140,50,0.22)'; ctx.beginPath(); ctx.arc(jx, jy, 20, 0, Math.PI * 2); ctx.fill();
+        const fl = 6 + (Math.floor(game.t * 20) % 3) * 3;
+        for (const fx of [jx - 8, jx + 2]) { ctx.fillStyle = '#e0592c'; ctx.fillRect(fx, jy + 13, 6, fl); ctx.fillStyle = '#f6c21c'; ctx.fillRect(fx + 2, jy + 13, 2, fl - 3); }
+        ctx.drawImage(ART.jet.c, jx - 13, jy - 13, 26, 28);
+      }
+      if (b.coin) {
+        const cx2 = x0 + 26, cy2 = y - 18, sq = Math.abs(Math.cos(game.t * 4 + f)), cw = 22 * (0.3 + 0.7 * sq);
+        ctx.fillStyle = 'rgba(241,201,59,0.12)'; ctx.fillRect(cx2 - 1, cy2 - 15, 2, 30);
+        const ck = ART.coin.w / 24; ctx.drawImage(ART.coin.c, cx2 - cw * ck / 2, cy2 - 11 * ck, cw * ck, 22 * ck);
+      }
     }
-    if (f % 10 === 0) { ctx.fillStyle = 'rgba(255,255,255,0.5)'; ctx.font = '600 11px "IBM Plex Mono", monospace'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(`${f}`, W / 2, fy(f)); }
   }
-  // crane hooks
-  for (const hk of game.hooks) { const x = L.wallL + (L.wallR - L.wallL) * hk.x, y = fy(hk.floor); ctx.strokeStyle = '#333'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, y - 14); ctx.stroke(); ctx.font = '26px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('🪝', x, y); }
+  // crane hooks on their cables
+  for (const hk of game.hooks) {
+    const x = L.wallL + (L.wallR - L.wallL) * hk.x, y = fy(hk.floor);
+    ctx.fillStyle = INK; ctx.fillRect(x - 2, 0, 4, y - 20); ctx.fillStyle = '#6b7280'; ctx.fillRect(x - 1, 0, 1, y - 20); ctx.fillStyle = '#3a3f4a'; ctx.fillRect(x, 0, 1, y - 20);
+    ctx.drawImage(ART.hook.c, x - 16, y - 22, 32, 50);
+  }
   // hazards and their warnings
   const laneX = (l) => (l === 0 ? wallX(0) : l === 2 ? wallX(1) : W / 2);
   for (const h of game.hazards) {
     const x = laneX(h.lane);
     if (h.warn > 0) {
-      // the whole lane flashes red, with a big warning sign under the HUD
-      const a = 0.18 + 0.14 * Math.sin(game.t * 22);
-      const g2 = ctx.createLinearGradient(0, 0, 0, H); g2.addColorStop(0, `rgba(255,50,40,${a + 0.15})`); g2.addColorStop(1, 'rgba(255,50,40,0)');
-      ctx.fillStyle = g2; ctx.fillRect(x - 34, 0, 68, H);
-      const wy = 190 + Math.sin(game.t * 14) * 4;
-      ctx.fillStyle = '#ff3b30'; ctx.beginPath(); ctx.moveTo(x, wy - 26); ctx.lineTo(x + 26, wy + 18); ctx.lineTo(x - 26, wy + 18); ctx.closePath(); ctx.fill();
-      ctx.lineWidth = 3; ctx.strokeStyle = '#fff'; ctx.stroke();
-      ctx.fillStyle = '#fff'; ctx.font = '900 26px "Big Shoulders Display", Impact, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('!', x, wy + 4);
+      // the lane turns red and blinks, caution tape across the top, a warning sign under the HUD
+      const on = Math.sin(game.t * 22) > 0;
+      ctx.fillStyle = on ? 'rgba(224,70,40,0.30)' : 'rgba(224,70,40,0.18)'; ctx.fillRect(x - 34, 0, 68, H);
+      ctx.fillStyle = 'rgba(224,70,40,0.55)'; ctx.fillRect(x - 34, 0, 2, H); ctx.fillRect(x + 32, 0, 2, H);
+      ctx.drawImage(ART.tape.c, x - 34, 120, 68, 12);
+      const wy = 190 + (on ? 0 : 2);
+      ctx.drawImage(ART.sign.c, x - 30, wy - 30, 60, 54);
       continue;
     }
     drawHazard(h.kind, x, fy(h.floor), h.speed);
@@ -503,18 +899,46 @@ function drawFrame() {
   if (game.moveT > 0 && game.from) { const k = 1 - game.moveT / MOVE_T; cx = wallX(game.from.side) + (wallX(game.side) - wallX(game.from.side)) * k; cy = fy(game.from.floor + (game.floor - game.from.floor) * k) - Math.sin(k * Math.PI) * 20; }
   if (game.riding) { const hk = game.riding.hook; cx = L.wallL + (L.wallR - L.wallL) * clamp(hk.x, 0.1, 0.9); cy = fy(game.floor) + 10; }
   drawClimber(cx, cy, game.side === 0 && game.moveT <= 0 ? -1 : 1, game.riding ? 'ride' : game.moveT > 0 ? 'jump' : 'cling');
-  // the dust storm
+  // the dust storm: two billow bands drifting at different speeds over a grainy body
   const sy = fy(game.storm);
-  const sg = ctx.createLinearGradient(0, sy - 60, 0, sy + 40); sg.addColorStop(0, 'rgba(190,160,120,0)'); sg.addColorStop(0.5, 'rgba(190,160,120,0.85)'); sg.addColorStop(1, 'rgba(150,120,90,1)');
-  ctx.fillStyle = sg; ctx.fillRect(0, sy - 60, W, H - sy + 60);
-  for (let i = 0; i < 8; i++) { const x = (i * 131 + game.t * 60) % (W + 80) - 40; ctx.fillStyle = 'rgba(210,180,140,0.6)'; ctx.beginPath(); ctx.arc(x, sy - 20 + Math.sin(game.t * 2 + i) * 10, 30, 0, Math.PI * 2); ctx.fill(); }
+  if (sy - 60 < H) {
+    const d0 = ART.dust[0], d1 = ART.dust[1], gr = ART.grain;
+    const o0 = -((game.t * 22) % d0.w), o1 = -((game.t * 48) % d1.w);
+    for (let x = o0; x < W; x += d0.w) ctx.drawImage(d0.c, x, sy - 78, d0.w, d0.h);
+    const by = sy - 78 + d0.h - 2;
+    if (by < H) for (let y = by; y < H; y += gr.h) for (let x = 0; x < W; x += gr.w) ctx.drawImage(gr.c, x, y, gr.w, gr.h);
+    for (let x = o1; x < W; x += d1.w) ctx.drawImage(d1.c, x, sy - 46, d1.w, d1.h);
+    const by1 = sy - 46 + d1.h - 2;
+    if (by1 < H) { ctx.fillStyle = 'rgba(179,150,114,0.55)'; ctx.fillRect(0, by1, W, H - by1); }
+  }
   ctx.restore();
-  for (const p of game.parts) { ctx.globalAlpha = clamp(p.life * 2, 0, 1); ctx.fillStyle = p.c; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill(); }
+  for (const p of game.parts) { ctx.globalAlpha = clamp(p.life * 2, 0, 1); ctx.fillStyle = p.c; const r = Math.max(2, Math.round(p.r)); ctx.fillRect(Math.round(p.x - r / 2), Math.round(p.y - r / 2), r, r); }
   ctx.globalAlpha = 1;
-  if (game.running && game.streak >= 5) { ctx.font = '900 26px "Big Shoulders Display", Impact, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineWidth = 5; ctx.strokeStyle = 'rgba(22,28,42,0.75)'; const t = `STREAK ${game.streak}${game.streak >= 10 ? `  🪙×${1 + Math.floor(game.streak / 10)}` : ''}`, y = Math.max(150, H * 0.2); ctx.strokeText(t, W / 2, y); ctx.fillStyle = game.streak >= 50 ? '#ff9ad5' : game.streak >= 25 ? '#ffd23f' : '#fff'; ctx.fillText(t, W / 2, y); }
-  if (game.call) { game.call.t += 1 / 60; const c = game.call, a = clamp(1.5 - c.t, 0, 1), sc = 1 + Math.max(0, 0.25 - c.t) * 3; ctx.save(); ctx.translate(W / 2, H * 0.34); ctx.scale(sc, sc); ctx.rotate(-0.05); ctx.globalAlpha = a; ctx.font = `900 ${Math.round(Math.min(c.big ? 64 : 52, W / 7.5))}px "Big Shoulders Display", Impact, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineWidth = 8; ctx.strokeStyle = '#161c2a'; ctx.strokeText(c.text, 0, 0); ctx.fillStyle = c.big ? '#ffd23f' : '#ff9a3d'; ctx.fillText(c.text, 0, 0); ctx.restore(); ctx.globalAlpha = 1; if (c.t > 1.5) game.call = null; }
-  if (game.flash > 0) { ctx.fillStyle = `rgba(255,240,200,${game.flash * 0.5})`; ctx.fillRect(0, 0, W, H); }
-  for (const fl of game.floats) { ctx.globalAlpha = clamp(fl.life / fl.max * 1.5, 0, 1); ctx.font = `900 ${Math.round(20 * fl.size)}px "Big Shoulders Display", Impact, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(22,28,42,0.7)'; ctx.strokeText(fl.t, fl.x, fl.y); ctx.fillStyle = fl.c; ctx.fillText(fl.t, fl.x, fl.y); }
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  if (game.running && game.streak >= 5) {
+    const y = Math.max(150, H * 0.2), mult = 1 + Math.floor(game.streak / 10);
+    ctx.font = '700 15px "Spline Sans Mono", monospace';
+    const t = `STREAK ${game.streak}` + (game.streak >= 10 ? `  ·  COINS ×${mult}` : ''), tw = ctx.measureText(t).width;
+    ctx.fillStyle = 'rgba(8,9,12,0.72)'; ctx.fillRect(W / 2 - tw / 2 - 12, y - 14, tw + 24, 28);
+    ctx.fillStyle = game.streak >= 25 ? '#f0a92a' : '#ebe7df'; ctx.fillText(t, W / 2, y + 1);
+  }
+  if (game.call) {
+    game.call.t += 1 / 60; const c = game.call, a = clamp(1.5 - c.t, 0, 1), sc = 1 + Math.max(0, 0.2 - c.t) * 1.5;
+    const sz = Math.round(Math.min(c.big ? 64 : 50, W / 7.5));
+    ctx.save(); ctx.translate(W / 2, H * 0.34); ctx.scale(sc, sc); ctx.globalAlpha = a;
+    ctx.font = `${sz}px "Saira Stencil One", Impact, sans-serif`;
+    ctx.fillStyle = 'rgba(0,0,0,0.55)'; ctx.fillText(c.text, 0, 4);
+    ctx.fillStyle = c.big ? '#f0a92a' : '#ebe7df'; ctx.fillText(c.text, 0, 0);
+    ctx.font = '600 12px "Saira Semi Condensed", sans-serif'; ctx.fillStyle = '#c9c4ba';
+    ctx.fillText(c.big ? 'STAGE ' + (STAGES.indexOf(game.stage) + 1) + ' OF 5' : c.sub || '', 0, sz * 0.62);
+    ctx.restore(); ctx.globalAlpha = 1; if (c.t > 1.5) game.call = null;
+  }
+  if (game.flash > 0) { ctx.fillStyle = `rgba(255,240,200,${game.flash * 0.35})`; ctx.fillRect(0, 0, W, H); }
+  for (const fl of game.floats) {
+    ctx.globalAlpha = clamp(fl.life / fl.max * 1.5, 0, 1);
+    ctx.font = `700 ${Math.round(17 * fl.size)}px "Saira Semi Condensed", sans-serif`;
+    ctx.lineWidth = 4; ctx.lineJoin = 'round'; ctx.strokeStyle = 'rgba(10,11,14,0.85)'; ctx.strokeText(fl.t, fl.x, fl.y); ctx.fillStyle = fl.c; ctx.fillText(fl.t, fl.x, fl.y);
+  }
   ctx.globalAlpha = 1;
 }
 
@@ -544,7 +968,7 @@ function showShop(from) {
   const box = $('shopItems'); box.innerHTML = '';
   for (const u of UPGRADES) {
     const el = mk('div', 'item', `<span class="nm">${u.name}</span><p>${u.desc}</p>`);
-    const b = mk('button', '', has(u.id) ? 'Owned' : `Buy 🪙 ${fmt(u.price)}`);
+    const b = mk('button', '', has(u.id) ? 'Owned' : `Buy ${COIN_SVG} ${fmt(u.price)}`);
     b.disabled = has(u.id) || profile.bank < u.price; b.setAttribute('data-up', u.id);
     b.addEventListener('click', () => { if (has(u.id) || profile.bank < u.price) return; profile.bank -= u.price; profile.up[u.id] = true; saveProfile(); Sound.init(); Sound.coin(); showShop(shopFrom); });
     el.appendChild(b); box.appendChild(el);

@@ -22,129 +22,159 @@ img { max-width: 100%; }
 <title>Sushi Empire</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Barlow:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Semi+Condensed:wght@400;600;700&family=Saira+Stencil+One&family=Spline+Sans+Mono:wght@500;700&display=swap">
 <style>
 :root {
-  /* Layout: money and income on top, a big tappable plate, then the storefront cards; tabs for stores, upgrades and franchise */
-  --bg: #1b1030;
-  --card: #2a1a48;
-  --chalk: #fff8ec;
-  --haze: #c9b8ea;
-  --salmon: #ff7a59;
-  --rice: #fff3dc;
-  --nori: #1e3a2a;
-  --gold: #ffd23f;
-  --mint: #46e0a4;
-  --font-display: "Big Shoulders Display", Impact, "Arial Narrow", sans-serif;
-  --font-body: "Barlow", -apple-system, "Segoe UI", system-ui, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  /* Layout: shop sign and cash on top, a live sushi belt, then the storefront cards; tabs for stores, orders, upgrades and franchise */
+  --bg: #101217;
+  --bg2: #15181e;
+  --card: #171a20;
+  --line: #2c313c;
+  --paper: #ebe7df;
+  --dim: #8f939c;
+  --salmon: #f08a5d;
+  --wasabi: #9cc25a;
+  --gold: #e8a317;
+  --rust: #e0592c;
+  --ink: #0c0e12;
+  --font-display: "Saira Stencil One", Impact, "Arial Narrow", sans-serif;
+  --font-body: "Saira Semi Condensed", -apple-system, "Segoe UI", system-ui, sans-serif;
+  --font-mono: "Spline Sans Mono", ui-monospace, Menlo, Consolas, monospace;
   color-scheme: dark;
 }
 html { height: 100%; box-sizing: border-box; background: var(--bg); }
 *, *::before, *::after { box-sizing: inherit; }
-body { margin: 0; min-height: 100%; background: radial-gradient(ellipse at 50% -10%, #5a2a6a, var(--bg) 60%); color: var(--chalk); font-family: var(--font-body); font-size: 15px; line-height: 1.4; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+body { margin: 0; min-height: 100%; background: var(--bg) var(--tex-wall, none) repeat; color: var(--paper); font-family: var(--font-body); font-size: 15px; line-height: 1.4; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
 #app { max-width: 720px; margin: 0 auto; padding: max(10px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) max(90px, calc(env(safe-area-inset-bottom) + 80px)) max(14px, env(safe-area-inset-left)); }
-.top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
-.money { font-family: var(--font-display); font-weight: 900; font-size: clamp(40px, 11vw, 64px); line-height: 0.95; font-variant-numeric: tabular-nums; text-shadow: 0 3px 0 rgba(0, 0, 0, 0.35); }
+.head { display: grid; grid-template-columns: 1fr auto; align-items: start; gap: 2px 12px; }
+.brand { min-width: 0; }
+.kicker { font-size: 12px; font-weight: 600; letter-spacing: 0.26em; text-transform: uppercase; color: var(--salmon); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.title { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: 30px; line-height: 1; letter-spacing: 0.02em; text-transform: uppercase; color: var(--paper); }
+.title span { color: var(--salmon); }
+.hud { grid-column: 1 / -1; margin-top: 8px; }
+.hud .lbl { font-family: var(--font-mono); font-size: 11px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--dim); margin-right: 0.6em; }
+.money { font-family: var(--font-display); font-weight: 400; font-size: clamp(40px, 11vw, 58px); line-height: 0.95; font-variant-numeric: tabular-nums; color: var(--paper); text-shadow: 0 2px 0 rgba(0, 0, 0, 0.5); }
 .money.bump { animation: bump 0.18s; }
-@keyframes bump { 50% { transform: scale(1.06); } }
-.rate { font-family: var(--font-mono); font-size: 13px; color: var(--mint); font-weight: 600; }
-.stars { font-family: var(--font-mono); font-size: 13px; color: var(--gold); font-weight: 600; }
-.icon-btn { width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; color: var(--chalk); background: rgba(255, 255, 255, 0.1); cursor: pointer; flex: none; }
+@keyframes bump { 50% { transform: scale(1.05); } }
+.rate { font-family: var(--font-mono); font-size: 13px; color: var(--wasabi); font-weight: 700; }
+.stars { display: flex; align-items: center; gap: 6px; font-family: var(--font-mono); font-size: 13px; color: var(--gold); font-weight: 700; }
+.stars::before { content: ""; width: 13px; height: 13px; background: var(--gold); -webkit-mask: var(--star) center/contain no-repeat; mask: var(--star) center/contain no-repeat; }
+.stars:empty { display: none; }
+.icon-btn { width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border: 1px solid var(--line); border-radius: 6px; color: var(--paper); background: rgba(11, 13, 17, 0.7); cursor: pointer; flex: none; }
 .icon-btn svg { width: 18px; height: 18px; }
-.plate-wrap { position: relative; display: grid; place-items: center; margin: 8px 0 4px; height: 190px; }
-.plate { width: 170px; height: 170px; border-radius: 50%; border: 0; cursor: pointer; background: radial-gradient(circle at 50% 50%, #fff 0 58%, #e8e2f4 59% 64%, #c8bedd 65% 70%, transparent 71%); display: grid; place-items: center; font-size: 74px; transition: transform 0.06s; touch-action: manipulation; filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.4)); }
-.plate:active, .plate.hit { transform: scale(0.92) rotate(-6deg); }
-.plate-label { position: absolute; bottom: -2px; font-family: var(--font-mono); font-size: 12px; color: var(--haze); }
+.counter { display: block; width: 100%; height: 78px; margin: 10px 0 2px; border: 1px solid var(--line); border-radius: 4px; background: #15120f; }
 .fx { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 5; }
-.pop { position: absolute; font-family: var(--font-display); font-weight: 900; font-size: 26px; color: var(--gold); text-shadow: 0 2px 0 rgba(0, 0, 0, 0.5); animation: rise 0.9s ease-out forwards; white-space: nowrap; }
+.pop { position: absolute; font-family: var(--font-display); font-weight: 400; font-size: 22px; color: var(--gold); text-shadow: 0 2px 0 rgba(0, 0, 0, 0.7); animation: rise 0.9s ease-out forwards; white-space: nowrap; }
 @keyframes rise { to { transform: translateY(-80px); opacity: 0; } }
-.crumb { position: absolute; width: 8px; height: 8px; border-radius: 50%; animation: fly 0.6s ease-out forwards; }
-@keyframes fly { to { transform: translate(var(--dx), var(--dy)); opacity: 0; } }
-.boost { margin: 6px 0; padding: 8px 12px; border-radius: 12px; background: linear-gradient(90deg, #ff9f1c, #ff5aa8); font-family: var(--font-display); font-weight: 900; font-size: 20px; text-align: center; letter-spacing: 0.04em; }
-.tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 4; display: flex; justify-content: center; gap: 6px; padding: 8px max(10px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left)); background: rgba(20, 10, 36, 0.92); backdrop-filter: blur(6px); }
-.tabs button { flex: 1; max-width: 220px; min-height: 52px; border: 2px solid rgba(255, 255, 255, 0.15); border-radius: 14px; background: transparent; color: var(--chalk); font-family: var(--font-display); font-weight: 900; font-size: 18px; letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer; position: relative; }
-.tabs button[aria-pressed="true"] { background: var(--salmon); border-color: var(--salmon); color: #1b1030; }
-.tabs button .dot { position: absolute; top: 6px; right: 10px; width: 10px; height: 10px; border-radius: 50%; background: var(--gold); }
-.list { display: grid; gap: 10px; margin-top: 8px; }
-.store { display: grid; grid-template-columns: 58px 1fr auto; gap: 4px 12px; align-items: center; padding: 10px 12px; border-radius: 16px; background: var(--card); border: 2px solid rgba(255, 255, 255, 0.07); }
-.store.locked { opacity: 0.85; border-style: dashed; }
-.store .ico { grid-row: span 2; width: 58px; height: 58px; border-radius: 14px; display: grid; place-items: center; font-size: 32px; background: rgba(255, 255, 255, 0.07); position: relative; }
-.store .lvl { position: absolute; bottom: -6px; right: -6px; min-width: 26px; padding: 0 5px; height: 22px; border-radius: 11px; background: var(--salmon); color: #1b1030; font-family: var(--font-display); font-weight: 900; font-size: 15px; display: grid; place-items: center; }
-.store .nm { font-family: var(--font-display); font-weight: 900; font-size: 21px; line-height: 1; text-transform: uppercase; letter-spacing: 0.02em; }
-.store .info { font-family: var(--font-mono); font-size: 12px; color: var(--haze); }
-.bar { grid-column: 2 / 4; height: 14px; border-radius: 7px; background: rgba(0, 0, 0, 0.35); overflow: hidden; position: relative; cursor: pointer; }
-.bar i { position: absolute; inset: 0 auto 0 0; width: 0; background: linear-gradient(90deg, var(--mint), #b6ff6a); border-radius: 7px; }
-.bar span { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--font-mono); font-size: 10px; font-weight: 600; color: #fff; text-shadow: 0 1px 2px #000; }
-.buy { min-width: 108px; min-height: 48px; padding: 4px 10px; border: 0; border-radius: 12px; cursor: pointer; background: var(--gold); color: #1b1030; font-family: var(--font-display); font-weight: 900; font-size: 16px; line-height: 1.05; }
-.buy small { display: block; font-family: var(--font-mono); font-size: 11px; font-weight: 600; }
-.buy:disabled { background: rgba(255, 255, 255, 0.12); color: rgba(255, 255, 255, 0.45); cursor: default; }
-.mgr { grid-column: 2 / 4; justify-self: start; min-height: 34px; padding: 4px 12px; border-radius: 10px; border: 2px solid var(--mint); background: transparent; color: var(--mint); font-family: var(--font-display); font-weight: 900; font-size: 15px; cursor: pointer; }
-.mgr:disabled { opacity: 0.4; cursor: default; }
-.orders h2 { margin: 0 0 2px; font-family: var(--font-display); font-weight: 900; font-size: 24px; text-transform: uppercase; }
-.orders .note { margin: 0 0 10px; font-size: 13px; color: var(--haze); }
-.scooter, .deal { display: grid; gap: 8px; padding: 10px 12px; margin-bottom: 8px; border-radius: 14px; background: rgba(255, 255, 255, 0.06); }
-.scooter .hd, .deal .hd { display: flex; align-items: center; gap: 10px; font-family: var(--font-display); font-weight: 900; font-size: 19px; text-transform: uppercase; }
-.scooter .hd small, .deal .hd small { font-family: var(--font-mono); font-weight: 600; font-size: 11px; color: var(--haze); text-transform: none; margin-left: auto; }
+.crumb { position: absolute; width: 5px; height: 9px; border-radius: 50%; border: 1px solid rgba(12, 14, 18, 0.6); animation: fly 0.6s ease-out forwards; }
+@keyframes fly { to { transform: translate(var(--dx), var(--dy)) rotate(200deg); opacity: 0; } }
+.boost { display: flex; align-items: center; gap: 10px; margin: 8px 0 2px; padding: 0 12px 0 0; border: 1px solid var(--rust); border-radius: 3px; background: rgba(11, 13, 17, 0.92); font-family: var(--font-display); font-size: 19px; letter-spacing: 0.04em; color: var(--rust); overflow: hidden; }
+.boost::before { content: ""; align-self: stretch; width: 34px; min-height: 36px; background: repeating-linear-gradient(-45deg, var(--rust) 0 6px, #1a0f0b 6px 12px); }
+.tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 4; display: flex; justify-content: center; gap: 6px; padding: 8px max(10px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left)); background: rgba(11, 13, 17, 0.94); border-top: 1px solid var(--line); }
+.tabs button { flex: 1; max-width: 220px; min-height: 52px; padding: 0 4px; border: 1px solid var(--line); border-radius: 3px; background: var(--bg2); color: var(--paper); font-family: var(--font-body); font-weight: 700; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; position: relative; }
+.tabs button[aria-pressed="true"] { background: var(--salmon); border-color: var(--salmon); color: var(--ink); }
+.tabs button .dot { position: absolute; top: 6px; right: 6px; width: 8px; height: 8px; border-radius: 1px; background: var(--gold); box-shadow: 0 0 0 1px var(--ink); }
+.list { display: grid; gap: 8px; margin-top: 8px; }
+.spr { display: block; width: 52px; height: 52px; image-rendering: auto; pointer-events: none; }
+.spr.sm { display: inline-block; width: 26px; height: 26px; vertical-align: middle; }
+.spr.rt { display: block; width: 26px; height: 26px; margin: 0 auto 1px; }
+.spr.hd { display: inline-block; width: 30px; height: 30px; vertical-align: -7px; margin-right: 4px; }
+.store { display: grid; grid-template-columns: 58px 1fr auto; gap: 4px 12px; align-items: center; padding: 10px 12px; border-radius: 4px; background: var(--card) var(--tex-card, none); border: 1px solid var(--line); }
+.store.locked { border-style: dashed; background: rgba(23, 26, 32, 0.6); }
+.store.locked .nm { color: var(--dim); }
+.store .ico { grid-row: span 2; width: 58px; height: 58px; border-radius: 3px; display: grid; place-items: center; background: #241e18 var(--tex-board, none); border: 1px solid #3a3027; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), inset 0 -2px 0 rgba(0, 0, 0, 0.35); position: relative; }
+.store .lvl { position: absolute; bottom: -6px; right: -7px; min-width: 24px; padding: 0 4px; height: 19px; border-radius: 2px; background: var(--salmon); color: var(--ink); font-family: var(--font-mono); font-weight: 700; font-size: 12px; display: grid; place-items: center; box-shadow: 0 0 0 1px var(--ink); }
+.store .nm { font-family: var(--font-body); font-weight: 700; font-size: 17px; line-height: 1.1; text-transform: uppercase; letter-spacing: 0.05em; }
+.store .info { font-family: var(--font-mono); font-size: 12px; color: var(--dim); }
+.bar { grid-column: 2 / 4; height: 16px; border-radius: 2px; background: #0b0c10; border: 1px solid var(--line); overflow: hidden; position: relative; cursor: pointer; }
+.bar i { position: absolute; inset: 0 auto 0 0; width: 0; background: var(--wasabi); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), inset 0 -2px 0 rgba(0, 0, 0, 0.22); }
+.bar span { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--font-mono); font-size: 11px; font-weight: 700; letter-spacing: 0.04em; color: var(--paper); text-shadow: 0 1px 0 #000, 0 0 3px #000; }
+.buy { min-width: 104px; min-height: 48px; padding: 4px 10px; border: 1px solid var(--salmon); border-radius: 3px; cursor: pointer; background: var(--salmon); color: var(--ink); font-family: var(--font-body); font-weight: 700; font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase; line-height: 1.1; }
+.buy small { display: block; font-family: var(--font-mono); font-size: 12px; font-weight: 700; letter-spacing: 0; text-transform: none; }
+.buy:disabled { background: transparent; border-color: var(--line); color: var(--dim); cursor: default; }
+.mgr { grid-column: 2 / 4; justify-self: start; min-height: 44px; padding: 4px 12px; border-radius: 3px; border: 1px solid var(--wasabi); background: transparent; color: var(--wasabi); font-family: var(--font-body); font-weight: 700; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; }
+.mgr:disabled { opacity: 0.45; cursor: default; }
+.orders h2 { margin: 0 0 2px; }
+.orders .note { margin: 0 0 10px; font-size: 14px; color: var(--dim); }
+.scooter, .deal { display: grid; gap: 8px; padding: 10px 12px; margin-bottom: 8px; border-radius: 4px; background: #111318; border: 1px solid var(--line); }
+.scooter .hd, .deal .hd { display: flex; align-items: center; gap: 8px; font-family: var(--font-body); font-weight: 700; font-size: 16px; letter-spacing: 0.08em; text-transform: uppercase; }
+.scooter .hd small, .deal .hd small { font-family: var(--font-mono); font-weight: 500; font-size: 12px; letter-spacing: 0; color: var(--dim); text-transform: none; margin-left: auto; }
 .routes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
-.route { min-height: 52px; padding: 4px 8px; border: 2px solid rgba(255, 255, 255, 0.18); border-radius: 12px; background: transparent; color: var(--chalk); cursor: pointer; font-family: var(--font-display); font-weight: 900; font-size: 15px; line-height: 1.1; }
-.route small { display: block; font-family: var(--font-mono); font-size: 10px; font-weight: 600; color: var(--mint); }
-.collect { min-height: 52px; border: 0; border-radius: 12px; background: var(--gold); color: #1b1030; cursor: pointer; font-family: var(--font-display); font-weight: 900; font-size: 20px; animation: glow 0.9s ease-in-out infinite alternate; }
-@keyframes glow { to { box-shadow: 0 0 22px rgba(255, 210, 63, 0.7); transform: scale(1.02); } }
-.deal .row2 { display: flex; align-items: center; gap: 10px; justify-content: space-between; font-family: var(--font-mono); font-size: 12px; color: var(--haze); }
-.deal.rush { border: 2px solid var(--salmon); }
-.deal .take { min-height: 44px; padding: 4px 14px; border: 0; border-radius: 12px; background: var(--mint); color: #1b1030; cursor: pointer; font-family: var(--font-display); font-weight: 900; font-size: 16px; }
+.route { min-height: 52px; padding: 6px 8px; border: 1px solid var(--line); border-radius: 3px; background: var(--bg2); color: var(--paper); cursor: pointer; font-family: var(--font-body); font-weight: 700; font-size: 14px; letter-spacing: 0.04em; line-height: 1.15; }
+.route small { display: block; margin-top: 2px; font-family: var(--font-mono); font-size: 11px; font-weight: 700; letter-spacing: 0; color: var(--wasabi); }
+.collect { min-height: 52px; border: 1px solid var(--gold); border-radius: 3px; background: var(--gold); color: var(--ink); cursor: pointer; font-family: var(--font-body); font-weight: 700; font-size: 16px; letter-spacing: 0.14em; text-transform: uppercase; animation: ready 0.9s steps(2, jump-none) infinite alternate; }
+@keyframes ready { to { box-shadow: 0 0 0 3px rgba(232, 163, 23, 0.35); } }
+.deal .row2 { display: flex; align-items: center; gap: 10px; justify-content: space-between; font-family: var(--font-mono); font-size: 12px; color: var(--dim); }
+.deal.rush { border-color: var(--rust); box-shadow: inset 3px 0 0 var(--rust); }
+.deal .take { min-height: 44px; padding: 4px 14px; border: 1px solid var(--wasabi); border-radius: 3px; background: var(--wasabi); color: var(--ink); cursor: pointer; font-family: var(--font-body); font-weight: 700; font-size: 14px; letter-spacing: 0.14em; text-transform: uppercase; white-space: nowrap; }
 .deal .take:disabled { opacity: 0.4; cursor: default; }
 .deal .bar, .scooter .bar { grid-column: auto; cursor: default; }
-.qty { display: flex; gap: 6px; justify-content: flex-end; margin-top: 10px; }
-.qty button { min-height: 36px; min-width: 52px; border-radius: 10px; border: 2px solid rgba(255, 255, 255, 0.2); background: transparent; color: var(--chalk); font-family: var(--font-display); font-weight: 900; font-size: 16px; cursor: pointer; }
-.qty button[aria-pressed="true"] { background: var(--chalk); color: #1b1030; }
-.up { display: grid; grid-template-columns: 46px 1fr auto; gap: 10px; align-items: center; padding: 10px 12px; border-radius: 14px; background: var(--card); }
-.up .ico { font-size: 28px; text-align: center; }
-.up .nm { font-weight: 700; } .up .info { font-size: 13px; color: var(--haze); }
-.panel { padding: 14px; border-radius: 16px; background: var(--card); margin-top: 8px; }
-.panel h2 { margin: 0 0 6px; font-family: var(--font-display); font-weight: 900; font-size: 26px; text-transform: uppercase; }
-.panel p { margin: 0 0 10px; color: var(--haze); }
-.big-btn { min-height: 52px; padding: 0 22px; border: 0; border-radius: 14px; cursor: pointer; background: linear-gradient(90deg, var(--gold), #ffa23e); color: #1b1030; font-family: var(--font-display); font-weight: 900; font-size: 22px; letter-spacing: 0.04em; text-transform: uppercase; }
-.big-btn:disabled { opacity: 0.4; cursor: default; }
-.golden { position: fixed; z-index: 6; width: 78px; height: 78px; border: 0; border-radius: 50%; cursor: pointer; font-size: 44px; background: radial-gradient(circle, #fff6b0, #ffd23f 55%, #c8901a); box-shadow: 0 0 30px #ffd23f; animation: glide linear forwards, wob 0.6s ease-in-out infinite alternate; }
+.qty { display: flex; gap: 0; justify-content: flex-end; margin-top: 10px; }
+.qty button { min-height: 44px; min-width: 56px; border: 1px solid var(--line); border-radius: 0; margin-left: -1px; background: var(--bg2); color: var(--paper); font-family: var(--font-mono); font-weight: 700; font-size: 14px; cursor: pointer; }
+.qty button:first-child { border-radius: 3px 0 0 3px; } .qty button:last-child { border-radius: 0 3px 3px 0; }
+.qty button[aria-pressed="true"] { background: var(--paper); border-color: var(--paper); color: var(--ink); position: relative; }
+.up { display: grid; grid-template-columns: 52px 1fr auto; gap: 10px; align-items: center; padding: 10px 12px; border-radius: 4px; background: var(--card) var(--tex-card, none); border: 1px solid var(--line); }
+.up .ico { width: 52px; height: 52px; display: grid; place-items: center; border-radius: 3px; background: #241e18 var(--tex-board, none); border: 1px solid #3a3027; }
+.up .ico .spr { width: 46px; height: 46px; }
+.up .nm { font-weight: 700; font-size: 16px; } .up .info { font-size: 14px; color: var(--dim); }
+.panel { padding: 14px; border-radius: 4px; background: var(--card) var(--tex-card, none); border: 1px solid var(--line); margin-top: 8px; }
+.panel h2 { display: flex; align-items: center; gap: 4px; margin: 0 0 6px; font-family: var(--font-display); font-weight: 400; font-size: 26px; line-height: 1.1; letter-spacing: 0.02em; text-transform: uppercase; }
+.panel h2 .star { width: 20px; height: 20px; margin-left: 6px; color: var(--gold); }
+.panel p { margin: 0 0 10px; color: var(--dim); }
+.big-btn { min-height: 52px; padding: 0 24px; border: 1px solid var(--gold); border-radius: 3px; cursor: pointer; background: var(--gold); color: var(--ink); font-family: var(--font-body); font-weight: 700; font-size: 16px; letter-spacing: 0.14em; text-transform: uppercase; }
+.big-btn:disabled { background: transparent; border-color: var(--line); color: var(--dim); cursor: default; }
+.golden { position: fixed; z-index: 6; width: 78px; height: 78px; padding: 0; border: 0; border-radius: 50%; cursor: pointer; font-size: 0; background: transparent var(--spr-gold, none) center / contain no-repeat; filter: drop-shadow(0 4px 0 rgba(0, 0, 0, 0.5)) drop-shadow(0 0 6px rgba(232, 163, 23, 0.45)); animation: glide linear forwards, wob 0.6s ease-in-out infinite alternate; }
 @keyframes glide { from { left: -90px; } to { left: calc(100% + 90px); } }
 @keyframes wob { from { transform: translateY(-6px) rotate(-8deg); } to { transform: translateY(6px) rotate(8deg); } }
-.toast { position: fixed; left: 50%; top: 18%; transform: translateX(-50%); z-index: 7; width: max-content; max-width: 92%; padding: 10px 18px; border-radius: 14px; background: rgba(20, 10, 36, 0.95); border: 2px solid var(--gold); font-family: var(--font-display); font-weight: 900; font-size: 22px; text-align: center; pointer-events: none; }
-.toast span { display: block; font-family: var(--font-body); font-weight: 600; font-size: 14px; color: var(--haze); }
-.foot { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 16px; }
-.link-btn, a.link-btn { min-height: 44px; border: 0; background: none; padding: 10px 0; cursor: pointer; color: var(--chalk); font-family: var(--font-body); font-weight: 600; font-size: 15px; text-decoration: underline; text-underline-offset: 4px; }
+.toast { position: fixed; left: 50%; bottom: calc(max(10px, env(safe-area-inset-bottom)) + 82px); transform: translateX(-50%); z-index: 7; width: max-content; max-width: 92%; padding: 9px 16px 10px; border-radius: 4px; background: rgba(11, 13, 17, 0.94); border: 1px solid var(--line); box-shadow: inset 3px 0 0 var(--salmon), 0 6px 18px rgba(0, 0, 0, 0.45); font-family: var(--font-body); font-weight: 700; font-size: 17px; letter-spacing: 0.06em; text-transform: uppercase; text-align: center; pointer-events: none; }
+.toast span { display: block; font-family: var(--font-body); font-weight: 400; font-size: 14px; letter-spacing: 0; text-transform: none; color: var(--dim); }
+.foot { display: flex; flex-wrap: wrap; gap: 4px 22px; margin-top: 16px; }
+.link-btn, a.link-btn { min-height: 44px; border: 0; background: none; padding: 10px 0; cursor: pointer; color: var(--dim); font-family: var(--font-body); font-weight: 600; font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 5px; }
 .lb { margin-top: 10px; }
-.lb ol { list-style: none; margin: 6px 0; padding: 0; display: grid; gap: 3px; }
-.lb li { display: grid; grid-template-columns: 22px 1.3fr 1fr; gap: 8px; font-size: 14px; }
-.lb li b { color: var(--gold); font-family: var(--font-display); }
-.lb .none { display: block; color: var(--haze); }
-.lb input { min-height: 40px; padding: 6px 8px; border: 1.5px solid rgba(255, 255, 255, 0.35); background: rgba(0, 0, 0, 0.25); color: var(--chalk); font: 600 16px var(--font-body); width: 12em; max-width: 100%; }
-button:focus-visible, input:focus-visible, a:focus-visible { outline: 3px solid var(--chalk); outline-offset: 2px; }
+.lb ol { list-style: none; margin: 6px 0; padding: 0; display: grid; gap: 0; }
+.lb li { display: grid; grid-template-columns: 26px 1.3fr 1fr; gap: 8px; padding: 5px 0; font-size: 14px; border-bottom: 1px solid var(--line); }
+.lb li span:last-child { font-family: var(--font-mono); font-size: 12px; color: var(--dim); text-align: right; }
+.lb li b { color: var(--gold); font-family: var(--font-mono); }
+.lb .none { display: block; color: var(--dim); border: 0; }
+.lb input { min-height: 44px; padding: 6px 8px; border: 1px solid var(--line); border-radius: 3px; background: #0b0c10; color: var(--paper); font: 600 16px var(--font-body); width: 12em; max-width: 100%; }
+#lbSend { color: var(--salmon); }
+button:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid var(--paper); outline-offset: 2px; }
+@media (max-height: 500px) and (orientation: landscape) {
+  .head { grid-template-columns: auto 1fr auto; align-items: end; }
+  .hud { grid-column: auto; grid-row: 1; grid-column-start: 2; margin: 0; text-align: right; }
+  .hud .stars { justify-content: flex-end; }
+  .money { font-size: 40px; }
+  .counter { height: 58px; }
+}
 </style>
 <!-- /source:head -->
 </head>
 <body>
 <!-- source:body -->
 <div id="app">
-  <div class="top">
-    <div>
+  <div class="head">
+    <div class="brand">
+      <div class="kicker">8 counters · 1 knife · no days off</div>
+      <h1 class="title">Sushi <span>Empire</span></h1>
+    </div>
+    <button class="icon-btn" id="btnMute" type="button" aria-label="Sound on" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path id="muteWave" d="M17 9a4 4 0 0 1 0 6"/><path id="muteX" d="M17 9l5 6M22 9l-5 6" hidden/></svg></button>
+    <div class="hud">
       <div class="money" id="money">$0</div>
-      <div class="rate" id="rate">$0 / s</div>
+      <div><span class="lbl">Income</span><span class="rate" id="rate">$0 / s</span></div>
       <div class="stars" id="stars"></div>
     </div>
-    <button class="icon-btn" id="btnMute" type="button" aria-label="Sound on" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path id="muteWave" d="M17 9a4 4 0 0 1 0 6"/><path id="muteX" d="M17 9l5 6M22 9l-5 6" hidden/></svg></button>
   </div>
+  <canvas class="counter" id="counter" aria-hidden="true"></canvas>
   <div id="boost"></div>
   <section id="tabStores"><div class="qty" id="qty"><button type="button" data-q="1" aria-pressed="true">×1</button><button type="button" data-q="10" aria-pressed="false">×10</button><button type="button" data-q="max" aria-pressed="false">MAX</button></div><div class="list" id="stores"></div></section>
   <section id="tabOrders" class="orders" hidden>
-    <div class="panel"><h2>🛵 Delivery fleet</h2><p class="note">Send a scooter out with food. Longer routes pay more per minute and keep driving while you are away.</p><div id="fleet"></div><button class="mgr" id="btnScooter" type="button"></button></div>
-    <div class="panel"><h2>🎉 Catering</h2><p class="note">Big orders: the store cooks that many batches in time. Pays on top of normal sales, +5 % reputation each (until you franchise). Rush orders pay more but need a faster store.</p><div id="deals"></div></div>
+    <div class="panel"><h2><img class="spr hd" data-spr="scooter" alt="">Delivery fleet</h2><p class="note">Send a scooter out with food. Longer routes pay more per minute and keep driving while you are away.</p><div id="fleet"></div><button class="mgr" id="btnScooter" type="button"></button></div>
+    <div class="panel"><h2><img class="spr hd" data-spr="planner" alt="">Catering</h2><p class="note">Big orders: the store cooks that many batches in time. Pays on top of normal sales, +5 % reputation each (until you franchise). Rush orders pay more but need a faster store.</p><div id="deals"></div></div>
   </section>
   <section id="tabUpgrades" hidden><div class="list" id="upgrades"></div></section>
   <section id="tabFranchise" hidden>
     <div class="panel">
-      <h2>Franchise ⭐</h2>
+      <h2>Franchise<svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 16.8l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z" fill="currentColor" stroke="#0c0e12" stroke-width="1.2" stroke-linejoin="round"/></svg></h2>
       <p id="franText"></p>
       <button class="big-btn" id="btnFranchise" type="button">Franchise</button>
     </div>
@@ -155,7 +185,7 @@ button:focus-visible, input:focus-visible, a:focus-visible { outline: 3px solid 
       <div id="lbPost" hidden><input id="lbName" maxlength="16" autocomplete="nickname" spellcheck="false" placeholder="your name"> <button class="link-btn" id="lbSend" type="button">Post my empire</button></div>
       <p id="lbResult" style="margin:4px 0 0"></p>
     </div>
-    <div class="foot"><a class="link-btn" data-hub href="https://lennify44.github.io/arcade/" target="_blank" rel="noopener">All games</a></div>
+    <div class="foot"><a class="link-btn" data-hub href="https://lennify44.github.io/arcade/" target="_blank" rel="noopener">All games</a><button class="link-btn" type="button" data-feedback data-feedback-btn>Feedback</button></div>
   </section>
 </div>
 <nav class="tabs" aria-label="Sections"><button type="button" data-tab="Stores" aria-pressed="true">Stores</button><button type="button" data-tab="Orders" aria-pressed="false">Orders<i class="dot" id="ordDot" hidden></i></button><button type="button" data-tab="Upgrades" aria-pressed="false">Upgrades<i class="dot" id="upDot" hidden></i></button><button type="button" data-tab="Franchise" aria-pressed="false">Franchise</button></nav>
@@ -172,34 +202,371 @@ const store = {
 const SUF = ['', 'K', 'M', 'B', 'T', 'Qa', 'Qi', 'Sx', 'Sp', 'Oc', 'No', 'Dc', 'Ud', 'Dd', 'Td', 'Qad', 'Qid'];
 function money(n) { if (n < 1000) return '$' + (n < 10 ? n.toFixed(n % 1 ? 1 : 0) : Math.floor(n)); let i = 0; while (n >= 1000 && i < SUF.length - 1) { n /= 1000; i++; } return '$' + (n >= 100 ? n.toFixed(0) : n >= 10 ? n.toFixed(1) : n.toFixed(2)) + SUF[i]; }
 
+// ---------- art: seeded textures and sprites, painted once into small canvases (no emoji, no per-frame noise)
+const INK = '#0c0e12';
+function seeded(seed) { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+function tone(hex, k) { const n = parseInt(hex.slice(1), 16), f = (c) => Math.round(k >= 0 ? c + (255 - c) * k : c * (1 + k)); return `rgb(${f(n >> 16)},${f((n >> 8) & 255)},${f(n & 255)})`; }
+function makeCanvas(w, h) { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; }
+const toURL = (c) => { try { return c.toDataURL ? c.toDataURL('image/png') : ''; } catch (e) { return ''; } };
+// shape helpers in a 48 x 48 unit box; light comes from the top left
+const rr = (g, x, y, w, h, r) => () => { g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); };
+const ell = (g, x, y, rx, ry) => () => { g.moveTo(x + rx, y); g.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2); g.closePath(); };
+const poly = (g, p) => () => { g.moveTo(p[0], p[1]); for (let i = 2; i < p.length; i += 2) g.lineTo(p[i], p[i + 1]); g.closePath(); };
+function solid(g, path, base, o = {}) {
+  const s = o.s ?? 1.7, l = o.l ?? 1.1, lit = o.lit || tone(base, 0.3), dark = o.dark || tone(base, -0.34);
+  const at = (dx, dy) => { g.beginPath(); g.translate(dx, dy); path(); g.translate(-dx, -dy); };
+  g.save(); at(0, 0); g.fillStyle = dark; g.fill(); g.clip();
+  at(-s, -s); g.fillStyle = lit; g.fill(); g.clip();
+  at(l, l); g.fillStyle = base; g.fill(); g.restore();
+  if (o.tex) { g.save(); at(0, 0); g.clip(); o.tex(); g.restore(); }
+  if (o.lw !== 0) { at(0, 0); g.lineWidth = o.lw || 1.3; g.lineJoin = 'round'; g.strokeStyle = INK; g.stroke(); }
+}
+function stroke(g, pts, col, w, cap = 'round') { g.beginPath(); g.moveTo(pts[0], pts[1]); for (let i = 2; i < pts.length; i += 2) g.lineTo(pts[i], pts[i + 1]); g.strokeStyle = col; g.lineWidth = w; g.lineCap = cap; g.stroke(); }
+function inked(g, pts, col, w) { stroke(g, pts, INK, w + 1.8); stroke(g, pts, col, w); }
+const dot = (g, x, y, r, col) => { g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fillStyle = col; g.fill(); };
+function lines(g, col, w, list) { g.strokeStyle = col; g.lineWidth = w; g.beginPath(); for (const [a, b, c, d] of list) { g.moveTo(a, b); g.lineTo(c, d); } g.stroke(); }
+function grain(g, R, x, y, w, h, col, n, horiz = true) { g.strokeStyle = col; g.lineWidth = 0.5; for (let i = 0; i < n; i++) { const p = horiz ? y + R() * h : x + R() * w, a = horiz ? x + R() * w * 0.4 : y + R() * h * 0.4, len = (horiz ? w : h) * (0.3 + R() * 0.6); g.beginPath(); if (horiz) { g.moveTo(a, p); g.quadraticCurveTo(a + len / 2, p + (R() - 0.5) * 1.2, a + len, p); } else { g.moveTo(p, a); g.quadraticCurveTo(p + (R() - 0.5) * 1.2, a + len / 2, p, a + len); } g.stroke(); } }
+function specks(g, R, x, y, w, h, col, n, r = 0.35) { g.fillStyle = col; for (let i = 0; i < n; i++) g.fillRect(x + R() * w, y + R() * h, r * 2, r * 2); }
+function wheel(g, x, y, r) { solid(g, ell(g, x, y, r, r), '#2a2d33', { s: 1.2, l: 0.8 }); solid(g, ell(g, x, y, r * 0.42, r * 0.42), '#9aa0a8', { s: 0.6, l: 0.4, lw: 0.9 }); }
+function rice(g, R, x, y, w, h) { solid(g, rr(g, x - w / 2, y - h / 2, w, h, h / 2), '#e6e1d4', { dark: '#b9b3a4', s: 1.2, l: 0.7, lw: 1.1, tex: () => specks(g, R, x - w / 2, y - h / 2, w, h, 'rgba(150,140,120,.55)', 14, 0.3) }); }
+// one piece of sushi sitting at (x, y) = bottom centre, w wide
+function piece(g, R, kind, x, y, w) {
+  const h = w * 0.42;
+  if (kind === 'maki' || kind === 'kappa') {
+    const r = w * 0.3; solid(g, rr(g, x - r, y - r * 1.5, r * 2, r * 1.5, 1), '#1c2a22', { s: 1, l: 0.6, lw: 1.1 });
+    solid(g, ell(g, x, y - r * 1.5, r, r * 0.55), '#e6e1d4', { s: 0.8, l: 0.4, lw: 1.1 });
+    dot(g, x, y - r * 1.5, r * 0.38, kind === 'maki' ? '#c9463b' : '#7aa64a'); return;
+  }
+  rice(g, R, x, y - h * 0.45, w * 0.86, h * 0.9);
+  const col = { salmon: '#f08a5d', tuna: '#b8323a', ebi: '#ee7a4a', tamago: '#e6c250', gold: '#c43a3a' }[kind] || '#f08a5d';
+  const top = () => { g.moveTo(x - w / 2, y - h * 0.62); g.quadraticCurveTo(x - w * 0.1, y - h * 1.55, x + w / 2, y - h * 0.95); g.quadraticCurveTo(x + w * 0.56, y - h * 0.55, x + w * 0.36, y - h * 0.5); g.quadraticCurveTo(x, y - h * 0.62, x - w / 2, y - h * 0.62); g.closePath(); };
+  solid(g, top, col, { s: 1.2, l: 0.8, lw: 1.1, tex: () => {
+    if (kind === 'salmon' || kind === 'gold') for (let i = 0; i < 4; i++) stroke(g, [x - w * 0.34 + i * w * 0.2, y - h * 0.6, x - w * 0.22 + i * w * 0.2, y - h * 1.35], kind === 'gold' ? 'rgba(240,200,180,.55)' : 'rgba(255,226,206,.75)', 0.9);
+    if (kind === 'ebi') for (let i = 0; i < 4; i++) stroke(g, [x - w * 0.3 + i * w * 0.2, y - h * 0.55, x - w * 0.26 + i * w * 0.2, y - h * 1.4], '#fbe3d0', 0.9);
+    if (kind === 'tuna') specks(g, R, x - w / 2, y - h * 1.4, w, h, 'rgba(255,170,170,.35)', 8, 0.4);
+    if (kind === 'gold') { for (let i = 0; i < 5; i++) { g.fillStyle = i % 2 ? '#f3d27a' : '#d9a43a'; g.fillRect(x - w * 0.3 + R() * w * 0.5, y - h * 1.25 + R() * h * 0.5, 1.3, 1.3); } }
+  } });
+  if (kind === 'tamago') solid(g, rr(g, x - w * 0.1, y - h * 1.25, w * 0.2, h * 1.25, 0.6), '#1c2a22', { s: 0.6, l: 0.3, lw: 0.9 });
+  if (kind === 'ebi') solid(g, poly(g, [x + w * 0.42, y - h * 0.95, x + w * 0.62, y - h * 1.5, x + w * 0.7, y - h * 0.8]), '#d9532f', { s: 0.6, l: 0.4, lw: 1 });
+}
+function plate(g, x, y, rx, rim) {
+  g.save(); g.globalAlpha = 0.35; g.beginPath(); g.ellipse(x + 1, y + 2, rx, rx * 0.36, 0, 0, Math.PI * 2); g.fillStyle = '#000'; g.fill(); g.restore();
+  solid(g, ell(g, x, y, rx, rx * 0.36), rim, { s: 1, l: 0.6, lw: 1.2 });
+  solid(g, ell(g, x, y - 0.4, rx * 0.72, rx * 0.24), '#e9e5dc', { dark: '#bdb7aa', s: 0.8, l: 0.4, lw: 0 });
+}
+function awning(g, x, y, w, h, cols, n = 6) {
+  solid(g, rr(g, x - 1, y - 2.5, w + 2, 3.2, 1), '#3a3f48', { s: 0.8, l: 0.5, lw: 1.1 });
+  const sw = w / n;
+  for (let i = 0; i < n; i++) { const a = x + i * sw; solid(g, () => { g.moveTo(a, y); g.lineTo(a + sw, y); g.lineTo(a + sw, y + h - sw / 2); g.arc(a + sw / 2, y + h - sw / 2, sw / 2, 0, Math.PI); g.closePath(); }, cols[i % 2], { s: 1, l: 0.6, lw: 1 }); }
+}
+function house(g, x, y, w, wall, roof) {
+  solid(g, rr(g, x, y, w, 44 - y, 0.8), wall, { tex: () => { lines(g, 'rgba(0,0,0,.25)', 0.5, [[x, y + 5, x + w, y + 5], [x, y + 10, x + w, y + 10], [x, y + 15, x + w, y + 15]]); } });
+  solid(g, poly(g, [x - 2, y + 1, x + w / 2, y - w * 0.5, x + w + 2, y + 1]), roof);
+  solid(g, rr(g, x + w * 0.2, y + 5, w * 0.26, w * 0.24, 0.5), '#e0b860', { s: 0.6, l: 0.4, lw: 0.9 });
+  solid(g, rr(g, x + w * 0.56, 44 - w * 0.42, w * 0.24, w * 0.42, 0.5), '#2a2d33', { s: 0.6, l: 0.4, lw: 0.9 });
+}
+function windows(g, R, x, y, w, h, gap, lit) { for (let yy = y; yy < y + h - 1; yy += gap) for (let xx = x; xx < x + w - 1; xx += gap) { g.fillStyle = R() < lit ? '#d9b25a' : 'rgba(10,12,16,.65)'; g.fillRect(xx, yy, gap * 0.5, gap * 0.45); } }
+const SPRITES = {
+  stall(g, R) {
+    solid(g, rr(g, 7, 14, 3, 28, 1), '#6b4a2e'); solid(g, rr(g, 38, 14, 3, 28, 1), '#6b4a2e');
+    solid(g, rr(g, 5, 28, 38, 14, 1.2), '#8f6238', { tex: () => { lines(g, 'rgba(40,22,10,.55)', 0.7, [[5, 31.8, 43, 31.8], [5, 35.3, 43, 35.3], [5, 38.8, 43, 38.8]]); grain(g, R, 5, 28, 38, 14, 'rgba(40,22,10,.3)', 8); } });
+    solid(g, rr(g, 3, 25.5, 42, 3.6, 1), '#c39a64');
+    piece(g, R, 'salmon', 14, 25.6, 8.5); piece(g, R, 'tuna', 24, 25.6, 8.5); piece(g, R, 'tamago', 34, 25.6, 8.5);
+    awning(g, 3, 8, 42, 9, ['#e2dccd', '#c9563a']);
+  },
+  cart(g, R) {
+    solid(g, rr(g, 9, 11, 2.4, 14, 0.8), '#9aa0a8', { s: 0.8, l: 0.4, lw: 1 }); solid(g, rr(g, 33, 11, 2.4, 14, 0.8), '#9aa0a8', { s: 0.8, l: 0.4, lw: 1 });
+    awning(g, 4, 8, 36, 7, ['#e2dccd', '#c9563a'], 5);
+    inked(g, [38, 26, 46, 21], '#9aa0a8', 1.6);
+    solid(g, rr(g, 4, 24, 36, 12, 1.5), '#3f6e7a', { tex: () => { lines(g, 'rgba(0,0,0,.35)', 0.7, [[8, 27, 8, 34], [36, 27, 36, 34]]); specks(g, R, 4, 24, 36, 12, 'rgba(255,255,255,.12)', 20); } });
+    solid(g, rr(g, 12, 27, 20, 6, 1), '#e2dccd', { s: 0.8, l: 0.4, lw: 1 });
+    piece(g, R, 'salmon', 17, 32.4, 6); piece(g, R, 'maki', 25.5, 32.4, 6);
+    solid(g, ell(g, 14, 18.5, 2.6, 3.2), '#c4452f', { s: 0.8, l: 0.5, lw: 1 });
+    wheel(g, 14, 38.5, 5.2); wheel(g, 33, 39.5, 3.8);
+  },
+  bar(g, R) {
+    const glow = g.createRadialGradient(24, 23, 2, 24, 23, 24); glow.addColorStop(0, 'rgba(240,138,93,.35)'); glow.addColorStop(1, 'rgba(240,138,93,0)'); g.fillStyle = glow; g.fillRect(0, 0, 48, 48);
+    stroke(g, [24, 0, 24, 6], INK, 1.4);
+    solid(g, ell(g, 24, 22.5, 13, 14.5), '#c4452f', { s: 2.4, l: 1.2, tex: () => { g.strokeStyle = 'rgba(60,10,5,.5)'; g.lineWidth = 0.7; for (let y = 10; y < 36; y += 2.8) { const k = Math.sqrt(Math.max(0, 1 - ((y - 22.5) / 14.5) ** 2)) * 13; g.beginPath(); g.moveTo(24 - k, y); g.quadraticCurveTo(24, y + 1.4, 24 + k, y); g.stroke(); } } });
+    solid(g, ell(g, 24, 22.5, 5.6, 5.6), '#ece3cf', { s: 0.8, l: 0.4, lw: 1 });
+    solid(g, () => { g.moveTo(20, 22.5); g.quadraticCurveTo(23, 19.5, 26.5, 22.5); g.quadraticCurveTo(23, 25.5, 20, 22.5); g.closePath(); g.moveTo(26, 22.5); g.lineTo(28.6, 20.6); g.lineTo(28.6, 24.4); g.closePath(); }, INK, { lw: 0, s: 0, l: 0 });
+    solid(g, rr(g, 17, 5.5, 14, 3.6, 1), '#23262c'); solid(g, rr(g, 17, 36, 14, 3.6, 1), '#23262c');
+    inked(g, [24, 40, 24, 46], '#d9a441', 1.6);
+  },
+  belt(g, R) {
+    solid(g, rr(g, 2, 30, 44, 8, 1.5), '#8a9099', { tex: () => lines(g, 'rgba(0,0,0,.35)', 0.6, [[9, 30, 9, 38], [17, 30, 17, 38], [25, 30, 25, 38], [33, 30, 33, 38], [41, 30, 41, 38]]) });
+    solid(g, rr(g, 2, 37, 44, 5, 1.2), '#4a4f58');
+    solid(g, rr(g, 6, 41.5, 3, 4, 0.5), '#3a3f48', { lw: 1 }); solid(g, rr(g, 39, 41.5, 3, 4, 0.5), '#3a3f48', { lw: 1 });
+    plate(g, 14, 30.5, 10, '#3f78a8'); piece(g, R, 'salmon', 14, 30, 11);
+    plate(g, 34, 30.5, 10, '#c9563a'); piece(g, R, 'maki', 30.5, 30.4, 6); piece(g, R, 'kappa', 37.5, 30.4, 6);
+  },
+  mall(g, R) {
+    solid(g, rr(g, 5, 9, 38, 34, 1.5), '#59606b', { tex: () => { for (let y = 12; y < 43; y += 3) lines(g, 'rgba(0,0,0,.18)', 0.5, [[5, y, 43, y]]); specks(g, R, 5, 9, 38, 34, 'rgba(255,255,255,.1)', 30); } });
+    solid(g, rr(g, 8, 12, 32, 6, 1), '#2a2d33', { tex: () => { for (let i = 0; i < 5; i++) dot(g, 12 + i * 6, 15, 1.1, i % 2 ? '#f08a5d' : '#e8c46a'); } });
+    awning(g, 6, 21, 36, 5, ['#e2dccd', '#c9563a'], 6);
+    const glass = (x, y, w, h) => solid(g, rr(g, x, y, w, h, 0.8), '#2f4a5c', { s: 1, l: 0.6, lw: 1.1, tex: () => stroke(g, [x + 1, y + h - 2, x + w * 0.6, y + 1], 'rgba(255,255,255,.22)', 1.2) });
+    glass(8, 29, 12, 9); glass(31, 29, 9, 9); solid(g, rr(g, 22, 29, 7, 14, 0.6), '#3a2a1e', { s: 1, l: 0.6, lw: 1.1 });
+    dot(g, 27.4, 36, 0.7, '#d9a441');
+  },
+  roof(g, R) {
+    solid(g, ell(g, 38, 9, 5, 5), '#e7dcc0', { s: 1, l: 0.5, lw: 1, tex: () => { dot(g, 36.5, 8, 1, 'rgba(0,0,0,.12)'); dot(g, 39.5, 11, 0.8, 'rgba(0,0,0,.12)'); } });
+    specks(g, R, 0, 0, 30, 14, 'rgba(235,231,223,.6)', 8, 0.35);
+    inked(g, [6, 30, 6, 13], '#6b4a2e', 1.4); inked(g, [42, 30, 42, 15], '#6b4a2e', 1.4);
+    g.beginPath(); g.moveTo(6, 14); g.quadraticCurveTo(24, 26, 42, 16); g.strokeStyle = INK; g.lineWidth = 0.9; g.stroke();
+    for (let i = 1; i < 8; i++) { const t = i / 8, x = (1 - t) * (1 - t) * 6 + 2 * (1 - t) * t * 24 + t * t * 42, y = (1 - t) * (1 - t) * 14 + 2 * (1 - t) * t * 26 + t * t * 16; dot(g, x, y + 1, 2.2, 'rgba(232,176,74,.25)'); dot(g, x, y + 1, 1.2, '#f0c063'); }
+    solid(g, poly(g, [15, 21, 24, 16, 33, 21]), '#c9563a', { s: 1, l: 0.6, lw: 1.1 }); inked(g, [24, 21, 24, 29], '#9aa0a8', 1);
+    solid(g, rr(g, 2, 30, 44, 15, 1), '#363b44', { tex: () => windows(g, R, 5, 34, 40, 10, 4, 0.35) });
+    inked(g, [2, 27, 46, 27], '#9aa0a8', 0.9); for (let x = 4; x < 46; x += 6) stroke(g, [x, 27, x, 30], INK, 0.9);
+  },
+  ship(g, R) {
+    solid(g, poly(g, [29, 7, 36, 7, 35, 20, 30, 20]), '#c9563a', { s: 1, l: 0.6, tex: () => g.fillRect(28, 6, 9, 3.2) });
+    solid(g, rr(g, 12, 13, 18, 7, 1), '#dcd6c9', { tex: () => { for (let x = 15; x < 29; x += 3.4) dot(g, x, 16.5, 0.9, '#2f4a5c'); } });
+    solid(g, rr(g, 8, 19, 30, 9, 1), '#e6e1d6', { tex: () => { for (let x = 11; x < 37; x += 3.4) dot(g, x, 23.5, 0.95, '#2f4a5c'); } });
+    solid(g, poly(g, [3, 27, 46, 27, 41, 38, 8, 38]), '#e9e4d9', { tex: () => { g.fillStyle = '#2a2e36'; g.fillRect(0, 34, 48, 6); g.fillStyle = '#c9563a'; g.fillRect(0, 32.6, 48, 1.4); for (let x = 8; x < 42; x += 4) dot(g, x, 30, 0.9, '#2f4a5c'); } });
+    solid(g, () => { g.moveTo(0, 39); for (let x = 0; x <= 48; x += 6) g.quadraticCurveTo(x + 3, 37, x + 6, 39); g.lineTo(48, 48); g.lineTo(0, 48); g.closePath(); }, '#2f5f7a', { lw: 1, tex: () => { stroke(g, [6, 43, 14, 43], 'rgba(235,231,223,.45)', 0.8); stroke(g, [26, 45, 36, 45], 'rgba(235,231,223,.35)', 0.8); } });
+  },
+  space(g, R) {
+    specks(g, R, 0, 0, 48, 48, 'rgba(235,231,223,.55)', 12, 0.4);
+    const panel = (x) => solid(g, rr(g, x, 17, 13, 13, 0.8), '#2f4f7e', { s: 1, l: 0.6, tex: () => lines(g, 'rgba(160,190,230,.35)', 0.5, [[x + 4.3, 17, x + 4.3, 30], [x + 8.6, 17, x + 8.6, 30], [x, 21.3, x + 13, 21.3], [x, 25.6, x + 13, 25.6]]) });
+    panel(2); panel(33);
+    solid(g, rr(g, 14, 22, 20, 3, 0.8), '#9aa0a8', { s: 0.8, l: 0.4, lw: 1 });
+    inked(g, [24, 9, 24, 3], '#9aa0a8', 0.9); dot(g, 24, 3, 1.2, '#f08a5d');
+    solid(g, rr(g, 17.5, 9, 13, 30, 6), '#d9d6cf', { tex: () => { lines(g, 'rgba(0,0,0,.25)', 0.6, [[17.5, 15, 30.5, 15], [17.5, 33, 30.5, 33]]); } });
+    solid(g, ell(g, 24, 24, 4.4, 4.4), '#1d2a38', { s: 0.8, l: 0.5, lw: 1.1, tex: () => piece(g, R, 'salmon', 24, 26.4, 6) });
+  },
+  locked(g, R) {
+    solid(g, rr(g, 5, 6, 38, 37, 1.5), '#3a3f48');
+    solid(g, rr(g, 8, 9, 32, 31, 0.8), '#6e747e', { s: 1, l: 0.6, tex: () => { for (let y = 12; y < 40; y += 3) { lines(g, 'rgba(0,0,0,.4)', 0.6, [[8, y, 40, y]]); lines(g, 'rgba(255,255,255,.14)', 0.5, [[8, y + 0.7, 40, y + 0.7]]); } specks(g, R, 8, 9, 32, 31, 'rgba(120,70,40,.4)', 16, 0.5); } });
+    solid(g, rr(g, 8, 37, 32, 3.2, 0.8), '#585e68', { s: 0.8, l: 0.4, lw: 1 });
+    g.beginPath(); g.arc(24, 24, 3.4, Math.PI, 0); g.strokeStyle = INK; g.lineWidth = 3.4; g.stroke(); g.strokeStyle = '#a7adb5'; g.lineWidth = 1.6; g.stroke();
+    solid(g, rr(g, 19, 23.5, 10, 9, 1.5), '#c89a2c'); dot(g, 24, 27.5, 1.1, INK); stroke(g, [24, 27.5, 24, 30], INK, 1);
+  },
+  knife(g, R) {
+    g.save(); g.translate(24, 24); g.rotate(-Math.PI / 4);
+    solid(g, () => { g.moveTo(9, -3); g.lineTo(-16, -3); g.quadraticCurveTo(-21.5, -2.6, -23, 0.6); g.quadraticCurveTo(-18, 4, -8, 4.2); g.lineTo(9, 4.2); g.closePath(); }, '#c3c8cf', { dark: '#7d848d', lit: '#eef1f4', s: 1.4, l: 0.9, tex: () => stroke(g, [-20, 2.2, 9, 2.4], 'rgba(255,255,255,.7)', 0.7) });
+    solid(g, rr(g, 9, -3.4, 3.5, 8, 0.8), '#2a2d33', { s: 0.8, l: 0.5 });
+    solid(g, rr(g, 12.5, -3, 11, 7.4, 2), '#8a5a34', { tex: () => grain(g, R, 12.5, -3, 11, 7.4, 'rgba(40,20,8,.5)', 5) });
+    g.restore();
+  },
+  fish(g, R) {
+    solid(g, poly(g, [36, 24, 46, 14.5, 44, 24, 46, 33.5]), '#6f8598');
+    solid(g, poly(g, [17, 16, 25, 10.5, 29, 17]), '#5f7890', { s: 0.8, l: 0.5 });
+    solid(g, poly(g, [20, 31, 26, 37, 28, 30]), '#5f7890', { s: 0.8, l: 0.5 });
+    solid(g, () => { g.moveTo(3, 24); g.quadraticCurveTo(18, 10, 38, 22); g.lineTo(38, 26); g.quadraticCurveTo(18, 38, 3, 24); g.closePath(); }, '#a9bac6', { tex: () => {
+      g.fillStyle = '#5f7890'; g.beginPath(); g.moveTo(0, 0); g.lineTo(48, 0); g.lineTo(48, 22); g.quadraticCurveTo(22, 19, 0, 23.5); g.closePath(); g.fill();
+      g.strokeStyle = 'rgba(20,30,40,.35)'; g.lineWidth = 0.5; for (let x = 14; x < 36; x += 3) for (let y = 19; y < 30; y += 3) { g.beginPath(); g.arc(x + (y % 2) * 1.5, y, 1.5, 0.2, Math.PI - 0.2); g.stroke(); }
+      stroke(g, [6, 25.5, 34, 25], 'rgba(240,138,93,.55)', 1.1);
+    } });
+    g.beginPath(); g.arc(13, 23, 4.5, -0.9, 0.9); g.strokeStyle = 'rgba(12,14,18,.7)'; g.lineWidth = 0.8; g.stroke();
+    dot(g, 8.6, 21.6, 1.9, '#ebe7df'); dot(g, 8.9, 21.6, 1, INK);
+  },
+  chef(g, R) {
+    solid(g, rr(g, 13, 18, 22, 16, 2), '#e9e5dc', { dark: '#b8b2a5' });
+    solid(g, ell(g, 15.5, 16, 7, 7), '#efebe3', { dark: '#bdb7aa' }); solid(g, ell(g, 32.5, 16, 7, 7), '#efebe3', { dark: '#bdb7aa' }); solid(g, ell(g, 24, 11.5, 8.5, 8.5), '#f3efe8', { dark: '#c3bdb0' });
+    solid(g, rr(g, 12, 30, 24, 8, 1.5), '#dcd7cc', { dark: '#a9a397', tex: () => lines(g, 'rgba(0,0,0,.2)', 0.6, [[17, 30, 17, 38], [22, 30, 22, 38], [27, 30, 27, 38], [32, 30, 32, 38]]) });
+    solid(g, rr(g, 12, 35.5, 24, 2.6, 0.6), '#c9563a', { s: 0.6, l: 0.3, lw: 1 });
+  },
+  scooter(g, R) {
+    solid(g, rr(g, 4, 11, 15, 12, 1.5), '#e2dccd', { tex: () => { lines(g, 'rgba(0,0,0,.3)', 0.6, [[4, 14.5, 19, 14.5]]); dot(g, 11.5, 19, 2.2, '#c9563a'); } });
+    solid(g, rr(g, 8, 22.5, 15, 3.4, 1.5), '#2a2d33', { s: 0.6, l: 0.4 });
+    inked(g, [35, 18, 38, 12, 42, 12], '#9aa0a8', 1.4);
+    solid(g, poly(g, [31, 35, 35, 17, 39.5, 17, 41.5, 35]), '#c9563a');
+    solid(g, () => { g.moveTo(5, 31); g.quadraticCurveTo(5, 25.5, 11, 25.5); g.lineTo(25, 25.5); g.quadraticCurveTo(30, 25.5, 31, 31); g.lineTo(33, 35); g.lineTo(9, 35); g.quadraticCurveTo(5, 35, 5, 31); g.closePath(); }, '#c9563a', { tex: () => stroke(g, [8, 28.5, 27, 28.5], 'rgba(255,220,200,.35)', 1) });
+    dot(g, 39.6, 19.2, 1.5, '#f3e3b0');
+    wheel(g, 12, 38, 5.2); wheel(g, 37.5, 38, 5.2);
+  },
+  van(g, R) {
+    solid(g, poly(g, [3, 13, 29, 13, 37, 18.5, 44, 25, 44, 35, 3, 35]), '#d9d6cf', { tex: () => { g.fillStyle = '#c9563a'; g.fillRect(0, 28.5, 48, 2.6); lines(g, 'rgba(0,0,0,.3)', 0.6, [[29, 16, 29, 35]]); specks(g, R, 3, 13, 41, 22, 'rgba(0,0,0,.1)', 20); } });
+    solid(g, poly(g, [30.5, 16, 36, 19.5, 41, 25, 30.5, 25]), '#2f4a5c', { s: 0.8, l: 0.5, lw: 1, tex: () => stroke(g, [32, 24, 36, 18], 'rgba(255,255,255,.25)', 1) });
+    solid(g, rr(g, 6, 16, 21, 7.5, 1), '#2f4a5c', { s: 0.8, l: 0.5, lw: 1, tex: () => stroke(g, [8, 22, 14, 17], 'rgba(255,255,255,.22)', 1) });
+    solid(g, rr(g, 41.5, 30.5, 3.6, 2.6, 0.6), '#f3e3b0', { s: 0.4, l: 0.2, lw: 0.8 });
+    wheel(g, 12, 36, 5); wheel(g, 35, 36, 5);
+  },
+  thermo(g, R) {
+    solid(g, rr(g, 17, 9, 14, 5, 1.5), '#2a2d33', { s: 0.6, l: 0.4 });
+    solid(g, rr(g, 6, 18, 36, 23, 2), '#4f7f9c', { tex: () => { specks(g, R, 6, 18, 36, 23, 'rgba(235,240,245,.35)', 24, 0.4); lines(g, 'rgba(0,0,0,.25)', 0.6, [[6, 37, 42, 37]]); } });
+    solid(g, rr(g, 12, 25, 24, 8.5, 1), '#ebe7df', { s: 0.8, l: 0.4, lw: 1, tex: () => lines(g, 'rgba(12,14,18,.5)', 0.8, [[15, 28, 33, 28], [15, 30.8, 27, 30.8]]) });
+    solid(g, rr(g, 4, 13, 40, 7, 2), '#e2ddd2', { dark: '#aaa497' });
+    solid(g, rr(g, 21, 18.5, 6, 4, 1), '#9aa0a8', { s: 0.6, l: 0.3, lw: 1 });
+  },
+  planner(g, R) {
+    solid(g, rr(g, 9, 6, 30, 38, 2), '#8a5a34', { tex: () => grain(g, R, 9, 6, 30, 38, 'rgba(40,20,8,.45)', 10) });
+    solid(g, rr(g, 12, 11, 24, 30, 0.8), '#ebe7df', { dark: '#b9b4aa', s: 1, l: 0.5, lw: 1 });
+    for (let i = 0; i < 4; i++) { const y = 16 + i * 6; g.strokeStyle = INK; g.lineWidth = 0.8; g.strokeRect(14.5, y - 1.8, 3.6, 3.6); stroke(g, [20.5, y, 33, y], 'rgba(12,14,18,.45)', 0.9); if (i < 2) stroke(g, [14.8, y - 0.2, 16.2, y + 1.4, 19, y - 2.6], '#c9563a', 1.3); }
+    solid(g, rr(g, 18, 3.5, 12, 6, 1.5), '#9aa0a8', { s: 0.8, l: 0.4 });
+  },
+  drone(g, R) {
+    inked(g, [24, 25, 24, 30], '#9aa0a8', 0.8);
+    solid(g, rr(g, 17, 30, 14, 10, 1.4), '#e2dccd', { tex: () => { dot(g, 24, 35, 2, '#c9563a'); lines(g, 'rgba(0,0,0,.3)', 0.6, [[17, 32.5, 31, 32.5]]); } });
+    inked(g, [6, 19, 42, 19], '#3a3f48', 2.2);
+    inked(g, [9, 19, 9, 14], '#3a3f48', 1.4); inked(g, [39, 19, 39, 14], '#3a3f48', 1.4);
+    for (const x of [9, 39]) { g.save(); g.globalAlpha = 0.55; solid(g, ell(g, x, 13, 8, 1.6), '#a7adb5', { s: 0.4, l: 0.3, lw: 0.8 }); g.restore(); }
+    solid(g, rr(g, 17, 16, 14, 9, 3), '#3a3f48', { tex: () => dot(g, 27, 20, 1.2, '#f08a5d') });
+  },
+  tv(g, R) {
+    stroke(g, [20, 12, 14, 3], INK, 1.2); stroke(g, [28, 12, 35, 4], INK, 1.2); dot(g, 14, 3, 1.4, '#9aa0a8'); dot(g, 35, 4, 1.4, '#9aa0a8');
+    solid(g, rr(g, 12, 40, 4, 4, 0.6), '#2a2d33', { lw: 1 }); solid(g, rr(g, 32, 40, 4, 4, 0.6), '#2a2d33', { lw: 1 });
+    solid(g, rr(g, 5, 12, 38, 29, 3), '#6b4a2e', { tex: () => grain(g, R, 5, 12, 38, 29, 'rgba(30,15,6,.45)', 10) });
+    solid(g, rr(g, 9, 16, 24, 21, 4.5), '#26343c', { lit: '#3c5260', dark: '#10171c', s: 1.2, l: 0.8, tex: () => { plate(g, 21, 31, 8, '#3f78a8'); piece(g, R, 'salmon', 21, 30.6, 9); for (let y = 17; y < 37; y += 1.6) lines(g, 'rgba(0,0,0,.22)', 0.5, [[9, y, 33, y]]); } });
+    dot(g, 38, 21, 2.1, '#9aa0a8'); dot(g, 38, 28, 2.1, '#9aa0a8'); lines(g, 'rgba(0,0,0,.5)', 0.7, [[36, 33, 40, 33], [36, 35, 40, 35]]);
+  },
+  app(g, R) {
+    solid(g, rr(g, 13, 4, 22, 40, 4), '#2a2d33', { s: 1.2, l: 0.8 });
+    solid(g, rr(g, 15, 8.5, 18, 29, 1.5), '#1d2430', { s: 0.6, l: 0.4, lw: 0.8, tex: () => { plate(g, 24, 24, 7, '#c9563a'); piece(g, R, 'tuna', 24, 23.6, 8); g.fillStyle = '#f08a5d'; g.fillRect(17, 31.5, 14, 3.6); g.fillStyle = 'rgba(235,231,223,.6)'; g.fillRect(17, 11, 9, 1.4); g.fillRect(17, 13.5, 6, 1.2); } });
+    stroke(g, [21, 6.2, 27, 6.2], '#555b64', 1); dot(g, 24, 40.8, 1.4, '#555b64');
+  },
+  globe(g, R) {
+    g.beginPath(); g.arc(24, 21, 18, Math.PI * 0.6, Math.PI * 1.75); g.strokeStyle = INK; g.lineWidth = 3; g.stroke(); g.strokeStyle = '#b08a3e'; g.lineWidth = 1.5; g.stroke();
+    inked(g, [24, 39, 24, 41], '#9aa0a8', 1.6); solid(g, rr(g, 15, 40.5, 18, 4, 1.5), '#3a3f48');
+    solid(g, ell(g, 24, 21, 15, 15), '#3d6f93', { tex: () => {
+      g.fillStyle = '#6f9a52'; for (const [x, y, rx, ry] of [[17, 15, 6, 4], [14, 22, 3.5, 6], [30, 13, 5, 3], [31, 24, 4, 6.5], [24, 33, 5, 2.2]]) { g.beginPath(); g.ellipse(x, y, rx, ry, 0.4, 0, Math.PI * 2); g.fill(); }
+      g.strokeStyle = 'rgba(235,231,223,.22)'; g.lineWidth = 0.6; g.beginPath(); g.ellipse(24, 21, 6, 15, 0, 0, Math.PI * 2); g.moveTo(9, 21); g.lineTo(39, 21); g.moveTo(11, 14); g.lineTo(37, 14); g.moveTo(11, 28); g.lineTo(37, 28); g.stroke();
+    } });
+  },
+  block(g, R) { house(g, 3, 24, 18, '#8a6a4a', '#9c3f2c'); house(g, 25, 19, 20, '#5d6470', '#3a3f48'); },
+  town(g, R) {
+    solid(g, rr(g, 3, 19, 11, 26, 0.8), '#4d545f', { tex: () => windows(g, R, 5, 22, 8, 22, 3, 0.4) });
+    solid(g, rr(g, 16, 6, 13, 39, 0.8), '#646b77', { tex: () => windows(g, R, 18, 9, 10, 35, 3, 0.4) });
+    inked(g, [22.5, 6, 22.5, 1.5], '#9aa0a8', 0.9);
+    solid(g, rr(g, 31, 14, 14, 31, 0.8), '#3d434d', { tex: () => windows(g, R, 33, 17, 11, 27, 3, 0.4) });
+  },
+  airport(g, R) {
+    g.save(); g.translate(24, 24); g.rotate(-0.22); g.translate(-24, -24);
+    solid(g, poly(g, [19, 24, 29, 24, 21, 40, 15, 40]), '#a9aeb6');
+    solid(g, poly(g, [5, 22, 7.5, 12, 12, 12, 13, 22]), '#c9563a');
+    solid(g, () => { g.moveTo(5, 21); g.lineTo(38, 21); g.quadraticCurveTo(45, 21.5, 45, 24.5); g.quadraticCurveTo(45, 27.5, 38, 27.5); g.lineTo(8, 27.5); g.quadraticCurveTo(4, 27, 5, 21); g.closePath(); }, '#e2ddd2', { tex: () => { for (let x = 14; x < 38; x += 3) dot(g, x, 23.5, 0.75, '#2f4a5c'); g.fillStyle = '#c9563a'; g.fillRect(4, 25.6, 42, 1.2); } });
+    solid(g, poly(g, [21, 22, 28, 22, 23, 12, 19, 12]), '#a9aeb6', { s: 0.8, l: 0.5 });
+    g.restore();
+  },
+  coast(g, R) {
+    solid(g, () => { g.arc(31, 27, 10, Math.PI, 0); g.closePath(); }, '#e8a317', { s: 1, l: 0.6 });
+    solid(g, () => { g.moveTo(0, 27); g.quadraticCurveTo(8, 20, 16, 25); g.quadraticCurveTo(10, 21, 7, 27); g.quadraticCurveTo(20, 31, 30, 27); g.quadraticCurveTo(40, 23, 48, 27); g.lineTo(48, 46); g.lineTo(0, 46); g.closePath(); }, '#2f5f7a', { tex: () => { stroke(g, [4, 34, 16, 34], 'rgba(235,231,223,.45)', 1); stroke(g, [24, 38, 38, 38], 'rgba(235,231,223,.35)', 1); stroke(g, [10, 42, 20, 42], 'rgba(235,231,223,.3)', 1); } });
+    stroke(g, [2, 26.6, 9, 22, 15.5, 24.8], 'rgba(235,231,223,.85)', 1.2);
+  },
+  gold(g, R) {
+    g.save(); g.globalAlpha = 0.4; g.beginPath(); g.ellipse(25, 27, 21, 19, 0, 0, Math.PI * 2); g.fillStyle = '#000'; g.fill(); g.restore();
+    solid(g, ell(g, 24, 25, 21, 19), '#d9a12a', { lit: '#f6d77a', dark: '#8a5c12', s: 2.2, l: 1.4, lw: 1.6, tex: () => { g.strokeStyle = 'rgba(120,70,10,.6)'; g.lineWidth = 0.7; g.beginPath(); g.ellipse(24, 25, 17.5, 15.7, 0, 0, Math.PI * 2); g.stroke(); } });
+    solid(g, ell(g, 24, 25, 15, 13.3), '#ece6d8', { dark: '#b5ab95', s: 1.2, l: 0.6, lw: 0.9 });
+    piece(g, R, 'gold', 24, 31, 24);
+    for (const [x, y] of [[8, 13], [39, 12], [41, 36]]) { stroke(g, [x - 2.4, y, x + 2.4, y], '#fff3c4', 1); stroke(g, [x, y - 2.4, x, y + 2.4], '#fff3c4', 1); }
+  },
+};
+for (const k of ['salmon', 'tuna', 'tamago', 'ebi', 'maki', 'kappa']) SPRITES['p_' + k] = (g, R) => { const rim = { salmon: '#3f78a8', tuna: '#c9563a', tamago: '#6f9a52', ebi: '#d9a12a', maki: '#2a2d33', kappa: '#e2dccd' }[k]; plate(g, 24, 36, 21, rim); if (k === 'maki' || k === 'kappa') { piece(g, R, k, 16, 37, 13); piece(g, R, k, 31, 37, 13); } else piece(g, R, k, 24, 36.5, 25); };
+const sprCanvas = {}, sprURL = {};
+function spriteCanvas(k, px = 144) {
+  const id = k + '@' + px; if (sprCanvas[id]) return sprCanvas[id];
+  const c = makeCanvas(px, px), g = c.getContext('2d'); sprCanvas[id] = c;
+  if (!g || !SPRITES[k]) return c;
+  g.scale(px / 48, px / 48); SPRITES[k](g, seeded(k.length * 977 + k.charCodeAt(0) * 31)); return c;
+}
+function sprite(k) { if (!(k in sprURL)) sprURL[k] = toURL(spriteCanvas(k)); return sprURL[k]; }
+const ico = (k, cls = '') => `<img class="spr${cls ? ' ' + cls : ''}" src="${sprite(k)}" alt="">`;
+// tileable surfaces for the page: dark slatted wall, walnut boards behind the icons, a faint grain on the cards
+function bakeTiles() {
+  const root = document.documentElement.style, set = (name, c) => { const u = toURL(c); if (u) root.setProperty(name, `url(${u})`); };
+  let c = makeCanvas(256, 256), g = c.getContext('2d'), R = seeded(11); if (!g) return;
+  g.fillStyle = '#101217'; g.fillRect(0, 0, 256, 256);
+  for (let x = 0; x < 256; x += 64) { g.fillStyle = 'rgba(0,0,0,.55)'; g.fillRect(x, 0, 1, 256); g.fillStyle = 'rgba(255,255,255,.035)'; g.fillRect(x + 1, 0, 1, 256); }
+  grain(g, R, 0, 0, 256, 256, 'rgba(255,240,220,.025)', 60, false); specks(g, R, 0, 0, 256, 256, 'rgba(255,255,255,.03)', 500, 0.5); specks(g, R, 0, 0, 256, 256, 'rgba(0,0,0,.25)', 400, 0.5);
+  set('--tex-wall', c);
+  c = makeCanvas(116, 116); g = c.getContext('2d'); R = seeded(23);
+  g.fillStyle = '#2a231b'; g.fillRect(0, 0, 116, 116); for (let y = 0; y < 116; y += 29) { g.fillStyle = 'rgba(0,0,0,.4)'; g.fillRect(0, y, 116, 1); }
+  g.save(); g.scale(116 / 48, 116 / 48); grain(g, R, -4, 0, 56, 48, 'rgba(0,0,0,.35)', 40); grain(g, R, -4, 0, 56, 48, 'rgba(255,220,170,.06)', 30); g.restore();
+  set('--tex-board', c);
+  c = makeCanvas(128, 128); g = c.getContext('2d'); R = seeded(37);
+  specks(g, R, 0, 0, 128, 128, 'rgba(255,255,255,.025)', 260, 0.5); specks(g, R, 0, 0, 128, 128, 'rgba(0,0,0,.3)', 200, 0.5);
+  set('--tex-card', c);
+  const u = sprite('gold'); if (u) root.setProperty('--spr-gold', `url(${u})`);
+  root.setProperty('--star', `url("data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2.8l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 16.8l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>')}")`);
+}
+bakeTiles();
+document.querySelectorAll('img[data-spr]').forEach((im) => { im.src = sprite(im.getAttribute('data-spr')); });
+// the live counter: a slatted wall with lanterns, a steel belt carrying plates, a pale wood counter (all baked; only plates move)
+const Counter = {
+  c: null, g: null, bg: null, belt: null, w: 0, h: 0, k: 1, off: 0, last: 0, plates: [],
+  init() {
+    this.c = $('counter'); if (!this.c) return; this.g = this.c.getContext('2d'); if (!this.g) return;
+    const R = seeded(5), kinds = ['salmon', 'tuna', 'tamago', 'maki', 'ebi', 'salmon', 'kappa', 'tuna'];
+    this.plates = kinds.map((k, i) => ({ k: 'p_' + k, jit: R() * 10 }));
+    addEventListener('resize', () => this.bake()); this.bake(); requestAnimationFrame((t) => this.frame(t));
+  },
+  bake() {
+    const r = this.c.getBoundingClientRect(), dpr = Math.min(3, window.devicePixelRatio || 1);
+    const w = Math.max(200, Math.round(r.width || 360)), h = Math.max(40, Math.round(r.height || 78));
+    this.w = w; this.h = h; this.k = dpr; this.c.width = w * dpr; this.c.height = h * dpr;
+    const bg = makeCanvas(w * dpr, h * dpr), g = bg.getContext('2d'); if (!g) return; g.scale(dpr, dpr); const R = seeded(77);
+    const beltY = Math.round(h * 0.6), frontY = Math.round(h * 0.8);
+    this.beltY = beltY; this.frontY = frontY;
+    g.fillStyle = '#17130f'; g.fillRect(0, 0, w, h);
+    for (let x = 0; x < w; x += 18) { g.fillStyle = R() < 0.5 ? '#1b1712' : '#15110d'; g.fillRect(x, 0, 17, beltY); g.fillStyle = 'rgba(0,0,0,.6)'; g.fillRect(x + 17, 0, 1, beltY); g.fillStyle = 'rgba(255,230,200,.04)'; g.fillRect(x, 0, 1, beltY); }
+    grain(g, R, 0, 0, w, beltY, 'rgba(255,225,190,.035)', Math.round(w / 6), false); specks(g, R, 0, 0, w, beltY, 'rgba(0,0,0,.35)', Math.round(w * 1.5), 0.5);
+    g.fillStyle = '#0d0b09'; g.fillRect(0, 0, w, 5); g.fillStyle = 'rgba(255,230,200,.06)'; g.fillRect(0, 5, w, 1);
+    const lan = spriteCanvas('bar', 96), ls = Math.min(30, h * 0.42);
+    for (let x = 34; x < w; x += 118) {
+      const gl = g.createRadialGradient(x, ls * 0.55 + 4, 2, x, ls * 0.55 + 4, ls * 1.5); gl.addColorStop(0, 'rgba(240,138,93,.16)'); gl.addColorStop(1, 'rgba(240,138,93,0)'); g.fillStyle = gl; g.fillRect(x - ls * 1.6, 0, ls * 3.2, beltY);
+      g.drawImage(lan, x - ls / 2, 3, ls, ls);
+    }
+    const menu = (x, y, mw) => { g.fillStyle = '#e4dccb'; g.fillRect(x, y, mw, 13); g.fillStyle = 'rgba(0,0,0,.2)'; g.fillRect(x, y + 12, mw, 1); g.strokeStyle = INK; g.lineWidth = 1; g.strokeRect(x + 0.5, y + 0.5, mw - 1, 12); g.fillStyle = 'rgba(12,14,18,.55)'; for (let i = 0; i < 3; i++) g.fillRect(x + 3, y + 3 + i * 3, mw * (0.35 + R() * 0.3), 1.2); g.fillStyle = '#c9563a'; g.fillRect(x + mw - 7, y + 3, 4, 4); };
+    for (let x = 92; x < w - 30; x += 118) menu(x, Math.max(6, beltY * 0.22), 22);
+    g.fillStyle = 'rgba(0,0,0,.45)'; g.fillRect(0, beltY - 3, w, 3);
+    // the counter front: pale hinoki, dimmed for the night shift
+    g.fillStyle = '#7a5d3d'; g.fillRect(0, frontY, w, h - frontY);
+    grain(g, R, 0, frontY, w, h - frontY, 'rgba(40,22,10,.35)', Math.round(w / 5)); grain(g, R, 0, frontY, w, h - frontY, 'rgba(255,230,190,.08)', Math.round(w / 8));
+    g.fillStyle = '#a7845a'; g.fillRect(0, frontY, w, 2); g.fillStyle = 'rgba(0,0,0,.35)'; g.fillRect(0, h - 2, w, 2);
+    this.bg = bg;
+    // the belt strip: steel slats, seams every 14 px, baked once and scrolled
+    const bw = w + 28, bt = makeCanvas(bw * dpr, (frontY - beltY) * dpr), bg2 = bt.getContext('2d'); bg2.scale(dpr, dpr);
+    const bh = frontY - beltY; bg2.fillStyle = '#7b818a'; bg2.fillRect(0, 0, bw, bh);
+    for (let x = 0; x < bw; x += 14) { bg2.fillStyle = 'rgba(0,0,0,.45)'; bg2.fillRect(x, 0, 1, bh); bg2.fillStyle = 'rgba(255,255,255,.18)'; bg2.fillRect(x + 1, 0, 1, bh); }
+    specks(bg2, R, 0, 0, bw, bh, 'rgba(0,0,0,.18)', bw, 0.5);
+    bg2.fillStyle = 'rgba(255,255,255,.3)'; bg2.fillRect(0, 0, bw, 1); bg2.fillStyle = '#3a3f48'; bg2.fillRect(0, bh - 3, bw, 3);
+    this.belt = bt;
+  },
+  frame(t) {
+    requestAnimationFrame((tt) => this.frame(tt));
+    if (!this.bg || document.hidden) { this.last = t; return; }
+    const dt = Math.min(0.1, Math.max(0, (t - (this.last || t)) / 1000)); this.last = t;
+    this.off += dt * (boostT > 0 ? 70 : 16);
+    const g = this.g, k = this.k, w = this.w; g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(this.bg, 0, 0);
+    g.setTransform(k, 0, 0, k, 0, 0);
+    const seg = this.off % 14; g.drawImage(this.belt, 0, 0, this.belt.width, this.belt.height, seg - 14, this.beltY, w + 28, this.frontY - this.beltY);
+    const size = Math.min(46, this.h * 0.6), gap = size * 1.75, span = Math.ceil((w + gap) / gap) * gap;
+    const n = Math.round(span / gap);
+    for (let i = 0; i < n; i++) {
+      const x = (i * gap + this.off) % span - gap * 0.5, p = this.plates[i % this.plates.length];
+      g.drawImage(spriteCanvas(p.k, 96), x - size / 2, this.beltY - size * 0.68, size, size);
+    }
+  },
+};
+
 // ---------- the storefronts: base cost, cost growth, cycle time, payout per level
 const STORES = [
-  { id: 'stall', name: 'Market Stall', icon: '🥢', cost: 4, grow: 1.07, time: 1.0, pay: 1 },
-  { id: 'cart', name: 'Street Cart', icon: '🛺', cost: 60, grow: 1.15, time: 3, pay: 60 },
-  { id: 'bar', name: 'Sushi Bar', icon: '🏮', cost: 720, grow: 1.14, time: 6, pay: 540 },
-  { id: 'belt', name: 'Belt Restaurant', icon: '🍱', cost: 8640, grow: 1.13, time: 12, pay: 4320 },
-  { id: 'mall', name: 'Mall Food Court', icon: '🏬', cost: 103680, grow: 1.12, time: 24, pay: 51840 },
-  { id: 'roof', name: 'Rooftop Lounge', icon: '🌃', cost: 1244160, grow: 1.11, time: 96, pay: 622080 },
-  { id: 'ship', name: 'Cruise Ship Bar', icon: '🛳️', cost: 14929920, grow: 1.10, time: 384, pay: 7464960 },
-  { id: 'space', name: 'Space Station Sushi', icon: '🚀', cost: 179159040, grow: 1.09, time: 1536, pay: 89579520 },
+  { id: 'stall', name: 'Market Stall', icon: 'stall', cost: 4, grow: 1.07, time: 1.0, pay: 1 },
+  { id: 'cart', name: 'Street Cart', icon: 'cart', cost: 60, grow: 1.15, time: 3, pay: 60 },
+  { id: 'bar', name: 'Sushi Bar', icon: 'bar', cost: 720, grow: 1.14, time: 6, pay: 540 },
+  { id: 'belt', name: 'Belt Restaurant', icon: 'belt', cost: 8640, grow: 1.13, time: 12, pay: 4320 },
+  { id: 'mall', name: 'Mall Food Court', icon: 'mall', cost: 103680, grow: 1.12, time: 24, pay: 51840 },
+  { id: 'roof', name: 'Rooftop Lounge', icon: 'roof', cost: 1244160, grow: 1.11, time: 96, pay: 622080 },
+  { id: 'ship', name: 'Cruise Ship Bar', icon: 'ship', cost: 14929920, grow: 1.10, time: 384, pay: 7464960 },
+  { id: 'space', name: 'Space Station Sushi', icon: 'space', cost: 179159040, grow: 1.09, time: 1536, pay: 89579520 },
 ];
 const MANAGERS = { stall: 1000, cart: 15000, bar: 100000, belt: 500000, mall: 1.2e6, roof: 1e7, ship: 1.1e8, space: 5.5e9 };
 const MILESTONES = [25, 50, 100, 200, 300, 400, 500];
 // upgrades: multipliers bought with money
 const UPGRADES = [];
-STORES.forEach((st, i) => { [3, 3, 3].forEach((m, k) => UPGRADES.push({ id: `${st.id}${k}`, store: st.id, mult: m, cost: st.cost * Math.pow(1000, k + 1) * 3, name: [`Sharper knives`, `Fresh fish delivery`, `Celebrity chef`][k], icon: ['🔪', '🐟', '👨‍🍳'][k] })); });
-UPGRADES.push({ id: 'escoot', fx: 'Deliveries 30 % faster', cost: 2e4, name: 'Electric scooters', icon: '🛵' }, { id: 'van', fx: 'Two catering orders at once', cost: 2e5, name: 'Catering van', icon: '🚐' },
-  { id: 'thermo', fx: 'Deliveries pay ×2', cost: 3e6, name: 'Thermo boxes', icon: '🧊' }, { id: 'planner', fx: 'Catering pays ×2', cost: 5e8, name: 'Event planner', icon: '📋' }, { id: 'drone', fx: 'Deliveries pay ×3', cost: 2e11, name: 'Delivery drones', icon: '🚁' });
+STORES.forEach((st, i) => { [3, 3, 3].forEach((m, k) => UPGRADES.push({ id: `${st.id}${k}`, store: st.id, mult: m, cost: st.cost * Math.pow(1000, k + 1) * 3, name: [`Sharper knives`, `Fresh fish delivery`, `Celebrity chef`][k], icon: ['knife', 'fish', 'chef'][k] })); });
+UPGRADES.push({ id: 'escoot', fx: 'Deliveries 30 % faster', cost: 2e4, name: 'Electric scooters', icon: 'scooter' }, { id: 'van', fx: 'Two catering orders at once', cost: 2e5, name: 'Catering van', icon: 'van' },
+  { id: 'thermo', fx: 'Deliveries pay ×2', cost: 3e6, name: 'Thermo boxes', icon: 'thermo' }, { id: 'planner', fx: 'Catering pays ×2', cost: 5e8, name: 'Event planner', icon: 'planner' }, { id: 'drone', fx: 'Deliveries pay ×3', cost: 2e11, name: 'Delivery drones', icon: 'drone' });
 // deliveries: a scooter takes a route and comes back with a fixed payout (a share of your income for that long)
 const ROUTES = [
-  { id: 'block', name: 'Around the block', icon: '🏘️', secs: 30, share: 0.4 },
-  { id: 'town', name: 'Across town', icon: '🏙️', secs: 180, share: 0.5 },
-  { id: 'airport', name: 'Airport run', icon: '✈️', secs: 1200, share: 0.65 },
-  { id: 'coast', name: 'Overnight to the coast', icon: '🌊', secs: 7200, share: 0.9 },
+  { id: 'block', name: 'Around the block', icon: 'block', secs: 30, share: 0.4 },
+  { id: 'town', name: 'Across town', icon: 'town', secs: 180, share: 0.5 },
+  { id: 'airport', name: 'Airport run', icon: 'airport', secs: 1200, share: 0.65 },
+  { id: 'coast', name: 'Overnight to the coast', icon: 'coast', secs: 7200, share: 0.9 },
 ];
 const SCOOTER_COST = [0, 2000, 50000, 2e6, 1e8, 5e9];
 const CLIENTS = ['Office lunch', 'Wedding', 'Birthday party', 'Film crew', 'Football club', 'Tech launch', 'School trip', 'Hotel buffet', 'Concert backstage', 'Gaming tournament'];
-UPGRADES.push({ id: 'all1', all: 3, cost: 2e8, name: 'TV cooking show', icon: '📺' }, { id: 'all2', all: 3, cost: 2e11, name: 'Sushi app', icon: '📱' }, { id: 'all3', all: 5, cost: 5e13, name: 'World tour', icon: '🌍' });
+UPGRADES.push({ id: 'all1', all: 3, cost: 2e8, name: 'TV cooking show', icon: 'tv' }, { id: 'all2', all: 3, cost: 2e11, name: 'Sushi app', icon: 'app' }, { id: 'all3', all: 5, cost: 5e13, name: 'World tour', icon: 'globe' });
 UPGRADES.sort((a, b) => a.cost - b.cost);
 
 // ---------- save
@@ -256,15 +623,15 @@ function toast(title, sub) { const old = document.querySelector('.toast'); if (o
 function earn(v) { S.money += v; S.earned += v; S.lifetime += v; }
 
 // ---------- tapping the plate
-const SUSHI = ['🍣', '🍙', '🍤', '🥟', '🍥', '🍱'];
+const SUSHI = ['salmon', 'tuna', 'ebi', 'tamago', 'maki', 'kappa'];   // the belt up top carries these
 
 // ---------- stores
 function storeCard(s, i) {
   const st = S.stores[s.id], el = document.createElement('div');
   const unlocked = st.lvl > 0, prev = i === 0 || S.stores[STORES[i - 1].id].lvl > 0;
   el.className = 'store' + (unlocked ? '' : ' locked'); el.setAttribute('data-store', s.id);
-  if (!prev) { el.innerHTML = `<div class="ico">❔</div><div><div class="nm">???</div><div class="info">open the store before it</div></div>`; return el; }
-  el.innerHTML = `<div class="ico">${s.icon}<span class="lvl">${st.lvl}</span></div>
+  if (!prev) { el.innerHTML = `<div class="ico">${ico('locked')}</div><div><div class="nm">Shutter down</div><div class="info">open the store before it</div></div>`; return el; }
+  el.innerHTML = `<div class="ico">${ico(s.icon)}<span class="lvl">${st.lvl}</span></div>
     <div><div class="nm">${s.name}</div><div class="info" data-k="info"></div></div>
     <button class="buy" type="button" data-k="buy"></button>
     <div class="bar" data-k="bar"><i data-k="fill"></i><span data-k="bartxt"></span></div>
@@ -277,8 +644,8 @@ function buyStore(s) {
   const st = S.stores[s.id]; let n = S.qty === 'max' ? maxBuy(s) : Number(S.qty); if (S.qty === 'max' && n < 1) n = 1;
   const c = costOf(s, n); if (S.money < c || n < 1) return;
   const before = st.lvl; S.money -= c; st.lvl += n; Sound.buy();
-  if (before === 0) { st.running = true; toast(`${s.name} is open!`, 'it cooks and sells by itself'); Sound.big(); }
-  for (const ms of MILESTONES) if (before < ms && st.lvl >= ms) { toast(`${s.name} level ${ms}!`, '×2 money and ×1.5 speed'); Sound.big(); const r = document.querySelector(`[data-store=${s.id}]`); if (r) { const b = r.getBoundingClientRect(); crumbs(b.left + 30, b.top + 30, 24, ['#ffd23f', '#ff7a59', '#46e0a4']); } }
+  if (before === 0) { st.running = true; toast(`${s.name} is open`, 'it cooks and sells by itself'); Sound.big(); }
+  for (const ms of MILESTONES) if (before < ms && st.lvl >= ms) { toast(`${s.name} level ${ms}`, '×2 money and ×1.5 speed'); Sound.big(); const r = document.querySelector(`[data-store=${s.id}]`); if (r) { const b = r.getBoundingClientRect(); crumbs(b.left + 30, b.top + 30, 24, ['#e8a317', '#f08a5d', '#ebe7df']); } }
   renderStores(); save();
 }
 function renderStores() { const box = $('stores'); box.textContent = ''; STORES.forEach((s, i) => box.appendChild(storeCard(s, i))); refreshStores(); }
@@ -305,10 +672,10 @@ function renderUpgrades() {
   if (!open.length) { box.innerHTML = '<div class="panel"><p>All upgrades bought. Open more stores or franchise.</p></div>'; return; }
   for (const u of open) {
     const st = u.store && STORES.find((s) => s.id === u.store), el = document.createElement('div'); el.className = 'up';
-    el.innerHTML = `<div class="ico">${u.icon}</div><div><div class="nm"></div><div class="info"></div></div><button class="buy" type="button"></button>`;
+    el.innerHTML = `<div class="ico">${ico(u.icon)}</div><div><div class="nm"></div><div class="info"></div></div><button class="buy" type="button"></button>`;
     el.querySelector('.nm').textContent = u.name; el.querySelector('.info').textContent = u.fx ? u.fx : u.all ? `All stores ×${u.all}` : `${st.name} ×${u.mult}`;
     const b = el.querySelector('.buy'); b.innerHTML = `Buy<small>${money(u.cost)}</small>`; b.disabled = S.money < u.cost;
-    b.addEventListener('click', () => { if (S.money < u.cost) return; S.money -= u.cost; S.ups[u.id] = true; Sound.big(); toast(`${u.name}!`, el.querySelector('.info').textContent); renderUpgrades(); save(); });
+    b.addEventListener('click', () => { if (S.money < u.cost) return; S.money -= u.cost; S.ups[u.id] = true; Sound.big(); toast(`${u.name}`, el.querySelector('.info').textContent); renderUpgrades(); save(); });
     box.appendChild(el);
   }
 }
@@ -325,7 +692,7 @@ $('btnFranchise').addEventListener('click', () => {
   if (!$('btnFranchise').dataset.sure) { $('btnFranchise').dataset.sure = '1'; $('btnFranchise').textContent = 'Tap again to franchise'; setTimeout(() => { delete $('btnFranchise').dataset.sure; $('btnFranchise').textContent = 'Franchise'; }, 3000); return; }
   delete $('btnFranchise').dataset.sure; $('btnFranchise').textContent = 'Franchise';
   const keep = { stars: S.stars + gain, lifetime: S.lifetime, muted: S.muted, name: S.name, deviceId: S.deviceId, qty: S.qty, posted: S.posted, taps: S.taps };
-  const fleetN = S.fleet.length; S = Object.assign(fresh(), keep); S.fleet = Array.from({ length: fleetN }, () => ({ route: null, end: 0, pay: 0 })); Sound.big(); toast(`⭐ ${S.stars} Michelin stars`, `everything earns +${S.stars * 10} %`); save(); renderAll(); lbPostNow();
+  const fleetN = S.fleet.length; S = Object.assign(fresh(), keep); S.fleet = Array.from({ length: fleetN }, () => ({ route: null, end: 0, pay: 0 })); Sound.big(); toast(`${S.stars} Michelin stars`, `everything earns +${S.stars * 10} %`); save(); renderAll(); lbPostNow();
 });
 
 // ---------- orders: the delivery fleet and catering contracts (money from decisions, not taps)
@@ -349,7 +716,7 @@ function sendScooter(i, r) {
 function collectScooter(i, btn) {
   const sc = S.fleet[i]; if (!sc || !sc.route || Date.now() < sc.end) return;
   earn(sc.pay); Sound.gold(); const r = btn ? btn.getBoundingClientRect() : { left: innerWidth / 2, top: innerHeight / 2, width: 0 };
-  crumbs(r.left + r.width / 2, r.top, 24, ['#ffd23f', '#fff6b0', '#46e0a4']); popAt(r.left + r.width / 2, r.top, '+' + money(sc.pay), '#ffd23f');
+  crumbs(r.left + r.width / 2, r.top, 24, ['#e8a317', '#ebe7df', '#9cc25a']); popAt(r.left + r.width / 2, r.top, '+' + money(sc.pay), '#e8a317');
   sc.route = null; sc.pay = 0; ordersKey = ''; renderOrders(); renderTop(true); save();
 }
 function takeDeal(id) {
@@ -361,7 +728,7 @@ function tickOrders(dt) {
   const now = Date.now();
   // catering: finished or failed orders, fresh offers
   for (const d of S.active.slice()) {
-    if (d.done >= d.need) { S.active = S.active.filter((x) => x !== d); earn(d.reward); S.rep = (S.rep || 0) + 1; Sound.big(); toast(`${d.client} is happy! +${money(d.reward)}`, `reputation +5 % (now +${S.rep * 5} %)`); crumbs(innerWidth / 2, innerHeight / 3, 30, ['#46e0a4', '#ffd23f', '#ff7a59']); ordersKey = ''; save(); }
+    if (d.done >= d.need) { S.active = S.active.filter((x) => x !== d); earn(d.reward); S.rep = (S.rep || 0) + 1; Sound.big(); toast(`${d.client} paid +${money(d.reward)}`, `reputation +5 % (now +${S.rep * 5} %)`); crumbs(innerWidth / 2, innerHeight / 3, 30, ['#9cc25a', '#e8a317', '#f08a5d']); ordersKey = ''; save(); }
     else if (now > d.end) { S.active = S.active.filter((x) => x !== d); Sound.lose ? Sound.lose() : null; toast(`${d.client} order missed`, 'too slow this time: no pay'); ordersKey = ''; save(); }
   }
   S.deals = S.deals.filter((d) => d.offerEnd > now);
@@ -381,10 +748,10 @@ function renderOrders() {
     S.fleet.forEach((sc, i) => {
       const el = document.createElement('div'); el.className = 'scooter'; el.setAttribute('data-sc', i);
       const r = sc.route && ROUTES.find((x) => x.id === sc.route);
-      el.innerHTML = `<div class="hd">🛵 Scooter ${i + 1}<small data-k="st"></small></div>`;
+      el.innerHTML = `<div class="hd">${ico('scooter', 'sm')} Scooter ${i + 1}<small data-k="st"></small></div>`;
       if (!r) {
         const box = document.createElement('div'); box.className = 'routes';
-        for (const rt of ROUTES) { const b = document.createElement('button'); b.type = 'button'; b.className = 'route'; b.innerHTML = `${rt.icon} ${rt.name}<small>${fmtT(routeSecs(rt))} · ${money(routePay(rt))}</small>`; b.addEventListener('click', () => sendScooter(i, rt)); box.appendChild(b); }
+        for (const rt of ROUTES) { const b = document.createElement('button'); b.type = 'button'; b.className = 'route'; b.innerHTML = `${ico(rt.icon, 'rt')}${rt.name}<small>${fmtT(routeSecs(rt))} · ${money(routePay(rt))}</small>`; b.addEventListener('click', () => sendScooter(i, rt)); box.appendChild(b); }
         el.appendChild(box);
       } else if (now >= sc.end) {
         const b = document.createElement('button'); b.type = 'button'; b.className = 'collect'; b.textContent = `Collect ${money(sc.pay)}`; b.addEventListener('click', () => collectScooter(i, b)); el.appendChild(b);
@@ -396,17 +763,17 @@ function renderOrders() {
     const n = S.fleet.length, cost = SCOOTER_COST[n];
     $('btnScooter').hidden = cost === undefined; if (cost !== undefined) $('btnScooter').textContent = `Buy scooter ${n + 1} · ${money(cost)}`;
     const box = $('deals'); box.textContent = '';
-    for (const d of S.active) { const el = document.createElement('div'); el.className = 'deal' + (d.rush ? ' rush' : ''); el.setAttribute('data-deal', d.id); const st = STORES.find((x) => x.id === d.store); el.innerHTML = `<div class="hd">${st.icon} ${d.client}${d.rush ? ' · RUSH' : ''}<small data-k="left"></small></div><div class="bar"><i data-k="fill"></i><span data-k="txt"></span></div><div class="row2"><span>${st.name}</span><span>pays ${money(d.reward)}</span></div>`; box.appendChild(el); }
+    for (const d of S.active) { const el = document.createElement('div'); el.className = 'deal' + (d.rush ? ' rush' : ''); el.setAttribute('data-deal', d.id); const st = STORES.find((x) => x.id === d.store); el.innerHTML = `<div class="hd">${ico(st.icon, 'sm')} ${d.client}${d.rush ? ' · RUSH' : ''}<small data-k="left"></small></div><div class="bar"><i data-k="fill"></i><span data-k="txt"></span></div><div class="row2"><span>${st.name}</span><span>pays ${money(d.reward)}</span></div>`; box.appendChild(el); }
     for (const d of S.deals) {
       const st = STORES.find((x) => x.id === d.store), el = document.createElement('div'); el.className = 'deal' + (d.rush ? ' rush' : '');
-      el.innerHTML = `<div class="hd">${st.icon} ${d.client}${d.rush ? ' · RUSH' : ''}<small>offer ends in <b data-k="oe"></b></small></div><div class="row2"><span>${d.need} batches from ${st.name} in ${fmtT(d.limit)}<br>pays ${money(dealReward(d))}${d.rush ? ' · needs more speed' : ''}</span><button class="take" type="button">Take it</button></div>`;
+      el.innerHTML = `<div class="hd">${ico(st.icon, 'sm')} ${d.client}${d.rush ? ' · RUSH' : ''}<small>offer ends in <b data-k="oe"></b></small></div><div class="row2"><span>${d.need} batches from ${st.name} in ${fmtT(d.limit)}<br>pays ${money(dealReward(d))}${d.rush ? ' · needs more speed' : ''}</span><button class="take" type="button">Take it</button></div>`;
       el.setAttribute('data-offer', d.id); const b = el.querySelector('.take'); b.disabled = S.active.length >= dealSlots(); b.addEventListener('click', () => takeDeal(d.id)); box.appendChild(el);
     }
     if (!S.active.length && !S.deals.length) box.innerHTML = '<p class="note">New orders come in every few seconds…</p>';
   }
   // light refresh: bars, timers, scooter price
   S.fleet.forEach((sc, i) => { const el = document.querySelector(`[data-sc="${i}"]`); if (!el) return; const r = sc.route && ROUTES.find((x) => x.id === sc.route); const stt = el.querySelector('[data-k=st]');
-    if (r && now < sc.end) { const tot = routeSecs(r) * 1000, k = 1 - (sc.end - now) / tot; el.querySelector('[data-k=fill]').style.width = `${Math.round(clampN(k) * 100)}%`; el.querySelector('[data-k=txt]').textContent = `${r.icon} ${r.name} · back in ${fmtT((sc.end - now) / 1000)} · ${money(sc.pay)}`; stt.textContent = 'out driving'; }
+    if (r && now < sc.end) { const tot = routeSecs(r) * 1000, k = 1 - (sc.end - now) / tot; el.querySelector('[data-k=fill]').style.width = `${Math.round(clampN(k) * 100)}%`; el.querySelector('[data-k=txt]').textContent = `${r.name} · back in ${fmtT((sc.end - now) / 1000)} · ${money(sc.pay)}`; stt.textContent = 'out driving'; }
     else stt.textContent = r ? 'back!' : 'ready'; });
   for (const d of S.active) { const el = document.querySelector(`[data-deal="${d.id}"]`); if (!el) continue; el.querySelector('[data-k=fill]').style.width = `${Math.round(clampN(d.done / d.need) * 100)}%`; el.querySelector('[data-k=txt]').textContent = `${Math.min(d.done, d.need)} / ${d.need} batches`; el.querySelector('[data-k=left]').textContent = `${fmtT(Math.max(0, (d.end - now) / 1000))} left`; }
   for (const d of S.deals) { const el = document.querySelector(`[data-offer="${d.id}"] [data-k=oe]`); if (el) el.textContent = fmtT(Math.max(0, (d.offerEnd - now) / 1000)); }
@@ -418,12 +785,12 @@ $('btnScooter').addEventListener('click', () => { const cost = SCOOTER_COST[S.fl
 // ---------- golden plates and rush hour
 let nextGold = 25 + Math.random() * 30;
 function spawnGold() {
-  const b = document.createElement('button'); b.className = 'golden'; b.type = 'button'; b.textContent = '🍣'; b.setAttribute('aria-label', 'Golden plate');
+  const b = document.createElement('button'); b.className = 'golden'; b.type = 'button'; b.setAttribute('aria-label', 'Golden plate');
   b.style.top = `${18 + Math.random() * 55}%`; b.style.animationDuration = '7s, 0.6s'; document.body.appendChild(b);
   b.addEventListener('pointerdown', (e) => {
-    e.preventDefault(); Sound.init(); Sound.gold(); const r = b.getBoundingClientRect(); crumbs(r.left + 39, r.top + 39, 30, ['#ffd23f', '#fff6b0', '#ff7a59']); b.remove();
-    if (Math.random() < 0.5) { boostMult = 7; boostT = 25; toast('RUSH HOUR! ×7', 'everything earns seven times as much for 25 s'); }
-    else { const v = Math.max(50, incomePerSec() * 150); earn(v); toast(`Big order! +${money(v)}`, 'a golden plate'); popAt(r.left + 20, r.top, '+' + money(v), '#ffd23f'); }
+    e.preventDefault(); Sound.init(); Sound.gold(); const r = b.getBoundingClientRect(); crumbs(r.left + 39, r.top + 39, 30, ['#e8a317', '#ebe7df', '#f08a5d']); b.remove();
+    if (Math.random() < 0.5) { boostMult = 7; boostT = 25; toast('RUSH HOUR ×7', 'everything earns seven times as much for 25 s'); }
+    else { const v = Math.max(50, incomePerSec() * 150); earn(v); toast(`Big order +${money(v)}`, 'a golden plate'); popAt(r.left + 20, r.top, '+' + money(v), '#e8a317'); }
   });
   setTimeout(() => b.remove(), 7200);
 }
@@ -439,11 +806,11 @@ function tick(now) {
     if (st.prog >= 1) {
       const cycles = Math.floor(st.prog); st.prog -= cycles; const v = payOf(s) * cycles; earn(v);
       for (const d of S.active) if (d.store === s.id) d.done += cycles;
-      const el = document.querySelector(`[data-store=${s.id}] .ico`); if (el && cycleOf(s) > 0.6) { const r = el.getBoundingClientRect(); popAt(r.left + 10, r.top, '+' + money(v), '#46e0a4'); }
+      const el = document.querySelector(`[data-store=${s.id}] .ico`); if (el && cycleOf(s) > 0.6) { const r = el.getBoundingClientRect(); popAt(r.left + 10, r.top, '+' + money(v), '#9cc25a'); }
     }
   }
   if (boostT > 0) { boostT -= dt; if (boostT <= 0) { boostMult = 1; } }
-  $('boost').innerHTML = boostT > 0 ? `<div class="boost">🔥 RUSH HOUR ×7 · ${Math.ceil(boostT)} s</div>` : '';
+  $('boost').innerHTML = boostT > 0 ? `<div class="boost">RUSH HOUR ×7 · ${Math.ceil(boostT)} s</div>` : '';
   tickOrders(dt);
   nextGold -= dt; if (nextGold <= 0) { nextGold = 40 + Math.random() * 50; spawnGold(); }
   saveT += dt; if (saveT > 5) { saveT = 0; save(); }
@@ -455,7 +822,7 @@ let shown = -1;
 function renderTop(bump) {
   const m = money(S.money); if (m !== shown) { $('money').textContent = m; shown = m; if (bump) { const el = $('money'); el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); } }
   $('rate').textContent = `${money(incomePerSec())} / s${S.rep ? ` · reputation +${S.rep * 5} %` : ''}`;
-  $('stars').textContent = S.stars ? `⭐ ${S.stars} Michelin stars · +${S.stars * 10} %` : '';
+  $('stars').textContent = S.stars ? `${S.stars} Michelin stars · +${S.stars * 10} %` : '';
 }
 function renderAll() { renderStores(); renderUpgrades(); renderFranchise(); ordersKey = ''; renderOrders(); renderTop(false); }
 document.querySelector('.tabs').addEventListener('click', (e) => {
@@ -487,7 +854,7 @@ async function renderLeaderboard() {
   try {
     const r = await fetch(`${LEADERBOARD_URL}/scores?game=${GAME_ID}&date=${todayKey()}`); const data = await r.json();
     const rows = (data.alltime || []).slice(0, 10); if (!rows.length) { note('No empires yet. Be the first.'); return; }
-    list.textContent = ''; rows.forEach((e, i) => { const li = document.createElement('li'); const b = document.createElement('b'); b.textContent = String(i + 1); li.appendChild(b); for (const t of [e.name, `${money(Math.pow(10, Math.max(0, e.score - (e.dist || 0) * 5) / 100))} · ⭐${e.dist}`]) { const sp = document.createElement('span'); sp.textContent = t; li.appendChild(sp); } list.appendChild(li); });
+    list.textContent = ''; rows.forEach((e, i) => { const li = document.createElement('li'); const b = document.createElement('b'); b.textContent = String(i + 1); li.appendChild(b); for (const t of [e.name, `${money(Math.pow(10, Math.max(0, e.score - (e.dist || 0) * 5) / 100))} · ${e.dist} stars`]) { const sp = document.createElement('span'); sp.textContent = t; li.appendChild(sp); } list.appendChild(li); });
   } catch (e) { note('Could not reach the leaderboard right now.'); }
 }
 async function lbPostNow() {
@@ -503,7 +870,7 @@ $('lbName').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.prev
 document.querySelectorAll('a[data-hub]').forEach((a) => { if (location.hostname === 'lennify44.github.io') a.removeAttribute('target'); });
 $('qty').querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x.getAttribute('data-q') === S.qty)));
 if (location.hash === '#bot') window.__game = { S: () => S, STORES, buyStore, incomePerSec, money, save, sendScooter, takeDeal, ROUTES };
-renderMute(); renderAll(); requestAnimationFrame(tick);
+renderMute(); renderAll(); Counter.init(); requestAnimationFrame(tick);
 })();
 </script>
 <!-- /source:body -->
