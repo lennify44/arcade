@@ -355,6 +355,61 @@ kbd { font: 500 12px var(--font-mono); color: var(--chalk); border: 1px solid #4
 @media (orientation: portrait) and (max-height: 740px) { .pane[data-pane="rift"] > h2 { display: none; } .pane[data-pane="rift"] .rift { height: 100px; } .pane[data-pane="rift"] .feeds { grid-template-columns: 1fr 1fr; } .feeds .wide { font-size: 14px; min-height: 48px; } .feeds .wide small { font-size: 11px; } #app { --dock: clamp(150px, 27vh, 260px); } .big { font-size: 28px; } .sheet .ds { -webkit-line-clamp: 2; } .mini { display: none; } }
 @media (orientation: landscape) and (max-height: 520px) { .hud .chips { flex-wrap: nowrap; overflow-x: auto; max-height: none; } .big { font-size: 26px; } .goal, .mini, .lay .v2 { display: none; } .upbtn { min-height: 44px; font-size: 15px; } .lay { min-height: 44px; padding: 2px 6px 6px; } .lay i .ic { width: 20px; height: 20px; } .lay b { font-size: 12px; } .intro h1 { font-size: 64px; } .intro .box { gap: 12px; } }
 @media (orientation: landscape) and (max-height: 520px) { .intro .box { max-width: 820px; grid-template-columns: max-content 1fr; column-gap: 36px; row-gap: 10px; align-items: start; } .intro .kicker { grid-column: 1 / -1; } .intro h1 { grid-row: 2 / span 3; font-size: 80px; } .intro .lede { font-size: 14px; line-height: 1.45; } .keys { font-size: 13px; gap: 4px 12px; } }
+/* ---------- start screen: the upgrade web growing on its own floor, layer after layer; title over its lower edge */
+.ttl { position: fixed; inset: 0; z-index: 20; overflow-y: auto; overscroll-behavior: contain; background: var(--night); transition: opacity 0.22s ease-out; }
+.ttl.out { opacity: 0; pointer-events: none; } .ttl.out .tcol { transform: translateY(14px); }
+.tscene { position: relative; height: 44vh; height: 44svh; min-height: 250px; max-height: 480px; overflow: hidden; background: #0b0c0f; }
+.tscene .fl { position: absolute; inset: 0; background-size: 256px; background-position: center; opacity: 0; transition: opacity 0.6s ease-out; }
+.tscene .fl.on { opacity: 0.7; }
+.tscene canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.tcol { position: relative; max-width: 440px; margin: -64px auto 0; padding: 0 max(18px, env(safe-area-inset-right)) max(26px, env(safe-area-inset-bottom)) max(18px, env(safe-area-inset-left)); transition: transform 0.22s ease-out; }
+.tcol .kicker { margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.3em; text-transform: uppercase; color: var(--coin); }
+.tcol h1 { margin: 6px 0 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(66px, min(22vw, 11.5vh), 112px); line-height: 0.84; letter-spacing: -0.01em; color: var(--chalk); text-shadow: 0 3px 0 rgba(0, 0, 0, 0.55); }
+.tcol h1 span { color: var(--coin); }
+.tpitch { margin: 12px 0 0; font-size: 16px; line-height: 1.4; color: var(--haze); max-width: 35ch; }
+.tpitch strong { color: var(--chalk); font-weight: 700; }
+.tchips { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 0; } .tchips:empty { display: none; }
+.tchip { display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 8px; border: 1px solid var(--line); border-radius: 3px; background: rgba(11, 13, 17, 0.75); font-family: var(--font-mono); font-size: 12px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--haze); }
+.tchip b { color: var(--tc, var(--chalk)); font-weight: 700; letter-spacing: 0.02em; } .tchip .ic { width: 13px; height: 13px; color: var(--tc, var(--chalk)); }
+.tplay { display: block; width: 100%; max-width: 360px; min-height: 60px; margin: 12px 0 0; border: 1px solid var(--coin); border-radius: 3px; background: var(--coin); color: var(--night); font-family: var(--font-body); font-weight: 700; font-size: 19px; letter-spacing: 0.16em; text-transform: uppercase; cursor: pointer; box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.25); }
+.trow { display: flex; gap: 8px; max-width: 360px; margin: 8px 0 0; }
+.tsec { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 0 10px; border: 1px solid var(--line2); border-radius: 3px; background: rgba(11, 13, 17, 0.6); color: var(--chalk); font-family: var(--font-body); font-weight: 700; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; }
+.tsec .ic { width: 17px; height: 17px; }
+.thow { max-width: 360px; margin: 18px 0 0; border-top: 1px solid var(--line); }
+.thow summary { display: flex; align-items: center; justify-content: space-between; min-height: 48px; cursor: pointer; list-style: none; font-weight: 700; font-size: 14px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--chalk); }
+.thow summary::-webkit-details-marker { display: none; }
+.thow summary::after { content: ""; width: 9px; height: 9px; margin-right: 4px; border-right: 2px solid var(--haze); border-bottom: 2px solid var(--haze); transform: translateY(-3px) rotate(45deg); transition: transform 0.18s; }
+.thow[open] summary::after { transform: translateY(2px) rotate(-135deg); }
+.thow p { margin: 0 0 12px; font-size: 14px; line-height: 1.45; color: var(--haze); }
+.thow .keys { font-size: 14px; margin-bottom: 8px; }
+.ttl .foot { max-width: 360px; justify-content: flex-start; }
+summary:focus-visible, .tplay:focus-visible, .tsec:focus-visible { outline: 2px solid var(--chalk); outline-offset: 2px; }
+@media (orientation: landscape) and (max-height: 560px) {
+  .tscene { position: fixed; inset: 0; height: auto; min-height: 0; max-height: none; }
+  .tcol { margin: 0; max-width: none; width: min(46%, 420px); padding-top: max(16px, env(safe-area-inset-top)); padding-left: max(28px, env(safe-area-inset-left)); }
+  .tcol h1 { font-size: clamp(48px, 17vh, 76px); } .tpitch { font-size: 14px; margin-top: 8px; } .tchips { margin-top: 10px; } .tplay { min-height: 56px; margin-top: 10px; }
+}
+/* ---------- game feel: pressed and hover states, purchase sparkle, income ticks */
+.icon-btn, .spd, .lay, .dtab, .vbtns button, .bbtn, .tool, .dests button, .rx-pal button, .wide, .upbtn, .rob button, .seed, .opt button, .tplay, .tsec { transition: transform 0.08s ease-out, filter 0.12s, border-color 0.12s; }
+.icon-btn:active, .spd:active, .lay:active, .dtab:active, .vbtns button:active, .bbtn:active:not(:disabled), .tool:active, .dests button:active:not(:disabled), .rx-pal button:active:not(:disabled), .wide:active:not(:disabled), .upbtn:active:not(:disabled), .rob button:active, .seed:active, .opt button:active, .tplay:active, .tsec:active { transform: translateY(1px) scale(0.97); }
+@media (hover: hover) {
+  .bbtn:not(.max):hover:not(:disabled), .upbtn:hover:not(:disabled), .tplay:hover, .opt button.primary:hover { filter: brightness(1.1); }
+  .icon-btn:hover, .vbtns button:hover, .bbtn.max:hover:not(:disabled), .tsec:hover, .opt button:not(.primary):hover, .dtab:hover, .lay:hover { border-color: var(--haze); }
+  .link-btn:hover { color: var(--chalk); }
+}
+.bbtn.zap { animation: bzap 0.26s ease-out; }
+@keyframes bzap { from { background: var(--chalk); border-color: var(--chalk); } }
+.ndring { position: absolute; inset: -4px; border: 2px solid var(--c); border-radius: inherit; pointer-events: none; animation: ndring 0.55s ease-out forwards; }
+@keyframes ndring { from { transform: scale(0.9); opacity: 1; } to { transform: scale(1.55); opacity: 0; } }
+.ndspark { position: absolute; left: 50%; top: 50%; width: 5px; height: 5px; margin: -2.5px; background: var(--c); pointer-events: none; animation: ndspark 0.5s ease-out forwards; }
+@keyframes ndspark { from { transform: translate(0, 0); opacity: 1; } to { transform: translate(var(--dx), var(--dy)) rotate(90deg); opacity: 0; } }
+.ipop { position: fixed; z-index: 10; pointer-events: none; font-family: var(--font-mono); font-size: 13px; font-weight: 700; white-space: nowrap; color: var(--acc); text-shadow: 0 1px 0 #000, 1px 0 0 #000, -1px 0 0 #000, 0 0 3px #000; animation: ipop 1.2s cubic-bezier(0.2, 0.7, 0.3, 1) forwards; }
+.ipop .ic { width: 12px; height: 12px; vertical-align: -2px; }
+@keyframes ipop { 0% { transform: translateY(4px); opacity: 0; } 15% { opacity: 1; } 70% { opacity: 1; } 100% { transform: translateY(-22px); opacity: 0; } }
+.flash .nl { display: block; margin-top: 10px; font: 700 13px var(--font-mono); letter-spacing: 0.26em; text-transform: uppercase; color: var(--chalk); animation: rise 0.4s 0.35s ease-out backwards; }
+#app.shake { animation: shake 0.22s linear; }
+@keyframes shake { 20% { transform: translate(-4px, 1px); } 40% { transform: translate(3px, -2px); } 60% { transform: translate(-2px, 2px); } 80% { transform: translate(2px, -1px); } }
+@media (prefers-reduced-motion: reduce) { .ndring, .ndspark, .ipop, #app.shake, .bbtn.zap { animation: none; display: none; } #app.shake, .bbtn.zap { display: revert; } .ttl, .tcol { transition-duration: 0.01s; } }
 </style>
 <!-- /source:head -->
 </head>
@@ -1092,9 +1147,18 @@ function buy(n, el, many) {
   if (n.e.t === 'mine') toast('The Mine is open', 'place drills with gems in the ' + I('pick') + ' Mine panel', COL.gem);
   if (n.e.t === 'aether' && !S.aether) { S.aether = 1; toast(I('bubbles') + ' Aether unlocked', 'a fifth ingredient: 12 new recipes', COL.lab); }
   if (n.e.t.startsWith('auto') || n.e.t === 'robot' || n.e.t === 'blueprint') { const rl = Object.keys(ROBOTS).find((x) => ROBOTS[x].includes(n.e.t)); toast(`${I('robot')} ${n.name} is working`, rl ? `its switch: ${LAYERS[LIDX[rl]].name} → ${I('robot')} Robots` : 'the Mine robot got smarter', COL[n.L]); }
-  checkAch(); render(true); save();
+  checkAch(); render(true); save(); nodeFx(n, el);
   return k;
 }
+function nodeFx(n, el) {
+  if (typeof document === 'undefined' || !document.querySelector) return;
+  const b = document.querySelector(`[data-node="${n.id}"]`);
+  if (b) { b.classList.remove('got'); void b.offsetWidth; b.classList.add('got'); if (!RM) { const r = document.createElement('span'); r.className = 'ndring'; b.appendChild(r); setTimeout(() => r.remove(), 600);
+    for (let i = 0; i < 7; i++) { const sp = document.createElement('span'); sp.className = 'ndspark'; const a = fxR() * Math.PI * 2, d = 40 + fxR() * 34; sp.style.setProperty('--dx', `${Math.cos(a) * d}px`); sp.style.setProperty('--dy', `${Math.sin(a) * d}px`); b.appendChild(sp); setTimeout(() => sp.remove(), 520); } } }
+  if (el && el.getAttribute) { const k = el.getAttribute('data-k'), nb = k && document.querySelector(`#sheet [data-k=${k}]`); if (nb) { nb.classList.remove('zap'); void nb.offsetWidth; nb.classList.add('zap'); } }
+}
+function shakeFx() { if (RM) return; const a = $('app'); if (!a) return; a.classList.remove('shake'); void a.offsetWidth; a.classList.add('shake'); setTimeout(() => a.classList.remove('shake'), 240); }
+function countUp(el, to, pre, dur) { if (!el) return; const t0 = performance.now(), d = RM ? 1 : dur; const f = () => { const k = Math.min(1, (performance.now() - t0) / d); el.textContent = pre + fmt(to * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(f); else el.textContent = pre + fmt(to); }; f(); }
 function tileAt(i) {
   Sound.init(); const cur = S.grid[i];
   const t = TILES[S.tool];
@@ -1106,7 +1170,7 @@ function tileAt(i) {
 function discharge() {
   if (S.charge < 0.05 || S.burst > 0) return;
   const over = S.charge > 1.001; fire(); Sound.zap(); toast(`${over ? 'OVERCHARGED ' : ''}BURST! ×${fmt(burstMult())}`, `coins and ore for ${Math.round(S.burst)} s`, COL.volt);
-  const f = document.createElement('div'); f.className = 'flash'; f.style.background = 'radial-gradient(circle, rgba(255,255,255,0.9), rgba(182,255,59,0.5) 40%, transparent 75%)'; f.innerHTML = '<b>' + I('bolt') + '</b>'; document.body.appendChild(f); setTimeout(() => f.remove(), 1800);
+  const f = document.createElement('div'); f.className = 'flash'; f.style.background = 'radial-gradient(circle, rgba(255,255,255,0.9), rgba(182,255,59,0.5) 40%, transparent 75%)'; f.innerHTML = '<b>' + I('bolt') + '</b>'; document.body.appendChild(f); setTimeout(() => f.remove(), 1800); shakeFx();
   checkAch(); render(true);
 }
 
@@ -1118,7 +1182,7 @@ function layerUp(target, quiet) {
   if (gain < 1) return;
   if (!quiet) {
     Sound.init(); Sound.up();
-    const f = document.createElement('div'); f.className = 'flash'; f.style.background = `radial-gradient(circle, rgba(255,255,255,0.95), ${LAYERS[next].c}aa 40%, rgba(15,11,30,0.95) 75%)`; f.innerHTML = `<div class="stack">${LAYERS.slice(0, next + 1).map((z, i) => `<span style="--c:${z.c};--i:${i}">${z.pic} ${z.name}</span>`).join('')}</div><b>Layer up!<br>${LAYERS[next].icon} +${fmt(gain)}</b>`; document.body.appendChild(f); setTimeout(() => f.remove(), 1800);
+    const f = document.createElement('div'); f.className = 'flash'; f.style.background = `radial-gradient(circle, rgba(255,255,255,0.95), ${LAYERS[next].c}aa 40%, rgba(15,11,30,0.95) 75%)`; f.innerHTML = `<div class="stack">${LAYERS.slice(0, next + 1).map((z, i) => `<span style="--c:${z.c};--i:${i}">${z.pic} ${z.name}</span>`).join('')}</div><b>Layer up!<br>${LAYERS[next].icon} <span class="cnt">+0</span>${next > S.top ? `<i class="nl">New layer: ${LAYERS[next].name}</i>` : ''}</b>`; document.body.appendChild(f); setTimeout(() => f.remove(), 1800); countUp(f.querySelector('.cnt'), gain, '+', 800); shakeFx();
   }
   // decide what the memory nodes keep before anything is deleted
   const keepL = has('keepl-all'), reachL = 2 + 2 * lvT('keepl'), keepV = has('keepv-all'), reachV = 2 + 2 * lvT('keepv'), keepG = has('keepg-all'), reachG = 2 * lvT('keepg'), keepC = has('keepc-all'), reachC = 2 * lvT('keepc'), keepS = has('keeps-all'), reachS = 2 + 2 * lvT('keeps'), keepD = has('keepd-all'), reachD = 2 + 2 * lvT('keepd');
@@ -1797,25 +1861,162 @@ function bakeTextures() {
     } catch (e) { /* no canvas: the flat colours under the textures stay */ }
   }
 }
-// first visit: a title sheet over the live game (the game runs behind it, nothing waits for it)
-function intro() {
-  const o = document.createElement('div'); o.className = 'over intro';
-  o.innerHTML = `<div class="box"><p class="kicker">7 layers · 1 world tree</p><h1>Layer<br><span>Up</span></h1>
-    <p class="lede">You start with a market stall and a few coins. Every upgrade web is hidden until you walk it, and every layer you open trades everything below it for a new currency: a mine, a storm grid, a lab, a star port, a black hole and a greenhouse. <strong>The numbers only go up.</strong></p>
-    <dl class="keys"><dt><kbd>Tap</kbd></dt><dd>pick a node in the web</dd><dt><kbd>Double-tap</kbd><kbd>Buy</kbd></dt><dd>buy it; its neighbours appear</dd><dt><kbd>Drag</kbd><kbd>Pinch</kbd></dt><dd>move and zoom the web</dd><dt><kbd>Layer up</kbd></dt><dd>start over one layer higher</dd></dl>
-    <div class="opt"><button type="button" class="primary" id="iGo">Open the stall</button></div></div>`;
-  document.body.appendChild(o);
-  $('iGo').addEventListener('click', () => { Sound.init(); o.remove(); setTimeout(() => toast('Tap the lit node', 'then Buy, or double-tap it. Each node you buy reveals its neighbours.', COL.coin), 300); });
+// the start screen: shown on every visit over the live game (it keeps running behind it). The scene is the game's own webs:
+// nodes light up from the centre outwards, then the floor flips to the next layer. Drawn per frame from cached paths, no noise.
+const RM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+const fxR = rng(777);   // effects use their own random numbers; the game's dice stay untouched
+const ICONP = {};
+function iconPaths(id) {
+  if (id in ICONP) return ICONP[id]; const out = []; ICONP[id] = out;
+  try {
+    const sym = document.getElementById(id); if (!sym || typeof Path2D === 'undefined') return out;
+    for (const el of sym.children || []) {
+      const t = (el.tagName || '').toLowerCase(), a = (k) => parseFloat(el.getAttribute(k)) || 0, p = new Path2D();
+      if (t === 'path') { out.push(new Path2D(el.getAttribute('d'))); continue; }
+      if (t === 'circle') p.arc(a('cx'), a('cy'), a('r'), 0, Math.PI * 2);
+      else if (t === 'ellipse') p.ellipse(a('cx'), a('cy'), a('rx'), a('ry'), 0, 0, Math.PI * 2);
+      else if (t === 'line') { p.moveTo(a('x1'), a('y1')); p.lineTo(a('x2'), a('y2')); }
+      else if (t === 'rect') p.rect(a('x'), a('y'), a('width'), a('height'));
+      else if (t === 'polyline' || t === 'polygon') { const v = (el.getAttribute('points') || '').trim().split(/[\s,]+/).map(Number); for (let i = 0; i + 1 < v.length; i += 2) (i ? p.lineTo(v[i], v[i + 1]) : p.moveTo(v[i], v[i + 1])); if (t === 'polygon') p.closePath(); }
+      else continue;
+      out.push(p);
+    }
+  } catch (e) { /* no icon then */ }
+  return out;
+}
+const iconId = (html) => ((/#(i-[\w-]+)/.exec(html || '') || [])[1] || 'i-diamond');
+const Attract = {
+  on: false, raf: 0, last: 0, t: 0, li: 0, lit: [], order: [], nextT: 0.8, wipe: -1, rings: [], sparks: [], pops: [], R: rng(4711),
+  start(box) {
+    this.box = box; this.c = box.querySelector('canvas'); this.g = this.c && this.c.getContext && this.c.getContext('2d'); if (!this.g) return;
+    this.fl = [...box.querySelectorAll('.fl')]; this.on = true; this.setLayer(0);
+    this.onR = () => this.size(); addEventListener('resize', this.onR); this.size();
+    this.onV = () => { cancelAnimationFrame(this.raf); if (!document.hidden && this.on) { this.last = 0; this.raf = requestAnimationFrame((t) => this.frame(t)); } };
+    document.addEventListener('visibilitychange', this.onV);
+    this.raf = requestAnimationFrame((t) => this.frame(t));
+  },
+  stop() { this.on = false; cancelAnimationFrame(this.raf); if (this.onR) removeEventListener('resize', this.onR); if (this.onV && document.removeEventListener) document.removeEventListener('visibilitychange', this.onV); },
+  size() {
+    const r = this.c.getBoundingClientRect(), dpr = Math.min(2, window.devicePixelRatio || 1);
+    this.w = Math.max(240, Math.round(r.width || 390)); this.h = Math.max(160, Math.round(r.height || 360)); this.k = dpr;
+    this.c.width = this.w * dpr; this.c.height = this.h * dpr; this.land = this.w > this.h * 1.35;
+    this.step = Math.round(Math.min(this.land ? this.h / 5.2 : this.w / 6.6, 64));
+  },
+  setLayer(i) {
+    this.li = i; const L = LAYERS[i].id, core = WEB[L][0], seen = new Set([core.id]), order = [core], R = this.R;
+    let front = nbrs(core).filter((m) => Math.abs(m.y) <= 2);
+    while (order.length < 15 && front.length) { const k = Math.floor(R() * Math.min(front.length, 3)), n = front.splice(k, 1)[0]; if (seen.has(n.id)) continue; seen.add(n.id); order.push(n); for (const m of nbrs(n)) if (!seen.has(m.id) && Math.abs(m.y) <= 2 && Math.abs(m.x) <= 3) front.push(m); front.sort((a, b) => a.d - b.d); }
+    this.order = order; this.lit = []; this.nextT = 0.7;
+    this.fl.forEach((f, k) => { const on = k === i % 2; if (on) f.style.backgroundImage = `var(--tx-${L})`; f.classList.toggle('on', on); });
+  },
+  frame(t) {
+    if (!this.on) return;
+    this.raf = requestAnimationFrame((tt) => this.frame(tt));
+    if (document.hidden) { this.last = t; return; }
+    const dt = Math.min(0.05, Math.max(0, (t - (this.last || t)) / 1000)); this.last = t; this.t += dt;
+    const g = this.g, w = this.w, h = this.h, T = this.t, L = LAYERS[this.li], col = L.c, st = this.step;
+    // light the next node; when the web has grown, layer up
+    if (this.wipe < 0) { this.nextT -= dt; if (this.nextT <= 0) { if (this.lit.length < this.order.length) { const n = this.order[this.lit.length]; this.lit.push(n); this.hit(n); this.nextT = (RM ? 0.7 : 0.38) + (n.kind === 'small' ? 0 : 0.2); } else this.wipe = 0; } }
+    else { this.wipe += dt / (RM ? 0.4 : 0.9); if (this.wipe >= 0.5 && !this.flipped) { this.flipped = true; this.setLayer((this.li + 1) % LAYERS.length); } if (this.wipe >= 1) { this.wipe = -1; this.flipped = false; } }
+    const cx = (this.land ? w * 0.72 : w * 0.5) + Math.sin(T * 0.31) * 8, cy = (this.land ? h * 0.5 : h * 0.45) + Math.cos(T * 0.23) * 6;
+    const P = (n) => [cx + n.x * st, cy + n.y * st];
+    g.setTransform(this.k, 0, 0, this.k, 0, 0); g.clearRect(0, 0, w, h);
+    const lit = new Set(this.lit.map((n) => n.id)), vis = this.order.filter((n) => lit.has(n.id) || n.kind === 'core' || nbrs(n).some((m) => lit.has(m.id)));
+    // links: dashed grey until both ends are lit
+    for (const n of vis) for (const m of nbrs(n)) {
+      if (!vis.includes(m) || !(m.x > n.x || m.y > n.y)) continue; const on = lit.has(n.id) && lit.has(m.id), [x1, y1] = P(n), [x2, y2] = P(m);
+      g.lineCap = 'round'; g.setLineDash([]); g.strokeStyle = 'rgba(7,8,11,.85)'; g.lineWidth = on ? 9 : 6; g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke();
+      g.strokeStyle = on ? col : '#5b616d'; g.lineWidth = on ? 3 : 1.6; g.setLineDash(on ? [] : [4, 6]); g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke();
+    }
+    g.setLineDash([]);
+    for (const n of vis) {
+      const on = lit.has(n.id), [x, y] = P(n), age = on ? T - (n._at || 0) : 9, pop = age < 0.3 ? 1 + Math.sin(age / 0.3 * Math.PI) * 0.22 : 1;
+      const sz = st * (n.kind === 'core' ? 0.74 : n.kind === 'key' ? 0.62 : n.kind === 'small' ? 0.54 : 0.62) * pop, r2 = sz / 2;
+      const shape = () => { g.beginPath(); if (n.kind === 'core' || n.kind === 'notable' || n.kind === 'inf') g.arc(x, y, r2, 0, Math.PI * 2); else if (n.kind === 'key') { g.moveTo(x, y - r2 * 1.2); g.lineTo(x + r2 * 1.2, y); g.lineTo(x, y + r2 * 1.2); g.lineTo(x - r2 * 1.2, y); g.closePath(); } else { const q = Math.max(3, sz * 0.12); g.moveTo(x - r2 + q, y - r2); g.arcTo(x + r2, y - r2, x + r2, y + r2, q); g.arcTo(x + r2, y + r2, x - r2, y + r2, q); g.arcTo(x - r2, y + r2, x - r2, y - r2, q); g.arcTo(x - r2, y - r2, x + r2, y - r2, q); g.closePath(); } };
+      g.save(); g.translate(0, 3); shape(); g.fillStyle = 'rgba(0,0,0,.55)'; g.fill(); g.restore();
+      shape(); g.fillStyle = on ? '#22262c' : '#14161b'; g.fill(); if (on) { g.save(); g.globalAlpha = 0.12; g.fillStyle = col; g.fill(); g.restore(); }
+      g.lineWidth = n.kind === 'core' || n.kind === 'key' ? 2.6 : 2; g.strokeStyle = on ? col : '#3a404c'; if (!on) g.setLineDash([4, 3]); g.stroke(); g.setLineDash([]);
+      if (on) { g.save(); g.beginPath(); g.moveTo(x - r2 * 0.6, y - r2 + 2.5); g.lineTo(x + r2 * 0.6, y - r2 + 2.5); g.strokeStyle = 'rgba(255,255,255,.12)'; g.lineWidth = 1; g.stroke(); g.restore(); }
+      let paths = iconPaths(iconId(n.icon)); if (!paths.length) paths = iconPaths('i-diamond'); const isz = sz * 0.5;
+      if (paths.length) { g.save(); g.translate(x - isz / 2, y - isz / 2); g.scale(isz / 24, isz / 24); g.strokeStyle = on ? (n.kind === 'core' ? '#ebe7df' : col) : '#5b616d'; g.lineWidth = 1.9; g.lineCap = 'round'; g.lineJoin = 'round'; for (const p of paths) g.stroke(p); g.restore(); }
+    }
+    // rings, sparks and the numbers each purchase throws up
+    for (const r of this.rings) { r.a += dt; const k = r.a / 0.55; g.globalAlpha = Math.max(0, 1 - k); g.strokeStyle = col; g.lineWidth = 2; g.beginPath(); g.arc(r.x, r.y, r.r * (1 + k * 0.9), 0, Math.PI * 2); g.stroke(); }
+    g.globalAlpha = 1; this.rings = this.rings.filter((r) => r.a < 0.55);
+    g.fillStyle = col; for (const p of this.sparks) { p.a += dt; p.x += p.vx * dt; p.y += p.vy * dt; p.vx *= 0.92; p.vy *= 0.92; if (p.a < 0.5) { g.globalAlpha = 1 - p.a / 0.5; g.fillRect(p.x - 2, p.y - 2, 4, 4); } }
+    g.globalAlpha = 1; this.sparks = this.sparks.filter((p) => p.a < 0.5);
+    g.font = `700 ${Math.round(Math.max(13, st * 0.27))}px "Spline Sans Mono", ui-monospace, monospace`; g.textAlign = 'center'; g.lineJoin = 'round';
+    for (const p of this.pops) { p.a += dt; const k = Math.min(1, p.a / 1.1), y = p.y - 26 * (1 - (1 - k) * (1 - k)); g.globalAlpha = k < 0.1 ? k / 0.1 : 1 - Math.pow((k - 0.1) / 0.9, 2); g.lineWidth = 3.5; g.strokeStyle = '#0b0c0f'; g.strokeText(p.s, p.x, y); g.fillStyle = p.c; g.fillText(p.s, p.x, y); }
+    g.globalAlpha = 1; this.pops = this.pops.filter((p) => p.a < 1.1);
+    // the HUD label of the layer on show
+    g.font = '700 11px "Spline Sans Mono", ui-monospace, monospace'; g.textAlign = this.land ? 'right' : 'left';
+    const lx = this.land ? w - 14 : 14, ly = 22; g.fillStyle = 'rgba(11,13,17,.7)'; const lab = `LAYER ${this.li + 1}/7 · ${L.name.toUpperCase()}`, tw = g.measureText(lab).width;
+    g.fillRect(this.land ? lx - tw - 8 : lx - 6, ly - 13, tw + 14, 19); g.fillStyle = col; g.fillRect(this.land ? lx + 4 : lx - 6, ly - 13, 2, 19); g.fillStyle = '#ebe7df'; g.fillText(lab, lx + (this.land ? 0 : 2), ly);
+    // the layer-up wipe: a band of the next layer's colour rises through the scene
+    if (this.wipe >= 0) { const nx = LAYERS[(this.flipped ? this.li : (this.li + 1) % LAYERS.length)].c, k = this.wipe, bh = h * 0.5, y = h - (h + bh) * k; g.fillStyle = nx; g.globalAlpha = 0.9; g.fillRect(0, y, w, bh); g.globalAlpha = 1; g.fillStyle = '#0b0c0f'; g.fillRect(0, y, w, 3); g.fillRect(0, y + bh - 3, w, 3);
+      g.font = `400 ${Math.round(bh * 0.34)}px "Saira Stencil One", Impact, sans-serif`; g.textAlign = 'center'; g.fillStyle = '#101217'; g.fillText('Layer up', this.land ? w * 0.72 : w / 2, y + bh * 0.62); }
+    this.scrim(g, w, h);
+  },
+  hit(n) {
+    n._at = this.t; const st = this.step, cx = (this.land ? this.w * 0.72 : this.w * 0.5) + Math.sin(this.t * 0.31) * 8, cy = (this.land ? this.h * 0.5 : this.h * 0.45) + Math.cos(this.t * 0.23) * 6, x = cx + n.x * st, y = cy + n.y * st;
+    this.rings.push({ x, y, r: st * 0.32, a: 0 });
+    if (!RM) for (let i = 0; i < 6; i++) { const a = this.R() * Math.PI * 2, v = 60 + this.R() * 80; this.sparks.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, a: 0 }); }
+    const txt = n.kind === 'core' ? '×2' : n.kind === 'key' ? 'KEYSTONE' : ['×2', '+25 %', '×1.5', '+1 lv', '×3'][Math.floor(this.R() * 5)];
+    this.pops.push({ x, y: y - st * 0.4, s: txt, c: n.kind === 'key' ? '#ebe7df' : LAYERS[this.li].c, a: 0 });
+  },
+  scrim(g, w, h) {   // a fade into the page colour drawn as thin strips (no gradient object)
+    if (!this.land) { const y0 = Math.round(h * 0.72), N = 28; for (let i = 0; i < N; i++) { const a = Math.round(y0 + (h - y0) * i / N), b = Math.round(y0 + (h - y0) * (i + 1) / N); g.fillStyle = `rgba(16,18,23,${(0.98 * Math.pow((i + 0.5) / N, 1.25)).toFixed(3)})`; g.fillRect(0, a, w, b - a); } }
+    else { const xa = Math.round(w * 0.4), x1 = w * 0.64, N = 36; g.fillStyle = 'rgba(16,18,23,.9)'; g.fillRect(0, 0, xa, h); for (let i = 0; i < N; i++) { const a = Math.round(xa + (x1 - xa) * i / N), b = Math.round(xa + (x1 - xa) * (i + 1) / N); g.fillStyle = `rgba(16,18,23,${(0.9 * Math.pow(1 - (i + 0.5) / N, 1.3)).toFixed(3)})`; g.fillRect(a, 0, b - a, h); } }
+  },
+};
+const Title = { open: false, queue: [] };
+let awayNote = null;
+const later = (fn) => setTimeout(() => { if (Title.open) Title.queue.push(fn); else fn(); }, 300);
+function intro(first) {
+  const o = document.createElement('div'); o.className = 'ttl'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true'); o.setAttribute('aria-label', 'Layer Up');
+  const back = !first, chips = [];
+  if (back) { chips.push(`<span class="tchip" style="--tc:${LAYERS[S.top].c}">Layer <b>${S.top + 1}/7</b></span>`, `<span class="tchip" style="--tc:${COL.coin}">${I('coin')} earned <b>${fmt(S.life)}</b></span>`); if (awayNote) chips.push(`<span class="tchip" style="--tc:${COL.grow}">Away <b>${awayNote.mins} min</b></span>`); }
+  o.innerHTML = `<div class="tscene"><div class="fl"></div><div class="fl"></div><canvas aria-hidden="true"></canvas></div><div class="tcol"><p class="kicker">7 layers · 1 world tree</p><h1>Layer<br><span>Up</span></h1>
+    <p class="tpitch">A market stall, a hidden upgrade web and six layers above it. <strong>The numbers only go up.</strong></p>
+    <div class="tchips">${chips.join('')}</div>
+    <button type="button" class="tplay" id="iGo">${back ? `Back to the ${LAYERS[S.tab].name}` : 'Open the stall'}</button>
+    <div class="trow"><button type="button" class="tsec" id="iMenu">${I('gear')} Stats &amp; board</button><button type="button" class="tsec" id="iSnd"></button></div>
+    <details class="thow" id="iHow"><summary>How to play</summary>
+    <p>You start with a market stall and a few coins. Every upgrade web is hidden until you walk it, and every layer you open trades everything below it for a new currency: a mine, a storm grid, a lab, a star port, a black hole and a greenhouse.</p>
+    <dl class="keys"><dt><kbd>Tap</kbd></dt><dd>pick a node in the web</dd><dt><kbd>Double-tap</kbd><kbd>Buy</kbd></dt><dd>buy it; its neighbours appear</dd><dt><kbd>Drag</kbd><kbd>Pinch</kbd></dt><dd>move and zoom the web</dd><dt><kbd>Layer up</kbd></dt><dd>start over one layer higher</dd></dl></details>
+    <div class="foot"><a class="link-btn" data-hub href="https://lennify44.github.io/arcade/" target="_blank" rel="noopener">All games</a><button class="link-btn" type="button" data-feedback data-feedback-btn>Feedback</button></div></div>`;
+  document.body.appendChild(o); Title.open = true;
+  const how = o.querySelector('#iHow'), pref = store.get('layer-up-howto', null);
+  how.open = pref === null ? first : !!pref; how.addEventListener('toggle', () => store.set('layer-up-howto', how.open ? 1 : 0));
+  const snd = () => setH($('iSnd'), `${S.muted ? I('mute') : I('sound')} ${S.muted ? 'Sound off' : 'Sound on'}`); snd();
+  $('iSnd').addEventListener('click', () => { $('btnMute').click(); snd(); });
+  const close = (then) => {
+    if (!Title.open) return; Title.open = false; Sound.init(); o.classList.add('out');
+    setTimeout(() => { Attract.stop(); o.remove(); if (then) then();
+      if (first) setTimeout(() => toast('Tap the lit node', 'then Buy, or double-tap it. Each node you buy reveals its neighbours.', COL.coin), 300);
+      const q = Title.queue.splice(0); q.forEach((fn) => fn()); }, RM ? 10 : 230);
+  };
+  $('iGo').addEventListener('click', () => close());
+  $('iMenu').addEventListener('click', () => close(() => openMenu()));
+  Attract.start(o.querySelector('.tscene'));
 }
 
 // ---------- loop, offline time, first-time hints
-let last = performance.now(), saveT = 0, uiT = 0, achT = 0;
+let last = performance.now(), saveT = 0, uiT = 0, achT = 0, tickT = 0, tickL = -1, tickV = 0;
+const LIFE = { coin: 'life', gem: 'gemsLife', volt: 'voltsLife', lab: 'elemsLife', star: 'starsLife', void: 'dmLife', grow: 'sapLife' };
+function incomeTick() {
+  const L = LAYERS[S.tab], v = Number(S[LIFE[L.id]]) || 0, d = v - tickV, same = tickL === S.tab; tickL = S.tab; tickV = v;
+  if (!same || !(d > 0) || Title.open || document.hidden || RM) return;
+  const m = $('main'); if (!m || !m.getBoundingClientRect) return; let r = m.getBoundingClientRect(); if (document.createRange) { const g = document.createRange(); g.selectNodeContents(m); const q = g.getBoundingClientRect(); if (q.width) r = q; }
+  const e = document.createElement('div'); e.className = 'ipop'; e.innerHTML = `+${fmt(d)} ${L.icon}`; e.style.left = `${Math.round(r.left + r.width + 10)}px`; e.style.top = `${Math.round(r.top + r.height * 0.5 - 4)}px`; document.body.appendChild(e); setTimeout(() => e.remove(), 1250);
+}
 function frame(now) {
   requestAnimationFrame(frame);
   const dt = Math.min(1, (now - last) / 1000); last = now;
   let g = dt * (S.speed || 1); const part = Math.max(0.5, g / 40);
   while (g > 1e-9) { const d = Math.min(part, g); step(d); automate(d); g -= d; }
   uiT += dt; if (uiT > 0.2) { uiT = 0; render(false); }
+  tickT += dt; if (tickT > 2.5) { tickT = 0; incomeTick(); }
   achT += dt; if (achT > 1) { achT = 0; checkAch(); }
   saveT += dt; if (saveT > 5) { saveT = 0; save(); }
 }
@@ -1828,14 +2029,15 @@ function catchUp(sec, title, n = 400) {
   if (S.starsLife > s0) bits.push(`+${fmt(S.starsLife - s0)} ${I('stars')}`); if (S.dmLife > d0) bits.push(`+${fmt(S.dmLife - d0)} ${I('orb')}`); if (S.rad > r0) bits.push(`+${fmt(S.rad - r0)} ${I('radiation')}`);
   if (S.top >= 2 && !robOn('autodis')) bits.push(`capacitor ${Math.floor(ch0 * 100)} → ${Math.floor(S.charge * 100)} %`);
   if (S.st.trips > tr0) bits.push(`${S.st.trips - tr0} ship trips`); if (S.dealQ > 0) bits.push(`${S.dealQ} deal${S.dealQ > 1 ? 's' : ''} waiting`);
-  setTimeout(() => toast(title, bits.join(' · ')), 300);
+  later(() => toast(title, bits.join(' · ')));
 }
 (function offline() {
   const away = Math.min(8 * 3600, (Date.now() - (S.last || Date.now())) / 1000);
   if (away < 30) return;
+  awayNote = { mins: Math.round(away / 60) };
   catchUp(away, `Welcome back: ${Math.round(away / 60)} min`);
 })();
-if (!S.hints.first) { S.hints.first = 1; intro(); }
+{ const first = !S.hints.first; S.hints.first = 1; intro(first); }
 document.addEventListener('visibilitychange', () => { if (document.hidden) save(); });
 addEventListener('pagehide', save);
 document.querySelectorAll('a[data-hub]').forEach((a) => { if (location.hostname === 'lennify44.github.io') a.removeAttribute('target'); });

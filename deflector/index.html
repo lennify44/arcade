@@ -52,7 +52,7 @@ body {
 #game { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; background: var(--wall); }
 .hud { position: absolute; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; pointer-events: none;
   padding: max(8px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) 0 max(12px, env(safe-area-inset-left)); text-shadow: 0 1px 0 #000; }
-.score { font-family: var(--display); font-size: 34px; line-height: 1; letter-spacing: 0.01em; font-variant-numeric: tabular-nums; color: var(--paper); }
+.score { transform-origin: 0 70%; font-family: var(--display); font-size: 34px; line-height: 1; letter-spacing: 0.01em; font-variant-numeric: tabular-nums; color: var(--paper); }
 .sub { margin-top: 4px; display: flex; gap: 0.5em; align-items: baseline; font-family: var(--mono); font-weight: 500; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--dim); font-variant-numeric: tabular-nums; }
 .sub b { color: var(--paper); font-weight: 700; margin-right: 0.6em; }
 .hprow { margin-top: 5px; display: flex; align-items: center; gap: 8px; font: 500 11px var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--dim); }
@@ -147,6 +147,87 @@ kbd { font: 500 12px var(--mono); color: var(--paper); border: 1px solid #484e5b
 .cards { background: rgba(14, 12, 30, 0.72); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
 #screenPause, #screenOver { background: rgba(16, 14, 34, 0.6); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
 #screenStart { background: rgba(14, 12, 28, 0.8); }
+/* ---- design pass 2 (2026-12-23): live attract scene, title over its lower edge, one big PLAY, the rules folded away */
+#screenStart { display: block; padding: 0; background: transparent; }
+.start { min-height: 100%; display: flex; flex-direction: column; }
+.start-scene { flex: none; height: 42vh; height: 42svh; min-height: 190px; pointer-events: none; }
+.start-body { position: relative; flex: 1 0 auto; padding: 0 max(20px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left)); background: rgba(var(--scrim), 0.95); }
+.start-body::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 130px; pointer-events: none; background: linear-gradient(rgba(var(--scrim), 0), rgba(var(--scrim), 0.95)); }
+.start-col { position: relative; width: 100%; max-width: 440px; margin-inline: auto; display: grid; gap: 14px; }
+.start-col > * { margin: 0; min-width: 0; }
+.start-head { margin-top: -104px; display: grid; gap: 4px; }
+.start-head .kicker { text-shadow: 0 1px 0 rgba(0, 0, 0, 0.6); }
+.start .logo { font-size: clamp(66px, min(20vw, 11.5vh), 108px); line-height: 0.84; text-shadow: 0 3px 0 rgba(0, 0, 0, 0.35); }
+.pitch { margin: 0; max-width: 34em; color: var(--dim); font-size: 16px; line-height: 1.42; text-wrap: pretty; }
+.pitch strong { color: var(--paper); font-weight: 600; }
+.play-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 2px; }
+.btn-play { flex: 1 1 100%; max-width: 360px; min-height: 58px; display: inline-flex; align-items: center; justify-content: center; gap: 12px; font-size: 18px; letter-spacing: 0.18em; }
+.btn-play svg { width: 16px; height: 16px; flex: none; }
+.chip { margin: 0; padding: 4px 9px; border: 1px solid var(--line); border-radius: 3px; background: rgba(11, 13, 17, 0.55); font: 500 12px var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--dim); font-variant-numeric: tabular-nums; }
+.chip b { color: var(--acc); font-weight: 700; }
+.chip:empty { display: none; }
+.sec-row { display: flex; flex-wrap: wrap; gap: 8px; max-width: 360px; }
+.sec-btn { flex: 1 1 0; min-width: max-content; min-height: 44px; padding: 0 14px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid #4a505c; border-radius: 3px; background: rgba(11, 13, 17, 0.45); color: var(--paper); cursor: pointer; font: 700 12px var(--body); letter-spacing: 0.14em; text-transform: uppercase; white-space: nowrap; }
+.sec-btn svg { width: 16px; height: 16px; flex: none; }
+.sec-btn[aria-expanded="true"] { border-color: var(--acc); color: var(--acc); }
+.howto { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.howto > summary { min-height: 48px; display: flex; align-items: center; justify-content: space-between; cursor: pointer; list-style: none; font: 600 12px var(--body); letter-spacing: 0.24em; text-transform: uppercase; color: var(--paper); }
+.howto > summary::-webkit-details-marker { display: none; }
+.howto > summary::after { content: ""; width: 8px; height: 8px; margin-right: 6px; border-right: 2px solid var(--dim); border-bottom: 2px solid var(--dim); transform: translateY(-2px) rotate(45deg); transition: transform 0.2s; }
+.howto[open] > summary::after { transform: translateY(2px) rotate(-135deg); }
+.howto > summary:focus-visible { outline: 2px solid var(--paper); outline-offset: 2px; }
+.howto-body { display: grid; gap: 14px; padding: 2px 0 18px; }
+.howto-body > * { margin: 0; }
+.start-more { display: grid; gap: 10px; margin-top: 6px; }
+.start-more > * { margin: 0; }
+/* buttons: pressed, hover (desktop), focus */
+.btn, .link-btn, .sec-btn, .lb-tabs button, .icon-btn { transition: transform 0.08s ease-out, filter 0.12s, border-color 0.12s, background-color 0.12s; }
+.btn:active, .link-btn:active, .sec-btn:active, .lb-tabs button:active, .icon-btn:active { transform: translateY(1px) scale(0.97); }
+@media (hover: hover) { .sec-btn:hover, .link-btn.ghost:hover, .lb-tabs button:hover { border-color: var(--paper); } .icon-btn:hover { background: rgba(235, 231, 223, 0.14); } }
+.sec-btn:focus-visible { outline: 2px solid var(--paper); outline-offset: 3px; }
+/* screen transitions */
+.screen:not([hidden]) { animation: scr-in 0.22s ease-out both; }
+@keyframes scr-in { from { opacity: 0; } }
+.screen:not([hidden]) .start-col, .screen:not([hidden]) .menu { animation: scr-up 0.24s ease-out both; }
+@keyframes scr-up { from { transform: translateY(10px); } }
+.hud:not([hidden]) { animation: hud-in 0.25s ease-out 0.05s both; }
+@keyframes hud-in { from { opacity: 0; transform: translateY(-8px); } }
+.fader { position: absolute; inset: 0; z-index: 4; pointer-events: none; opacity: 0; background: var(--night); }
+.fader.go { animation: fade-out 0.24s ease-out both; }
+@keyframes fade-out { from { opacity: 0.85; } to { opacity: 0; } }
+/* results: score counts up, NEW BEST stamp, stats one after another, the big "again" button first */
+.score-wrap { position: relative; display: flex; align-items: flex-end; gap: 14px; flex-wrap: wrap; }
+.stamp { align-self: center; padding: 5px 10px 4px; border: 2px solid var(--acc); border-radius: 3px; color: var(--acc); font: 400 18px var(--display); letter-spacing: 0.08em; text-transform: uppercase; transform: rotate(-7deg); background: rgba(11, 13, 17, 0.5); }
+.stamp:not([hidden]) { animation: stamp-in 0.32s cubic-bezier(0.2, 1.6, 0.4, 1) 0.75s both; }
+@keyframes stamp-in { from { opacity: 0; transform: rotate(-7deg) scale(2.2); } }
+#screenOver:not([hidden]) .stats > div { animation: stat-in 0.28s ease-out both; }
+#screenOver:not([hidden]) .stats > div:nth-child(1) { animation-delay: 0.28s; }
+#screenOver:not([hidden]) .stats > div:nth-child(2) { animation-delay: 0.35s; }
+#screenOver:not([hidden]) .stats > div:nth-child(3) { animation-delay: 0.42s; }
+#screenOver:not([hidden]) .stats > div:nth-child(4) { animation-delay: 0.49s; }
+#screenOver:not([hidden]) .stats > div:nth-child(5) { animation-delay: 0.56s; }
+@keyframes stat-in { from { opacity: 0; transform: translateY(8px); } }
+#screenOver .cta-row .btn { flex: 1 1 100%; max-width: 360px; min-height: 56px; font-size: 17px; letter-spacing: 0.16em; }
+@media (min-aspect-ratio: 5/4) {
+  #screenStart { background: linear-gradient(90deg, rgba(var(--scrim), 0.94) 0, rgba(var(--scrim), 0.88) 36%, rgba(var(--scrim), 0.35) 52%, rgba(var(--scrim), 0) 64%); }
+  .start { display: block; }
+  .start-scene { display: none; }
+  .start-body { width: min(48%, 500px); background: none; padding: max(16px, env(safe-area-inset-top)) 16px max(18px, env(safe-area-inset-bottom)) max(26px, env(safe-area-inset-left)); }
+  .start-body::before { display: none; }
+  .start-col { margin: 0; max-width: none; gap: 11px; }
+  .start-head { margin-top: 0; }
+  .start .logo { font-size: clamp(50px, min(15.5vh, 8vw), 112px); }
+  .pitch { font-size: 15px; line-height: 1.38; }
+  .btn-play { min-height: 56px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .screen:not([hidden]), .screen:not([hidden]) .start-col, .screen:not([hidden]) .menu, .hud:not([hidden]), #screenOver:not([hidden]) .stats > div, .stamp:not([hidden]) { animation-duration: 0.01s; animation-delay: 0s; }
+  .fader.go { animation: none; }
+}
+#stage { --scrim: 14, 12, 28; }
+.sec-row .sec-btn:only-child { flex: 0 1 auto; }
+.start .logo.logo-one { font-size: clamp(44px, 19vw, 96px); white-space: nowrap; }
+@media (min-aspect-ratio: 5/4) { .start .logo.logo-one { font-size: clamp(42px, min(14vh, 6.6vw), 100px); } }
 </style>
 <!-- /source:head -->
 </head>
@@ -165,29 +246,44 @@ kbd { font: 500 12px var(--mono); color: var(--paper); border: 1px solid #484e5b
     </div>
   </div>
   <div class="hint" id="hint" hidden>Drag anywhere to swing the shield</div>
+  <div class="fader" id="fader" aria-hidden="true"></div>
   <div class="cards" id="cards" hidden><div class="box"><p class="kicker">Refit</p><h2 id="cardsTitle">Wave cleared</h2><p>Pick one. It stays for the whole run.</p><div class="row" id="cardRow"></div></div></div>
 
   <section class="screen" id="screenStart" aria-label="Start">
-    <div class="menu">
-      <div class="main">
-        <p class="kicker">1 core · 1 shield · 360°</p>
-        <h1 class="logo">De<br><span>flector</span></h1>
-        <p class="lede">A ring of gun bots circles your reactor and every one of them is aiming at it. You get one shield. Catch a shot with the middle of it and the shot goes straight back to whoever fired it. <strong>The bots never run out of ammo.</strong></p>
-        <dl class="keys">
-          <dt><kbd>Drag</kbd></dt><dd>Swing the shield around the core, anywhere on the screen.</dd>
-          <dt><kbd>Centre</kbd></dt><dd>A perfect parry. The shot homes in on its owner and hits twice as hard.</dd>
-          <dt><kbd>Drone</kbd></dt><dd>Flies straight in. Bash it with the shield before it reaches the core.</dd>
-          <dt><kbd>Bomb</kbd></dt><dd>Slow and pink. Bounce it into a group of bots.</dd>
-        </dl>
-        <div class="cta-row"><button class="btn" id="btnPlay" type="button"><span>Start wave 1</span></button></div>
-        <p class="best" id="bestStart"></p>
-        <div class="sub-row"><a class="link-btn" data-hub href="https://lennify44.github.io/arcade/" target="_blank" rel="noopener">All games</a></div>
-      </div>
-      <div class="side">
-        <h2 class="label">World leaderboard <span id="lbWho"></span></h2>
-        <div class="lb-tabs" id="lbTabs"><button type="button" data-lb="alltime" aria-pressed="true">All time</button><button type="button" data-lb="daily" aria-pressed="false">Today</button></div>
-        <ol class="toplist" id="lbList"><li class="none">Loading…</li></ol>
-      </div>
+    <div class="start">
+      <div class="start-scene" aria-hidden="true"></div>
+      <div class="start-body"><div class="start-col">
+        <div class="start-head">
+          <p class="kicker">1 core · 1 shield · 360°</p>
+          <h1 class="logo logo-one">De<span>flector</span></h1>
+        </div>
+        <p class="pitch">A ring of gun bots, one reactor, one shield. Hit a shot with the middle and it goes back to whoever fired it. <strong>The bots never run out of ammo.</strong></p>
+        <div class="play-row">
+          <button class="btn btn-play" id="btnPlay" type="button"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg><span>Start wave 1</span></button>
+          <p class="best chip" id="bestStart"></p>
+        </div>
+        <div class="sec-row">
+          <button class="sec-btn" id="btnBoard" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V11M12 20V5M19 20v-6"/><path d="M3 20h18"/></svg>World leaderboard</button>
+        </div>
+        <details class="howto" id="howto">
+          <summary>How to play</summary>
+          <div class="howto-body">
+            <p class="lede">A ring of gun bots circles your reactor and every one of them is aiming at it. You get one shield. Catch a shot with the middle of it and the shot goes straight back to whoever fired it. <strong>The bots never run out of ammo.</strong></p>
+            <dl class="keys">
+              <dt><kbd>Drag</kbd></dt><dd>Swing the shield around the core, anywhere on the screen.</dd>
+              <dt><kbd>Centre</kbd></dt><dd>A perfect parry. The shot homes in on its owner and hits twice as hard.</dd>
+              <dt><kbd>Drone</kbd></dt><dd>Flies straight in. Bash it with the shield before it reaches the core.</dd>
+              <dt><kbd>Bomb</kbd></dt><dd>Slow and pink. Bounce it into a group of bots.</dd>
+            </dl>
+          </div>
+        </details>
+        <div class="start-more" id="startBoard">
+          <h2 class="label">World leaderboard <span id="lbWho"></span></h2>
+          <div class="lb-tabs" id="lbTabs"><button type="button" data-lb="alltime" aria-pressed="true">All time</button><button type="button" data-lb="daily" aria-pressed="false">Today</button></div>
+          <ol class="toplist" id="lbList"><li class="none">Loading…</li></ol>
+          <div class="sub-row"><a class="link-btn" data-hub href="https://lennify44.github.io/arcade/" target="_blank" rel="noopener">All games</a></div>
+        </div>
+      </div></div>
     </div>
   </section>
 
@@ -204,7 +300,7 @@ kbd { font: 500 12px var(--mono); color: var(--paper); border: 1px solid #484e5b
     <div class="menu">
       <div class="main">
         <p class="kicker" id="overEyebrow">Core destroyed</p>
-        <h1 class="logo" id="overTitle" style="font-size: clamp(52px, min(14vw, 20vh), 104px)">0</h1>
+        <div class="score-wrap"><h1 class="logo" id="overTitle" style="font-size: clamp(52px, min(14vw, 20vh), 104px)">0</h1><span class="stamp" id="overStamp" hidden>New best</span></div>
         <dl class="stats">
           <div><dt>Wave</dt><dd id="overWave">1</dd></div>
           <div><dt>Bots</dt><dd id="overKills">0</dd></div>
@@ -345,6 +441,7 @@ function startRun() {
   ['screenStart', 'screenOver', 'screenPause'].forEach((id) => { $(id).hidden = true; }); $('cards').hidden = true;
   $('hud').hidden = false; $('hint').hidden = false; $('hint').classList.remove('fade'); setTimeout(() => $('hint').classList.add('fade'), 3500);
   nextWave(); Sound.startBeat(); updateHud();
+  ATT.on = false; HUDFX.length = 0; fadeIn(); hudTarget();
 }
 function nextWave() {
   game.wave++; game.picking = false; $('cards').hidden = true;
@@ -381,7 +478,7 @@ function endRun() {
   const sc = Math.floor(game.score), isBest = sc > profile.best;
   profile.best = Math.max(profile.best, sc); profile.bestWave = Math.max(profile.bestWave, game.wave); profile.runs++; saveProfile();
   $('overEyebrow').textContent = isBest && sc > 0 ? 'New best score' : 'Core destroyed';
-  $('overTitle').textContent = fmt(sc);
+  $('overTitle').textContent = fmt(sc); countUp($('overTitle'), sc); $('overStamp').hidden = !(isBest && sc > 0);
   $('overWave').textContent = game.wave; $('overKills').textContent = game.kills; $('overPerfect').textContent = game.perfects; $('overBest').textContent = fmt(profile.best);
   $('overTip').textContent = game.perfects < 3 ? 'Catch shots with the middle of the shield: perfect parries fire them straight back.' : game.wave < 6 ? 'Drones fly in: bash them with the shield before they reach the core.' : 'Bombs are slow: deflect them into a group of bots.';
   $('hud').hidden = true; $('hint').hidden = true; $('cards').hidden = true; $('screenOver').hidden = false;
@@ -509,7 +606,7 @@ function hitFoe(f, dmg, how) {
   f.hp -= dmg; f.flash = 0.12;
   if (f.hp > 0) { pop(`-${dmg}`, f.x, f.y - f.r - 8, '#ebe7df', 0.5, 0.8); Sound.ping(game.combo); return; }
   f.dead = true; game.kills++;
-  const pts = KINDS[f.kind].pts * mult(); game.score += pts;
+  const pts = KINDS[f.kind].pts * mult(); game.score += pts; sparksToHud(f.x, f.y, KINDS[f.kind].col, f.kind === 'boss' ? 8 : 3);
   pop(`+${fmt(pts)}`, f.x, f.y - 20, f.kind === 'boss' ? '#f0b030' : '#ebe7df', 0.8, f.kind === 'boss' ? 1.6 : 0.9);
   burst(f.x, f.y, KINDS[f.kind].col, f.kind === 'boss' ? 60 : 18, f.kind === 'boss' ? 520 : 320); burst(f.x, f.y, '#ebe7df', 6, 200);
   game.rings.push({ x: f.x, y: f.y, r: f.r, max: f.r * 3, life: 0.35, c: KINDS[f.kind].col });
@@ -716,7 +813,8 @@ function drawFrame() {
   // stars drift a little and lean away from the shield
   const px = -Math.cos(game.aim) * 10, py = -Math.sin(game.aim) * 10;
   ctx.save(); ctx.translate(Math.round(px + game.t * 4), Math.round(py)); ctx.fillStyle = ART.starPat || '#0c0e13'; ctx.fillRect(-px - game.t * 4 - 2, -py - 2, W + 4, H + 4); ctx.restore();
-  const sh = game.shake;
+  if (ATT.on) { drawAttract(); ctx.fillStyle = ART.grainPat || 'rgba(0,0,0,0)'; ctx.fillRect(0, 0, W, H); return; }
+  const sh = RM ? 0 : game.shake;
   ctx.save(); ctx.translate(cx + (sh ? rnd(-sh, sh) * 0.5 : 0), cy + (sh ? rnd(-sh, sh) * 0.5 : 0)); ctx.scale(s, s);
   const dk = ART.deck; ctx.imageSmoothingEnabled = false; ctx.drawImage(dk, -dk.width / 2, -dk.height / 2); ctx.imageSmoothingEnabled = true;
   for (const f of game.foes) drawFoe(f);
@@ -754,7 +852,7 @@ function drawFrame() {
   for (const p of game.parts) { ctx.globalAlpha = clamp(p.life / p.max * 1.5, 0, 1); ctx.fillStyle = p.c; const q = Math.max(2, Math.round(p.r * 1.5)); ctx.fillRect(Math.round(p.x - q / 2), Math.round(p.y - q / 2), q, q); }
   ctx.globalAlpha = 1;
   ctx.textAlign = 'center'; ctx.lineJoin = 'round';
-  for (const p of game.pops) { ctx.globalAlpha = clamp(p.life / p.max * 2, 0, 1); const big = p.size >= 1.2, sz = Math.round((big ? 24 : 21) * p.size); ctx.font = big ? `${sz}px "Saira Stencil One", Impact, sans-serif` : `700 ${sz}px "Saira Semi Condensed", "Arial Narrow", sans-serif`; ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(11,13,17,0.9)'; ctx.strokeText(p.t, p.x, p.y); ctx.fillStyle = p.c; ctx.fillText(p.t, p.x, p.y); }
+  for (const p of game.pops) { ctx.globalAlpha = clamp(p.life / p.max * 2, 0, 1); const big = p.size >= 1.2, sz = Math.round((big ? 24 : 21) * p.size); ctx.font = big ? `${sz}px "Saira Stencil One", Impact, sans-serif` : `700 ${Math.round(sz * 0.9)}px "Spline Sans Mono", ui-monospace, monospace`; ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(11,13,17,0.9)'; ctx.strokeText(p.t, p.x, p.y); ctx.fillStyle = p.c; ctx.fillText(p.t, p.x, p.y); }
   ctx.globalAlpha = 1;
   ctx.restore();
   ctx.fillStyle = ART.grainPat || 'rgba(0,0,0,0)'; ctx.fillRect(0, 0, W, H);
@@ -768,8 +866,138 @@ function drawFrame() {
   }
   if (game.call) { game.call.t += 1 / 60; const c = game.call, a = clamp(1.4 - c.t, 0, 1), sc = 1 + Math.max(0, 0.25 - c.t) * 2; ctx.save(); ctx.translate(W / 2, H * 0.24); ctx.scale(sc, sc); ctx.globalAlpha = a; ctx.font = `${Math.round(Math.min(c.big ? 60 : 48, W / 7.5))}px "Saira Stencil One", Impact, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round'; ctx.lineWidth = 7; ctx.strokeStyle = 'rgba(11,13,17,0.9)'; ctx.strokeText(c.text, 0, 0); ctx.fillStyle = c.big ? '#ebe7df' : '#e8a317'; ctx.fillText(c.text, 0, 0); ctx.restore(); ctx.globalAlpha = 1; if (c.t > 1.4) game.call = null; }
   if (game.slow > 0) { ctx.fillStyle = `rgba(88,208,192,${0.08 * Math.min(1, game.slow * 4)})`; ctx.fillRect(0, 0, W, H); }
-  if (game.flash > 0) { ctx.fillStyle = game.hurtT > 0 ? `rgba(224,80,60,${game.flash})` : `rgba(235,231,223,${game.flash * 0.7})`; ctx.fillRect(0, 0, W, H); }
+  drawHudFx();
+  if (game.flash > 0 && !RM) { ctx.fillStyle = game.hurtT > 0 ? `rgba(224,80,60,${game.flash})` : `rgba(235,231,223,${game.flash * 0.7})`; ctx.fillRect(0, 0, W, H); }
 }
+
+// ---------- feel helpers (2026-12-23): reduced motion, fades, results count-up, points that fly into the score
+const RM = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+let FXDT = 0, countTok = 0;
+function fadeIn() { const f = $('fader'); if (!f || RM) return; f.classList.remove('go'); void f.offsetWidth; f.classList.add('go'); }
+function countUp(el, to, ms = 800) {
+  const tok = ++countTok, t0 = performance.now();
+  if (RM || to <= 0) { el.textContent = fmt(to); return; }
+  const step = (now) => { if (tok !== countTok) return; const k = Math.min(1, (now - t0) / ms); el.textContent = fmt(to * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); };
+  el.textContent = '0'; requestAnimationFrame(step);
+}
+function bestChip(el, best, extra) { el.textContent = ''; if (!best) return; const b = mk('b'); b.textContent = fmt(best); el.append('Best ', b, extra ? ` · ${extra}` : ''); }
+const HUDFX = [], HUDT = { x: 46, y: 26 };
+function hudTarget() { const r = $('score').getBoundingClientRect(), c = cv.getBoundingClientRect(); if (r && r.width) { HUDT.x = r.left - c.left + Math.min(46, r.width / 2); HUDT.y = r.top - c.top + r.height * 0.55; } }
+function bumpScore() { const el = $('score'); if (!RM && el.animate) el.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.16)', offset: 0.35 }, { transform: 'scale(1)' }], { duration: 240, easing: 'ease-out' }); }
+function sparksToHud(x, y, c, n) {
+  if (RM) { bumpScore(); return; }
+  const sx = L.cx + x * L.s, sy = L.cy + y * L.s;
+  for (let i = 0; i < n && HUDFX.length < 40; i++) HUDFX.push({ x0: sx, y0: sy, cx: sx + rnd(-70, 70), cy: sy - rnd(30, 110), c, t: -i * 0.045, d: rnd(0.38, 0.5), last: i === n - 1 });
+}
+function drawHudFx() {
+  for (let i = HUDFX.length - 1; i >= 0; i--) {
+    const p = HUDFX[i]; p.t += FXDT; if (p.t < 0) continue;
+    const k = Math.min(1, p.t / p.d), e = k * k, u = 1 - e;
+    const x = u * u * p.x0 + 2 * u * e * p.cx + e * e * HUDT.x, y = u * u * p.y0 + 2 * u * e * p.cy + e * e * HUDT.y, q = k > 0.85 ? 4 : 6;
+    ctx.fillStyle = INK; ctx.fillRect(Math.round(x - q / 2 - 1.5), Math.round(y - q / 2 - 1.5), q + 3, q + 3); ctx.fillStyle = p.c; ctx.fillRect(Math.round(x - q / 2), Math.round(y - q / 2), q, q);
+    if (k >= 1) { HUDFX.splice(i, 1); if (p.last) bumpScore(); }
+  }
+}
+
+// ---------- attract scene on the start screen: a small arena where the shield parries the bots' shots back at them.
+// Its own tiny world; it never touches `game` and stops as soon as a run starts.
+const ATT = { on: false, t: 0, aim: -Math.PI / 2, bots: [], orbs: [], parts: [], pops: [], rings: [], n: 0, rx: 205, ry: 122, deck: null };
+const ATT_BOTS = [['turret', -2.55], ['sniper', -1.55], ['shotgun', -0.55], ['turret', 0.3], ['bomber', 2.75]];
+const attRing = (a) => ATT.rx * ATT.ry / Math.hypot(ATT.ry * Math.cos(a), ATT.rx * Math.sin(a));
+function attractReset() {
+  Object.assign(ATT, { t: 0, aim: -Math.PI / 2, n: 0 }); ATT.orbs.length = 0; ATT.parts.length = 0; ATT.pops.length = 0; ATT.rings.length = 0;
+  ATT.bots = ATT_BOTS.map(([kind, a0], i) => ({ kind, a0, a: a0, r: KINDS[kind].r, x: 0, y: 0, charge: 0, flash: 0, spin: 0, maxHp: 1, fireT: 1 + i * 0.75, dead: false, back: 0, grow: 1 }));
+}
+function attBurst(x, y, c, n, sp) { for (let i = 0; i < n; i++) { const a = rnd(0, TAU), v = rnd(sp * 0.3, sp); ATT.parts.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: rnd(0.3, 0.65), max: 0.65, c, r: rnd(2, 4.5) }); } }
+function attractUpdate(dt) {
+  if (!ATT.bots.length) attractReset();
+  ATT.t += dt;
+  for (const f of ATT.bots) {
+    f.flash = Math.max(0, f.flash - dt);
+    if (f.dead) { f.back -= dt; if (f.back <= 0) { f.dead = false; f.grow = 0; f.fireT = rnd(1, 1.8); } continue; }
+    f.grow = Math.min(1, f.grow + dt * 3.5);
+    f.a = f.a0 + Math.sin(ATT.t * 0.35 + f.a0 * 3) * 0.22; const d = attRing(f.a); f.x = Math.cos(f.a) * d; f.y = Math.sin(f.a) * d;
+    f.fireT -= dt; f.charge = f.fireT <= 0.5 ? 1 - Math.max(0, f.fireT) / 0.5 : 0;
+    if (f.fireT <= 0) {
+      f.charge = 0; f.fireT = rnd(2.8, 4);
+      const a = Math.atan2(-f.y, -f.x), v = f.kind === 'sniper' ? 330 : f.kind === 'bomber' ? 150 : 220;
+      ATT.orbs.push({ x: f.x + Math.cos(a) * (f.r + 6), y: f.y + Math.sin(a) * (f.r + 6), vx: Math.cos(a) * v, vy: Math.sin(a) * v, friendly: false, owner: f, big: f.kind === 'bomber', trail: [] });
+    }
+  }
+  // the shield swings toward the shot that arrives first
+  const inb = ATT.orbs.filter((o) => !o.friendly).sort((p, q) => Math.hypot(p.x, p.y) / Math.hypot(p.vx, p.vy) - Math.hypot(q.x, q.y) / Math.hypot(q.vx, q.vy))[0];
+  if (inb) ATT.aim += angDiff(Math.atan2(inb.y, inb.x), ATT.aim) * Math.min(1, dt * 9);
+  for (const o of ATT.orbs) {
+    o.x += o.vx * dt; o.y += o.vy * dt; o.trail.push([o.x, o.y]); if (o.trail.length > 8) o.trail.shift();
+    const d = Math.hypot(o.x, o.y);
+    if (!o.friendly) {
+      if (d < SHIELD_R + ORB_R) {
+        const a = Math.atan2(o.y, o.x), f = o.owner, v = Math.hypot(o.vx, o.vy) * 1.6, perfect = (ATT.k = (ATT.k || 0) + 1) % 3 !== 0;
+        o.friendly = true; o.perfect = perfect; o.x = Math.cos(a) * (SHIELD_R + ORB_R + 2); o.y = Math.sin(a) * (SHIELD_R + ORB_R + 2);
+        const ta = perfect && f && !f.dead ? Math.atan2(f.y - o.y, f.x - o.x) : a + (Math.random() < 0.5 ? -0.6 : 0.6); o.vx = Math.cos(ta) * v; o.vy = Math.sin(ta) * v; if (!perfect) o.owner = null;
+        ATT.rings.push({ x: o.x, y: o.y, r: 6, max: perfect ? 46 : 28, life: 0.25, c: perfect ? ACC : '#ebe7df' }); attBurst(o.x, o.y, perfect ? ACC : '#ebe7df', perfect ? 12 : 6, 240);
+        if (perfect) ATT.pops.push({ t: 'PERFECT', x: o.x, y: o.y - 26, c: ACC, life: 0.8, max: 0.8, big: true });
+      }
+      if (d < CORE_R) o.dead = true;
+    } else {
+      const f = o.owner;
+      if (f && !f.dead && Math.hypot(o.x - f.x, o.y - f.y) < f.r + ORB_R + (o.big ? 6 : 0)) {
+        o.dead = true; f.dead = true; f.back = rnd(1.3, 1.9); ATT.n++;
+        const K = KINDS[f.kind]; attBurst(f.x, f.y, K.col, o.big ? 28 : 16, o.big ? 420 : 320); attBurst(f.x, f.y, '#ebe7df', 6, 200);
+        ATT.rings.push({ x: f.x, y: f.y, r: f.r, max: f.r * (o.big ? 4 : 3), life: 0.35, c: o.big ? '#ee6496' : K.col });
+        ATT.pops.push({ t: `+${fmt(K.pts * (1 + Math.floor((ATT.n % 15) / 5)))}`, x: f.x, y: f.y - 22, c: '#ebe7df', life: 0.8, max: 0.8 });
+      }
+      if (d > Math.max(ATT.rx, ATT.ry) + 80) o.dead = true;
+    }
+  }
+  ATT.orbs = ATT.orbs.filter((o) => !o.dead);
+  for (let i = ATT.parts.length - 1; i >= 0; i--) { const p = ATT.parts[i]; p.life -= dt; p.x += p.vx * dt; p.y += p.vy * dt; p.vx *= Math.pow(0.2, dt); p.vy *= Math.pow(0.2, dt); if (p.life <= 0) ATT.parts.splice(i, 1); }
+  for (let i = ATT.pops.length - 1; i >= 0; i--) { const p = ATT.pops[i]; p.life -= dt; p.y -= 40 * dt; if (p.life <= 0) ATT.pops.splice(i, 1); }
+  for (let i = ATT.rings.length - 1; i >= 0; i--) { const r = ATT.rings[i]; r.life -= dt; r.r = lerp(r.r, r.max, 0.2); if (r.life <= 0) ATT.rings.splice(i, 1); }
+}
+function drawAttract() {
+  const { W, H } = L, land = W / H >= 1.25, rx = land ? 200 : 205, ry = land ? 150 : 122;
+  if (ATT.rx !== rx || ATT.ry !== ry || !ATT.deck) { ATT.rx = rx; ATT.ry = ry; ATT.deck = deckSprite(rx, ry); }
+  const bx = land ? W * 0.44 : 0, bw = W - bx, bh = land ? H : H * 0.42;
+  const k = clamp(Math.min(bw / (2 * (rx + 46)), bh * (land ? 0.9 : 0.8) / (2 * (ry + 46))), 0.45, 1.4), cx = bx + bw / 2, cy = land ? H * 0.5 : bh * 0.44;
+  ctx.save(); ctx.translate(cx, cy); ctx.scale(k, k);
+  const dk = ATT.deck; ctx.imageSmoothingEnabled = false; ctx.drawImage(dk, -dk.width / 2, -dk.height / 2); ctx.imageSmoothingEnabled = true;
+  for (const f of ATT.bots) { if (f.dead) continue; const g = f.grow < 1 ? 1 - Math.pow(1 - f.grow, 3) * Math.cos(f.grow * 5) : 1; ctx.save(); ctx.translate(f.x, f.y); ctx.scale(g, g); ctx.translate(-f.x, -f.y); drawFoe(f); ctx.restore(); }
+  for (const o of ATT.orbs) {
+    const c = o.big ? '#ee6496' : o.friendly ? (o.perfect ? ACC : '#ebe7df') : SHOT, rr = (ORB_R + 3) * (o.big ? 1.6 : 1);
+    for (let i = 0; i < o.trail.length; i += 2) { const [tx, ty] = o.trail[i], q = Math.round(rr * i / o.trail.length * 1.2); ctx.fillStyle = c; ctx.globalAlpha = i / o.trail.length * 0.45; ctx.fillRect(Math.round(tx - q / 2), Math.round(ty - q / 2), q, q); }
+    ctx.globalAlpha = 1; ctx.fillStyle = INK; ctx.beginPath(); ctx.arc(o.x, o.y, rr + 2, 0, TAU); ctx.fill();
+    ctx.fillStyle = c; ctx.beginPath(); ctx.arc(o.x, o.y, rr, 0, TAU); ctx.fill();
+    ctx.fillStyle = 'rgba(0,0,0,0.28)'; ctx.beginPath(); ctx.arc(o.x + rr * 0.25, o.y + rr * 0.25, rr * 0.7, 0, TAU); ctx.fill();
+    ctx.fillStyle = 'rgba(255,250,240,0.85)'; ctx.fillRect(Math.round(o.x - rr * 0.55), Math.round(o.y - rr * 0.55), Math.ceil(rr * 0.45), Math.ceil(rr * 0.45));
+  }
+  // the reactor and its shield
+  const pulse = 1 + Math.sin(ATT.t * 4) * 0.06;
+  ctx.fillStyle = 'rgba(240,168,58,0.12)'; ctx.beginPath(); ctx.arc(0, 0, CORE_R * 1.45, 0, TAU); ctx.fill();
+  const cs = ART.core; ctx.drawImage(cs, -cs.half, -cs.half, cs.half * 2, cs.half * 2);
+  const cr = (CORE_R + 6) * 0.5 * pulse;
+  ctx.fillStyle = '#a8601a'; ctx.beginPath(); ctx.arc(0, 0, cr, 0, TAU); ctx.fill();
+  ctx.fillStyle = '#f0a83a'; ctx.beginPath(); ctx.arc(-2, -2, cr * 0.74, 0, TAU); ctx.fill();
+  ctx.fillStyle = '#ffe0a0'; ctx.beginPath(); ctx.arc(-4, -4, cr * 0.36, 0, TAU); ctx.fill();
+  ctx.fillStyle = 'rgba(255,250,235,0.9)'; ctx.fillRect(-cr * 0.5, -cr * 0.55, 4, 4);
+  drawShield(ATT.aim, 40 * Math.PI / 180, 1);
+  for (const r of ATT.rings) { ctx.globalAlpha = clamp(r.life * 3, 0, 1); ctx.strokeStyle = INK; ctx.lineWidth = 5; ctx.beginPath(); ctx.arc(r.x, r.y, r.r, 0, TAU); ctx.stroke(); ctx.strokeStyle = r.c; ctx.lineWidth = 2.5; ctx.stroke(); }
+  for (const p of ATT.parts) { ctx.globalAlpha = clamp(p.life / p.max * 1.5, 0, 1); ctx.fillStyle = p.c; const q = Math.max(2, Math.round(p.r * 1.5)); ctx.fillRect(Math.round(p.x - q / 2), Math.round(p.y - q / 2), q, q); }
+  ctx.globalAlpha = 1; ctx.textAlign = 'center'; ctx.lineJoin = 'round';
+  for (const p of ATT.pops) {
+    ctx.globalAlpha = clamp(p.life / p.max * 2, 0, 1); const sz = Math.round((p.big ? 24 : 19) * (1 + Math.max(0, p.life - p.max + 0.12) * 3));
+    ctx.font = p.big ? `${sz}px "Saira Stencil One", Impact, sans-serif` : `700 ${sz}px "Spline Sans Mono", ui-monospace, monospace`;
+    ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(11,13,17,0.9)'; ctx.strokeText(p.t, p.x, p.y); ctx.fillStyle = p.c; ctx.fillText(p.t, p.x, p.y);
+  }
+  ctx.globalAlpha = 1; ctx.restore();
+}
+$('btnBoard').addEventListener('click', () => { const b = $('startBoard'); if (b.scrollIntoView) b.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'start' }); });
+const HOWTO_KEY = 'deflector-howto';
+(() => {
+  const d = $('howto'); let v = null; try { v = localStorage.getItem(HOWTO_KEY); } catch (e) { /* blocked */ }
+  d.open = v ? v === 'open' : !profile.runs;
+  const sum = d.querySelector('summary'); if (sum) sum.addEventListener('click', () => setTimeout(() => { try { localStorage.setItem(HOWTO_KEY, d.open ? 'open' : 'closed'); } catch (e) { /* blocked */ } }, 0));
+})();
 
 // ---------- loop and input
 let last = 0, acc = 0;
@@ -777,7 +1005,8 @@ function frame(now) {
   requestAnimationFrame(frame);
   const dt = Math.min(0.1, (now - (last || now)) / 1000); last = now;
   acc += dt; while (acc >= STEP) { update(STEP); acc -= STEP; }
-  drawFrame();
+  if (ATT.on && !document.hidden) attractUpdate(dt);
+  FXDT = dt; drawFrame();
 }
 function aimAt(sx, sy) { if (!game.running || game.paused) return; game.aimTarget = Math.atan2(sy - L.cy, sx - L.cx); }
 let dragging = false;
@@ -790,7 +1019,7 @@ $('btnResume').addEventListener('click', () => { pause(false); last = 0; });
 $('btnQuit').addEventListener('click', () => { $('screenPause').hidden = true; game.paused = false; endRun(); });
 document.addEventListener('visibilitychange', () => { if (document.hidden) pause(true); });
 document.addEventListener('gesturestart', (e) => e.preventDefault());
-function showStart() { ['screenOver', 'screenPause'].forEach((id) => { $(id).hidden = true; }); $('bestStart').textContent = profile.best ? `Best: ${fmt(profile.best)} · wave ${profile.bestWave}` : ''; $('screenStart').hidden = false; renderLeaderboard(); layout(); }
+function showStart() { ['screenOver', 'screenPause'].forEach((id) => { $(id).hidden = true; }); bestChip($('bestStart'), profile.best, `wave ${profile.bestWave}`); $('screenStart').hidden = false; renderLeaderboard(); layout(); ATT.on = true; if (!ATT.bots.length) attractReset(); }
 $('btnPlay').addEventListener('click', startRun);
 $('btnAgain').addEventListener('click', startRun);
 $('btnMenu').addEventListener('click', showStart);

@@ -125,7 +125,86 @@ kbd { font: 500 12px var(--font-mono); color: var(--chalk); border: 1px solid #5
 .lb-row input { width: 12em; max-width: 100%; min-height: 44px; padding: 6px 10px; border: 1px solid #574a4f; border-radius: 3px; background: #0e0c0d; color: var(--chalk); font: 600 16px var(--font-body); }
 .tip { margin: 0; font-size: 14px; font-family: var(--font-mono); }
 .tip:empty { display: none; }
-@media (max-height: 520px) { .logo { font-size: clamp(44px, 17vh, 80px); } .lede { font-size: 14px; } .main-col { gap: 12px; } .btn { min-height: 44px; padding: 8px 18px; } .pick b { font-size: 24px; } }
+/* ---------- title screen: live volcano on top (canvas behind a transparent gap), dark sheet below; landscape: left column */
+.title-screen { display: block; padding: 0; background: transparent; overflow-x: hidden; }
+.attract-gap { height: 44vh; height: 44svh; min-height: 250px; }
+.title-body {
+  position: relative; display: grid; gap: 30px; align-content: start; background: var(--night);
+  padding-block: 0 max(26px, env(safe-area-inset-bottom)); padding-inline: max(18px, env(safe-area-inset-left)) max(18px, env(safe-area-inset-right));
+}
+.title-body::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 80px; pointer-events: none; background: linear-gradient(rgba(18, 16, 19, 0), var(--night)); }
+.title-main, .title-body > .side { position: relative; width: 100%; max-width: 520px; margin-inline: auto; }
+.title-main { display: grid; gap: 12px; justify-items: start; margin-top: -44px; }
+.title-screen .logo { font-size: clamp(60px, min(19vw, 10.5vh), 118px); text-shadow: 0 3px 0 rgba(0, 0, 0, 0.6); }
+.title-screen .eyebrow { text-shadow: 0 1px 0 #000; }
+.play-block { display: grid; gap: 8px; width: 100%; max-width: 360px; margin-top: 4px; }
+.best-chip {
+  justify-self: start; margin: 0; padding: 3px 8px 2px; border: 1px solid var(--line); border-radius: 3px; background: rgba(12, 10, 11, 0.7);
+  font: 500 12px var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ember); font-variant-numeric: tabular-nums;
+}
+.btn-play { width: 100%; min-height: 58px; font-size: 19px; letter-spacing: 0.24em; }
+.sec-row { display: grid; grid-template-columns: 1fr; gap: 8px; }
+.sec-row .btn { min-height: 46px; font-size: 13px; }
+.howto { width: 100%; border-top: 1px solid var(--line); }
+.howto > summary { list-style: none; display: flex; align-items: center; gap: 10px; min-height: 48px; cursor: pointer; font-family: var(--font-body); font-weight: 600; font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--chalk); }
+.howto summary::-webkit-details-marker { display: none; }
+.howto > summary::after { content: ""; width: 7px; height: 7px; margin-top: -4px; border-right: 1.5px solid var(--haze); border-bottom: 1.5px solid var(--haze); transform: rotate(45deg); transition: transform 0.18s; }
+.howto[open] > summary::after { transform: rotate(-135deg); margin-top: 3px; }
+.howto summary:focus-visible { outline: 2px solid var(--chalk); outline-offset: 3px; }
+.howto-body { display: grid; gap: 12px; padding: 2px 0 8px; }
+.howto-body .lede { font-size: 14px; }
+@media (orientation: landscape) {
+  .title-screen { background-image: linear-gradient(90deg, rgba(12, 10, 11, 0.94) 0, rgba(12, 10, 11, 0.9) 40%, rgba(12, 10, 11, 0.35) 58%, rgba(12, 10, 11, 0) 70%); }
+  .attract-gap { display: none; }
+  .title-body { width: min(100%, max(340px, 46%)); background: none; padding-block: max(18px, env(safe-area-inset-top)) 22px; gap: 26px; }
+  .title-body::before { display: none; }
+  .title-main, .title-body > .side { margin-inline: 0; }
+  .title-main { margin-top: 0; gap: 10px; }
+  .title-screen .logo { font-size: clamp(48px, min(8.5vw, 17vh), 104px); }
+}
+@media (orientation: landscape) and (max-height: 520px) {
+  .title-main { gap: 8px; }
+  .title-screen .lede { font-size: 14px; line-height: 1.35; }
+  .play-block { grid-template-columns: 1fr auto; align-items: center; column-gap: 12px; }
+  .play-block .best-chip { grid-column: 2; grid-row: 1; justify-self: start; }
+  .play-block .btn-play { grid-column: 1; grid-row: 1; min-height: 56px; }
+  .play-block .sec-row { grid-column: 1; }
+  .sec-row .btn { min-height: 44px; }
+}
+
+/* ---------- transitions and feedback (visual only) */
+.screen:not([hidden]) { animation: screen-in 0.22s ease-out both; }
+@keyframes screen-in { from { opacity: 0; transform: translateY(10px); } }
+.hud:not([hidden]) { animation: hud-in 0.25s ease-out both; }
+@keyframes hud-in { from { opacity: 0; transform: translateY(-8px); } }
+.toast:not([hidden]) { animation: toast-in 0.2s ease-out both; }
+@keyframes toast-in { from { opacity: 0; transform: translate(-50%, 8px); } to { transform: translate(-50%, 0); } }
+.pick { animation: pick-in 0.28s ease-out both; transition: transform 0.1s, border-color 0.12s; }
+.pick:nth-child(2) { animation-delay: 0.07s; } .pick:nth-child(3) { animation-delay: 0.14s; }
+@keyframes pick-in { from { opacity: 0; transform: translateY(12px); } }
+.btn, .icon-btn, .lb-tabs button { transition: transform 0.08s, filter 0.12s, border-color 0.12s, box-shadow 0.08s; }
+.btn:active, .icon-btn:active, .lb-tabs button:active, .pick:active, .link-btn:active { transform: translateY(1px) scale(0.97); }
+.btn:active { box-shadow: inset 0 1px 0 rgba(255, 220, 190, 0.2); }
+@media (hover: hover) { .btn.ghost:hover, .icon-btn:hover, .lb-tabs button:hover { border-color: #a8949b; } .pick:hover { transform: translateY(-2px); } .link-btn:hover { text-decoration-color: var(--chalk); } }
+.score, .combo { transform-origin: left center; }
+.bump { animation: bump 0.26s ease-out; }
+@keyframes bump { 0% { transform: scale(1.28); color: var(--ember); } 100% { transform: scale(1); } }
+.hearts.hit { animation: hit 0.36s; }
+@keyframes hit { 20% { transform: translateX(-4px); } 45% { transform: translateX(4px); } 70% { transform: translateX(-2px); } }
+#screenOver .stats div { animation: stat-in 0.3s ease-out both; }
+#screenOver .stats div:nth-child(2) { animation-delay: 0.07s; }
+#screenOver .stats div:nth-child(3) { animation-delay: 0.14s; }
+@keyframes stat-in { from { opacity: 0; transform: translateY(8px); } }
+.newbest { justify-self: start; display: inline-block; margin: 0; padding: 3px 10px; border: 2px solid #ffc8a8; border-radius: 2px; background: var(--lava); color: #1a0c06; transform: rotate(-4deg);
+  font: 700 14px var(--font-body); letter-spacing: 0.18em; text-transform: uppercase; }
+.newbest:not([hidden]) { animation: stamp 0.42s cubic-bezier(0.2, 1.5, 0.4, 1) 0.8s both; }
+@keyframes stamp { from { opacity: 0; transform: rotate(-12deg) scale(2.4); } }
+#btnAgain { min-height: 56px; min-width: min(100%, 220px); font-size: 17px; letter-spacing: 0.2em; }
+@media (prefers-reduced-motion: reduce) {
+  .screen:not([hidden]), .hud:not([hidden]), .toast:not([hidden]), .pick, #screenOver .stats div, .newbest:not([hidden]) { animation-duration: 0.01s; animation-delay: 0s; }
+  .bump, .hearts.hit { animation: none; }
+}
+@media (max-height: 520px) { .screen:not(.title-screen) .logo { font-size: clamp(44px, 17vh, 80px); } .lede { font-size: 14px; } .main-col { gap: 12px; } .btn { min-height: 44px; padding: 8px 18px; } .pick b { font-size: 24px; } }
 </style>
 <!-- /source:head -->
 </head>
@@ -147,34 +226,43 @@ kbd { font: 500 12px var(--font-mono); color: var(--chalk); border: 1px solid #5
   </div>
   <div class="toast" id="toast" hidden></div>
 
-  <section class="screen" id="screenStart" aria-label="Start">
-    <div class="menu">
-      <div class="main-col">
+  <section class="screen title-screen" id="screenStart" aria-label="Start">
+    <div class="attract-gap" aria-hidden="true"></div>
+    <div class="title-body">
+      <div class="title-main">
         <p class="eyebrow">75 numbers · 3 hearts · 1 volcano</p>
         <h1 class="logo">Volcano<br><span>Bingo</span></h1>
-        <p class="lede">The island volcano throws numbered rocks into the sky. Tap the ones on your card before they hit the sea, tap every bomb, let the rest fly. Five in a row is a BINGO. <strong>The volcano has not seen your card.</strong></p>
-        <dl class="keys">
-          <dt><kbd>Tap</kbd></dt><dd>a glowing rock, or a bomb</dd>
-          <dt><kbd>Miss</kbd></dt><dd>a wrong rock or a dropped bomb costs a heart</dd>
-        </dl>
-        <div class="cta-row"><button class="btn" id="btnStart" type="button"><span>Erupt</span></button></div>
-        <p class="best" id="bestStart">No best score yet</p>
-        <div class="sub-row">
-          <a class="link-btn" data-hub href="https://lennify44.github.io/arcade/" target="_blank" rel="noopener">All games</a>
+        <p class="lede">Tap the rocks on your card before they hit the sea, and every bomb. <strong>The volcano has not seen your card.</strong></p>
+        <div class="play-block">
+          <p class="best-chip" id="bestStart" hidden></p>
+          <button class="btn btn-play" id="btnStart" type="button"><span>Erupt</span></button>
+          <div class="sec-row"><button class="btn ghost" id="btnBoard" type="button"><span>Leaderboard</span></button></div>
         </div>
+        <details class="howto" id="howto">
+          <summary>How to play</summary>
+          <div class="howto-body">
+            <p class="lede">The island volcano throws numbered rocks into the sky. Tap the ones on your card before they hit the sea, tap every bomb, let the rest fly. Five in a row is a BINGO.</p>
+            <dl class="keys">
+              <dt><kbd>Tap</kbd></dt><dd>a glowing rock, or a bomb</dd>
+              <dt><kbd>Miss</kbd></dt><dd>a wrong rock or a dropped bomb costs a heart</dd>
+            </dl>
+            <ul class="rules">
+              <li><i style="background:#3f7fd9">B</i><span>The rock's colour tells you its column: <b>B</b> blue, <b>I</b> red, <b>N</b> grey, <b>G</b> green, <b>O</b> orange.</span></li>
+              <li><i style="background:#c9661f"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>Rocks with a glowing ring are on your card: tap them. Dull rocks: let them fly. A wrong tap costs a heart.</span></li>
+              <li><i style="background:#2a262b"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="14" r="6"/><path d="M15 9.5l2-2M17 7.5c1-1 2.5-1 3.5 0"/></svg></i><span>Bombs must be tapped before they fall back down.</span></li>
+              <li><i style="background:#b9852a"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z"/></svg></i><span>Golden rocks mark your best cell. The gold-ringed number pays ×5.</span></li>
+              <li><i style="background:#3f8f5f"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></i><span>Every BINGO gives a heart back and lets you pick the next card: Mild ×1, Spicy ×2 or Inferno ×3.</span></li>
+            </ul>
+          </div>
+        </details>
       </div>
-      <div class="side">
-        <h2 class="label">How to play</h2>
-        <ul class="rules">
-          <li><i style="background:#3f7fd9">B</i><span>The rock's colour tells you its column: <b>B</b> blue, <b>I</b> red, <b>N</b> grey, <b>G</b> green, <b>O</b> orange.</span></li>
-          <li><i style="background:#c9661f"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>Rocks with a glowing ring are on your card: tap them. Dull rocks: let them fly. A wrong tap costs a heart.</span></li>
-          <li><i style="background:#2a262b"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="14" r="6"/><path d="M15 9.5l2-2M17 7.5c1-1 2.5-1 3.5 0"/></svg></i><span>Bombs must be tapped before they fall back down.</span></li>
-          <li><i style="background:#b9852a"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z"/></svg></i><span>Golden rocks mark your best cell. The gold-ringed number pays ×5.</span></li>
-          <li><i style="background:#3f8f5f"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></i><span>Every BINGO gives a heart back and lets you pick the next card: Mild ×1, Spicy ×2 or Inferno ×3.</span></li>
-        </ul>
+      <div class="side" id="startSide">
         <h2 class="label">World leaderboard <span id="lbWho"></span></h2>
         <div class="lb-tabs" id="lbTabs"><button type="button" data-lb="alltime" aria-pressed="true">All time</button><button type="button" data-lb="daily" aria-pressed="false">Today</button></div>
         <ol class="toplist" id="lbList"><li class="none">Loading…</li></ol>
+        <div class="sub-row">
+          <a class="link-btn" data-hub href="https://lennify44.github.io/arcade/" target="_blank" rel="noopener">All games</a>
+        </div>
       </div>
     </div>
   </section>
@@ -210,6 +298,7 @@ kbd { font: 500 12px var(--font-mono); color: var(--chalk); border: 1px solid #5
           <div><dt>Bingos</dt><dd id="overBingos">0</dd></div>
           <div><dt>Best</dt><dd id="overBest">0</dd></div>
         </dl>
+        <p class="newbest" id="overNew" hidden>New best</p>
       </div>
       <div class="side">
         <div class="lb-post" id="lbPost" hidden>
@@ -312,11 +401,13 @@ function layout() {
     L.card = { x: W - sr - pad - cw, y: st + pad, w: cw, h: ch };
     L.play = { x: 0, y: 0, w: L.card.x - pad, h: H };
   }
+  if (menuOn) L.play = L.portrait ? { x: 0, y: 0, w: W, h: Math.round(H * 0.45) } : { x: 0, y: 0, w: W, h: H };   // title framing only
   L.card.head = clamp(L.card.h * 0.13, 22, 40);
   L.card.cw = L.card.w / 5; L.card.ch = (L.card.h - L.card.head) / 5;
   L.r = clamp(Math.min(L.play.w, L.play.h) * 0.06, 21, 34);
   L.sea = L.play.y + L.play.h - clamp(L.play.h * 0.12, 30, 70);
   L.crater = { x: L.play.x + L.play.w * (L.portrait ? 0.5 : 0.42), y: L.sea - clamp(L.play.h * 0.2, 60, 150) };
+  if (menuOn && !L.portrait) L.crater.x = W * 0.7;   // landscape title: the volcano stands right of the menu column
   // the HUD sits over the sky; in landscape its buttons stop at the card's edge
   const hud = $('hud'); hud.style.left = `${sl}px`; hud.style.width = `${L.play.w - sl}px`; hud.style.paddingTop = `${Math.max(10, st)}px`;
   bakeAll();
@@ -325,6 +416,19 @@ addEventListener('resize', () => { layout(); if (!game.running) drawFrame(); });
 
 // ---------- game state
 const game = { id: 0, running: false, paused: false, score: 0, hearts: 3, combo: 0, level: 1, bingos: 0, kind: 'spicy', card: null, rocks: [], parts: [], floats: [], t: 0, nextErupt: 1.2, rumble: 0, shake: 0, flash: 0, lines: new Set(), banner: null, betweenCards: false, caught: 0 };
+// ---------- title attract and visual-only effects: nothing here is read by the simulation
+let menuOn = true;                                   // the start screen is up: the volcano erupts on its own
+const att = { t: 0, next: 0.7, rocks: [], taps: [] };
+const fx = { sparks: [], goldAt: -9, freeze: 0, freezeArm: false, dying: -1 };
+const hudLast = { score: 0, combo: 0, hearts: 3 };
+function bump(el, cls = 'bump') { if (!el || reduceMotion) return; el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }
+function countUp(el, to, ms = 800) {
+  const token = (el.cuToken || 0) + 1; el.cuToken = token;
+  if (reduceMotion || to <= 0) { el.textContent = fmt(to); return; }
+  const t0 = performance.now();
+  const step = (now) => { if (el.cuToken !== token) return; const k = clamp((now - t0) / ms, 0, 1); el.textContent = fmt(Math.round(to * (1 - Math.pow(1 - k, 3)))); if (k < 1) requestAnimationFrame(step); };
+  el.textContent = '0'; requestAnimationFrame(step);
+}
 const diff = () => {
   const k = CARDS[game.kind], lv = game.level;
   return {
@@ -386,6 +490,7 @@ function hurt(text) {
   if (game.hearts <= 0) return;
   game.hearts--; game.combo = 0; game.shake = 14; game.flash = 0.35; Sound.wrong();
   floatText(text, L.play.x + L.play.w / 2, L.play.y + L.play.h * 0.3, '#ff5b5b', 1.3);
+  if (game.hearts <= 0) { fx.freezeArm = true; fx.dying = game.t; }
   const id = game.id;
   if (game.hearts <= 0) setTimeout(() => { if (game.id === id) endGame(); }, 700);
 }
@@ -415,6 +520,7 @@ function mark([c, r], x, y, color) {
   game.score += pts;
   if (lucky) { Sound.lucky(); floatText(`LUCKY ×5  +${fmt(pts)}`, x, y - 34, '#f0c03a', 1.2, 1.3); burst(x, y, ['#f0c03a', '#fff3b0', '#ffb02e'], 30, 280); }
   else { Sound.catch_(c, game.combo); floatText(`+${fmt(pts)}`, x, y - 30, '#fff', 0.8); burst(x, y, [color, '#ffffff', '#ffd27a'], 16, 200); }
+  sparkTo(c, r, x, y, lucky ? '#f0c03a' : color);
   checkBingo();
 }
 function markWild(rock) {
@@ -436,7 +542,7 @@ function checkBingo() {
   LINES.forEach((l, i) => { if (lineDone(l)) game.lines.add(i); });
   const pts = 1000 * game.level * CARDS[game.kind].mult * fresh.length * (fresh.length > 1 ? 2 : 1);
   game.score += pts; game.bingos++; game.hearts = Math.min(3, game.hearts + 1);
-  Sound.bingo(); game.shake = 10;
+  Sound.bingo(); game.shake = 10; fx.goldAt = game.t;
   game.banner = { t: game.t, text: fresh.length > 1 ? `${fresh.length}× BINGO!` : 'BINGO!', sub: `+${fmt(pts)}` };
   // every rock in the sky bursts into confetti
   for (const r of game.rocks) burst(r.x, r.y, ['#ffb02e', '#ff6a2b', '#fff3b0', '#5fe0a8', '#3d8bff'], 12, 200);
@@ -450,6 +556,8 @@ function startGame() {
   Sound.init();
   Object.assign(game, { id: game.id + 1, running: true, paused: false, score: 0, hearts: 3, combo: 0, level: 1, bingos: 0, kind: 'spicy', rocks: [], parts: [], floats: [], t: 0, nextErupt: 1.4, shake: 0, flash: 0, banner: null, betweenCards: true, caught: 0 });
   ['screenStart', 'screenOver', 'screenPause'].forEach((id) => { $(id).hidden = true; });
+  if (menuOn) { menuOn = false; layout(); }
+  att.rocks.length = 0; att.taps.length = 0; fx.sparks.length = 0; fx.goldAt = -9; fx.dying = -1; fx.freezeArm = false;
   $('hud').hidden = false;
   game.card = newCard(); game.lines = new Set();
   showPick(true);
@@ -486,6 +594,7 @@ function endGame() {
   $('overTitle').textContent = pick(['Burnt', 'Lava’d', 'Toasted', 'Erupted']);
   $('overText').textContent = `${game.bingos} BINGO${game.bingos === 1 ? '' : 's'}, ${game.caught} rocks caught, level ${game.level}.`;
   $('overScore').textContent = fmt(game.score); $('overBingos').textContent = game.bingos; $('overBest').textContent = fmt(profile.best);
+  $('overNew').hidden = !(isBest && game.score > 0); countUp($('overScore'), game.score);
   $('hud').hidden = true; $('screenPick').hidden = true; $('screenPause').hidden = true; $('screenOver').hidden = false;
   lbAfterGame(game.score, game.bingos);
 }
@@ -501,6 +610,10 @@ function updateHud() {
   $('bingos').textContent = game.bingos; $('lvl').textContent = game.level; $('cardName').textContent = CARDS[game.kind].name;
   const mult = 1 + Math.min(4, Math.floor(game.combo / 5));
   $('combo').textContent = game.combo >= 3 ? `Combo ${game.combo}${mult > 1 ? ` · ×${mult}` : ''}` : '';
+  if (game.score > hudLast.score) bump($('score'));
+  if (game.combo >= 3 && game.combo !== hudLast.combo) bump($('combo'));
+  if (game.hearts < hudLast.hearts) bump($('hearts'), 'hit');
+  hudLast.score = game.score; hudLast.combo = game.combo; hudLast.hearts = game.hearts;
 }
 
 // ---------- update
@@ -714,6 +827,9 @@ function drawRock(r) {
   for (let i = 0; i < r.trail.length; i++) { const [tx, ty] = r.trail[i], s = R * (0.25 + i / r.trail.length * 0.35); ctx.globalAlpha = (i / r.trail.length) * 0.4; ctx.fillStyle = r.type === 'bomb' ? '#5c5660' : '#e8612a'; ctx.fillRect(tx - s / 2, ty - s / 2, s, s); }
   ctx.globalAlpha = 1;
   ctx.save(); ctx.translate(r.x, r.y);
+  if (r.seen === undefined) r.seen = game.t;   // draw-only: squash out of the crater
+  const sq = reduceMotion ? 0 : Math.max(0, 1 - (game.t - r.seen) / 0.2);
+  if (sq > 0) ctx.scale(1 - 0.22 * sq, 1 + 0.3 * sq);
   if (r.type === 'bomb') {
     ctx.strokeStyle = '#e2553b'; ctx.lineWidth = 2.5; ctx.setLineDash([5, 4]); ctx.lineDashOffset = -game.t * 30; ctx.beginPath(); ctx.arc(0, 0, R * 1.05, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
     if (ART.bomb) { const S = R * 2 + 8; ctx.drawImage(ART.bomb, -S / 2, -S / 2, S, S); }
@@ -762,8 +878,8 @@ function drawCard() {
     if (lucky && !marked) { ctx.strokeStyle = '#d9a13a'; ctx.lineWidth = 2; ctx.strokeRect(x + 5, y + 5, C.cw - 10, C.ch - 10); }
     if (!marked && game.rocks.some((rk) => rk.delay <= 0 && rk.type === 'num' && rk.n === card.nums[c][r])) { const k = 0.5 + 0.5 * Math.sin(game.t * 14); ctx.fillStyle = `rgba(242,179,61,${0.18 + 0.25 * k})`; ctx.fillRect(x + 2, y + 2, C.cw - 4, C.ch - 4); ctx.strokeStyle = '#f2b33d'; ctx.lineWidth = 2; ctx.strokeRect(x + 3, y + 3, C.cw - 6, C.ch - 6); }
     if (marked) {
-      const age = card.stamp[key] !== undefined ? game.t - card.stamp[key] : 9, pop = age < 0.25 ? 1 + (0.25 - age) * 2 : 1, s = Math.min(C.cw, C.ch) * 0.86 * pop;
-      const img = c === 2 && r === 2 ? ART.stampFree : ART.stamp; if (img) ctx.drawImage(img, cx - s / 2, cy - s / 2, s, s);
+      const age = (card.stamp[key] !== undefined ? game.t - card.stamp[key] : 9) - (reduceMotion ? 0 : SPARK_T), pop = age < 0 ? 0 : age < 0.25 ? 1 + (0.25 - age) * 2 : 1, s = Math.min(C.cw, C.ch) * 0.86 * pop;
+      const img = c === 2 && r === 2 ? ART.stampFree : ART.stamp; if (img && pop) ctx.drawImage(img, cx - s / 2, cy - s / 2, s, s);
     }
     if (c === 2 && r === 2) { ctx.font = `400 ${Math.round(fs * 0.6)}px ${FONT_D}`; ctx.fillStyle = '#d8cfc4'; ctx.fillText('FREE', cx, cy + 1); }
     else { ctx.font = `700 ${fs}px ${FONT_M}`; ctx.fillStyle = marked ? '#fff8ee' : '#d8cfc4'; ctx.fillText(String(card.nums[c][r]), cx, cy + 1); }
@@ -777,16 +893,18 @@ function drawFrame() {
   ctx.save(); if (sh) ctx.translate(rnd(-sh, sh) * 0.5, rnd(-sh, sh) * 0.5);
   drawScene();
   for (const r of game.rocks) drawRock(r);
+  if (menuOn) drawAttract();
   for (const p of game.parts) { ctx.globalAlpha = clamp(p.life / p.max, 0, 1); ctx.fillStyle = p.c; ctx.fillRect(p.x - p.s / 2, p.y - p.s / 2, p.s, p.s); }
   ctx.globalAlpha = 1;
   for (const f of game.floats) {
     ctx.globalAlpha = clamp(f.life / f.max * 1.5, 0, 1); ctx.fillStyle = f.c; ctx.strokeStyle = 'rgba(0,0,0,0.75)'; ctx.lineWidth = 4; ctx.lineJoin = 'round';
-    ctx.font = `700 ${Math.round(20 * f.size)}px ${FONT_B}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    const pop = reduceMotion ? 1 : 1 + 0.4 * Math.max(0, 1 - (f.max - f.life) / 0.14);
+    ctx.font = `700 ${Math.round(19 * f.size * pop)}px ${FONT_M}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     const x = clamp(f.x, L.play.x + 90, L.play.x + L.play.w - 90); ctx.strokeText(f.t, x, f.y); ctx.fillText(f.t, x, f.y);
   }
   ctx.globalAlpha = 1;
   ctx.restore();
-  drawCard();
+  if (!menuOn) { drawCard(); drawSparks(); }
   if (game.banner) {
     const k = game.t - game.banner.t, s = Math.min(1, k * 4), cx = L.play.x + L.play.w / 2, cy = L.play.y + L.play.h * 0.38;
     ctx.save(); ctx.translate(cx, cy); ctx.scale(s, s); ctx.rotate(Math.sin(k * 8) * 0.03);
@@ -796,6 +914,78 @@ function drawFrame() {
     ctx.restore();
   }
   if (game.flash > 0) { ctx.fillStyle = `rgba(226,85,59,${game.flash * 0.55})`; ctx.fillRect(0, 0, L.W, L.H); }
+  const ga = reduceMotion ? 0 : 0.22 - (game.t - fx.goldAt) * 0.9;
+  if (ga > 0) { ctx.fillStyle = `rgba(242,179,61,${ga})`; ctx.fillRect(0, 0, L.W, L.H); }
+  if (fx.dying >= 0 && game.running) { ctx.fillStyle = `rgba(12,10,11,${Math.min(0.45, (game.t - fx.dying) * 0.7)})`; ctx.fillRect(0, 0, L.W, L.H); }
+}
+
+// ---------- sparks: a caught rock sends sparks into its cell; the stamp lands when they arrive (draw only, timed on game.t)
+const SPARK_T = 0.3;
+function sparkTo(c, r, x, y, color) {
+  if (reduceMotion) return;
+  const C = L.card, tx = C.x + c * C.cw + C.cw / 2, ty = C.y + C.head + r * C.ch + C.ch / 2;
+  for (let i = 0; i < 5; i++) fx.sparks.push({ born: game.t + i * 0.02, x0: x, y0: y, x1: tx, y1: ty, cx: (x + tx) / 2 + rnd(-90, 90), cy: Math.min(y, ty) - rnd(10, 80), c: i % 2 ? '#fff3b0' : color, ring: i === 0 });
+}
+function drawSparks() {
+  for (let i = fx.sparks.length - 1; i >= 0; i--) {
+    const s = fx.sparks[i], p = (game.t - s.born) / SPARK_T;
+    if (p > 1.7 || p < -1) { fx.sparks.splice(i, 1); continue; }
+    if (p < 0) continue;
+    if (p <= 1) {
+      for (let k = 0; k < 3; k++) {
+        const e = Math.max(0, p * p - k * 0.07), u = 1 - e, x = u * u * s.x0 + 2 * u * e * s.cx + e * e * s.x1, y = u * u * s.y0 + 2 * u * e * s.cy + e * e * s.y1, z = 5 - k * 1.4;
+        ctx.globalAlpha = 1 - k * 0.3; ctx.fillStyle = s.c; ctx.fillRect(x - z / 2, y - z / 2, z, z);
+      }
+    } else if (s.ring) {
+      const k = (p - 1) / 0.7; ctx.globalAlpha = 1 - k; ctx.strokeStyle = '#f2b33d'; ctx.lineWidth = 2;
+      ctx.strokeRect(s.x1 - L.card.cw * (0.35 + k * 0.2), s.y1 - L.card.ch * (0.35 + k * 0.2), L.card.cw * (0.7 + k * 0.4), L.card.ch * (0.7 + k * 0.4));
+    }
+  }
+  ctx.globalAlpha = 1;
+}
+
+// ---------- title attract: the volcano throws rocks on its own and an invisible player taps the glowing ones (no sound, no sim)
+function attractErupt() {
+  const count = 1 + (Math.random() < 0.4 ? 1 : 0);
+  for (let i = 0; i < count; i++) {
+    let type = 'num', n = 0; const roll = Math.random();
+    if (roll < 0.1) type = 'bomb'; else if (roll < 0.14) type = 'wild';
+    else if (game.card && Math.random() < 0.55) { const c = rint(0, 4); let r = rint(0, 4); if (c === 2 && r === 2) r = 0; n = game.card.nums[c][r]; }
+    else { let tries = 0; do { n = rint(1, 75); tries++; } while (cellFor(n) && tries < 50); }
+    const g = L.play.h * 0.95 * 0.8, top = L.play.y + L.r + 40, apex = rnd(0.6, 0.92) * (L.crater.y - top);
+    const vy = -Math.sqrt(2 * g * apex), tAir = (-vy + Math.sqrt(vy * vy + 2 * g * (L.sea - L.crater.y))) / g;
+    const side = count > 1 ? (i % 2 ? 1 : -1) * rnd(0.35, 1) : rnd(-1, 1), vx = side * (L.play.w * (L.portrait ? 0.34 : 0.2)) / tAir;
+    const good = type !== 'num' || !!cellFor(n), tap = type === 'bomb' || (good && Math.random() < 0.85);
+    att.rocks.push({ type, n, col: type === 'num' ? colOf(n) : -1, x: L.crater.x + rnd(-8, 8), y: L.crater.y, vx, vy, g, delay: i * 0.14, spin: rnd(-3, 3), a: 0, trail: [], tapY: tap ? L.crater.y - apex * rnd(0.5, 0.95) : null });
+  }
+  for (let i = 0; i < 12; i++) game.parts.push({ x: L.crater.x + rnd(-14, 14), y: L.crater.y, vx: rnd(-90, 90), vy: rnd(-300, -120), life: rnd(0.4, 0.9), max: 0.9, c: pick(['#ffb02e', '#ff6a2b', '#ffd27a']), s: rnd(2, 4) });
+}
+function attractTap(r) {
+  att.taps.push({ x: r.x, y: r.y, t: att.t });
+  if (r.type === 'bomb') { burst(r.x, r.y, ['#9a9aa8', '#ffffff', '#ffb02e'], 12, 150); floatText('DEFUSED +25', r.x, r.y - 30, '#cfd2e0', 0.9); }
+  else if (r.type === 'wild') { burst(r.x, r.y, ['#f0c03a', '#fff3b0', '#ffb02e'], 18, 220); floatText('WILD!', r.x, r.y - 30, '#f0c03a', 1, 1.2); }
+  else { burst(r.x, r.y, [COLS[r.col].c, '#ffffff', '#ffd27a'], 16, 200); floatText('+100', r.x, r.y - 30, '#fff', 0.8); }
+}
+function updateAttract(dt) {
+  dt = Math.min(dt, 0.05); att.t += dt;
+  if (att.t >= att.next - 0.5) game.rumble = Math.min(1, game.rumble + dt * 4);
+  if (att.t >= att.next) { attractErupt(); att.next = att.t + rnd(1.4, 2.1); }
+  const minX = L.play.x + L.r, maxX = L.play.x + L.play.w - L.r;
+  for (let i = att.rocks.length - 1; i >= 0; i--) {
+    const r = att.rocks[i];
+    if (r.delay > 0) { r.delay -= dt; continue; }
+    r.vy += r.g * dt; r.x += r.vx * dt; r.y += r.vy * dt; r.a += r.spin * dt;
+    if (r.x < minX) { r.x = minX; r.vx = Math.abs(r.vx) * 0.8; } else if (r.x > maxX) { r.x = maxX; r.vx = -Math.abs(r.vx) * 0.8; }
+    r.trail.push([r.x, r.y]); if (r.trail.length > 5) r.trail.shift();
+    if (r.tapY !== null && r.vy > 0 && r.y >= r.tapY) { att.rocks.splice(i, 1); attractTap(r); continue; }
+    if (r.vy > 0 && r.y > L.sea + L.r * 0.4) { att.rocks.splice(i, 1); for (let k = 0; k < 6; k++) game.parts.push({ x: r.x + rnd(-8, 8), y: L.sea, vx: rnd(-60, 60), vy: rnd(-200, -80), life: rnd(0.3, 0.6), max: 0.6, c: '#bfe9ff', s: rnd(2, 3.5) }); }
+  }
+  for (let i = att.taps.length - 1; i >= 0; i--) if (att.t - att.taps[i].t > 0.4) att.taps.splice(i, 1);
+}
+function drawAttract() {
+  for (const r of att.rocks) drawRock(r);
+  for (const tp of att.taps) { const k = (att.t - tp.t) / 0.4; ctx.globalAlpha = Math.max(0, 1 - k); ctx.strokeStyle = '#ebe3d8'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(tp.x, tp.y, L.r * (0.5 + k), 0, Math.PI * 2); ctx.stroke(); }
+  ctx.globalAlpha = 1;
 }
 
 // ---------- loop (fixed steps so phones with 120 Hz screens play the same)
@@ -805,7 +995,10 @@ function frame(now) {
   requestAnimationFrame(frame);
   const dt = Math.min(0.1, (now - (last || now)) / 1000); last = now;
   if (!game.paused) { acc += dt; while (acc >= STEP) { update(STEP); acc -= STEP; } }
+  if (menuOn) { if (document.hidden) return; updateAttract(dt); }
+  if (now < fx.freeze) return;            // death hit-stop: the picture holds, the simulation above keeps running
   drawFrame();
+  if (fx.freezeArm) { fx.freezeArm = false; if (!reduceMotion) fx.freeze = now + 150; }
 }
 
 // ---------- input
@@ -821,6 +1014,9 @@ $('btnStart').addEventListener('click', startGame);
 $('btnAgain').addEventListener('click', startGame);
 $('btnMenu').addEventListener('click', () => { $('screenOver').hidden = true; showStart(); });
 document.addEventListener('visibilitychange', () => { if (document.hidden) pause(true); });
+document.addEventListener('visibilitychange', () => { if (menuOn && !document.hidden) last = 0; });   // the title volcano resumes without a jump
+$('btnBoard').addEventListener('click', () => { $('startSide').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' }); });
+{ const h = $('howto'), v = store.get('volcano-bingo-howto', null); h.open = v === null ? !profile.best : v === 'open'; let skip = h.open; h.addEventListener('toggle', () => { if (skip) { skip = false; return; } store.set('volcano-bingo-howto', h.open ? 'open' : 'closed'); }); }
 document.addEventListener('gesturestart', (e) => e.preventDefault());
 
 // ---------- world leaderboard (the shared Cloudflare Worker; only the public GitHub version can reach it)
@@ -888,10 +1084,12 @@ $('lbSend').addEventListener('click', lbSend);
 $('lbName').addEventListener('keydown', (e) => { e.stopPropagation(); if (e.key === 'Enter') { e.preventDefault(); lbSend(); } });
 
 function showStart() {
-  $('bestStart').innerHTML = profile.best ? `Best: <b>${fmt(profile.best)}</b> · most bingos in a game: <b>${profile.bestBingos}</b>` : 'No best score yet';
+  $('bestStart').textContent = profile.best ? `Best ${fmt(profile.best)} · ${profile.bestBingos} bingo${profile.bestBingos === 1 ? '' : 's'}` : '';
+  $('bestStart').hidden = !profile.best;
   $('screenStart').hidden = false; $('hud').hidden = true; renderLeaderboard();
   // a demo card and a calm volcano behind the menu
   game.card = newCard(); game.lines = new Set(); game.running = false; game.rocks = [];
+  if (!menuOn) { menuOn = true; layout(); }
 }
 layout(); renderMute(); showStart();
 requestAnimationFrame(frame);

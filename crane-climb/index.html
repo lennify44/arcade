@@ -33,6 +33,7 @@ img { max-width: 100%; }
   --dim: #8f939c;
   --line: #2c313c;
   --amber: #f0a92a;
+  --acc: #f0a92a;
   --dust: #c9a77a;
   --rust: #e0592c;
   --coin: #f1c93b;
@@ -133,9 +134,77 @@ kbd { font: 500 12px var(--font-mono); color: var(--paper); border: 1px solid #4
 .lb-row .link-btn { border: 1px solid #4a505c; border-radius: 3px; padding: 0 16px; color: var(--paper); }
 .lb-row input { width: 12em; max-width: 100%; min-height: 44px; padding: 6px 10px; border: 1px solid #4a505c; border-radius: 3px; background: #171a20; color: var(--paper); font: 600 16px var(--font-body); }
 .tip { margin: 0; font-size: 14px; color: var(--dim); }
-#bestStart { font: 500 13px var(--font-mono); color: var(--amber); font-variant-numeric: tabular-nums; }
 .icon-btn:focus-visible, .btn:focus-visible, .link-btn:focus-visible, .item button:focus-visible, .lb-tabs button:focus-visible, .lb-row input:focus-visible { outline: 2px solid var(--paper); outline-offset: 3px; }
 @media (max-height: 520px) { .logo { font-size: clamp(44px, 7vw, 60px); } .logo.sm { font-size: clamp(36px, 6vw, 54px); } .lede { font-size: 15px; max-width: 64ch; } .menu > div:first-child { gap: 11px; } .screen { padding-block: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-bottom)); } }
+/* ---------- start screen (design pass 2): live attract scene on top, title over its lower edge, PLAY in the thumb zone */
+.screen.start-screen { display: block; padding: 0; overflow-x: hidden; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.start { position: relative; max-width: 460px; margin: 0 auto; padding-inline: max(20px, env(safe-area-inset-left)) max(20px, env(safe-area-inset-right)); }
+.start-first { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; padding-top: max(14px, env(safe-area-inset-top)); padding-bottom: max(18px, env(safe-area-inset-bottom)); }
+.scene-gap { flex: 1 0 34vh; }
+.start-card { position: relative; z-index: 0; display: grid; gap: 12px; }
+.start-card::before { content: ''; position: absolute; z-index: -1; left: -100vw; right: -100vw; top: -70px; bottom: calc(-1 * max(18px, env(safe-area-inset-bottom))); pointer-events: none;
+  background: linear-gradient(180deg, rgba(11, 13, 17, 0) 0, rgba(11, 13, 17, 0.8) 96px, rgba(11, 13, 17, 0.94) 150px); }
+.start-card .eyebrow { text-shadow: 0 1px 0 rgba(0, 0, 0, 0.7); }
+.start-card .logo { font-size: clamp(64px, min(22vw, 11vh), 100px); text-shadow: 0 3px 0 rgba(0, 0, 0, 0.45); }
+.pitch { margin: 0; max-width: 34ch; color: var(--dim); font-size: 16px; line-height: 1.4; text-wrap: pretty; }
+.pitch strong { color: var(--paper); font-weight: 600; }
+.play-block { display: grid; gap: 10px; margin-top: 10px; }
+.best-chip { justify-self: start; margin: 0 0 -2px; padding: 3px 8px; border: 1px solid var(--line); border-radius: 3px; background: rgba(16, 18, 23, 0.85); font: 500 12px var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--acc); font-variant-numeric: tabular-nums; }
+.best-chip:empty { display: none; }
+.btn.play { justify-content: center; width: 100%; max-width: 360px; min-height: 58px; padding: 14px 22px; font-size: 18px; letter-spacing: 0.2em; }
+.btn.play svg { width: 14px; height: 14px; }
+.sec-row { display: flex; gap: 8px; max-width: 360px; }
+.sec-row > .btn { flex: 1 1 0; justify-content: center; min-height: 46px; padding: 0 10px; font-size: 13px; letter-spacing: 0.12em; white-space: nowrap; }
+.start-more { position: relative; z-index: 0; display: grid; gap: 14px; padding-block: 6px max(26px, env(safe-area-inset-bottom)); }
+.start-more::before { content: ''; position: absolute; z-index: -1; left: -100vw; right: -100vw; top: 0; bottom: 0; background: rgba(11, 13, 17, 0.94); pointer-events: none; }
+.howto { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.howto summary { display: flex; align-items: center; justify-content: space-between; min-height: 50px; cursor: pointer; list-style: none; font: 700 13px var(--font-body); letter-spacing: 0.22em; text-transform: uppercase; color: var(--paper); }
+.howto summary::-webkit-details-marker { display: none; }
+.howto summary svg { width: 16px; height: 16px; color: var(--acc); transition: transform 0.18s; }
+.howto[open] summary svg { transform: rotate(180deg); }
+.howto summary:focus-visible { outline: 2px solid var(--paper); outline-offset: 3px; }
+.howto-body { display: grid; gap: 14px; padding: 2px 0 16px; }
+.start-more .sub-row { padding-top: 4px; }
+@media (min-aspect-ratio: 11/10) {
+  .screen.start-screen { background: linear-gradient(90deg, rgba(11, 13, 17, 0.93) 0, rgba(11, 13, 17, 0.9) 42%, rgba(11, 13, 17, 0.4) 54%, rgba(11, 13, 17, 0) 64%); }
+  .start { width: min(50%, 440px); max-width: none; margin: 0; padding-left: max(28px, env(safe-area-inset-left)); padding-right: 8px; }
+  .scene-gap { display: none; }
+  .start-first { justify-content: center; padding-block: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-bottom)); }
+  .start-card { gap: 10px; }
+  .start-card .eyebrow { font-size: 12px; letter-spacing: 0.22em; }
+  .sec-row > .btn { letter-spacing: 0.08em; font-size: 12px; }
+  .start-card::before, .start-more::before { display: none; }
+  .start-card .logo { font-size: clamp(44px, min(13vh, 7vw), 92px); }
+  .pitch { font-size: 15px; }
+  .play-block { gap: 8px; margin-top: 2px; }
+  .btn.play { min-height: 56px; }
+}
+/* screen transitions and pressed states */
+.screen:not([hidden]) { animation: scr-in 0.2s ease-out; }
+.hud:not([hidden]) { animation: hud-in 0.25s ease-out; }
+@keyframes scr-in { from { opacity: 0; transform: translateY(10px); } }
+@keyframes hud-in { from { opacity: 0; } }
+.btn, .link-btn, .icon-btn, .item button, .lb-tabs button { transition: transform 0.08s, filter 0.12s, border-color 0.12s, color 0.12s; }
+.btn:active, .link-btn:active, .icon-btn:active, .item button:active, .lb-tabs button:active { transform: translateY(1px) scale(0.97); }
+@media (hover: hover) { .btn.out:hover, .btn.ghost:hover { border-color: var(--paper); } .icon-btn:hover { border-color: rgba(235, 231, 223, 0.55); } }
+/* results: big again button first, stats stagger in, a NEW BEST stamp */
+.over-main { position: relative; display: grid; gap: 14px; align-content: start; }
+.stats-wrap { display: grid; justify-items: start; gap: 14px; } /* the stamp sits on its own row above the stats, never over a value */
+.stats.show > div { animation: stat-in 0.32s ease-out backwards; }
+.stats.show > div:nth-child(2) { animation-delay: 0.07s; } .stats.show > div:nth-child(3) { animation-delay: 0.14s; } .stats.show > div:nth-child(4) { animation-delay: 0.21s; }
+@keyframes stat-in { from { opacity: 0; transform: translateY(8px); } }
+.stamp { flex: none; margin: 4px 0 0 4px; padding: 4px 10px 3px; border: 2px solid var(--acc); border-radius: 3px; color: var(--acc); background: rgba(11, 13, 17, 0.7); font: 400 22px var(--font-display); letter-spacing: 0.06em; text-transform: uppercase; transform: rotate(-7deg); pointer-events: none; }
+.stamp.show { animation: stamp-in 0.34s cubic-bezier(0.2, 1.6, 0.4, 1) 0.5s backwards; }
+@keyframes stamp-in { from { opacity: 0; transform: rotate(-16deg) scale(1.9); } }
+.over-sec { display: flex; flex-wrap: wrap; gap: 8px; max-width: 360px; }
+.over-sec > .btn { flex: 1 1 0; justify-content: center; min-height: 46px; padding: 0 12px; font-size: 13px; }
+.bump { animation: bump 0.22s ease-out; }
+@keyframes bump { 40% { transform: scale(1.35); } }
+.bump { display: inline-block; }
+@media (prefers-reduced-motion: reduce) {
+  .screen:not([hidden]), .hud:not([hidden]), .stats.show > div, .stamp.show, .bump { animation-duration: 0.01s; animation-delay: 0s; }
+  .btn:active, .link-btn:active, .icon-btn:active { transform: none; }
+}
 </style>
 <!-- /source:head -->
 </head>
@@ -157,32 +226,43 @@ kbd { font: 500 12px var(--font-mono); color: var(--paper); border: 1px solid #4
   <div class="zones" id="zones" hidden><div class="zone zone-l"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg>Left wall</div><div class="zone zone-r">Right wall<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></div></div>
   <div class="toast" id="toast" hidden></div>
 
-  <section class="screen" id="screenStart" aria-label="Start">
-    <div class="menu">
-      <div>
-        <p class="eyebrow">5 stages · 1 dust storm · no net</p>
-        <h1 class="logo">Crane<br><span>Climb</span></h1>
-        <p class="lede">The crew went down at six. You stayed up on the steel, and now a dust storm is climbing the shaft behind you. Leap wall to wall, keep out from under whatever the crane drops, and stay above the dust. <strong>There is no net.</strong></p>
-        <dl class="keys">
-          <dt><kbd>Left half</kbd><kbd>Left</kbd></dt><dd>Leap to the left wall</dd>
-          <dt><kbd>Right half</kbd><kbd>Right</kbd></dt><dd>Leap to the right wall</dd>
-        </dl>
-        <div class="cta-row"><button class="btn" id="btnPlay" type="button"><span>Climb</span></button><button class="link-btn" id="btnShop" type="button">Gear <svg class="coin-ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><circle cx="8" cy="8" r="6"/><circle cx="8" cy="8" r="2.25"/></svg><span id="bankStart">0</span></button></div>
-        <div class="sub-row"><a class="link-btn" data-hub href="https://lennify44.github.io/arcade/" target="_blank" rel="noopener">All games</a><button class="link-btn" type="button" data-feedback data-feedback-btn>Feedback</button></div>
-        <p class="tip" id="bestStart"></p>
+  <section class="screen start-screen" id="screenStart" aria-label="Start">
+    <div class="start">
+      <div class="start-first">
+        <div class="scene-gap"></div>
+        <div class="start-card">
+          <p class="eyebrow">5 stages · 1 dust storm · no net</p>
+          <h1 class="logo">Crane<br><span>Climb</span></h1>
+          <p class="pitch">Leap wall to wall up the steel and stay above the rising dust. <strong>There is no net.</strong></p>
+          <div class="play-block">
+            <p class="best-chip" id="bestStart"></p>
+            <button class="btn play" id="btnPlay" type="button"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9-5.5z" fill="currentColor"/></svg><span>Climb</span></button>
+            <div class="sec-row"><button class="btn out" id="btnShop" type="button">Gear <svg class="coin-ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><circle cx="8" cy="8" r="6"/><circle cx="8" cy="8" r="2.25"/></svg><span id="bankStart">0</span></button><button class="btn out" id="btnHowto" type="button">How to play</button></div>
+          </div>
+        </div>
       </div>
-      <div class="side">
-        <h2 class="label">How to climb</h2>
-        <dl class="rules">
-          <dt>Same wall</dt><dd>Tap the wall you are on and you hop straight up one floor.</dd>
-          <dt class="r">Red lane</dt><dd>Something is about to drop down it. Get out of that lane.</dd>
-          <dt>No beam</dt><dd>You slide down to the next one. Rust cracks if you hang on, glass slips.</dd>
-          <dt class="a">Hook</dt><dd>Tap the side a crane hook is on as it swings past and ride it six floors up.</dd>
-          <dt class="d">Dust</dt><dd>It never stops rising. Stay ahead of it.</dd>
-        </dl>
-        <h2 class="label" style="margin-top:10px">World leaderboard <span id="lbWho"></span></h2>
+      <div class="start-more">
+        <details class="howto" id="howto">
+          <summary>How to climb <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 6l4.5 4.5L12.5 6"/></svg></summary>
+          <div class="howto-body">
+            <p class="lede">The crew went down at six. You stayed up on the steel, and now a dust storm is climbing the shaft behind you. Leap wall to wall, keep out from under whatever the crane drops, and stay above the dust. <strong>There is no net.</strong></p>
+            <dl class="keys">
+              <dt><kbd>Left half</kbd><kbd>Left</kbd></dt><dd>Leap to the left wall</dd>
+              <dt><kbd>Right half</kbd><kbd>Right</kbd></dt><dd>Leap to the right wall</dd>
+            </dl>
+            <dl class="rules">
+              <dt>Same wall</dt><dd>Tap the wall you are on and you hop straight up one floor.</dd>
+              <dt class="r">Red lane</dt><dd>Something is about to drop down it. Get out of that lane.</dd>
+              <dt>No beam</dt><dd>You slide down to the next one. Rust cracks if you hang on, glass slips.</dd>
+              <dt class="a">Hook</dt><dd>Tap the side a crane hook is on as it swings past and ride it six floors up.</dd>
+              <dt class="d">Dust</dt><dd>It never stops rising. Stay ahead of it.</dd>
+            </dl>
+          </div>
+        </details>
+        <h2 class="label">World leaderboard <span id="lbWho"></span></h2>
         <div class="lb-tabs" id="lbTabs"><button type="button" data-lb="alltime" aria-pressed="true">All time</button><button type="button" data-lb="daily" aria-pressed="false">Today</button></div>
         <ol class="toplist" id="lbList"><li class="none">Loading…</li></ol>
+        <div class="sub-row"><a class="link-btn" data-hub href="https://lennify44.github.io/arcade/" target="_blank" rel="noopener">All games</a><button class="link-btn" type="button" data-feedback data-feedback-btn>Feedback</button></div>
       </div>
     </div>
   </section>
@@ -210,16 +290,20 @@ kbd { font: 500 12px var(--font-mono); color: var(--paper); border: 1px solid #4
 
   <section class="screen" id="screenOver" aria-label="Climb over" hidden>
     <div class="menu">
-      <div>
+      <div class="over-main">
         <p class="eyebrow" id="overEyebrow">Climb over</p>
         <h1 class="logo sm" id="overTitle">Swallowed by dust</h1>
+        <div class="stats-wrap">
+          <span class="stamp" id="overStamp" hidden>New best</span>
+          <dl class="stats" id="overStats">
+            <div><dt>Height</dt><dd id="overFloor">0</dd></div>
+            <div><dt>Coins</dt><dd id="overCoins">0</dd></div>
+            <div><dt>Best</dt><dd id="overBest">0</dd></div>
+          </dl>
+        </div>
+        <button class="btn play" id="btnAgain" type="button"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9-5.5z" fill="currentColor"/></svg><span>Climb again</span></button>
+        <div class="over-sec"><button class="btn out" id="btnMenu" type="button">Menu</button><button class="btn out" id="btnShop3" type="button">Gear</button></div>
         <p class="lede" id="overText"></p>
-        <dl class="stats">
-          <div><dt>Height</dt><dd id="overFloor">0</dd></div>
-          <div><dt>Coins</dt><dd id="overCoins">0</dd></div>
-          <div><dt>Best</dt><dd id="overBest">0</dd></div>
-        </dl>
-        <div class="cta-row"><button class="btn" id="btnAgain" type="button"><span>Climb again</span></button><button class="link-btn" id="btnMenu" type="button">Menu</button><button class="link-btn" id="btnShop3" type="button">Gear</button></div>
         <div class="sub-row"><button class="link-btn" type="button" data-feedback data-feedback-btn>Feedback</button></div>
       </div>
       <div class="side">
@@ -297,12 +381,18 @@ function renderMute() {
 $('btnMute').addEventListener('click', () => { profile.muted = !profile.muted; saveProfile(); Sound.init(); Sound.setMuted(profile.muted); renderMute(); });
 
 // ---------- layout
-const L = { W: 0, H: 0, dpr: 1, fh: 50, wallL: 0, wallR: 0 };
+const L = { W: 0, H: 0, dpr: 1, fh: 50, wallL: 0, wallR: 0, camY: 0.62 };
+// visual-only state (never read by the simulation): attract scene on the title screen, squash, pops, flashes
+const RM = (() => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } })();
+const attract = { on: false, wait: 0.6, nextHaz: 2.2, nextHook: 5 };
+const vis = { land: 0, hit: 0, fade: 0, rise: 0, dying: 0, pops: [], homers: [], streakShown: 0, pulse: 0 };
 function layout() {
   const W = cv.clientWidth || innerWidth, H = cv.clientHeight || innerHeight, dpr = Math.min(2, window.devicePixelRatio || 1);
   cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
-  const shaftW = Math.min(W * 0.9, H * 0.75, 520);
-  Object.assign(L, { W, H, dpr, fh: clamp(H / 13, 34, 70), wallL: W / 2 - shaftW / 2, wallR: W / 2 + shaftW / 2 });
+  const shaftW = Math.min(W * 0.9, H * 0.75, 520), wide = W > H * 1.1;
+  // title screen: portrait shows the climber in the top third, landscape moves the shaft right of the menu column
+  const mid = attract.on && wide ? Math.min(W * 0.7, W - shaftW / 2 - 24) : W / 2;
+  Object.assign(L, { W, H, dpr, fh: clamp(H / 13, 34, 70), wallL: mid - shaftW / 2, wallR: mid + shaftW / 2, camY: attract.on && !wide ? 0.3 : 0.62 });
 }
 addEventListener('resize', layout);
 
@@ -326,7 +416,8 @@ function genFloor(f) {
 
 // ---------- flow
 function startRun() {
-  Sound.init();
+  Sound.init(); attract.on = false; camF = 0;
+  Object.assign(vis, { land: 0, hit: 0, fade: RM ? 0 : 0.22, rise: 0, dying: 0, pops: [], homers: [], streakShown: 0, pulse: 0 }); clearTimeout(overTimer);
   Object.assign(game, { id: game.id + 1, running: true, paused: false, t: 0, floor: 0, side: 0, from: null, moveT: 0, queued: null, beams: [], storm: -6, coins: 0, helmet: has('helmet') ? 1 : 0, hazards: [], hooks: [], riding: null, clingT: 0, maxFloor: 0, nextHazard: 2, nextHook: rnd(10, 16), stage: STAGES[0], parts: [], floats: [], ended: false, shake: 0, spring: 0, lastStage: 0, streak: 0, lastStreakFloor: 0, call: null, flash: 0 });
   ['screenStart', 'screenOver', 'screenPause', 'screenShop'].forEach((id) => { $(id).hidden = true; });
   $('hud').hidden = false; $('zones').hidden = false; $('zones').classList.remove('fade'); setTimeout(() => $('zones').classList.add('fade'), 5000);
@@ -341,8 +432,26 @@ function endRun(why) {
   $('overTitle').textContent = isBest && game.maxFloor > 0 ? 'New record' : why === 'storm' ? 'Swallowed by dust' : 'Climb over';
   $('overText').textContent = `You reached floor ${game.maxFloor} in ${game.t.toFixed(0)} seconds and picked up ${game.coins} coins.`;
   $('overFloor').textContent = game.maxFloor; $('overCoins').textContent = game.coins; $('overBest').textContent = profile.best;
-  $('hud').hidden = true; $('zones').hidden = true; $('screenOver').hidden = false;
+  // death: the dust rolls over the frozen climber for a moment (visual only), then the results sheet
+  const runId = game.id, showOver = () => {
+    if (game.id !== runId || game.running) return;
+    $('hud').hidden = true; $('zones').hidden = true; $('screenOver').hidden = false;
+    countUp($('overFloor'), game.maxFloor); countUp($('overCoins'), game.coins);
+    const st = $('overStats'); st.classList.remove('show'); void st.offsetWidth; st.classList.add('show');
+    const stp = $('overStamp'); stp.hidden = !(isBest && game.maxFloor > 0); stp.classList.remove('show'); void stp.offsetWidth; stp.classList.add('show');
+    if (isBest && game.maxFloor > 0) setTimeout(() => Sound.stage(), RM ? 0 : 500);
+  };
+  clearTimeout(overTimer);
+  if (why === 'storm') { vis.dying = 1; game.shake = RM ? 0 : 7; overTimer = setTimeout(showOver, RM ? 150 : 700); } else showOver();
   lbAfterGame(game.maxFloor, stageNo);
+}
+let overTimer = 0;
+// results numbers count up with an ease-out (the final value is written first, so nothing ever reads a half number)
+function countUp(el, to) {
+  el.textContent = to; if (RM || !(to > 1)) return;
+  const t0 = performance.now(), dur = 750, tok = (el._cu = (el._cu || 0) + 1);
+  const step = (now) => { if (el._cu !== tok) return; const k = Math.min(1, (now - t0) / dur); el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
 }
 function pause(on) { if (!game.running) return; game.paused = on; $('screenPause').hidden = !on; }
 let toastTimer = 0;
@@ -351,7 +460,18 @@ function updateHud() {
   $('floor').textContent = game.floor; $('coins').textContent = game.coins; $('stageName').textContent = game.stage.name; $('helmet').textContent = game.helmet;
   const d = Math.max(0, game.floor - game.storm); const el = $('storm'); el.textContent = `Dust storm: ${d.toFixed(0)} floors below`; el.classList.toggle('close', d < 3);
 }
-function floatText(t, x, y, c, life = 1, size = 1) { game.floats.push({ t, x, y, c, life, max: life, size }); }
+function floatText(t, x, y, c, life = 1, size = 1, mono = false) { game.floats.push({ t, x, y, c, life, max: life, size, mono }); }
+// landing dust from the beam, sparks, a coin pop with sparks flying to the HUD counter (all visual)
+function landFx(x, y) {
+  vis.land = 0.16;
+  for (let i = 0; i < 6; i++) { const d = i % 2 ? 1 : -1; game.parts.push({ x: x + d * rnd(4, 14), y: y + rnd(-2, 3), vx: d * rnd(40, 110), vy: rnd(-60, -15), life: rnd(0.25, 0.42), c: i % 3 ? 'rgba(201,167,122,0.85)' : 'rgba(235,231,223,0.7)', r: rnd(2, 4), g: 120 }); }
+}
+function coinFx(x, y, n) {
+  vis.pops.push({ x, y, t: 0 });
+  floatText(`+${n}`, x, y - 26, '#f1c93b', 0.8, 1, true);
+  const el = $('coins');
+  if (!attract.on && el && !$('hud').hidden) { const r = el.getBoundingClientRect(), c = cv.getBoundingClientRect(); for (let i = 0; i < 4; i++) vis.homers.push({ x, y, tx: r.left - c.left + r.width / 2, ty: r.top - c.top + r.height / 2, t: -i * 0.05, d: 0.42 + i * 0.03, ox: rnd(-50, 50) }); }
+}
 
 // ---------- moves
 function tap(side) {
@@ -375,7 +495,8 @@ function arrive() {
   let b = beam(game.floor, game.side), slid = 0;
   while (b.type === 'missing' && game.floor > 0) { game.floor--; slid++; b = beam(game.floor, game.side); }
   if (slid) { Sound.slide(); floatText(`Slid down ${slid}`, wallX(game.side), L.H * 0.5, '#ffb0a0', 0.9); }
-  if (b.coin) { b.coin = false; const n = 1 + Math.floor(game.streak / 10); game.coins += n; Sound.coin(); coinBurst(wallX(game.side), fy(game.floor) - 18, n); }
+  landFx(wallX(game.side), fy(game.floor) + 6);
+  if (b.coin) { b.coin = false; const n = 1 + Math.floor(game.streak / 10); game.coins += n; Sound.coin(); coinBurst(wallX(game.side), fy(game.floor) - 18, n); coinFx(wallX(game.side), fy(game.floor) - 18, n); }
   if (b.jet) { b.jet = false; game.riding = { hook: { x: game.side ? 0.85 : 0.15, used: true, jet: true }, t: 0, from: game.floor, to: game.floor + 6 }; Sound.hook(); game.call = { text: 'JETPACK', t: 0, sub: 'SIX FLOORS UP' }; game.shake = 8; }
   if (!slid && game.floor > (game.lastStreakFloor || 0)) { game.lastStreakFloor = game.floor; game.streak++; const CALLS = { 10: 'CLIMBER', 25: 'SKY WALKER', 50: 'SPIDER MODE', 100: 'CRANE KING' }; if (CALLS[game.streak] || (game.streak > 100 && game.streak % 50 === 0)) { game.call = { text: CALLS[game.streak] || `STREAK ${game.streak}`, t: 0, sub: `${game.streak} FLOORS CLEAN` }; Sound.stage(); game.shake = 6; } }
   if (has('magnet')) { const o = beam(game.floor, 1 - game.side); if (o.coin) { o.coin = false; game.coins++; } }
@@ -384,13 +505,14 @@ function arrive() {
     if (has('boots') && game.maxFloor % 15 === 0) { game.spring = 3; toast('Spring boots charged'); }
   }
 }
-function coinBurst(x, y, n) { for (let i = 0; i < 6 + n * 4; i++) { const a = rnd(0, Math.PI * 2), v = rnd(80, 260); game.parts.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 120, life: rnd(0.4, 0.8), c: i % 3 ? '#f1c93b' : '#fff3b8', r: rnd(2.5, 5) }); } if (n > 1) floatText(`+${n}`, x, y - 20, '#f1c93b', 0.8); }
+function coinBurst(x, y, n) { for (let i = 0; i < 6 + n * 4; i++) { const a = rnd(0, Math.PI * 2), v = rnd(80, 260); game.parts.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 120, life: rnd(0.4, 0.8), c: i % 3 ? '#f1c93b' : '#fff3b8', r: rnd(2.5, 5) }); } }
 function knockDown(n, why) {
   if (game.streak >= 10) floatText(`streak ×${game.streak} lost`, L.W / 2, L.H * 0.4, '#ff9a8a', 1);
   game.streak = 0; game.lastStreakFloor = game.floor;
   if (game.helmet > 0) { game.helmet--; floatText('Hard hat took it', L.W / 2, L.H * 0.45, '#ffd27a', 1); Sound.clang(); return; }
   game.floor = Math.max(0, game.floor - n); let b = beam(game.floor, game.side); while (b.type === 'missing' && game.floor > 0) { game.floor--; b = beam(game.floor, game.side); }
   game.shake = 12; Sound.hit(); floatText(`${why} −${n}`, L.W / 2, L.H * 0.45, '#ff6b5b', 1);
+  vis.hit = RM ? 0 : 0.2; for (let i = 0; i < 10; i++) { const a = rnd(0, Math.PI * 2), v = rnd(120, 300); game.parts.push({ x: wallX(game.side), y: fy(game.floor) - 20, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 80, life: rnd(0.25, 0.5), c: i % 2 ? '#ffffff' : '#e0592c', r: rnd(2, 4) }); }
 }
 
 // ---------- update
@@ -400,7 +522,7 @@ function update(dt) {
   const S = stageAt(game.floor); game.stage = S;
   const si = STAGES.indexOf(S); if (si > game.lastStage) { game.lastStage = si; Sound.stage(); game.call = { text: S.name.toUpperCase(), t: 0, big: true }; game.shake = 10; game.flash = 0.6; coinBurst(L.W / 2, L.H * 0.4, 30); }
   game.flash = Math.max(0, (game.flash || 0) - dt);
-  for (let i = game.parts.length - 1; i >= 0; i--) { const p = game.parts[i]; p.life -= dt; p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 700 * dt; if (p.life <= 0) game.parts.splice(i, 1); }
+  for (let i = game.parts.length - 1; i >= 0; i--) { const p = game.parts[i]; p.life -= dt; p.x += p.vx * dt; p.y += p.vy * dt; p.vy += (p.g === undefined ? 700 : p.g) * dt; if (p.life <= 0) game.parts.splice(i, 1); }
   // the storm rises and never falls more than 10 floors behind, so the pressure stays on
   game.storm = Math.max(game.storm + dt * S.storm * (1 + Math.max(0, game.floor - 300) / 300), game.floor - 10);
   if (game.storm >= game.floor - 0.2 && !game.riding) { endRun('storm'); return; }
@@ -808,12 +930,15 @@ function drawHazard(kind, x, y, speed) {
 }
 const wallX = (side) => (side === 0 ? L.wallL + 26 : L.wallR - 26);
 let camF = 0;
-function fy(f) { return L.H * 0.62 - (f - camF) * L.fh; }
+function fy(f) { return L.H * L.camY - (f - camF) * L.fh; }
 // the climber sprite, feet on the beam line, mirrored to face the wall it is on
 function drawClimber(x, y, flip, pose) {
   const sp = ART.climber[pose + (game.helmet ? 1 : 0)], w = sp.w, h = sp.h, pad = sp.pad || 0;
   const bob = pose === 'cling' ? Math.round(Math.sin(game.t * 3) * 0.6) : 0;
-  ctx.save(); ctx.imageSmoothingEnabled = false; ctx.translate(Math.round(x), Math.round(y + 7 + bob)); ctx.scale(flip, 1);
+  let sx = 1, sy = 1;
+  if (!RM && pose === 'jump') { const k = game.moveT / MOVE_T; sx = 1 - 0.1 * k; sy = 1 + 0.14 * k; }
+  else if (!RM && vis.land > 0) { const k = vis.land / 0.16; sx = 1 + 0.14 * k; sy = 1 - 0.16 * k; }
+  ctx.save(); ctx.imageSmoothingEnabled = false; ctx.translate(Math.round(x), Math.round(y + 7 + bob)); ctx.scale(flip * sx, sy);
   ctx.fillStyle = 'rgba(0,0,0,0.3)'; ctx.fillRect(-w / 2 + ART.px, -ART.px * 0.5, w - ART.px * 2, ART.px * 0.8);
   ctx.drawImage(sp.c, -w / 2, -h + pad, w, h); ctx.restore();
 }
@@ -838,18 +963,18 @@ function drawFrame() {
   if (y2 < H) { ctx.drawImage(c2.c, 0, y2, c2.w, c2.h); if (y2 + c2.h < H) { ctx.fillStyle = '#465063'; ctx.fillRect(0, y2 + c2.h, W, H - y2 - c2.h); } }
   ctx.save(); if (game.shake) ctx.translate(rnd(-game.shake, game.shake) * 0.4, rnd(-game.shake, game.shake) * 0.4);
   // core wall and steel columns, locked to the floors
-  const base = H * 0.62 + camF * L.fh;
+  const base = H * L.camY + camF * L.fh, mx = (L.wallL + L.wallR) / 2;
   ctx.globalAlpha = 0.5; tileV(ART.wall, L.wallL, base); ctx.globalAlpha = 1; // the core wall is a dim screen: the stage's sky still shows through the shaft
   tileV(ART.col, L.wallL - 10, base); tileV(ART.col, L.wallR - 4, base);
-  const top = Math.ceil(camF + H * 0.62 / L.fh) + 1, bottom = Math.max(0, Math.floor(camF - H * 0.38 / L.fh) - 1);
+  const top = Math.ceil(camF + H * L.camY / L.fh) + 1, bottom = Math.max(0, Math.floor(camF - H * (1 - L.camY) / L.fh) - 1);
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   for (let f = bottom; f <= top; f++) {
     if (f % 10 === 0) {
       // floor marks sprayed on the core wall
       const y = fy(f), sz = Math.round(clamp(L.fh * 0.7, 22, 44));
       ctx.fillStyle = 'rgba(240,169,42,0.14)'; ctx.fillRect(L.wallL + 56, y - 1, L.wallR - L.wallL - 112, 2);
-      ctx.font = `${sz}px "Saira Stencil One", Impact, sans-serif`; ctx.fillStyle = 'rgba(235,231,223,0.13)'; ctx.fillText(String(f), W / 2, y - sz * 0.62);
-      ctx.font = '600 11px "Spline Sans Mono", monospace'; ctx.fillStyle = 'rgba(235,231,223,0.22)'; ctx.fillText('FL', W / 2 - sz * 0.5 - 14 - String(f).length * sz * 0.16, y - sz * 0.75);
+      ctx.font = `${sz}px "Saira Stencil One", Impact, sans-serif`; ctx.fillStyle = 'rgba(235,231,223,0.13)'; ctx.fillText(String(f), mx, y - sz * 0.62);
+      ctx.font = '600 11px "Spline Sans Mono", monospace'; ctx.fillStyle = 'rgba(235,231,223,0.22)'; ctx.fillText('FL', mx - sz * 0.5 - 14 - String(f).length * sz * 0.16, y - sz * 0.75);
     }
   }
   for (let f = bottom; f <= top; f++) {
@@ -879,7 +1004,7 @@ function drawFrame() {
     ctx.drawImage(ART.hook.c, x - 16, y - 22, 32, 50);
   }
   // hazards and their warnings
-  const laneX = (l) => (l === 0 ? wallX(0) : l === 2 ? wallX(1) : W / 2);
+  const laneX = (l) => (l === 0 ? wallX(0) : l === 2 ? wallX(1) : mx);
   for (const h of game.hazards) {
     const x = laneX(h.lane);
     if (h.warn > 0) {
@@ -887,8 +1012,8 @@ function drawFrame() {
       const on = Math.sin(game.t * 22) > 0;
       ctx.fillStyle = on ? 'rgba(224,70,40,0.30)' : 'rgba(224,70,40,0.18)'; ctx.fillRect(x - 34, 0, 68, H);
       ctx.fillStyle = 'rgba(224,70,40,0.55)'; ctx.fillRect(x - 34, 0, 2, H); ctx.fillRect(x + 32, 0, 2, H);
-      ctx.drawImage(ART.tape.c, x - 34, 120, 68, 12);
-      const wy = 190 + (on ? 0 : 2);
+      ctx.drawImage(ART.tape.c, x - 34, attract.on ? 10 : 120, 68, 12);
+      const wy = (attract.on ? 70 : 190) + (on ? 0 : 2);
       ctx.drawImage(ART.sign.c, x - 30, wy - 30, 60, 54);
       continue;
     }
@@ -900,7 +1025,7 @@ function drawFrame() {
   if (game.riding) { const hk = game.riding.hook; cx = L.wallL + (L.wallR - L.wallL) * clamp(hk.x, 0.1, 0.9); cy = fy(game.floor) + 10; }
   drawClimber(cx, cy, game.side === 0 && game.moveT <= 0 ? -1 : 1, game.riding ? 'ride' : game.moveT > 0 ? 'jump' : 'cling');
   // the dust storm: two billow bands drifting at different speeds over a grainy body
-  const sy = fy(game.storm);
+  const sy = fy(game.storm) - vis.rise * L.fh;
   if (sy - 60 < H) {
     const d0 = ART.dust[0], d1 = ART.dust[1], gr = ART.grain;
     const o0 = -((game.t * 22) % d0.w), o1 = -((game.t * 48) % d1.w);
@@ -919,8 +1044,12 @@ function drawFrame() {
     const y = Math.max(150, H * 0.2), mult = 1 + Math.floor(game.streak / 10);
     ctx.font = '700 15px "Spline Sans Mono", monospace';
     const t = `STREAK ${game.streak}` + (game.streak >= 10 ? `  ·  COINS ×${mult}` : ''), tw = ctx.measureText(t).width;
-    ctx.fillStyle = 'rgba(8,9,12,0.72)'; ctx.fillRect(W / 2 - tw / 2 - 12, y - 14, tw + 24, 28);
-    ctx.fillStyle = game.streak >= 25 ? '#f0a92a' : '#ebe7df'; ctx.fillText(t, W / 2, y + 1);
+    if (game.streak > vis.streakShown) { vis.pulse = game.streak % 10 === 0 ? 1 : 0.45; } vis.streakShown = game.streak;
+    const ps = RM ? 1 : 1 + vis.pulse * 0.16;
+    ctx.save(); ctx.translate(W / 2, y); ctx.scale(ps, ps);
+    ctx.fillStyle = 'rgba(8,9,12,0.72)'; ctx.fillRect(-tw / 2 - 12, -14, tw + 24, 28);
+    if (vis.pulse > 0.5) { ctx.fillStyle = '#f0a92a'; ctx.fillRect(-tw / 2 - 12, 13, tw + 24, 2); }
+    ctx.fillStyle = game.streak >= 25 ? '#f0a92a' : '#ebe7df'; ctx.fillText(t, 0, 1); ctx.restore();
   }
   if (game.call) {
     game.call.t += 1 / 60; const c = game.call, a = clamp(1.5 - c.t, 0, 1), sc = 1 + Math.max(0, 0.2 - c.t) * 1.5;
@@ -934,9 +1063,15 @@ function drawFrame() {
     ctx.restore(); ctx.globalAlpha = 1; if (c.t > 1.5) game.call = null;
   }
   if (game.flash > 0) { ctx.fillStyle = `rgba(255,240,200,${game.flash * 0.35})`; ctx.fillRect(0, 0, W, H); }
+  // coin pops: 1.0 -> 1.3 -> 0
+  for (const p of vis.pops) { const k = p.t / 0.28, sc = k < 0.4 ? 1 + 0.75 * k : 1.3 * (1 - (k - 0.4) / 0.6); if (sc <= 0) continue; const cw = 22 * sc * ART.coin.w / 24, py = p.y - 26 * k; ctx.drawImage(ART.coin.c, p.x - cw / 2, py - cw / 2, cw, cw); }
+  for (const h of vis.homers) { if (h.t < 0) continue; const k = Math.min(1, h.t / h.d), e = k * k, x = h.x + (h.tx - h.x) * e + h.ox * Math.sin(k * Math.PI), y = h.y + (h.ty - h.y) * e; ctx.fillStyle = k > 0.8 ? '#fff3b8' : '#f1c93b'; ctx.fillRect(Math.round(x) - 2, Math.round(y) - 2, 4, 4); }
+  if (vis.hit > 0) { ctx.fillStyle = `rgba(224,89,44,${vis.hit * 1.4})`; ctx.fillRect(0, 0, W, H); }
+  if (vis.dying > 0) { ctx.fillStyle = `rgba(11,13,17,${(1 - vis.dying) * 0.35})`; ctx.fillRect(0, 0, W, H); }
+  if (vis.fade > 0) { ctx.fillStyle = `rgba(11,13,17,${vis.fade / 0.22})`; ctx.fillRect(0, 0, W, H); }
   for (const fl of game.floats) {
     ctx.globalAlpha = clamp(fl.life / fl.max * 1.5, 0, 1);
-    ctx.font = `700 ${Math.round(17 * fl.size)}px "Saira Semi Condensed", sans-serif`;
+    ctx.font = fl.mono ? `700 ${Math.round(16 * fl.size)}px "Spline Sans Mono", monospace` : `700 ${Math.round(17 * fl.size)}px "Saira Semi Condensed", sans-serif`;
     ctx.lineWidth = 4; ctx.lineJoin = 'round'; ctx.strokeStyle = 'rgba(10,11,14,0.85)'; ctx.strokeText(fl.t, fl.x, fl.y); ctx.fillStyle = fl.c; ctx.fillText(fl.t, fl.x, fl.y);
   }
   ctx.globalAlpha = 1;
@@ -949,18 +1084,63 @@ function frame(now) {
   requestAnimationFrame(frame);
   const dt = Math.min(0.1, (now - (last || now)) / 1000); last = now;
   acc += dt; while (acc >= STEP) { update(STEP); acc -= STEP; }
+  stepVis(dt);
+  if (attract.on) stepAttract(dt);
   drawFrame();
+}
+function stepVis(dt) {
+  vis.land = Math.max(0, vis.land - dt); vis.hit = Math.max(0, vis.hit - dt); vis.fade = Math.max(0, vis.fade - dt); vis.pulse = Math.max(0, vis.pulse - dt * 3);
+  if (vis.dying > 0) { vis.dying = Math.max(0, vis.dying - dt * 1.4); vis.rise += dt * 7; game.shake = Math.max(0, game.shake - dt * 20); }
+  for (let i = vis.pops.length - 1; i >= 0; i--) { vis.pops[i].t += dt; if (vis.pops[i].t > 0.28) vis.pops.splice(i, 1); }
+  for (let i = vis.homers.length - 1; i >= 0; i--) { const h = vis.homers[i]; h.t += dt; if (h.t >= h.d) { vis.homers.splice(i, 1); const el = $('coins'); if (el && !RM) { el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); } } }
+}
+// ---------- attract scene: a demo climber hops up the shaft behind the title (no sim, no sound, no score)
+function startAttract() {
+  attract.on = true; Object.assign(attract, { wait: 0.8, nextHaz: 2.4, nextHook: 6 });
+  Object.assign(game, { beams: [], floor: 0, side: 0, from: null, moveT: 0, queued: null, hooks: [], hazards: [], parts: [], floats: [], storm: -4.6, t: 0, helmet: has('helmet') ? 1 : 0, stage: STAGES[0], call: null, flash: 0, shake: 0, riding: null, streak: 0 });
+  Object.assign(vis, { land: 0, hit: 0, fade: 0, rise: 0, dying: 0, pops: [], homers: [] });
+  camF = 0; layout();
+}
+function stepAttract(dt) {
+  if (document.hidden) return;
+  const g = game; g.t += dt; g.stage = stageAt(g.floor); g.storm = g.floor - 4.6;
+  for (let i = g.parts.length - 1; i >= 0; i--) { const p = g.parts[i]; p.life -= dt; p.x += p.vx * dt; p.y += p.vy * dt; p.vy += (p.g === undefined ? 700 : p.g) * dt; if (p.life <= 0) g.parts.splice(i, 1); }
+  for (let i = g.floats.length - 1; i >= 0; i--) { const f = g.floats[i]; f.life -= dt; f.y -= 30 * dt; if (f.life <= 0) g.floats.splice(i, 1); }
+  const laneOf = (side) => (side === 0 ? 0 : 2);
+  const risky = (side) => g.hazards.some((h) => h.lane === laneOf(side) && h.floor > g.floor - 1 && h.floor < g.floor + 6);
+  if (g.moveT > 0) {
+    g.moveT -= dt;
+    if (g.moveT <= 0) { g.moveT = 0; const b = beam(g.floor, g.side); landFx(wallX(g.side), fy(g.floor) + 6); if (b.coin) { b.coin = false; coinFx(wallX(g.side), fy(g.floor) - 18, 1); } attract.wait = rnd(0.22, 0.55); }
+  } else if ((attract.wait -= dt) <= 0) {
+    // hop to a wall that has a beam one floor up and no tool falling down it
+    const other = 1 - g.side, ok = (s) => beam(g.floor + 1, s).type !== 'missing' && !risky(s);
+    const side = ok(other) && (Math.random() < 0.72 || !ok(g.side)) ? other : ok(g.side) ? g.side : -1;
+    if (side >= 0) { g.from = { floor: g.floor, side: g.side }; g.floor++; g.side = side; g.moveT = MOVE_T; } else attract.wait = 0.2;
+    if (g.floor > 330) startAttract();
+  }
+  if ((attract.nextHaz -= dt) <= 0) { attract.nextHaz = rnd(1.8, 3.2); const lane = Math.random() < 0.4 ? 1 : laneOf(1 - g.side); g.hazards.push({ lane, floor: g.floor + 8, warn: 0.9, kind: pick(['hammer', 'nut', 'bucket', 'brick']), speed: rnd(7, 10) }); }
+  for (const h of g.hazards) { if (h.warn > 0) h.warn -= dt; else h.floor -= h.speed * dt; }
+  g.hazards = g.hazards.filter((h) => h.floor > g.floor - 8);
+  if ((attract.nextHook -= dt) <= 0) { attract.nextHook = rnd(8, 12); const x = Math.random() < 0.5 ? -0.1 : 1.1; g.hooks.push({ floor: g.floor + 3, x, dir: x < 0 ? 1 : -1, used: false }); }
+  for (const hk of g.hooks) hk.x += hk.dir * dt * 0.45;
+  g.hooks = g.hooks.filter((hk) => hk.x > -0.3 && hk.x < 1.3);
 }
 cv.addEventListener('pointerdown', (e) => { e.preventDefault(); Sound.init(); const r = cv.getBoundingClientRect(); tap(e.clientX - r.left < r.width / 2 ? 0 : 1); });
 addEventListener('keydown', (e) => { if (e.target.tagName === 'INPUT' || e.repeat) return; if (e.key === 'ArrowLeft') tap(0); if (e.key === 'ArrowRight') tap(1); });
 $('btnPause').addEventListener('click', () => pause(true));
 $('btnResume').addEventListener('click', () => { pause(false); last = 0; });
 $('btnQuit').addEventListener('click', () => { $('screenPause').hidden = true; game.paused = false; endRun('quit'); });
-document.addEventListener('visibilitychange', () => { if (document.hidden) pause(true); });
+document.addEventListener('visibilitychange', () => { if (document.hidden) pause(true); else last = 0; });
 document.addEventListener('gesturestart', (e) => e.preventDefault());
 
 // ---------- menus
-function showStart() { ['screenOver', 'screenShop', 'screenPause'].forEach((id) => { $(id).hidden = true; }); $('bankStart').textContent = fmt(profile.bank); $('bestStart').textContent = profile.best ? `Best: floor ${profile.best} (${STAGES[Math.max(0, profile.bestStage - 1)].name})` : ''; $('screenStart').hidden = false; renderLeaderboard(); layout(); }
+function showStart() { ['screenOver', 'screenShop', 'screenPause'].forEach((id) => { $(id).hidden = true; }); clearTimeout(overTimer); $('bankStart').textContent = fmt(profile.bank); $('bestStart').textContent = profile.best ? `Best: floor ${profile.best} · ${STAGES[Math.max(0, profile.bestStage - 1)].name}` : ''; $('screenStart').hidden = false; renderLeaderboard(); if (!attract.on) startAttract(); layout(); }
+// "How to play": open on the very first visit, then it remembers whether you closed it
+const HOWTO_KEY = 'crane-climb-howto', howto = $('howto');
+howto.open = (() => { try { const v = localStorage.getItem(HOWTO_KEY); return v === null ? !profile.best : v === '1'; } catch (e) { return false; } })();
+const saveHowto = () => { try { localStorage.setItem(HOWTO_KEY, howto.open ? '1' : '0'); } catch (e) { /* blocked */ } };
+howto.querySelector('summary').addEventListener('click', () => setTimeout(saveHowto, 0)); // only the player's own choice is remembered
+$('btnHowto').addEventListener('click', () => { howto.open = true; saveHowto(); howto.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'start' }); });
 let shopFrom = 'screenStart';
 function showShop(from) {
   shopFrom = from; ['screenStart', 'screenOver'].forEach((id) => { $(id).hidden = true; });

@@ -52,7 +52,7 @@ body {
 #game { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; background: var(--wall); }
 .hud { position: absolute; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; pointer-events: none;
   padding: max(8px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) 0 max(12px, env(safe-area-inset-left)); text-shadow: 0 1px 0 #000; }
-.score { font-family: var(--display); font-size: 34px; line-height: 1; letter-spacing: 0.01em; font-variant-numeric: tabular-nums; color: var(--paper); }
+.score { transform-origin: 0 70%; font-family: var(--display); font-size: 34px; line-height: 1; letter-spacing: 0.01em; font-variant-numeric: tabular-nums; color: var(--paper); }
 .sub { margin-top: 4px; display: flex; gap: 0.5em; align-items: baseline; font-family: var(--mono); font-weight: 500; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--dim); font-variant-numeric: tabular-nums; }
 .sub b { color: var(--paper); font-weight: 700; margin-right: 0.6em; }
 .hprow { margin-top: 5px; display: flex; align-items: center; gap: 8px; font: 500 11px var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--dim); }
@@ -122,6 +122,85 @@ kbd { font: 500 12px var(--mono); color: var(--paper); border: 1px solid #484e5b
   .main > .cta-row { order: 2; } .main > .best { order: 3; } .main > .lede { order: 4; } .main > .keys { order: 5; } .main > .sub-row { order: 6; } .main > .kicker { order: 0; } .main > .logo { order: 1; } .main > .stats { order: 3; } .main > .unlock { order: 3; } }
 #screenPause, #screenOver { background: rgba(26, 14, 32, 0.6); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
 #screenStart { background: rgba(22, 12, 28, 0.78); }
+/* ---- design pass 2 (2026-12-23): live attract scene, title over its lower edge, one big PLAY, the rules folded away */
+#screenStart { display: block; padding: 0; background: transparent; }
+.start { min-height: 100%; display: flex; flex-direction: column; }
+.start-scene { flex: none; height: 42vh; height: 42svh; min-height: 190px; pointer-events: none; }
+.start-body { position: relative; flex: 1 0 auto; padding: 0 max(20px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left)); background: rgba(var(--scrim), 0.95); }
+.start-body::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 130px; pointer-events: none; background: linear-gradient(rgba(var(--scrim), 0), rgba(var(--scrim), 0.95)); }
+.start-col { position: relative; width: 100%; max-width: 440px; margin-inline: auto; display: grid; gap: 14px; }
+.start-col > * { margin: 0; min-width: 0; }
+.start-head { margin-top: -104px; display: grid; gap: 4px; }
+.start-head .kicker { text-shadow: 0 1px 0 rgba(0, 0, 0, 0.6); }
+.start .logo { font-size: clamp(66px, min(20vw, 11.5vh), 108px); line-height: 0.84; text-shadow: 0 3px 0 rgba(0, 0, 0, 0.35); }
+.pitch { margin: 0; max-width: 34em; color: var(--dim); font-size: 16px; line-height: 1.42; text-wrap: pretty; }
+.pitch strong { color: var(--paper); font-weight: 600; }
+.play-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 2px; }
+.btn-play { flex: 1 1 100%; max-width: 360px; min-height: 58px; display: inline-flex; align-items: center; justify-content: center; gap: 12px; font-size: 18px; letter-spacing: 0.18em; }
+.btn-play svg { width: 16px; height: 16px; flex: none; }
+.chip { margin: 0; padding: 4px 9px; border: 1px solid var(--line); border-radius: 3px; background: rgba(11, 13, 17, 0.55); font: 500 12px var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--dim); font-variant-numeric: tabular-nums; }
+.chip b { color: var(--acc); font-weight: 700; }
+.chip:empty { display: none; }
+.sec-row { display: flex; flex-wrap: wrap; gap: 8px; max-width: 360px; }
+.sec-btn { flex: 1 1 0; min-width: max-content; min-height: 44px; padding: 0 14px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid #4a505c; border-radius: 3px; background: rgba(11, 13, 17, 0.45); color: var(--paper); cursor: pointer; font: 700 12px var(--body); letter-spacing: 0.14em; text-transform: uppercase; white-space: nowrap; }
+.sec-btn svg { width: 16px; height: 16px; flex: none; }
+.sec-btn[aria-expanded="true"] { border-color: var(--acc); color: var(--acc); }
+.howto { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.howto > summary { min-height: 48px; display: flex; align-items: center; justify-content: space-between; cursor: pointer; list-style: none; font: 600 12px var(--body); letter-spacing: 0.24em; text-transform: uppercase; color: var(--paper); }
+.howto > summary::-webkit-details-marker { display: none; }
+.howto > summary::after { content: ""; width: 8px; height: 8px; margin-right: 6px; border-right: 2px solid var(--dim); border-bottom: 2px solid var(--dim); transform: translateY(-2px) rotate(45deg); transition: transform 0.2s; }
+.howto[open] > summary::after { transform: translateY(2px) rotate(-135deg); }
+.howto > summary:focus-visible { outline: 2px solid var(--paper); outline-offset: 2px; }
+.howto-body { display: grid; gap: 14px; padding: 2px 0 18px; }
+.howto-body > * { margin: 0; }
+.start-more { display: grid; gap: 10px; margin-top: 6px; }
+.start-more > * { margin: 0; }
+/* buttons: pressed, hover (desktop), focus */
+.btn, .link-btn, .sec-btn, .lb-tabs button, .icon-btn { transition: transform 0.08s ease-out, filter 0.12s, border-color 0.12s, background-color 0.12s; }
+.btn:active, .link-btn:active, .sec-btn:active, .lb-tabs button:active, .icon-btn:active { transform: translateY(1px) scale(0.97); }
+@media (hover: hover) { .sec-btn:hover, .link-btn.ghost:hover, .lb-tabs button:hover { border-color: var(--paper); } .icon-btn:hover { background: rgba(235, 231, 223, 0.14); } }
+.sec-btn:focus-visible { outline: 2px solid var(--paper); outline-offset: 3px; }
+/* screen transitions */
+.screen:not([hidden]) { animation: scr-in 0.22s ease-out both; }
+@keyframes scr-in { from { opacity: 0; } }
+.screen:not([hidden]) .start-col, .screen:not([hidden]) .menu { animation: scr-up 0.24s ease-out both; }
+@keyframes scr-up { from { transform: translateY(10px); } }
+.hud:not([hidden]) { animation: hud-in 0.25s ease-out 0.05s both; }
+@keyframes hud-in { from { opacity: 0; transform: translateY(-8px); } }
+.fader { position: absolute; inset: 0; z-index: 4; pointer-events: none; opacity: 0; background: var(--night); }
+.fader.go { animation: fade-out 0.24s ease-out both; }
+@keyframes fade-out { from { opacity: 0.85; } to { opacity: 0; } }
+/* results: score counts up, NEW BEST stamp, stats one after another, the big "again" button first */
+.score-wrap { position: relative; display: flex; align-items: flex-end; gap: 14px; flex-wrap: wrap; }
+.stamp { align-self: center; padding: 5px 10px 4px; border: 2px solid var(--acc); border-radius: 3px; color: var(--acc); font: 400 18px var(--display); letter-spacing: 0.08em; text-transform: uppercase; transform: rotate(-7deg); background: rgba(11, 13, 17, 0.5); }
+.stamp:not([hidden]) { animation: stamp-in 0.32s cubic-bezier(0.2, 1.6, 0.4, 1) 0.75s both; }
+@keyframes stamp-in { from { opacity: 0; transform: rotate(-7deg) scale(2.2); } }
+#screenOver:not([hidden]) .stats > div { animation: stat-in 0.28s ease-out both; }
+#screenOver:not([hidden]) .stats > div:nth-child(1) { animation-delay: 0.28s; }
+#screenOver:not([hidden]) .stats > div:nth-child(2) { animation-delay: 0.35s; }
+#screenOver:not([hidden]) .stats > div:nth-child(3) { animation-delay: 0.42s; }
+#screenOver:not([hidden]) .stats > div:nth-child(4) { animation-delay: 0.49s; }
+#screenOver:not([hidden]) .stats > div:nth-child(5) { animation-delay: 0.56s; }
+@keyframes stat-in { from { opacity: 0; transform: translateY(8px); } }
+#screenOver .cta-row .btn { flex: 1 1 100%; max-width: 360px; min-height: 56px; font-size: 17px; letter-spacing: 0.16em; }
+@media (min-aspect-ratio: 5/4) {
+  #screenStart { background: linear-gradient(90deg, rgba(var(--scrim), 0.94) 0, rgba(var(--scrim), 0.88) 36%, rgba(var(--scrim), 0.35) 52%, rgba(var(--scrim), 0) 64%); }
+  .start { display: block; }
+  .start-scene { display: none; }
+  .start-body { width: min(48%, 500px); background: none; padding: max(16px, env(safe-area-inset-top)) 16px max(18px, env(safe-area-inset-bottom)) max(26px, env(safe-area-inset-left)); }
+  .start-body::before { display: none; }
+  .start-col { margin: 0; max-width: none; gap: 11px; }
+  .start-head { margin-top: 0; }
+  .start .logo { font-size: clamp(50px, min(15.5vh, 8vw), 112px); }
+  .pitch { font-size: 15px; line-height: 1.38; }
+  .btn-play { min-height: 56px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .screen:not([hidden]), .screen:not([hidden]) .start-col, .screen:not([hidden]) .menu, .hud:not([hidden]), #screenOver:not([hidden]) .stats > div, .stamp:not([hidden]) { animation-duration: 0.01s; animation-delay: 0s; }
+  .fader.go { animation: none; }
+}
+#stage { --acc: var(--ice); --scrim: 20, 12, 27; }
+.pick-panel { display: grid; gap: 4px; }
 </style>
 <!-- /source:head -->
 </head>
@@ -141,32 +220,46 @@ kbd { font: 500 12px var(--mono); color: var(--paper); border: 1px solid #484e5b
     </div>
   </div>
   <div class="hint" id="hint" hidden>Tap a drone to dash through it</div>
+  <div class="fader" id="fader" aria-hidden="true"></div>
 
   <section class="screen" id="screenStart" aria-label="Start">
-    <div class="menu">
-      <div class="main">
-        <p class="kicker">1 dash · 1 storm · no floor</p>
-        <h1 class="logo">Sky<br><span>breaker</span></h1>
-        <p class="lede">You hang in the clouds with one dash and a storm under your boots. Smash a drone and the dash comes back, so chain them upward. Every 500 m something bigger is waiting. <strong>The storm does not get tired.</strong></p>
-        <dl class="keys">
-          <dt><kbd>Tap</kbd></dt><dd>Dash toward that spot, as far as the dotted ring.</dd>
-          <dt><kbd>Drone</kbd></dt><dd>Smash it to reload. Three in a row raise the multiplier.</dd>
-          <dt><kbd>Crosshair</kbd></dt><dd>Gives one shot. The only thing that kills a flanker.</dd>
-          <dt><kbd>Mine</kbd></dt><dd>Red and spiked. Costs hull, never touch it.</dd>
-        </dl>
-        <div class="cta-row"><button class="btn" id="btnPlay" type="button"><span>Start climb</span></button></div>
-        <p class="best" id="bestStart"></p>
-        <div class="sub-row"><a class="link-btn" data-hub href="https://lennify44.github.io/arcade/" target="_blank" rel="noopener">All games</a></div>
-      </div>
-      <div class="side">
-        <div class="picks">
-          <p class="label" id="suitLabel">Suit</p><div class="pick-row" id="suitRow"></div>
-          <p class="label" id="trailLabel">Dash trail</p><div class="pick-row" id="trailRow"></div>
+    <div class="start">
+      <div class="start-scene" aria-hidden="true"></div>
+      <div class="start-body"><div class="start-col">
+        <div class="start-head">
+          <p class="kicker">1 dash · 1 storm · no floor</p>
+          <h1 class="logo">Sky<br><span>Breaker</span></h1>
         </div>
-        <h2 class="label">World leaderboard <span id="lbWho"></span></h2>
-        <div class="lb-tabs" id="lbTabs"><button type="button" data-lb="alltime" aria-pressed="true">All time</button><button type="button" data-lb="daily" aria-pressed="false">Today</button></div>
-        <ol class="toplist" id="lbList"><li class="none">Loading…</li></ol>
-      </div>
+        <p class="pitch">One dash, a storm under your boots, drones to smash for the next one. <strong>The storm does not get tired.</strong></p>
+        <div class="play-row">
+          <button class="btn btn-play" id="btnPlay" type="button"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg><span>Start climb</span></button>
+          <p class="best chip" id="bestStart"></p>
+        </div>
+        <div class="sec-row">
+          <button class="sec-btn" id="btnSuits" type="button" aria-expanded="false" aria-controls="panelSuit">Suit</button>
+          <button class="sec-btn" id="btnTrails" type="button" aria-expanded="false" aria-controls="panelTrail">Trail</button>
+        </div>
+        <div class="pick-panel" id="panelSuit" hidden><p class="label" id="suitLabel">Suit</p><div class="pick-row" id="suitRow"></div></div>
+        <div class="pick-panel" id="panelTrail" hidden><p class="label" id="trailLabel">Dash trail</p><div class="pick-row" id="trailRow"></div></div>
+        <details class="howto" id="howto">
+          <summary>How to play</summary>
+          <div class="howto-body">
+            <p class="lede">You hang in the clouds with one dash and a storm under your boots. Smash a drone and the dash comes back, so chain them upward. Every 500 m something bigger is waiting. <strong>The storm does not get tired.</strong></p>
+            <dl class="keys">
+              <dt><kbd>Tap</kbd></dt><dd>Dash toward that spot, as far as the dotted ring.</dd>
+              <dt><kbd>Drone</kbd></dt><dd>Smash it to reload. Three in a row raise the multiplier.</dd>
+              <dt><kbd>Crosshair</kbd></dt><dd>Gives one shot. The only thing that kills a flanker.</dd>
+              <dt><kbd>Mine</kbd></dt><dd>Red and spiked. Costs hull, never touch it.</dd>
+            </dl>
+          </div>
+        </details>
+        <div class="start-more">
+          <h2 class="label">World leaderboard <span id="lbWho"></span></h2>
+          <div class="lb-tabs" id="lbTabs"><button type="button" data-lb="alltime" aria-pressed="true">All time</button><button type="button" data-lb="daily" aria-pressed="false">Today</button></div>
+          <ol class="toplist" id="lbList"><li class="none">Loading…</li></ol>
+          <div class="sub-row"><a class="link-btn" data-hub href="https://lennify44.github.io/arcade/" target="_blank" rel="noopener">All games</a></div>
+        </div>
+      </div></div>
     </div>
   </section>
 
@@ -183,7 +276,7 @@ kbd { font: 500 12px var(--mono); color: var(--paper); border: 1px solid #484e5b
     <div class="menu">
       <div class="main">
         <p class="kicker" id="overEyebrow">The storm got you</p>
-        <h1 class="logo" id="overTitle" style="font-size: clamp(52px, min(14vw, 20vh), 104px)">0</h1>
+        <div class="score-wrap"><h1 class="logo" id="overTitle" style="font-size: clamp(52px, min(14vw, 20vh), 104px)">0</h1><span class="stamp" id="overStamp" hidden>New best</span></div>
         <dl class="stats">
           <div><dt>Height</dt><dd id="overHeight">0</dd></div>
           <div><dt>Drones</dt><dd id="overKills">0</dd></div>
@@ -347,6 +440,7 @@ function startRun() {
   spawnUpTo(game.camY - 600);
   ['screenStart', 'screenOver', 'screenPause'].forEach((id) => { $(id).hidden = true; });
   $('hud').hidden = false; $('hint').hidden = false; $('hint').classList.remove('fade'); updateHud();
+  ATT.on = false; HUDFX.length = 0; fadeIn(); hudTarget();
 }
 function endRun() {
   if (game.ended) return;
@@ -360,7 +454,7 @@ function endRun() {
   $('overUnlock').textContent = fresh.length ? `Unlocked: ${fresh.join(' + ')}. You are wearing it now.` : next ? `Next: ${next.name} ${next.w} at ${fmt(next.need)} points` : 'Every suit and trail unlocked. Respect.';
   profile.best = Math.max(profile.best, sc); profile.bestHeight = Math.max(profile.bestHeight, h); profile.runs++; saveProfile();
   $('overEyebrow').textContent = isBest && sc > 0 ? 'New best score' : game.cause === 'hp' ? 'Shot down' : 'The storm got you';
-  $('overTitle').textContent = fmt(sc);
+  $('overTitle').textContent = fmt(sc); countUp($('overTitle'), sc); $('overStamp').hidden = !(isBest && sc > 0);
   $('overHeight').textContent = `${fmt(h)} m`; $('overKills').textContent = game.kills; $('overCombo').textContent = `×${game.bestCombo}`; $('overBest').textContent = fmt(profile.best);
   $('overTip').textContent = game.cause === 'hp' ? 'Dash into a crosshair bubble, then tap a flanker: one shot kills it and heals you.' : game.kills < 5 ? 'Aim for the drones above you: each smash gives your dash back.' : game.bestCombo < 10 ? 'Chain smashes fast: every 3 in a row raise the multiplier.' : 'Gold drones give two dashes. Never touch the red mines.';
   $('hud').hidden = true; $('hint').hidden = true;
@@ -446,6 +540,7 @@ function smash(f) {
   for (let i = 0; i < 16; i++) { const a = rnd(0, Math.PI * 2), v = rnd(120, 420); game.parts.push({ x: f.x, y: f.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: rnd(0.35, 0.7), max: 0.7, c: i % 3 ? K.col : '#ebe7df', r: rnd(2.5, 5.5), g: 500 }); }
   if (f.kind === 'splitter') for (const dir of [-1, 1]) addFoe('mini', f.x, f.y, { vx: dir * 260, vy: -80 });
   if (f.kind === 'boss') { game.slow = 1; h.charges = 2; game.shake = 30; Sound.slowmo(); for (let i = 0; i < 40; i++) { const a = rnd(0, Math.PI * 2), v = rnd(200, 700); game.parts.push({ x: f.x, y: f.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: rnd(0.6, 1.1), max: 1.1, c: i % 2 ? '#ee6496' : '#efc145', r: rnd(4, 8), g: 300 }); } pop('BOSS DOWN', f.x, f.y - 90, '#efc145', 1.8, 2); for (const o of game.foes) if (!o.dead && (o.home || o.kind === 'orb')) { o.dead = true; puff(o.x, o.y, '#efc145'); } }
+  sparksToHud(f.x, f.y, f.kind === 'gold' ? '#e8a317' : K.col, f.kind === 'gold' ? 5 : 3);
   pop(`+${pts}`, f.x, f.y - 30, f.kind === 'gold' ? '#e8a317' : m >= 5 ? '#e3a0b6' : '#ebe7df', 0.55, f.kind === 'gold' || m >= 8 ? 1.1 : 0.8);
   if (game.combo === 10 || game.combo === 25 || game.combo === 50 || (game.combo > 50 && game.combo % 25 === 0)) { game.slow = 0.7; Sound.slowmo(); pop(`COMBO ${game.combo}`, h.x, h.y - 80, '#ee6496', 1.4, 1.8); }
 }
@@ -937,7 +1032,7 @@ function drawFrame() {
   const { W, H, s } = L;
   ctx.setTransform(L.dpr, 0, 0, L.dpr, 0, 0);
   if (!ART.grain) initArt();
-  const idle = !game.hero, now = (typeof performance !== 'undefined' && performance.now ? performance.now() : Date.now()) / 1000;
+  const idle = !game.hero || ATT.on, now = (typeof performance !== 'undefined' && performance.now ? performance.now() : Date.now()) / 1000;
   const camY = idle ? -now * 14 : game.camY;   // on the menus the clouds drift past behind the sheet
   const m = idle ? 0 : Math.max(0, -game.camY / 10), [top, bot] = skyAt(m);
   const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, top); g.addColorStop(1, bot); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
@@ -959,8 +1054,8 @@ function drawFrame() {
   }
   ctx.globalAlpha = 1; ctx.imageSmoothingEnabled = true;
   ctx.fillStyle = ART.grainPat || 'rgba(0,0,0,0)'; ctx.fillRect(0, 0, W, H);
-  if (idle) return;
-  const shake = game.shake > 0 ? game.shake : 0;
+  if (idle) { if (ATT.on) drawAttract(now); return; }
+  const shake = game.shake > 0 && !RM ? game.shake : 0;
   ctx.save(); ctx.translate(L.ox + (shake ? rnd(-shake, shake) * 0.5 : 0), shake ? rnd(-shake, shake) * 0.5 : 0); ctx.scale(s, s); ctx.translate(0, -game.camY);
   drawAltimeter(game.camY, game.camY + H / s);
   const h = game.hero;
@@ -992,7 +1087,7 @@ function drawFrame() {
   for (const p of game.pops) {
     ctx.globalAlpha = clamp(p.life / p.max * 2, 0, 1);
     const big = p.size >= 1.3, sz = Math.round((big ? 26 : 21) * p.size * (1 + Math.max(0, p.life - p.max + 0.15) * 3));
-    ctx.font = big ? `${sz}px "Saira Stencil One", Impact, sans-serif` : `700 ${sz}px "Saira Semi Condensed", "Arial Narrow", sans-serif`;
+    ctx.font = big ? `${sz}px "Saira Stencil One", Impact, sans-serif` : `700 ${Math.round(sz * 0.9)}px "Spline Sans Mono", ui-monospace, monospace`;
     ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(11,13,17,0.9)'; ctx.strokeText(p.t, p.x, p.y); ctx.fillStyle = p.c; ctx.fillText(p.t, p.x, p.y);
   }
   ctx.globalAlpha = 1;
@@ -1010,9 +1105,146 @@ function drawFrame() {
   const climb = game.hero && !game.dying ? -(game.hero.dash > 0 ? game.hero.dy : game.hero.vy) : 0;
   if (climb > 280) { const a = clamp((climb - 280) / 900, 0, 0.4); ctx.fillStyle = `rgba(235,231,223,${a})`; for (let i = 0; i < 14; i++) { const x = Math.round((i * 97 + game.t * 37) % W), y = ((i * 211 + game.t * 1600) % (H + 200)) - 100; ctx.fillRect(x, y, 1.5, 60 + climb * 0.05); } }
   if (game.slow > 0) { ctx.fillStyle = `rgba(94,200,220,${0.1 * game.slow})`; ctx.fillRect(0, 0, W, H); }
-  if (game.flash > 0) { ctx.fillStyle = game.hero.hurtT > 0 ? `rgba(224,80,60,${game.flash})` : `rgba(235,231,223,${game.flash * 1.4})`; ctx.fillRect(0, 0, W, H); }
-  if (game.bolt > 0) { ctx.fillStyle = `rgba(200,214,240,${game.bolt * 0.3})`; ctx.fillRect(0, 0, W, H); }
+  drawHudFx();
+  if (game.flash > 0 && !RM) { ctx.fillStyle = game.hero.hurtT > 0 ? `rgba(224,80,60,${game.flash})` : `rgba(235,231,223,${game.flash * 1.4})`; ctx.fillRect(0, 0, W, H); }
+  if (game.bolt > 0 && !RM) { ctx.fillStyle = `rgba(200,214,240,${game.bolt * 0.3})`; ctx.fillRect(0, 0, W, H); }
 }
+
+// ---------- feel helpers (2026-12-23): reduced motion, fades, results count-up, points that fly into the score
+const RM = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+let FXDT = 0, countTok = 0;
+function fadeIn() { const f = $('fader'); if (!f || RM) return; f.classList.remove('go'); void f.offsetWidth; f.classList.add('go'); }
+function countUp(el, to, ms = 800) {
+  const tok = ++countTok, t0 = performance.now();
+  if (RM || to <= 0) { el.textContent = fmt(to); return; }
+  const step = (now) => { if (tok !== countTok) return; const k = Math.min(1, (now - t0) / ms); el.textContent = fmt(to * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); };
+  el.textContent = '0'; requestAnimationFrame(step);
+}
+function bestChip(el, best, extra) { el.textContent = ''; if (!best) return; const b = mk('b'); b.textContent = fmt(best); el.append('Best ', b, extra ? ` · ${extra}` : ''); }
+const HUDFX = [], HUDT = { x: 46, y: 26 };
+function hudTarget() { const r = $('score').getBoundingClientRect(), c = cv.getBoundingClientRect(); if (r && r.width) { HUDT.x = r.left - c.left + Math.min(46, r.width / 2); HUDT.y = r.top - c.top + r.height * 0.55; } }
+function bumpScore() { const el = $('score'); if (!RM && el.animate) el.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.16)', offset: 0.35 }, { transform: 'scale(1)' }], { duration: 240, easing: 'ease-out' }); }
+function sparksToHud(x, y, c, n) {
+  if (RM) { bumpScore(); return; }
+  const sx = L.ox + x * L.s, sy = (y - game.camY) * L.s;
+  for (let i = 0; i < n && HUDFX.length < 40; i++) HUDFX.push({ x0: sx, y0: sy, cx: sx + rnd(-70, 70), cy: sy - rnd(30, 110), c, t: -i * 0.045, d: rnd(0.38, 0.5), last: i === n - 1 });
+}
+function drawHudFx() {
+  for (let i = HUDFX.length - 1; i >= 0; i--) {
+    const p = HUDFX[i]; p.t += FXDT; if (p.t < 0) continue;
+    const k = Math.min(1, p.t / p.d), e = k * k, u = 1 - e;
+    const x = u * u * p.x0 + 2 * u * e * p.cx + e * e * HUDT.x, y = u * u * p.y0 + 2 * u * e * p.cy + e * e * HUDT.y, q = k > 0.85 ? 4 : 6;
+    ctx.fillStyle = INK; ctx.fillRect(Math.round(x - q / 2 - 1.5), Math.round(y - q / 2 - 1.5), q + 3, q + 3); ctx.fillStyle = p.c; ctx.fillRect(Math.round(x - q / 2), Math.round(y - q / 2), q, q);
+    if (k >= 1) { HUDFX.splice(i, 1); if (p.last) bumpScore(); }
+  }
+}
+
+// ---------- attract scene on the start screen: the hero chains drones above the storm on a loop.
+// Its own tiny world in screen space; it never touches `game` and stops as soon as a run starts.
+const ATT = { on: false, t: 0, hero: null, drones: [], parts: [], pops: [], rings: [], wait: 1, combo: 0, last: null, freeze: 0, bolt: 0, boltT: 2.5 };
+const ATT_SLOTS = [[-125, -15, 'drone'], [115, -100, 'zipper'], [-35, -128, 'drone'], [125, -5, 'gold'], [-160, -112, 'drone'], [40, -30, 'drone'], [170, -122, 'drone']];
+function attractReset() {
+  Object.assign(ATT, { t: 0, wait: 0.9, combo: 0, last: null, freeze: 0, bolt: 0, boltT: 2.5 });
+  ATT.parts.length = 0; ATT.pops.length = 0; ATT.rings.length = 0;
+  ATT.hero = { x: -10, y: 75, hx: -10, hy: 75, pv: 0, face: 1, sq: 0, trail: [], dash: 0, from: null, to: null };
+  ATT.drones = ATT_SLOTS.map(([x, y, kind], i) => ({ x, y, x0: x, y0: y, kind, r: KINDS[kind].r, t: i * 1.3, alive: true, back: 0, grow: 1 }));
+}
+function attractUpdate(dt) {
+  if (!ATT.hero) attractReset();
+  if (ATT.freeze > 0) { ATT.freeze -= dt; return; }
+  ATT.t += dt; const h = ATT.hero;
+  ATT.boltT -= dt; if (ATT.boltT <= 0) { ATT.boltT = rnd(3, 6); ATT.bolt = 0.22; } ATT.bolt = Math.max(0, ATT.bolt - dt);
+  for (const d of ATT.drones) {
+    d.t += dt;
+    if (!d.alive) { d.back -= dt; if (d.back <= 0) { d.alive = true; d.grow = 0; } continue; }
+    d.grow = Math.min(1, d.grow + dt * 3.5);
+    d.x = d.x0 + Math.sin(d.t * 1.3) * (d.kind === 'zipper' ? 30 : 10); d.y = d.y0 + Math.cos(d.t * 1.7) * 7;
+  }
+  if (h.dash > 0) {
+    h.dash -= dt; const k = 1 - Math.max(0, h.dash) / 0.14;
+    h.x = lerp(h.from.x, h.to.x, k); h.y = lerp(h.from.y, h.to.y, k);
+    if (h.dash <= 0) attractSmash(h.to);
+  } else {
+    h.pv *= Math.pow(0.03, dt); h.hy += h.pv * dt;
+    const f = 1 - Math.pow(0.08, dt); h.x = lerp(h.x, h.hx, f); h.y = lerp(h.y, h.hy + Math.sin(ATT.t * 3) * 5, f);
+    ATT.wait -= dt;
+    if (ATT.wait <= 0) {
+      const opts = ATT.drones.filter((d) => d.alive && d.grow >= 1 && d !== ATT.last && Math.hypot(d.x - h.x, d.y - h.y) > 70).sort((a, b) => Math.hypot(a.x - h.x, a.y - h.y) - Math.hypot(b.x - h.x, b.y - h.y));
+      const d = opts[Math.random() < 0.7 ? 0 : Math.min(1, opts.length - 1)];
+      if (d) { h.dash = 0.14; h.from = { x: h.x, y: h.y }; h.to = d; h.face = d.x < h.x ? -1 : 1; h.sq = 1; for (let i = 0; i < 6; i++) ATT.parts.push({ x: h.x, y: h.y, vx: (h.x - d.x) * rnd(0.5, 1.4) + rnd(-50, 50), vy: (h.y - d.y) * rnd(0.5, 1.4) + rnd(-50, 50), life: 0.35, max: 0.35, c: '#ebe7df', r: rnd(2, 3.5) }); }
+      else ATT.wait = 0.3;
+    }
+  }
+  h.sq = Math.max(0, h.sq - dt * 4);
+  h.trail.push({ x: h.x, y: h.y, d: h.dash > 0 }); if (h.trail.length > 14) h.trail.shift();
+  for (let i = ATT.parts.length - 1; i >= 0; i--) { const p = ATT.parts[i]; p.life -= dt; p.x += p.vx * dt; p.y += p.vy * dt; p.vx *= Math.pow(0.3, dt); p.vy = p.vy * Math.pow(0.3, dt) + (p.g || 0) * dt; if (p.life <= 0) ATT.parts.splice(i, 1); }
+  for (let i = ATT.pops.length - 1; i >= 0; i--) { const p = ATT.pops[i]; p.life -= dt; p.y -= 40 * dt; if (p.life <= 0) ATT.pops.splice(i, 1); }
+  for (let i = ATT.rings.length - 1; i >= 0; i--) { const r = ATT.rings[i]; r.life -= dt; r.r = lerp(r.r, r.max, 0.25); if (r.life <= 0) ATT.rings.splice(i, 1); }
+}
+function attractSmash(d) {
+  const h = ATT.hero, K = KINDS[d.kind];
+  d.alive = false; d.back = rnd(2.2, 3); ATT.last = d; ATT.wait = rnd(0.5, 0.85); ATT.combo = (ATT.combo % 11) + 1; ATT.freeze = 0.05;
+  h.hx = clamp(d.x, -170, 170); h.hy = clamp(d.y + 25, -110, 60); h.pv = -110; h.dash = 0;
+  ATT.rings.push({ x: d.x, y: d.y, r: d.r, max: d.r * 3, life: 0.35, c: K.col });
+  for (let i = 0; i < 14; i++) { const a = rnd(0, TAU), v = rnd(110, 380); ATT.parts.push({ x: d.x, y: d.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: rnd(0.35, 0.65), max: 0.65, c: i % 3 ? K.col : '#ebe7df', r: rnd(2.5, 5), g: 500 }); }
+  const m = 1 + Math.floor((ATT.combo - 1) / 3);
+  ATT.pops.push({ t: `+${K.pts * m}`, x: d.x, y: d.y - 30, c: d.kind === 'gold' ? '#e8a317' : '#ebe7df', life: 0.7, max: 0.7 });
+  if (ATT.combo > 1 && ATT.combo % 3 === 1) ATT.pops.push({ t: `×${m}`, x: d.x + 34, y: d.y - 58, c: '#5ec8dc', life: 0.9, max: 0.9, big: true });
+}
+function drawAttract() {
+  const { W, H } = L, land = W / H >= 1.25;
+  const bx = land ? W * 0.44 : 0, bw = W - bx, bh = land ? H : H * 0.42;
+  const k = clamp(Math.min(bw / 430, bh / (land ? 390 : 330)), 0.55, 1.6), cx = bx + bw / 2, cy = land ? H * 0.5 : bh * 0.5;
+  // the storm bank along the bottom of the scene, churning, lit by a bolt now and then
+  const st = ART.storm, tw = st.width * 2 * k, th = st.height * 2 * k, sy = land ? H - 64 * k : bh + 6, t = ATT.t;
+  ctx.imageSmoothingEnabled = false;
+  for (let x = -((t * 16 * k) % tw); x < W; x += tw) ctx.drawImage(st, Math.round(x), Math.round(sy - 66 * k + Math.sin(t * 1.3) * 5), Math.ceil(tw), Math.ceil(th));
+  for (let x = -((t * 26 * k + tw * 0.37) % tw) - tw; x < W; x += tw) ctx.drawImage(st, Math.round(x), Math.round(sy - 26 * k + Math.sin(t * 1.7 + 1) * 4), Math.ceil(tw), Math.ceil(th));
+  ctx.imageSmoothingEnabled = true;
+  ctx.fillStyle = '#141019'; ctx.fillRect(0, Math.round(sy - 26 * k + th - 8 * k), W, H);
+  if (ATT.bolt > 0) { let x = cx + Math.sin(ATT.boltT * 7) * bw * 0.3, y = sy + 10; const pts = [[x, y]]; for (let i = 0; i < 5; i++) { x += Math.sin(i * 2.3 + ATT.boltT) * 18 * k; y -= 22 * k; pts.push([x, y]); } ctx.lineJoin = 'miter'; ctx.beginPath(); pts.forEach(([px, py], i) => (i ? ctx.lineTo(px, py) : ctx.moveTo(px, py))); ctx.strokeStyle = `rgba(200,220,255,${Math.min(0.45, ATT.bolt * 2)})`; ctx.lineWidth = 7 * k; ctx.stroke(); ctx.strokeStyle = `rgba(240,244,255,${Math.min(1, ATT.bolt * 4)})`; ctx.lineWidth = 2 * k; ctx.stroke(); }
+  ctx.save(); ctx.translate(cx, cy); ctx.scale(k, k);
+  const h = ATT.hero;
+  ctx.strokeStyle = 'rgba(94,200,220,0.2)'; ctx.lineWidth = 1.5; ctx.setLineDash([4, 10]); ctx.beginPath(); ctx.arc(h.x, h.y, 150, 0, TAU); ctx.stroke(); ctx.setLineDash([]);
+  { const r = KINDS.mine.r, x = 192, y = 48 + Math.sin(t * 1.1) * 6, spr = sprite('mine', r); ctx.save(); ctx.translate(x, y); ctx.rotate(t * 0.9); ctx.drawImage(spr, -spr.half, -spr.half, spr.half * 2, spr.half * 2); ctx.restore(); const on = Math.sin(t * 9) > 0; ctx.fillStyle = on ? '#ff5a40' : '#5a1c16'; ctx.beginPath(); ctx.arc(x, y, r * 0.22, 0, TAU); ctx.fill(); }
+  for (const d of ATT.drones) {
+    if (!d.alive) continue;
+    const g = d.grow < 1 ? 1 - Math.pow(1 - d.grow, 3) * Math.cos(d.grow * 5) : 1, K = KINDS[d.kind];
+    ctx.save(); ctx.translate(d.x, d.y); ctx.scale(g, g);
+    ctx.fillStyle = 'rgba(214,220,230,0.32)'; ctx.beginPath(); ctx.ellipse(0, -d.r - 6, d.r * (0.6 + 0.4 * Math.abs(Math.sin(d.t * 18))), 2.5, 0, 0, TAU); ctx.fill();
+    const spr = sprite(d.kind, d.r, K.col); ctx.drawImage(spr, -spr.half, -spr.half, spr.half * 2, spr.half * 2);
+    const a = Math.atan2(h.y - d.y, h.x - d.x), lx = Math.cos(a) * d.r * 0.17, ly = d.r * 0.02 + Math.sin(a) * d.r * 0.17, lr = Math.max(2.5, d.r * 0.15);
+    ctx.fillStyle = d.kind === 'gold' ? '#fff0b8' : K.col; ctx.beginPath(); ctx.arc(lx, ly, lr, 0, TAU); ctx.fill();
+    ctx.fillStyle = 'rgba(255,255,255,0.75)'; ctx.fillRect(lx - lr * 0.6, ly - lr * 0.6, lr * 0.5, lr * 0.5);
+    ctx.restore();
+  }
+  for (const r of ATT.rings) { ctx.globalAlpha = clamp(r.life * 3, 0, 1); ctx.strokeStyle = INK; ctx.lineWidth = 5; ctx.beginPath(); ctx.arc(r.x, r.y, r.r, 0, TAU); ctx.stroke(); ctx.strokeStyle = r.c; ctx.lineWidth = 2.5; ctx.stroke(); }
+  for (const p of ATT.parts) { ctx.globalAlpha = clamp(p.life / p.max * 1.5, 0, 1); ctx.fillStyle = p.c; const q = Math.max(2, Math.round(p.r * 1.5)); ctx.fillRect(Math.round(p.x - q / 2), Math.round(p.y - q / 2), q, q); }
+  ctx.globalAlpha = 1;
+  drawTrail(ctx, h.trail, trailOf().id, HERO_R, t);
+  ctx.save(); ctx.translate(h.x, h.y);
+  const vx = h.dash > 0 ? h.to.x - h.from.x : 0, vy = h.dash > 0 ? h.to.y - h.from.y : -1, ang = Math.atan2(vy, vx), sq = 1 + 0.35 * (h.dash > 0 ? 1 : h.sq * 0.4);
+  ctx.rotate(ang); ctx.scale(sq, 1 / sq); ctx.rotate(-ang);
+  drawFigure(ctx, suitOf(), h.face, t, true, true);
+  ctx.restore();
+  ctx.textAlign = 'center'; ctx.lineJoin = 'round';
+  for (const p of ATT.pops) {
+    ctx.globalAlpha = clamp(p.life / p.max * 2, 0, 1); const sz = (p.big ? 30 : 19) * (1 + Math.max(0, p.life - p.max + 0.12) * 3);
+    ctx.font = p.big ? `${Math.round(sz)}px "Saira Stencil One", Impact, sans-serif` : `700 ${Math.round(sz)}px "Spline Sans Mono", ui-monospace, monospace`;
+    ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(11,13,17,0.9)'; ctx.strokeText(p.t, p.x, p.y); ctx.fillStyle = p.c; ctx.fillText(p.t, p.x, p.y);
+  }
+  ctx.globalAlpha = 1; ctx.restore();
+}
+// start screen: suit and trail panels open from the secondary row; "How to play" remembers open/closed
+function togglePanel(btn, panel, other, otherPanel) { const open = panel.hidden; panel.hidden = !open; btn.setAttribute('aria-expanded', String(open)); otherPanel.hidden = true; other.setAttribute('aria-expanded', 'false'); }
+$('btnSuits').addEventListener('click', () => togglePanel($('btnSuits'), $('panelSuit'), $('btnTrails'), $('panelTrail')));
+$('btnTrails').addEventListener('click', () => togglePanel($('btnTrails'), $('panelTrail'), $('btnSuits'), $('panelSuit')));
+const HOWTO_KEY = 'skybreaker-howto';
+(() => {
+  const d = $('howto'); let v = null; try { v = localStorage.getItem(HOWTO_KEY); } catch (e) { /* blocked */ }
+  d.open = v ? v === 'open' : !profile.runs;
+  const sum = d.querySelector('summary'); if (sum) sum.addEventListener('click', () => setTimeout(() => { try { localStorage.setItem(HOWTO_KEY, d.open ? 'open' : 'closed'); } catch (e) { /* blocked */ } }, 0));
+})();
 
 // ---------- loop and input
 let last = 0, acc = 0;
@@ -1020,7 +1252,8 @@ function frame(now) {
   requestAnimationFrame(frame);
   const dt = Math.min(0.1, (now - (last || now)) / 1000); last = now;
   acc += dt; while (acc >= STEP) { update(STEP); acc -= STEP; }
-  drawFrame();
+  if (ATT.on && !document.hidden) attractUpdate(dt);
+  FXDT = dt; drawFrame();
 }
 cv.addEventListener('pointerdown', (e) => { e.preventDefault(); Sound.init(); const rc = cv.getBoundingClientRect(); tapAt(e.clientX - rc.left, e.clientY - rc.top); });
 $('btnPause').addEventListener('click', () => pause(true));
@@ -1032,7 +1265,7 @@ document.addEventListener('gesturestart', (e) => e.preventDefault());
 function renderPicks() {
   const rows = [['suitRow', 'suitLabel', 'Suit', SUITS, suitOf, 'suit'], ['trailRow', 'trailLabel', 'Dash trail', TRAILS, trailOf, 'trail']];
   for (const [rowId, labId, word, list, cur, key] of rows) {
-    const box = $(rowId); box.textContent = ''; $(labId).textContent = `${word} · ${cur().name}`;
+    const box = $(rowId); box.textContent = ''; $(labId).textContent = `${word} · ${cur().name}`; $(key === 'suit' ? 'btnSuits' : 'btnTrails').textContent = `${key === 'suit' ? 'Suit' : 'Trail'} · ${cur().name}`;
     for (const k of list) {
       const open = k.need <= profile.best, b = mk('button', 'pick' + (open ? '' : ' locked')), cvs = document.createElement('canvas');
       cvs.width = 84; cvs.height = 84; const c = cvs.getContext('2d');
@@ -1046,7 +1279,7 @@ function renderPicks() {
     }
   }
 }
-function showStart() { renderPicks(); ['screenOver', 'screenPause'].forEach((id) => { $(id).hidden = true; }); $('bestStart').textContent = profile.best ? `Best: ${fmt(profile.best)} · ${fmt(profile.bestHeight)} m` : ''; $('screenStart').hidden = false; renderLeaderboard(); layout(); }
+function showStart() { renderPicks(); ['screenOver', 'screenPause'].forEach((id) => { $(id).hidden = true; }); bestChip($('bestStart'), profile.best, `${fmt(profile.bestHeight)} m`); $('screenStart').hidden = false; renderLeaderboard(); layout(); ATT.on = true; if (!ATT.hero) attractReset(); }
 $('btnPlay').addEventListener('click', startRun);
 $('btnAgain').addEventListener('click', startRun);
 $('btnMenu').addEventListener('click', showStart);

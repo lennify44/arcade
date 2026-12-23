@@ -219,6 +219,102 @@ svg.ic { display: inline-block; vertical-align: -0.15em; overflow: visible; }
 @media (max-height: 520px) { .pipes { --pp: 46px; } .wrow { grid-template-columns: repeat(13, 20px); font-size: 14px; } .portraits { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
 @media (prefers-reduced-motion: reduce) { .fish, .glint, .blink { animation: none; } }
 @media (prefers-reduced-motion: reduce) { .clock.low b, .item.new { animation: none; } }
+/* ---------- start screen v2 (2026-12-23): a live look into room 404 on top, title over its lower edge, one big button in the thumb zone */
+.screen:not([hidden]) { animation: scrIn 0.22s ease-out both; }
+@keyframes scrIn { from { opacity: 0; } }
+#screenEnd.late:not([hidden]) { animation-delay: 0.45s; }
+.screen.start { display: block; padding: 0; }
+.attract { position: relative; height: clamp(230px, 43svh, 440px); overflow: hidden; container-type: size; background: #1d1720; }
+.att-pan { position: absolute; left: 50%; top: 50%; width: max(118cqw, 196cqh); aspect-ratio: 5 / 3; transform: translate(-50%, -50%); animation: attPan 26s ease-in-out infinite alternate; will-change: transform; }
+.att-pan svg { display: block; width: 100%; height: 100%; }
+.att-pan text[fill="#ff5a4e"] { animation: blink 1.4s steps(2) infinite; }
+@keyframes attPan { 0% { transform: translate(-41%, -50%) scale(1); } 100% { transform: translate(-59%, -52%) scale(1.05); } }
+/* the bedside lamp breathes, and now and then it stutters like old hotel wiring */
+.att-lamp { position: absolute; right: -10%; top: 4%; width: 75%; height: 90%; pointer-events: none; background: radial-gradient(closest-side, rgba(255, 214, 140, 0.16), rgba(255, 214, 140, 0)); animation: lamp 7s linear infinite; }
+@keyframes lamp { 0%, 61%, 66%, 100% { opacity: 1; } 62% { opacity: 0.35; } 63% { opacity: 0.9; } 64% { opacity: 0.25; } 65% { opacity: 0.85; } }
+.att-motes i { position: absolute; width: 3px; height: 3px; border-radius: 50%; background: #ffe2b0; opacity: 0; animation: mote 9s linear infinite; }
+.att-motes i:nth-child(1) { left: 70%; top: 60%; } .att-motes i:nth-child(2) { left: 78%; top: 44%; animation-delay: -2s; animation-duration: 11s; }
+.att-motes i:nth-child(3) { left: 86%; top: 70%; animation-delay: -4.5s; } .att-motes i:nth-child(4) { left: 62%; top: 52%; animation-delay: -6s; animation-duration: 12s; }
+.att-motes i:nth-child(5) { left: 92%; top: 38%; animation-delay: -7.5s; } .att-motes i:nth-child(6) { left: 74%; top: 30%; animation-delay: -1s; animation-duration: 13s; width: 2px; height: 2px; }
+.att-motes i:nth-child(7) { left: 82%; top: 56%; animation-delay: -5s; width: 2px; height: 2px; }
+@keyframes mote { 0% { transform: translate(0, 0); opacity: 0; } 15% { opacity: 0.55; } 85% { opacity: 0.4; } 100% { transform: translate(-26px, -70px); opacity: 0; } }
+.attract::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to bottom, rgba(18, 16, 19, 0) 48%, rgba(18, 16, 19, 0.75) 80%, #121013 100%), radial-gradient(ellipse 90% 80% at 55% 40%, rgba(10, 8, 10, 0) 50%, rgba(10, 8, 10, 0.55) 100%); }
+.paused-all .attract *, .paused-all .attract { animation-play-state: paused !important; }
+.start .menu { position: relative; z-index: 1; margin-top: -78px; padding: 0 max(18px, env(safe-area-inset-right)) max(22px, env(safe-area-inset-bottom)) max(18px, env(safe-area-inset-left)); align-items: start; }
+.start .main { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: start; }
+.start .logo { margin: 6px 0 12px; font-size: clamp(66px, 21vw, 128px); text-shadow: 0 3px 0 #0a080a; }
+.start .pitch { margin: 0 0 18px; font-size: 16px; line-height: 1.4; max-width: 34ch; }
+.play { display: grid; gap: 10px; width: 100%; max-width: 360px; }
+.btn.big { width: 100%; min-height: 58px; font-size: 18px; letter-spacing: 0.16em; }
+.btn.big.ghost { min-height: 46px; font-size: 14px; }
+.best-chip { margin: 10px 0 0; padding: 4px 9px; border: 1px solid var(--line); border-radius: 3px; background: rgba(10, 9, 11, 0.7); font-family: var(--font-mono); font-weight: 500; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--haze); }
+.best-chip b { color: var(--brass); font-weight: 700; }
+.sec-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; width: 100%; max-width: 360px; margin-top: 12px; }
+.btn.sm { min-height: 44px; padding: 6px 6px; font-size: 12px; letter-spacing: 0.08em; display: inline-flex; align-items: center; justify-content: center; gap: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.btn.sm[aria-pressed="true"] { border-color: var(--brass); color: var(--brass); }
+.chev { width: 16px; height: 16px; flex: 0 0 auto; transition: transform 0.18s; }
+[aria-expanded="true"] > .chev, .how[open] > summary .chev { transform: rotate(180deg); }
+.start .chapters { width: 100%; max-width: 560px; margin-top: 12px; animation: scrIn 0.2s ease-out; }
+.btn:hover { filter: brightness(1.08); }
+.btn.ghost:hover, .btn.sm:hover { border-color: var(--brass); filter: none; }
+.btn:active, .chip:active, .key:active, .tool:active, .item:active, .nav:active { transform: translateY(1px) scale(0.97); }
+.btn.ch:active { transform: none; }
+.how { border: 1px solid var(--line); border-radius: 4px; background: rgba(15, 13, 16, 0.82); }
+.how summary { list-style: none; display: flex; align-items: center; justify-content: space-between; min-height: 48px; padding: 0 14px; cursor: pointer; font-family: var(--font-mono); font-weight: 500; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--chalk); }
+.how summary::-webkit-details-marker { display: none; }
+.how summary:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
+.how .tip { margin: 0; padding: 0 14px 12px; }
+#screenStart .side { padding: 0; background: none; border: 0; gap: 10px; }
+#screenStart .side .toplist, #screenStart .side .lb-tabs, #screenStart .side > .label { padding: 0 2px; }
+.start .sub-row { margin-top: 4px; align-items: center; }
+.start .sub-row .link-btn { display: inline-flex; align-items: center; }
+/* end screen: the time counts up, a NEW BEST stamp lands, the stats come in one after the other */
+.end-stats { position: relative; display: flex; align-items: flex-end; flex-wrap: wrap; gap: 8px 18px; margin: 0 0 14px; }
+.end-stats .stats { margin: 0; }
+.end-stats .stats > div { animation: statIn 0.32s cubic-bezier(0.2, 0.8, 0.3, 1) both; }
+.end-stats .stats > div:nth-child(2) { animation-delay: 0.07s; } .end-stats .stats > div:nth-child(3) { animation-delay: 0.14s; }
+#screenEnd.late .end-stats .stats > div { animation-delay: 0.5s; } #screenEnd.late .end-stats .stats > div:nth-child(2) { animation-delay: 0.57s; } #screenEnd.late .end-stats .stats > div:nth-child(3) { animation-delay: 0.64s; }
+@keyframes statIn { from { opacity: 0; transform: translateY(8px); } }
+#endLeft { font-size: 40px; }
+.stamp { align-self: center; padding: 4px 10px 3px; border: 2px solid var(--led); border-radius: 3px; color: var(--led); font-family: var(--font-display); font-size: 22px; line-height: 1; letter-spacing: 0.04em; text-transform: uppercase; transform: rotate(-7deg); animation: stamp 0.34s cubic-bezier(0.3, 1.6, 0.5, 1) 0.75s both; }
+@keyframes stamp { from { opacity: 0; transform: rotate(-7deg) scale(2.2); } }
+.end-cta { display: grid; gap: 10px; justify-items: start; max-width: 360px; }
+.end-cta .btn.big { min-height: 56px; }
+.end-cta .btn.big + .btn.big { min-height: 46px; font-size: 14px; background: transparent; color: var(--chalk); border-color: rgba(235, 231, 223, 0.35); box-shadow: none; }
+#screenEnd .main { display: grid; grid-template-columns: minmax(0, 1fr); }
+/* game feel: a found item flies into the bag, wrong answers shake, solved locks flash brass, a scene change is a quick cut */
+.fly { position: fixed; z-index: 30; left: 0; top: 0; width: 52px; height: 52px; margin: -26px 0 0 -26px; display: grid; place-items: center; font-size: 34px; background: #231f25; border: 1px solid var(--brass); border-radius: 4px; color: var(--chalk); pointer-events: none; filter: drop-shadow(0 4px 4px rgba(0, 0, 0, 0.6)); }
+.item.got { animation: got 0.36s ease-out; border-color: var(--brass); }
+@keyframes got { 40% { transform: scale(1.14); } }
+.shake { animation: shake 0.22s linear; }
+@keyframes shake { 20% { transform: translateX(-4px); } 45% { transform: translateX(4px); } 70% { transform: translateX(-2px); } }
+.solved { animation: solved 0.5s ease-out; }
+@keyframes solved { 0% { box-shadow: 0 0 0 2px var(--brass), 0 20px 50px rgba(0, 0, 0, 0.55); } 100% { box-shadow: 0 0 0 2px rgba(217, 167, 74, 0), 0 20px 50px rgba(0, 0, 0, 0.55); } }
+#sceneSvg.cut { animation: cut 0.2s ease-out; }
+@keyframes cut { from { opacity: 0.15; } }
+.pop { position: fixed; z-index: 30; pointer-events: none; font-family: var(--font-mono); font-weight: 700; font-size: 15px; color: var(--led); text-shadow: 0 2px 0 #0a080a; animation: drop 0.95s ease-out forwards; }
+@keyframes drop { 0% { transform: translateY(-6px) scale(1.25); opacity: 0; } 15% { transform: translateY(0) scale(1); opacity: 1; } 70% { opacity: 1; } 100% { transform: translateY(16px); opacity: 0; } }
+#app.timeup .clock { animation: alarm 0.5s steps(2) 2; }
+@keyframes alarm { 50% { background: var(--led); } }
+@media (max-height: 520px) and (orientation: landscape) {
+  .attract { position: fixed; inset: 0; height: auto; z-index: 0; }
+  .att-pan { width: max(110cqw, 184cqh); }
+  @keyframes attPan { 0% { transform: translate(-46%, -50%) scale(1); } 100% { transform: translate(-54%, -51%) scale(1.04); } }
+  .attract::after { background: linear-gradient(90deg, rgba(14, 12, 15, 0.94) 0%, rgba(14, 12, 15, 0.88) 38%, rgba(14, 12, 15, 0.35) 62%, rgba(14, 12, 15, 0.1) 100%); }
+  .start .menu { margin: 0; max-width: none; grid-template-columns: minmax(0, min(46%, 430px)); padding-top: max(16px, env(safe-area-inset-top)); gap: 18px; }
+  .start .logo { font-size: clamp(52px, 9vw, 84px); margin: 4px 0 8px; }
+  .start .pitch { font-size: 14px; margin-bottom: 12px; }
+  .play { grid-template-columns: 1fr; }
+  .play:has(#btnContinue:not([hidden])) { grid-template-columns: 1.4fr 1fr; }
+  .btn.big { min-height: 56px; font-size: 16px; } .btn.big.ghost { min-height: 56px; }
+  .sec-row { margin-top: 10px; }
+  #screenStart .side { padding: 12px 14px; background: rgba(14, 12, 15, 0.9); border: 1px solid var(--line); border-radius: 4px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .att-pan, .att-lamp, .att-motes i, .att-pan text, .stamp, .end-stats .stats > div { animation: none !important; }
+  .screen:not([hidden]) { animation-duration: 0.08s; }
+  .shake, .solved, #sceneSvg.cut, .item.got, #app.timeup .clock { animation: none; }
+}
 </style>
 <!-- /source:head -->
 </head>
@@ -255,17 +351,24 @@ svg.ic { display: inline-block; vertical-align: -0.15em; overflow: visible; }
 
   <div class="modal" id="modal" hidden><div class="panel" role="dialog" aria-modal="true" aria-labelledby="mTitle"><h2 id="mTitle"></h2><div id="mBody" style="display:grid;gap:12px"></div><div class="row"><button class="btn ghost" id="mClose" type="button" data-i18n="close">Close</button></div></div></div>
 
-  <section class="screen" id="screenStart" aria-label="Start">
+  <section class="screen start" id="screenStart" aria-label="Start">
+    <div class="attract" id="attract" aria-hidden="true"><div class="att-pan" id="attPan"></div><div class="att-lamp"></div><div class="att-motes"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
     <div class="menu">
-      <div>
-        <p class="eyebrow" data-i18n="eyebrow">An escape room in your pocket</p>
+      <div class="main">
+        <p class="eyebrow" data-i18n="eyebrow">13 chapters · checkout at noon</p>
         <h1 class="logo" data-i18n="logo">Room <span>404</span></h1>
-        <p class="lede" data-i18n="lede"></p>
-        <div class="cta-row">
-          <button class="btn" id="btnContinue" type="button" data-i18n="continue" hidden>Continue</button>
-          <button class="btn" id="btnNew" type="button">Check in</button>
+        <p class="lede pitch" data-i18n="pitch"></p>
+        <div class="play">
+          <button class="btn big" id="btnContinue" type="button" data-i18n="continue" hidden>Continue</button>
+          <button class="btn big" id="btnNew" type="button">Check in</button>
         </div>
-        <div class="chapters">
+        <p class="best-chip" id="bestChip" hidden></p>
+        <div class="sec-row">
+          <button class="btn ghost sm" id="btnChapters" type="button" aria-expanded="false" aria-controls="chList"><span data-i18n="chaptersBtn">Chapters</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+          <button class="btn ghost sm" id="btnLang" type="button" lang="de">Deutsch</button>
+          <button class="btn ghost sm" id="btnXp" type="button" aria-pressed="false"></button>
+        </div>
+        <div class="chapters" id="chList" hidden>
           <button class="btn ch" id="btnCh2" type="button" data-i18n="ch2Btn" hidden>Chapter 2</button>
           <button class="btn ch" id="btnCh3" type="button" data-i18n="ch3Btn" hidden>Chapter 3</button>
           <button class="btn ch" id="btnCh4" type="button" data-i18n="ch4Btn" hidden>Chapter 4</button>
@@ -279,31 +382,33 @@ svg.ic { display: inline-block; vertical-align: -0.15em; overflow: visible; }
           <button class="btn ch" id="btnCh12" type="button" data-i18n="ch12Btn" hidden>Chapter 12</button>
           <button class="btn ch" id="btnCh13" type="button" data-i18n="ch13Btn" hidden>Chapter 13</button>
         </div>
-        <div class="sub-row">
-          <button class="link-btn" id="btnLang" type="button" lang="de">Deutsch</button>
-          <button class="link-btn" id="btnXp" type="button" aria-pressed="false"></button>
-          <a class="link-btn" data-hub href="https://lennify44.github.io/arcade/" target="_blank" rel="noopener" data-i18n="allGames">All games</a>
-          <button class="link-btn" type="button" data-feedback data-feedback-btn hidden>Feedback</button>
-        </div>
       </div>
       <div class="side">
-        <h2 class="label" data-i18n="howTitle">How to play</h2>
-        <p class="tip" data-i18n="howText"></p>
+        <details class="how" id="howFold">
+          <summary><span data-i18n="howTitle">How to play</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+          <p class="tip" data-i18n="lede"></p>
+          <p class="tip" data-i18n="howText"></p>
+          <p class="tip" data-i18n="xpSay"></p>
+        </details>
         <h2 class="label" style="margin-top:8px"><span data-i18n="lbTitle">Fastest escapes</span> <span id="lbWho"></span></h2>
         <div class="lb-tabs" id="lbTabs"><button type="button" data-lb="alltime" aria-pressed="true" data-i18n="allTime">All time</button><button type="button" data-lb="daily" aria-pressed="false" data-i18n="today">Today</button></div>
         <ol class="toplist" id="lbList"><li class="none">…</li></ol>
+        <div class="sub-row">
+          <a class="link-btn" data-hub href="https://lennify44.github.io/arcade/" target="_blank" rel="noopener" data-i18n="allGames">All games</a>
+          <button class="link-btn" type="button" data-feedback data-feedback-btn hidden>Feedback</button>
+        </div>
       </div>
     </div>
   </section>
 
   <section class="screen" id="screenEnd" aria-label="The end" hidden>
     <div class="menu">
-      <div>
+      <div class="main">
         <p class="eyebrow" id="endEyebrow"></p>
         <h1 class="logo" id="endTitle" style="font-size: clamp(44px, 9vw, 90px)"></h1>
+        <div class="end-stats"><dl class="stats"><div><dt data-i18n="timeLeft">Time left</dt><dd id="endLeft">0:00</dd></div><div><dt data-i18n="hintsStat">Hints</dt><dd id="endHints">0</dd></div><div><dt data-i18n="bestStat">Best</dt><dd id="endBest">–</dd></div></dl><span class="stamp" id="endStamp" data-i18n="newBest" hidden>New best</span></div>
         <p class="lede" id="endText"></p>
-        <div class="cta-row"><button class="btn" id="btnNextCh" type="button" data-i18n="nextCh" hidden>On to chapter 2</button><button class="btn" id="btnEndNew" type="button" data-i18n="playAgain">Play again</button><button class="link-btn" id="btnOvertime" type="button" data-i18n="overtimeBtn" hidden>Keep searching (overtime)</button><button class="link-btn" type="button" data-feedback data-feedback-btn hidden>Feedback</button></div>
-        <dl class="stats"><div><dt data-i18n="timeLeft">Time left</dt><dd id="endLeft">0:00</dd></div><div><dt data-i18n="hintsStat">Hints</dt><dd id="endHints">0</dd></div><div><dt data-i18n="bestStat">Best</dt><dd id="endBest">–</dd></div></dl>
+        <div class="cta-row end-cta"><button class="btn big" id="btnNextCh" type="button" data-i18n="nextCh" hidden>On to chapter 2</button><button class="btn big" id="btnEndNew" type="button" data-i18n="playAgain">Play again</button><button class="link-btn" id="btnOvertime" type="button" data-i18n="overtimeBtn" hidden>Keep searching (overtime)</button><button class="link-btn" type="button" data-feedback data-feedback-btn hidden>Feedback</button></div>
       </div>
       <div class="side">
         <div class="lb-post" id="lbPost" hidden>
@@ -2011,6 +2116,7 @@ function fitLabels() {
 addEventListener('resize', () => { if (S && SCENES[S.view] && !$('sceneSvg').closest('[hidden]')) { $('sceneSvg').innerHTML = DRESS(SCENES[S.view]()); fitLabels(); } });
 function renderScene() {
   $('sceneSvg').innerHTML = DRESS(SCENES[S.view]()); fitLabels();
+  if (sceneShown && sceneShown !== S.view && $('screenStart').hidden) jolt($('sceneSvg'), 'cut'); sceneShown = S.view;
   $('loc').textContent = T().views[S.view];
   const turn = S.view === 'bed' || S.view === 'desk';
   $('navL').hidden = !turn; $('navR').hidden = !turn;
@@ -4321,6 +4427,7 @@ function tickClock() {
   $('clock').textContent = S.overtime ? t('overtime') : hotel();
   $('left').textContent = S.overtime ? t('overtimeLeft') : t('minLeft', Math.ceil(S.left / 60));
   $('clockBox').classList.toggle('low', !S.overtime && S.left < 300);
+  clockPenalty();
 }
 function frame(now) {
   requestAnimationFrame(frame);
@@ -4342,10 +4449,11 @@ function showEnd(eyebrow, title, text, left, overtimeOffer) {
   $('endLeft').textContent = mmss(left); $('endHints').textContent = S.hints; { const bt = S.ch === 13 ? profile.best13 : S.ch === 12 ? profile.best12 : S.ch === 11 ? profile.best11 : S.ch === 10 ? profile.best10 : S.ch === 9 ? profile.best9 : S.ch === 8 ? profile.best8 : S.ch === 7 ? profile.best7 : S.ch === 6 ? profile.best6 : S.ch === 5 ? profile.best5 : S.ch === 4 ? profile.best4 : S.ch === 3 ? profile.best3 : S.ch === 2 ? profile.best2 : profile.best; $('endBest').textContent = bt ? mmss(bt) : '–'; }
   $('btnNextCh').hidden = !(S.done && (S.ch || 1) < 13); $('btnNextCh').textContent = t(S.ch === 12 ? 'nextCh13' : S.ch === 11 ? 'nextCh12' : S.ch === 10 ? 'nextCh11' : S.ch === 9 ? 'nextCh10' : S.ch === 8 ? 'nextCh9' : S.ch === 7 ? 'nextCh8' : S.ch === 6 ? 'nextCh7' : S.ch === 5 ? 'nextCh6' : S.ch === 4 ? 'nextCh5' : S.ch === 3 ? 'nextCh4' : S.ch === 2 ? 'nextCh3' : 'nextCh'); $('screenEnd').classList.remove('golden'); $('btnEndNew').textContent = t('playAgain');
   $('btnOvertime').hidden = !overtimeOffer; $('screenEnd').hidden = false;
+  endJuice(left, overtimeOffer);
 }
 function timeUp() {
   if (S.done || S.overtime) return;
-  paused = true; Sound.lose();
+  paused = true; Sound.lose(); $('app').classList.add('timeup');
   $('modal').hidden = true; $('lbPost').hidden = true; $('lbResult').textContent = '';
   save();
   const u = S.ch === 13 ? 'up13' : S.ch === 12 ? 'up12' : S.ch === 11 ? 'up11' : S.ch === 10 ? 'up10' : S.ch === 9 ? 'up9' : S.ch === 8 ? 'up8' : S.ch === 7 ? 'up7' : S.ch === 6 ? 'up6' : S.ch === 5 ? 'up5' : S.ch === 4 ? 'up4' : S.ch === 3 ? 'up3' : S.ch === 2 ? 'up2' : 'up';
@@ -4364,10 +4472,93 @@ $('btnOvertime').addEventListener('click', () => { S.overtime = true; save(); $(
 $('btnEndNew').addEventListener('click', () => (S && S.ch === 13 ? newGame13() : S && S.ch === 12 ? newGame12() : S && S.ch === 11 ? newGame11() : S && S.ch === 10 ? newGame10() : S && S.ch === 9 ? newGame9() : S && S.ch === 8 ? newGame8() : S && S.ch === 7 ? newGame7() : S && S.ch === 6 ? newGame6() : S && S.ch === 5 ? newGame5() : S && S.ch === 4 ? newGame4() : S && S.ch === 3 ? newGame3() : S && S.ch === 2 ? newGame2() : newGame()));
 $('btnNextCh').addEventListener('click', () => (S && S.ch === 12 ? newGame13() : S && S.ch === 11 ? newGame12() : S && S.ch === 10 ? newGame11() : S && S.ch === 9 ? newGame10() : S && S.ch === 8 ? newGame9() : S && S.ch === 7 ? newGame8() : S && S.ch === 6 ? newGame7() : S && S.ch === 5 ? newGame6() : S && S.ch === 4 ? newGame5() : S && S.ch === 3 ? newGame4() : S && S.ch === 2 ? newGame3() : newGame2()));
 
+// ---------- start screen v2 + game feel (2026-12-23). Visual only: nothing here changes S, the clock, the puzzles or the saves.
+Object.assign(TXT.en, {
+  pitch: 'The Grand Paradox Hotel swears room 404 does not exist. You just woke up in it. <b>Checkout is at 12:00. Late guests stay forever.</b>',
+  chaptersBtn: 'Chapters', xpChip: (on) => (on ? 'Expert: on' : 'Expert: off'), newBest: 'New best', penalty: (m) => `−${m} min`,
+  bestChip: (tm, n) => (tm ? `Best <b>${tm}</b> left` : '') + (tm && n ? ' · ' : '') + (n ? `<b>${n}</b>/13 chapters` : ''),
+});
+Object.assign(TXT.de, {
+  pitch: 'Das Grand Paradox Hotel schwört, dass es Zimmer 404 nicht gibt. Du bist gerade darin aufgewacht. <b>Check-out ist um 12:00. Wer zu spät kommt, bleibt für immer.</b>',
+  chaptersBtn: 'Kapitel', xpChip: (on) => (on ? 'Experte: an' : 'Experte: aus'), newBest: 'Neuer Rekord', penalty: (m) => `−${m} Min.`,
+  bestChip: (tm, n) => (tm ? `Rekord <b>${tm}</b> übrig` : '') + (tm && n ? ' · ' : '') + (n ? `<b>${n}</b>/13 Kapitel` : ''),
+});
+const reduced = () => !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+// the attract scene is the game's own bed-side picture of room 404 (fresh chapter 1), drawn once, without anything tappable
+function renderAttract() {
+  const box = $('attPan'); if (!box) return;
+  const keep = S; let svg = '';
+  try { S = Object.assign(freshState(), { points: [5, 7, 4, 8] }); svg = DRESS(sceneBed()); } catch (e) { svg = ''; } finally { S = keep; }
+  box.innerHTML = svg.replace(/\s(data-hot|tabindex|role|aria-label)="[^"]*"/g, '').replace(/\sid="/g, ' id="att-').replace(/url\(#/g, 'url(#att-');
+}
+const HOW_KEY = 'room-404-howto';
+function setupHow() {
+  const d = $('howFold'); if (!d) return;
+  const pref = store.get(HOW_KEY, null);
+  const fresh = !store.get(SAVE_KEY, null) && !Object.keys(profile.runs || {}).length && !profile.escapes;
+  d.open = pref ? pref === 'open' : fresh;
+}
+// only a tap on the summary is remembered (setting .open from code fires 'toggle' too)
+$('howFold').querySelector('summary').addEventListener('click', () => setTimeout(() => store.set(HOW_KEY, $('howFold').open ? 'open' : 'closed'), 0));
+$('btnChapters').addEventListener('click', () => { const l = $('chList'), open = l.hidden; l.hidden = !open; $('btnChapters').setAttribute('aria-expanded', String(open)); Sound.click(); });
+function renderBestChip() {
+  const n = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13].filter((c) => (c === 1 ? profile.ch1done || profile.escapes : profile['ch' + c + 'done'])).length;
+  const html = t('bestChip', profile.best ? mmss(profile.best) : '', n);
+  $('bestChip').innerHTML = html; $('bestChip').hidden = !html;
+}
+// the brass vs. outline weight follows the save: Continue is the big one when there is a game to go back to
+function renderPlay() { const cont = !$('btnContinue').hidden; $('btnNew').classList.toggle('ghost', cont); }
+document.addEventListener('visibilitychange', () => document.documentElement.classList.toggle('paused-all', document.hidden));
+// a found item flies from the finger into the bag; the bag slot pulses when it lands
+let tapX = 0, tapY = 0;
+document.addEventListener('pointerdown', (e) => { tapX = e.clientX; tapY = e.clientY; }, true);
+function flyToBag(id) {
+  if (reduced() || typeof document.body.animate !== 'function') return;
+  requestAnimationFrame(() => {
+    const tile = document.querySelector(`#inv [data-item="${id}"]`); if (!tile) return;
+    const r = tile.getBoundingClientRect(); if (!r.width) return;
+    const x0 = tapX || innerWidth / 2, y0 = tapY || innerHeight / 2, x1 = r.left + r.width / 2, y1 = r.top + r.height / 2 - 8;
+    const f = mk('div', 'fly', item(id).icon); document.body.appendChild(f);
+    const a = f.animate([{ transform: `translate(${x0}px, ${y0}px) scale(0.9)` }, { transform: `translate(${x0}px, ${y0 - 34}px) scale(1.3)`, offset: 0.28 }, { transform: `translate(${x1}px, ${y1}px) scale(0.7)` }], { duration: 560, easing: 'cubic-bezier(0.55, 0, 0.6, 1)' });
+    a.onfinish = () => { f.remove(); tile.classList.remove('new'); jolt(tile, 'got'); };
+  });
+}
+function jolt(el, cls) { if (!el || reduced()) return; el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); setTimeout(() => el.classList.remove(cls), 560); }
+const shownPanel = () => ($('modal').hidden ? null : document.querySelector('#modal .panel'));
+{ const pickup = Sound.pickup, nope = Sound.nope, unlock = Sound.unlock;
+  Sound.pickup = function () { pickup.call(this); if (justGot) flyToBag(justGot); };
+  Sound.nope = function () { nope.call(this); jolt(shownPanel() || $('say'), 'shake'); };
+  Sound.unlock = function () { unlock.call(this); jolt(shownPanel(), 'solved'); }; }
+// lost minutes (hints, wrong answers) float up from the clock in red
+var clk = { s: null, left: 0, at: 0 };
+function clockPenalty() {
+  const now = Date.now(), lost = clk.s === S ? clk.left - S.left : 0, real = (now - clk.at) / 1000;
+  if (!S.overtime && lost - real >= 50 && $('screenStart').hidden) {
+    const r = $('clockBox').getBoundingClientRect(), p = mk('div', 'pop'); p.textContent = t('penalty', Math.round(lost / 60));
+    p.style.left = `${r.left + 4}px`; p.style.top = `${r.bottom + 6}px`; document.body.appendChild(p); setTimeout(() => p.remove(), 950);
+  }
+  clk.s = S; clk.left = S.left; clk.at = now;
+}
+var sceneShown = '';
+// end screen: the time left counts up (ease-out), a NEW BEST stamp when it beats the best from before this run
+let bestAtBegin = 0;
+const bestOf = (ch) => (ch === 1 ? profile.best : profile['best' + ch]) || 0;
+function endJuice(left, timeUp) {
+  $('screenEnd').classList.toggle('late', !!timeUp);
+  const nb = !!(S.done && !S.overtime && left > 0 && left > bestAtBegin);
+  $('endStamp').hidden = !nb;
+  const el = $('endLeft'), to = Math.max(0, Math.floor(left)); el.textContent = mmss(to);
+  if (reduced() || to <= 0) return;
+  const t0 = performance.now() + (timeUp ? 450 : 120), dur = 800;
+  const step = (now) => { const k = Math.min(1, Math.max(0, (now - t0) / dur)), e = 1 - Math.pow(1 - k, 3); el.textContent = mmss(Math.round(to * e)); if (k < 1 && !$('screenEnd').hidden) requestAnimationFrame(step); else el.textContent = mmss(to); };
+  el.textContent = mmss(0); requestAnimationFrame(step);
+}
+
 // ---------- start, menu, saving, language
 function begin() {
   Sound.init();
-  $('screenStart').hidden = true; $('screenEnd').hidden = true; paused = false; lastTick = 0;
+  $('screenStart').hidden = true; $('screenEnd').hidden = true; paused = false; lastTick = 0; $('app').classList.remove('timeup');
+  bestAtBegin = bestOf(S.ch || 1); sceneShown = '';
   renderScene(); renderInv(); tickClock();
 }
 function newGame() { S = freshState(); save(); begin(); say(t('start')); }
@@ -4465,7 +4656,7 @@ function applyLang() {
   renderMute(); renderScene(); renderInv(); tickClock();
 }
 $('btnLang').addEventListener('click', () => { lang = lang === 'de' ? 'en' : 'de'; profile.lang = lang; saveProfile(); applyLang(); showStart(); });
-function renderXp() { $('btnXp').textContent = t(XP() ? 'xpOn' : 'xpOff'); $('btnXp').setAttribute('aria-pressed', String(XP())); }
+function renderXp() { $('btnXp').textContent = t('xpChip', XP()); $('btnXp').title = t(XP() ? 'xpOn' : 'xpOff'); $('btnXp').setAttribute('aria-label', t(XP() ? 'xpOn' : 'xpOff')); $('btnXp').setAttribute('aria-pressed', String(XP())); }
 $('btnXp').addEventListener('click', () => { profile.expert = !XP(); saveProfile(); renderXp(); if (XP()) { const h = $('btnXp'); h.title = t('xpSay'); } });
 function showStart() {
   renderXp();
@@ -4485,6 +4676,7 @@ function showStart() {
   $('btnCh12').hidden = false; $('btnCh12').textContent = t('ch12Btn') + (profile.ch12done ? ' ✓' : ''); armedCh12 = 0;
   $('btnCh13').hidden = false; $('btnCh13').textContent = t('ch13Btn') + (profile.ch13done ? ' ✓' : ''); armedCh13 = 0;
   $('screenStart').hidden = false; $('screenEnd').hidden = true;
+  renderPlay(); renderBestChip(); renderAttract(); setupHow();
   renderLeaderboard();
 }
 

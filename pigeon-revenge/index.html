@@ -139,6 +139,82 @@ kbd { font: 500 12px var(--font-mono); color: var(--paper); border: 1px solid #4
 .lb-row input { width: 12em; max-width: 100%; min-height: 44px; padding: 6px 10px; border: 1px solid #4a505c; border-radius: 3px; background: #171a20; color: var(--paper); font: 600 16px var(--font-body); }
 .lb-row input:focus { outline: 2px solid var(--sodium); outline-offset: 1px; }
 .lb-note { margin: 6px 0 0; font: 500 13px var(--font-mono); color: var(--neck); }
+
+/* ---------- title screen: the live street with the pigeon on top (canvas behind), title + FLY in the thumb zone */
+.title-screen { display: block; padding: 0; background: transparent; }
+.attract-gap { height: 40vh; height: 40svh; min-height: 220px; pointer-events: none; }
+.title-body {
+  position: relative; display: grid; gap: 30px; align-content: start; min-height: 60vh; min-height: 60svh; background: var(--sheet);
+  padding-block: 0 max(26px, env(safe-area-inset-bottom)); padding-inline: max(18px, env(safe-area-inset-left)) max(18px, env(safe-area-inset-right));
+}
+.title-body::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 100px; pointer-events: none; background: linear-gradient(rgba(11, 13, 17, 0), var(--sheet)); }
+.title-main, .title-body > .side { position: relative; width: 100%; max-width: 520px; margin-inline: auto; }
+.title-main { display: grid; gap: 12px; justify-items: start; margin-top: -40px; }
+.title-screen .logo { margin: 0; font-size: clamp(62px, min(21vw, 11vh), 118px); text-shadow: 0 3px 0 rgba(0, 0, 0, 0.55); }
+.title-screen .eyebrow { text-shadow: 0 1px 0 #000; }
+.title-screen .lede { margin: 0; color: #b4b1aa; }
+.play-block { display: grid; gap: 8px; width: 100%; max-width: 360px; margin-top: 4px; }
+.best-chip {
+  justify-self: start; margin: 0; padding: 3px 8px 2px; border: 1px solid var(--line); border-radius: 3px; background: rgba(11, 13, 17, 0.7);
+  font: 500 12px var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--sodium); font-variant-numeric: tabular-nums;
+}
+.btn-play { width: 100%; min-height: 58px; font-size: 19px; letter-spacing: 0.24em; box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.22); }
+.howto { width: 100%; border-top: 1px solid var(--line); }
+.howto > summary { min-height: 44px; display: flex; align-items: center; gap: 10px; list-style: none; cursor: pointer; font: 600 12px var(--font-body); letter-spacing: 0.2em; text-transform: uppercase; color: var(--paper); }
+.howto summary::-webkit-details-marker { display: none; }
+.howto > summary::after { content: ""; width: 7px; height: 7px; margin-top: -4px; border-right: 1.5px solid var(--dim); border-bottom: 1.5px solid var(--dim); transform: rotate(45deg); transition: transform 0.18s; }
+.howto[open] > summary::after { transform: rotate(-135deg); margin-top: 3px; }
+.howto summary:focus-visible { outline: 2px solid var(--paper); outline-offset: 3px; }
+.howto-body { display: grid; gap: 10px; padding: 4px 0 8px; }
+.howto-body .lede { font-size: 15px; }
+.howto-body .label { margin: 6px 0 0; }
+.howto-body .keys { margin: 0; }
+@media (orientation: landscape) {
+  .title-screen { background: linear-gradient(90deg, rgba(11, 13, 17, 0.92) 0, rgba(11, 13, 17, 0.86) 36%, rgba(11, 13, 17, 0.35) 54%, rgba(11, 13, 17, 0) 68%); }
+  .attract-gap { display: none; }
+  .title-body { width: min(100%, max(360px, 46%)); min-height: 0; margin: 0; background: none; padding-block: max(18px, env(safe-area-inset-top)) 22px; gap: 26px; }
+  .title-body::before { display: none; }
+  .title-main, .title-body > .side { margin-inline: 0; }
+  .title-main { margin-top: 0; gap: 10px; }
+  .title-screen .logo { font-size: clamp(50px, min(9vw, 18vh), 104px); }
+  .title-body > .side { padding: 14px; background: var(--sheet); border: 1px solid var(--line); border-radius: 4px; }
+}
+@media (orientation: landscape) and (max-height: 520px) {
+  .title-main { gap: 8px; }
+  .title-screen .lede { font-size: 15px; line-height: 1.4; }
+  .btn-play { min-height: 56px; }
+}
+
+/* ---------- transitions and feedback */
+.screen:not([hidden]) { animation: screen-in 0.22s ease-out both; }
+@keyframes screen-in { from { opacity: 0; transform: translateY(10px); } }
+.hud:not([hidden]) { animation: hud-in 0.25s ease-out both; }
+@keyframes hud-in { from { opacity: 0; transform: translateY(-10px); } }
+.fade-cover { position: absolute; inset: 0; pointer-events: none; background: #0b0d11; opacity: 0; }
+.fade-cover.go { animation: cover-out 0.32s ease-out both; }
+@keyframes cover-out { from { opacity: 1; } to { opacity: 0; } }
+.btn, .icon-btn, .lb-tabs button { transition: transform 0.08s, border-color 0.12s, filter 0.12s; }
+.btn:active, .icon-btn:active, .lb-tabs button:active, .link-btn:active { transform: translateY(1px) scale(0.97); }
+@media (hover: hover) {
+  .btn.ghost:hover, .icon-btn:hover, .lb-tabs button:hover { border-color: #8a8f99; }
+  .link-btn:hover { text-decoration-color: var(--paper); }
+}
+.score { transform-origin: left center; }
+.bump { animation: bump 0.24s ease-out; }
+@keyframes bump { 0% { transform: scale(1.22); color: #ffd28a; } 100% { transform: scale(1); } }
+#screenOver .stats div { animation: stat-in 0.3s ease-out both; }
+#screenOver .stats div:nth-child(2) { animation-delay: 0.07s; }
+#screenOver .stats div:nth-child(3) { animation-delay: 0.14s; }
+@keyframes stat-in { from { opacity: 0; transform: translateY(8px); } }
+.newbest { display: inline-block; margin: -6px 0 18px; padding: 3px 10px; border: 2px solid #9fe0cc; border-radius: 2px; background: var(--neck); color: #071410; transform: rotate(-4deg);
+  font: 700 14px var(--font-body); letter-spacing: 0.18em; text-transform: uppercase; }
+.newbest:not([hidden]) { animation: stamp 0.42s cubic-bezier(0.2, 1.5, 0.4, 1) 0.75s both; }
+@keyframes stamp { from { opacity: 0; transform: rotate(-12deg) scale(2.4); } }
+#btnAgain { min-height: 56px; min-width: min(100%, 240px); font-size: 17px; letter-spacing: 0.2em; }
+@media (prefers-reduced-motion: reduce) {
+  .screen:not([hidden]), .hud:not([hidden]), #screenOver .stats div, .newbest:not([hidden]) { animation-duration: 0.01s; animation-delay: 0s; }
+  .bump { animation: none; }
+}
 </style>
 <!-- /source:head -->
 </head>
@@ -146,6 +222,7 @@ kbd { font: 500 12px var(--font-mono); color: var(--paper); border: 1px solid #4
 <!-- source:body -->
 <div id="stage">
   <canvas id="game" aria-label="Pigeon Revenge game"></canvas>
+  <div class="fade-cover" id="fadeCover" aria-hidden="true"></div>
   <div class="hud" id="hud" hidden>
     <div>
       <div class="hud-top"><span class="hud-k">Loot</span><div class="score" id="hudScore">0</div></div>
@@ -162,37 +239,45 @@ kbd { font: 500 12px var(--font-mono); color: var(--paper); border: 1px solid #4
     <div class="zone zone-r">Flap<small>tap to climb</small></div>
   </div>
 
-  <section class="screen" id="screenStart" aria-label="Start">
-    <div class="menu">
-      <div>
+  <section class="screen title-screen" id="screenStart" aria-label="Start">
+    <div class="attract-gap" aria-hidden="true"></div>
+    <div class="title-body">
+      <div class="title-main">
         <p class="eyebrow">3 feathers · 1 street · no manners</p>
         <h1 class="logo">Pigeon<br><span>Revenge</span></h1>
-        <p class="lede">Twenty years of being kicked off park benches. Tonight the whole street walks home with dinner in one hand. Swoop down, take what is in the hand, keep flying. <strong>Nobody gets their fries back.</strong></p>
-        <div class="cta-row">
-          <button class="btn" id="btnStart" type="button"><span>Fly</span></button>
-          <a class="link-btn" data-hub href="https://lennify44.github.io/arcade/" target="_blank" rel="noopener">All games</a>
-          <button class="link-btn" type="button" data-feedback data-feedback-btn>Feedback</button>
+        <p class="lede">Twenty years of being kicked off park benches. Swoop down, take what is in the hand. <strong>Nobody gets their fries back.</strong></p>
+        <div class="play-block">
+          <p class="best-chip" id="bestStart">No best flight yet</p>
+          <button class="btn btn-play" id="btnStart" type="button"><span>Fly</span></button>
         </div>
-        <p class="best" id="bestStart">No best flight yet</p>
-        <p class="rotate-hint">Turn your phone sideways to see further down the street.</p>
+        <details class="howto" id="howto">
+          <summary>How to play</summary>
+          <div class="howto-body">
+            <h2 class="label">Controls</h2>
+            <dl class="keys">
+              <dt><kbd>Right side</kbd></dt><dd>Flap to climb. Tap faster to go higher.</dd>
+              <dt><kbd>Left side</kbd></dt><dd>Hold to dive. Let go to level out.</dd>
+              <dt><kbd>Space</kbd><kbd>S</kbd><kbd>P</kbd></dt><dd>Flap, dive, pause.</dd>
+            </dl>
+            <h2 class="label">Loot and danger</h2>
+            <dl class="pairs">
+              <div><dt>Snatch</dt><dd>Fly into the item. Fries <b>$30</b>, hat <b>$50</b>, ice cream <b>$40</b>, phone <b>$80</b>. Gold ones <b>$200</b>.</dd></div>
+              <div><dt>Dive</dt><dd>Snatching while diving pays <b>×1.5</b>.</dd></div>
+              <div><dt>Avoid</dt><dd>Lamp posts, power lines, kite strings, drones and the hawk. Three feathers, then it is over.</dd></div>
+              <div><dt>Bread</dt><dd>A loaf gives a feather back.</dd></div>
+            </dl>
+          </div>
+        </details>
       </div>
       <div class="side">
-        <h2 class="label">Controls</h2>
-        <dl class="keys">
-          <dt><kbd>Right side</kbd></dt><dd>Flap to climb. Tap faster to go higher.</dd>
-          <dt><kbd>Left side</kbd></dt><dd>Hold to dive. Let go to level out.</dd>
-          <dt><kbd>Space</kbd><kbd>S</kbd><kbd>P</kbd></dt><dd>Flap, dive, pause.</dd>
-        </dl>
         <h2 class="label">World leaderboard <span id="lbWho"></span></h2>
         <div class="lb-tabs" id="lbTabs"><button type="button" data-lb="alltime" aria-pressed="true">All time</button><button type="button" data-lb="daily" aria-pressed="false">Today</button></div>
         <ol class="toplist" id="lbList"><li class="none">Loading…</li></ol>
-        <h2 class="label">Loot and danger</h2>
-        <dl class="pairs">
-          <div><dt>Snatch</dt><dd>Fly into the item. Fries <b>$30</b>, hat <b>$50</b>, ice cream <b>$40</b>, phone <b>$80</b>. Gold ones <b>$200</b>.</dd></div>
-          <div><dt>Dive</dt><dd>Snatching while diving pays <b>×1.5</b>.</dd></div>
-          <div><dt>Avoid</dt><dd>Lamp posts, power lines, kite strings, drones and the hawk. Three feathers, then it is over.</dd></div>
-          <div><dt>Bread</dt><dd>A loaf gives a feather back.</dd></div>
-        </dl>
+        <p class="rotate-hint">Turn your phone sideways to see further down the street.</p>
+        <div class="cta-row">
+          <a class="link-btn" data-hub href="https://lennify44.github.io/arcade/" target="_blank" rel="noopener">All games</a>
+          <button class="link-btn" type="button" data-feedback data-feedback-btn>Feedback</button>
+        </div>
       </div>
     </div>
   </section>
@@ -207,6 +292,7 @@ kbd { font: 500 12px var(--font-mono); color: var(--paper); border: 1px solid #4
           <div><dt>Distance</dt><dd id="overDist">0 m</dd></div>
           <div><dt>Best</dt><dd id="overBest">$0</dd></div>
         </dl>
+        <p class="newbest" id="overNew" hidden>New best</p>
         <div class="cta-row">
           <button class="btn" id="btnAgain" type="button"><span>Fly again</span></button>
           <a class="link-btn" data-hub href="https://lennify44.github.io/arcade/" target="_blank" rel="noopener">All games</a>
@@ -315,6 +401,8 @@ function resize() {
   const r = stage.getBoundingClientRect(); W = r.width; H = r.height; dpr = Math.min(2, window.devicePixelRatio || 1);
   canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
   scale = Math.min(H / BAND, W / 600); viewW = W / scale; viewH = H / scale; offY = Math.max(0, (viewH - BAND) * 0.55);
+  // title screen on a tall phone: zoom in and put the street in the top 40 % (the attract scene); play framing is unchanged
+  if (game.state === 'menu' && H > W * 1.1) { scale *= 1.4; viewW = W / scale; viewH = H / scale; offY = H * 0.35 / scale - GROUND; }
 }
 const toScreen = (x, y) => ({ x: (x - game.camX) * scale, y: (y + offY) * scale });
 function setWorld(f = 1, sx = 0, sy = 0) { ctx.setTransform(dpr * scale, 0, 0, dpr * scale, dpr * (-(game.camX * f) + sx) * scale, dpr * (offY + sy) * scale); }
@@ -364,8 +452,8 @@ function hurt(cause) {
   bird.feathers--; bird.invuln = 1.6; game.combo = 0; game.comboT = 0; game.cause = cause;
   Sound.hit(); if (!reduceMotion) game.shake = 0.3; puff(bird.x, bird.y, 10, '#aab5c7', 180);
   popup(cause, bird.x, bird.y - 30, '#e8735a');
-  renderFeathers();
-  if (bird.feathers <= 0) setTimeout(gameOver, 600);
+  renderFeathers(); fx.hit = 1;
+  if (bird.feathers <= 0) { fx.freeze = 0.14; if (!reduceMotion) game.flash = 0.35; setTimeout(gameOver, 600); }
 }
 function snatch(o) {
   const info = ITEMS[o.item];
@@ -381,6 +469,7 @@ function snatch(o) {
   popup(`${bird.diving ? 'Dive snatch' : 'Snatched'} +$${value}`, p.x, p.y - 20, o.gold ? '#e8a317' : '#f2a33a');
   if (Math.random() < 0.6) setTimeout(() => { popup(pick(['Hey', 'My fries', 'Noooo', 'Give it back', 'Pigeon!']), o.x, GROUND - 90, '#e8735a'); Sound.hey(); }, 250);
   puff(p.x, p.y, o.gold ? 26 : 16, o.gold ? '#e8a317' : info.color, 220); puff(p.x, p.y, 8, '#e8c24a', 260);
+  sparksTo(p.x, p.y, o.gold ? 8 : 5, o.gold ? '#e8a317' : '#f2c46a');
   // visible feedback (player feedback: "something is missing, dopamine"): a tiny freeze, shake, rising pitch and streak calls
   game.freeze = 0.045; if (!reduceMotion) game.shake = Math.max(game.shake, 0.12 + Math.min(0.2, game.combo * 0.015));
   game.comboBump = 1;
@@ -399,7 +488,7 @@ function update(dt) {
   spawnAhead();
 
   // flight
-  if (input.flapQueued > 0) { input.flapQueued--; bird.vy = Math.min(bird.vy, 0) - FLAP * (bird.vy > 0 ? 1 : 0.6); bird.vy = Math.max(bird.vy, -FLAP * 1.15); Sound.flap(); }
+  if (input.flapQueued > 0) { fx.flapAt = performance.now() / 1000; input.flapQueued--; bird.vy = Math.min(bird.vy, 0) - FLAP * (bird.vy > 0 ? 1 : 0.6); bird.vy = Math.max(bird.vy, -FLAP * 1.15); Sound.flap(); }
   bird.diving = input.dive && bird.y < GROUND - 14;
   if (bird.diving) bird.vy = Math.min(DIVE_V, bird.vy + 1600 * dt);
   else bird.vy = Math.min(MAX_FALL, bird.vy + GRAV * dt);
@@ -742,6 +831,8 @@ function drawBird(x, y, t) { withRim(x, y + 2, 34, 36, '#ebe7df', 1.5, () => dra
 function drawBirdBody(x, y, t) {
   ctx.save(); ctx.translate(x, y);
   const tilt = clamp(bird.vy / 900, -0.5, 0.7); ctx.rotate(tilt);
+  const sf = reduceMotion ? 1 : clamp(1 - (performance.now() / 1000 - fx.flapAt) / 0.12, 0, 1);
+  if (sf > 0) ctx.scale(1 - 0.08 * sf, 1 + 0.12 * sf);
   if (bird.invuln > 0 && Math.sin(t * 30) > 0) ctx.globalAlpha = 0.45;
   const w = bird.diving ? -0.9 : Math.sin(bird.flapPhase);
   ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.strokeStyle = OUT; ctx.lineWidth = 1.5;
@@ -915,7 +1006,7 @@ function drawScreenStuff(dt, t) {
   for (const p of game.popups) {
     p.t += dt; p.y -= 40 * dt;
     const s = toScreen(p.x, p.y);
-    ctx.globalAlpha = clamp(1.2 - p.t, 0, 1); ctx.font = `700 ${Math.round(Math.max(14, 17 * scale))}px ${BODY}`; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+    ctx.globalAlpha = clamp(1.2 - p.t, 0, 1); ctx.font = `700 ${Math.round(Math.max(13, 15 * scale))}px ${MONO}`; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
     ctx.fillStyle = 'rgba(8,9,12,0.8)'; ctx.fillText(p.text, s.x + 1, s.y + 1.5); ctx.fillStyle = p.color; ctx.fillText(p.text, s.x, s.y);
   }
   ctx.globalAlpha = 1;
@@ -953,33 +1044,108 @@ function render(dt, t) {
   setWorld(1, sx, sy);
   drawStreet();
   drawObjects(t);
-  if (game.state !== 'menu') drawBird(bird.x, bird.y, t);
+  drawBird(bird.x, bird.y, t);
   for (const p of game.parts) { p.t += dt; p.vy += 260 * dt; p.x += p.vx * dt; p.y += p.vy * dt; ctx.globalAlpha = clamp(1 - p.t / p.life, 0, 1); ctx.fillStyle = p.color; ctx.fillRect(p.x - p.size / 2, p.y - p.size / 2, p.size, p.size); }
   ctx.globalAlpha = 1; game.parts = game.parts.filter((p) => p.t < p.life);
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  if (game.state !== 'menu') drawScreenStuff(dt, t);
+  if (game.state !== 'menu') drawScreenStuff(dt, t); else drawPopups(dt);
+  drawSparks(dt);
+  if (fx.hit > 0) { if (!reduceMotion) { ctx.fillStyle = `rgba(224,89,44,${(fx.hit * 0.16).toFixed(3)})`; ctx.fillRect(0, 0, W, H); } fx.hit = Math.max(0, fx.hit - dt * 4); }
 }
+
+// ---------- title-screen attract: the pigeon patrols the menu street and robs a passer-by now and then (visual only)
+const fx = { flapAt: -9, hit: 0, freeze: 0, sparks: [] };
+const demo = { t: 0, target: null, cool: 1.2 };
+function updateAttract(dt) {
+  demo.t += dt;
+  const bx = game.camX + viewW * (H > W * 1.1 ? 0.36 : 0.62);
+  if (!demo.target && (demo.cool -= dt) <= 0) demo.target = game.objs.find((o) => o.type === 'runner' && o.item && itemPos(o).x > bx + 80 && itemPos(o).x < bx + 300) || null;
+  let ty = 150 + Math.sin(demo.t * 1.1) * 26;
+  const o = demo.target;
+  if (o) {
+    const p = o.item ? itemPos(o) : null;
+    if (!p || p.x < bx - 30) { demo.target = null; demo.cool = 1 + Math.random() * 1.6; }
+    else {
+      ty = lerp(ty, p.y, clamp((1 - (p.x - bx) / 240) * 1.3, 0, 1));
+      if (Math.hypot(p.x - bx, p.y - bird.y) < 26) {
+        bird.carry = { item: o.item, gold: o.gold }; bird.carryT = 1.4;
+        popup(`+$${o.gold ? 200 : ITEMS[o.item].value}`, p.x, p.y - 20, o.gold ? '#e8a317' : '#f2a33a');
+        puff(p.x, p.y, 12, o.gold ? '#e8a317' : ITEMS[o.item].color, 200);
+        o.item = null; o.angry = 1.6; o.vx = o.vx < 0 ? o.vx * 0.3 : -30;
+        demo.target = null; demo.cool = 1.4 + Math.random() * 1.6;
+      }
+    }
+  }
+  const prevY = bird.y; bird.x = bx; bird.y += (ty - bird.y) * Math.min(1, dt * 4.5);
+  bird.vy = (bird.y - prevY) / Math.max(dt, 0.001); bird.diving = bird.vy > 170; bird.invuln = 0;
+  if (bird.vy < -60 && demo.t - (demo.lastFlap || 0) > 0.22) { demo.lastFlap = demo.t; fx.flapAt = performance.now() / 1000; }
+  bird.flapPhase += dt * (bird.diving ? 4 : bird.vy < 0 ? 22 : 10);
+  bird.carryT = Math.max(0, bird.carryT - dt); if (bird.carryT <= 0) bird.carry = null;
+}
+function drawPopups(dt) {
+  for (const p of game.popups) {
+    p.t += dt; p.y -= 40 * dt;
+    const s = toScreen(p.x, p.y);
+    ctx.globalAlpha = clamp(1.2 - p.t, 0, 1); ctx.font = `700 ${Math.round(Math.max(13, 15 * scale))}px ${MONO}`; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+    ctx.fillStyle = 'rgba(8,9,12,0.8)'; ctx.fillText(p.text, s.x + 1, s.y + 1.5); ctx.fillStyle = p.color; ctx.fillText(p.text, s.x, s.y);
+  }
+  ctx.globalAlpha = 1; game.popups = game.popups.filter((p) => p.t < 1.2);
+}
+// a few sparks fly from a snatch to the loot counter, which ticks up when they land
+function sparksTo(x, y, n, color) {
+  if (game.state !== 'play') return;
+  const s = toScreen(x, y), el = $('hudScore').getBoundingClientRect(), st = stage.getBoundingClientRect();
+  const tx = el.left - st.left + Math.min(40, el.width / 2), ty = el.top - st.top + el.height / 2;
+  for (let i = 0; i < n; i++) fx.sparks.push({ x0: s.x, y0: s.y, cx: s.x + (Math.random() - 0.5) * 140, cy: s.y - 40 - Math.random() * 90, tx, ty, t: -i * 0.035, color });
+}
+function drawSparks(dt) {
+  if (!fx.sparks.length) return;
+  let landed = false;
+  for (const p of fx.sparks) {
+    p.t += dt; const k = clamp(p.t / 0.5, 0, 1); if (p.t < 0) continue;
+    const e = k * k, u = 1 - e, x = u * u * p.x0 + 2 * u * e * p.cx + e * e * p.tx, y = u * u * p.y0 + 2 * u * e * p.cy + e * e * p.ty, sz = 4 - 1.5 * k;
+    ctx.fillStyle = OUT; ctx.fillRect(x - sz / 2 - 1, y - sz / 2 - 1, sz + 2, sz + 2); ctx.fillStyle = p.color; ctx.fillRect(x - sz / 2, y - sz / 2, sz, sz);
+    if (k >= 1) { p.done = true; landed = true; }
+  }
+  fx.sparks = fx.sparks.filter((p) => !p.done);
+  if (landed) bump($('hudScore'), 90);
+}
+const bumpAt = new WeakMap();
+function bump(el, gap) {
+  const now = performance.now(); if (reduceMotion || now - (bumpAt.get(el) || 0) < gap) return;
+  bumpAt.set(el, now); el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump');
+}
+function countUp(el, to, f, ms) {
+  if (reduceMotion || to <= 0) { el.textContent = f(to); return; }
+  const t0 = performance.now();
+  const step = (now) => { const k = clamp((now - t0) / ms, 0, 1); el.textContent = f(Math.round(to * (1 - Math.pow(1 - k, 3)))); if (k < 1 && !$('screenOver').hidden) requestAnimationFrame(step); else el.textContent = f(to); };
+  el.textContent = f(0); requestAnimationFrame(step);
+}
+function fadeCover() { const c = $('fadeCover'); if (reduceMotion) return; c.classList.remove('go'); void c.offsetWidth; c.classList.add('go'); }
 
 // ---------- HUD and screens
 let lastScore = -1, lastDist = -1;
 function updateHud() {
   const s = Math.floor(game.score), d = Math.floor(bird.x / UNITS_PER_M);
-  if (s !== lastScore) { $('hudScore').textContent = `$${fmt(s)}`; lastScore = s; }
+  if (s !== lastScore) { if (s > lastScore && lastScore >= 0 && !fx.sparks.length) bump($('hudScore'), 120); $('hudScore').textContent = `$${fmt(s)}`; lastScore = s; }
   if (d !== lastDist) { $('hudDist').textContent = fmt(d); lastDist = d; }
   const c = $('hudCombo'), mult = 1 + Math.min(4, Math.floor(game.combo / 3)) * 0.5;
   c.hidden = game.combo < 3; if (!c.hidden) c.textContent = `COMBO ×${mult % 1 ? mult.toFixed(1) : mult} · ${game.combo} in a row`;
 }
 function renderFeathers() { $('hudFeathers').innerHTML = [0, 1, 2].map((i) => `<i class="${i < bird.feathers ? '' : 'lost'}"></i>`).join(''); }
 function show(id) { for (const s of ['screenStart', 'screenOver', 'screenPause']) $(s).hidden = s !== id; }
-function renderBest() { const b = store.get(BEST_KEY, 0); $('bestStart').textContent = b ? `Best flight: $${fmt(b)}` : 'No best flight yet'; $('hudBest').textContent = `$${fmt(b)}`; }
+function renderBest() { const b = store.get(BEST_KEY, 0); $('bestStart').textContent = b ? `Best $${fmt(b)}` : 'No best flight yet'; $('bestStart').hidden = !b; $('hudBest').textContent = `$${fmt(b)}`; }
+// "How to play" is open on the very first visit, then it remembers what the player chose
+{ const h = $('howto'), v = store.get('pigeon-revenge-howto', null); h.open = v === null ? !store.get(BEST_KEY, 0) : v === 'open'; let skip = h.open; h.addEventListener('toggle', () => { if (skip) { skip = false; return; } store.set('pigeon-revenge-howto', h.open ? 'open' : 'closed'); }); }
 let zonesTimer = 0;
 function start() {
   Sound.init();
   Object.assign(game, { state: 'play', time: 0, score: 0, objs: [], nextX: 500, loot: {}, combo: 0, comboT: 0, popups: [], parts: [], hawkT: 6, shake: 0, cause: "", freeze: 0, flash: 0, call: null, comboBump: 0 });
   Object.assign(bird, { x: 0, y: 180, vy: 0, feathers: 3, invuln: 1, flapPhase: 0, diving: false, carry: null, carryT: 0 });
   Object.assign(input, { dive: false, flapQueued: 0 });
+  resize(); fx.sparks = []; fx.hit = 0;
   game.camX = bird.x - viewW * 0.3; lastScore = lastDist = -1;
-  renderFeathers(); renderBest(); show(null); $('hud').hidden = false;
+  renderFeathers(); renderBest(); show(null); $('hud').hidden = false; fadeCover();
   const z = $('zones'); z.hidden = false; z.classList.remove('fade'); clearTimeout(zonesTimer); zonesTimer = setTimeout(() => z.classList.add('fade'), 4000);
 }
 function gameOver() {
@@ -989,7 +1155,8 @@ function gameOver() {
   if (score > best) store.set(BEST_KEY, score);
   $('overCause').textContent = game.cause ? `${game.cause.replace('!', '')} got you` : 'Out of feathers';
   $('overEyebrow').textContent = score > best && best > 0 ? 'Flight over · new best' : 'Flight over';
-  $('overScore').textContent = `$${fmt(score)}`; $('overDist').textContent = `${fmt(bird.x / UNITS_PER_M)} m`; $('overBest').textContent = `$${fmt(Math.max(score, best))}`;
+  countUp($('overScore'), score, (v) => `$${fmt(v)}`, 850); countUp($('overDist'), Math.floor(bird.x / UNITS_PER_M), (v) => `${fmt(v)} m`, 700); $('overBest').textContent = `$${fmt(Math.max(score, best))}`;
+  $('overNew').hidden = !(score > best && best > 0);
   const entries = Object.entries(game.loot);
   $('overLoot').innerHTML = entries.length ? entries.map(([k, n]) => `<li><b>${n}</b>${ITEMS[k].name}</li>`).join('') : '<li>Nothing. The runners keep their snacks this time.</li>';
   $('hud').hidden = true; $('zones').hidden = true; renderBest(); show('screenOver');
@@ -997,7 +1164,7 @@ function gameOver() {
 }
 function pause() { if (game.state !== 'play') return; game.state = 'paused'; $('pauseInfo').textContent = `${fmt(bird.x / UNITS_PER_M)} m · $${fmt(game.score)}`; show('screenPause'); }
 function resume() { if (game.state !== 'paused') return; game.state = 'play'; show(null); Sound.init(); }
-function quit() { game.state = 'menu'; $('hud').hidden = true; $('zones').hidden = true; renderBest(); show('screenStart'); renderLeaderboard(); }
+function quit() { game.state = 'menu'; resize(); demo.target = null; $('hud').hidden = true; $('zones').hidden = true; renderBest(); show('screenStart'); renderLeaderboard(); }
 
 // ---------- world leaderboard (the shared Cloudflare Worker; only the public GitHub version can reach it; added after feedback)
 const LEADERBOARD_URL = 'https://rooftop-leaderboard.rooftop-b71afd.workers.dev', PUBLIC_URL = 'https://lennify44.github.io/arcade/pigeon-revenge/', GAME_ID = 'pigeon', LB_KEY = 'pigeon-revenge-lb';
@@ -1083,7 +1250,8 @@ function frame(now) {
   requestAnimationFrame(frame);
   const dt = Math.min(0.05, (now - last) / 1000); last = now;
   if (game.state === 'play') { acc += dt; while (acc >= STEP) { update(STEP); acc -= STEP; if (game.state !== 'play') { acc = 0; break; } } }
-  else if (game.state === 'menu') { game.camX += dt * 90; spawnAhead(); for (const o of game.objs) if (o.type === 'runner') { o.x += o.vx * dt; o.phase += dt * 8; } game.objs = game.objs.filter((o) => (o.x2 || o.x) > game.camX - 200); }
+  else if (game.state === 'menu') { if (document.hidden) return; game.camX += dt * 150; spawnAhead(); updateAttract(dt); for (const o of game.objs) if (o.type === 'runner') { o.x += o.vx * dt; o.phase += dt * 8; } game.objs = game.objs.filter((o) => (o.x2 || o.x) > game.camX - 200); }
+  if (fx.freeze > 0) { fx.freeze -= dt; return; }   // hold the frame for a beat on the last hit (the sim keeps running)
   render(game.state === 'play' || game.state === 'menu' ? dt : 0, now / 1000);
 }
 resize(); renderBest();

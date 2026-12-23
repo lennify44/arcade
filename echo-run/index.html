@@ -33,6 +33,7 @@ img { max-width: 100%; }
   --dim: #8f939c;
   --line: #2c313c;
   --amber: #63dfe9;
+  --acc: #63dfe9;
   --dust: #8fa3b5;
   --rust: #e0592c;
   --coin: #e8b64a;
@@ -138,9 +139,77 @@ kbd { font: 500 12px var(--font-mono); color: var(--paper); border: 1px solid #4
 .lb-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 .lb-row input { width: 12em; max-width: 100%; min-height: 44px; padding: 6px 10px; border: 1px solid #4a505c; border-radius: 3px; background: #171a20; color: var(--paper); font: 600 16px var(--font-body); }
 .tip { margin: 0; font-size: 14px; color: var(--dim); }
-#bestStart { font: 500 13px var(--font-mono); color: var(--amber); font-variant-numeric: tabular-nums; }
 .icon-btn:focus-visible, .btn:focus-visible, .link-btn:focus-visible, .item button:focus-visible, .lb-tabs button:focus-visible, .lb-row input:focus-visible { outline: 2px solid var(--paper); outline-offset: 3px; }
 @media (max-height: 520px) { .logo { font-size: clamp(44px, 7vw, 60px); } .logo.sm { font-size: clamp(36px, 6vw, 54px); } .lede { font-size: 15px; max-width: 64ch; } .menu > div:first-child { gap: 11px; } .screen { padding-block: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-bottom)); } }
+/* ---------- start screen (design pass 2): live attract scene on top, title over its lower edge, PLAY in the thumb zone */
+.screen.start-screen { display: block; padding: 0; overflow-x: hidden; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.start { position: relative; max-width: 460px; margin: 0 auto; padding-inline: max(20px, env(safe-area-inset-left)) max(20px, env(safe-area-inset-right)); }
+.start-first { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; padding-top: max(14px, env(safe-area-inset-top)); padding-bottom: max(18px, env(safe-area-inset-bottom)); }
+.scene-gap { flex: 1 0 34vh; }
+.start-card { position: relative; z-index: 0; display: grid; gap: 12px; }
+.start-card::before { content: ''; position: absolute; z-index: -1; left: -100vw; right: -100vw; top: -70px; bottom: calc(-1 * max(18px, env(safe-area-inset-bottom))); pointer-events: none;
+  background: linear-gradient(180deg, rgba(11, 13, 17, 0) 0, rgba(11, 13, 17, 0.8) 96px, rgba(11, 13, 17, 0.94) 150px); }
+.start-card .eyebrow { text-shadow: 0 1px 0 rgba(0, 0, 0, 0.7); }
+.start-card .logo { font-size: clamp(64px, min(22vw, 11vh), 100px); text-shadow: 0 3px 0 rgba(0, 0, 0, 0.45); }
+.pitch { margin: 0; max-width: 34ch; color: var(--dim); font-size: 16px; line-height: 1.4; text-wrap: pretty; }
+.pitch strong { color: var(--paper); font-weight: 600; }
+.play-block { display: grid; gap: 10px; margin-top: 10px; }
+.best-chip { justify-self: start; margin: 0 0 -2px; padding: 3px 8px; border: 1px solid var(--line); border-radius: 3px; background: rgba(16, 18, 23, 0.85); font: 500 12px var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--acc); font-variant-numeric: tabular-nums; }
+.best-chip:empty { display: none; }
+.btn.play { justify-content: center; width: 100%; max-width: 360px; min-height: 58px; padding: 14px 22px; font-size: 18px; letter-spacing: 0.2em; }
+.btn.play svg { width: 14px; height: 14px; }
+.sec-row { display: flex; gap: 8px; max-width: 360px; }
+.sec-row > .btn { flex: 1 1 0; justify-content: center; min-height: 46px; padding: 0 10px; font-size: 13px; letter-spacing: 0.12em; white-space: nowrap; }
+.start-more { position: relative; z-index: 0; display: grid; gap: 14px; padding-block: 6px max(26px, env(safe-area-inset-bottom)); }
+.start-more::before { content: ''; position: absolute; z-index: -1; left: -100vw; right: -100vw; top: 0; bottom: 0; background: rgba(11, 13, 17, 0.94); pointer-events: none; }
+.howto { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.howto summary { display: flex; align-items: center; justify-content: space-between; min-height: 50px; cursor: pointer; list-style: none; font: 700 13px var(--font-body); letter-spacing: 0.22em; text-transform: uppercase; color: var(--paper); }
+.howto summary::-webkit-details-marker { display: none; }
+.howto summary svg { width: 16px; height: 16px; color: var(--acc); transition: transform 0.18s; }
+.howto[open] summary svg { transform: rotate(180deg); }
+.howto summary:focus-visible { outline: 2px solid var(--paper); outline-offset: 3px; }
+.howto-body { display: grid; gap: 14px; padding: 2px 0 16px; }
+.start-more .sub-row { padding-top: 4px; }
+@media (min-aspect-ratio: 11/10) {
+  .screen.start-screen { background: linear-gradient(90deg, rgba(11, 13, 17, 0.93) 0, rgba(11, 13, 17, 0.9) 42%, rgba(11, 13, 17, 0.4) 54%, rgba(11, 13, 17, 0) 64%); }
+  .start { width: min(50%, 440px); max-width: none; margin: 0; padding-left: max(28px, env(safe-area-inset-left)); padding-right: 8px; }
+  .scene-gap { display: none; }
+  .start-first { justify-content: center; padding-block: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-bottom)); }
+  .start-card { gap: 10px; }
+  .start-card .eyebrow { font-size: 12px; letter-spacing: 0.22em; }
+  .sec-row > .btn { letter-spacing: 0.08em; font-size: 12px; }
+  .start-card::before, .start-more::before { display: none; }
+  .start-card .logo { font-size: clamp(44px, min(13vh, 7vw), 92px); }
+  .pitch { font-size: 15px; }
+  .play-block { gap: 8px; margin-top: 2px; }
+  .btn.play { min-height: 56px; }
+}
+/* screen transitions and pressed states */
+.screen:not([hidden]) { animation: scr-in 0.2s ease-out; }
+.hud:not([hidden]) { animation: hud-in 0.25s ease-out; }
+@keyframes scr-in { from { opacity: 0; transform: translateY(10px); } }
+@keyframes hud-in { from { opacity: 0; } }
+.btn, .link-btn, .icon-btn, .item button, .lb-tabs button { transition: transform 0.08s, filter 0.12s, border-color 0.12s, color 0.12s; }
+.btn:active, .link-btn:active, .icon-btn:active, .item button:active, .lb-tabs button:active { transform: translateY(1px) scale(0.97); }
+@media (hover: hover) { .btn.out:hover, .btn.ghost:hover { border-color: var(--paper); } .icon-btn:hover { border-color: rgba(235, 231, 223, 0.55); } }
+/* results: big again button first, stats stagger in, a NEW BEST stamp */
+.over-main { position: relative; display: grid; gap: 14px; align-content: start; }
+.stats-wrap { display: grid; justify-items: start; gap: 14px; } /* the stamp sits on its own row above the stats, never over a value */
+.stats.show > div { animation: stat-in 0.32s ease-out backwards; }
+.stats.show > div:nth-child(2) { animation-delay: 0.07s; } .stats.show > div:nth-child(3) { animation-delay: 0.14s; } .stats.show > div:nth-child(4) { animation-delay: 0.21s; }
+@keyframes stat-in { from { opacity: 0; transform: translateY(8px); } }
+.stamp { flex: none; margin: 4px 0 0 4px; padding: 4px 10px 3px; border: 2px solid var(--acc); border-radius: 3px; color: var(--acc); background: rgba(11, 13, 17, 0.7); font: 400 22px var(--font-display); letter-spacing: 0.06em; text-transform: uppercase; transform: rotate(-7deg); pointer-events: none; }
+.stamp.show { animation: stamp-in 0.34s cubic-bezier(0.2, 1.6, 0.4, 1) 0.5s backwards; }
+@keyframes stamp-in { from { opacity: 0; transform: rotate(-16deg) scale(1.9); } }
+.over-sec { display: flex; flex-wrap: wrap; gap: 8px; max-width: 360px; }
+.over-sec > .btn { flex: 1 1 0; justify-content: center; min-height: 46px; padding: 0 12px; font-size: 13px; }
+.bump { animation: bump 0.22s ease-out; }
+@keyframes bump { 40% { transform: scale(1.35); } }
+.bump { display: inline-block; }
+@media (prefers-reduced-motion: reduce) {
+  .screen:not([hidden]), .hud:not([hidden]), .stats.show > div, .stamp.show, .bump { animation-duration: 0.01s; animation-delay: 0s; }
+  .btn:active, .link-btn:active, .icon-btn:active { transform: none; }
+}
 </style>
 <!-- /source:head -->
 </head>
@@ -162,32 +231,43 @@ kbd { font: 500 12px var(--font-mono); color: var(--paper); border: 1px solid #4
   <div class="zones" id="zones" hidden><div class="zone zone-l"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 8a5 5 0 0 1 5-5M1 8a7 7 0 0 1 7-7"/><circle cx="8" cy="8" r="1.6"/><path d="M13 8a5 5 0 0 1-5 5M15 8a7 7 0 0 1-7 7"/></svg>Clap</div><div class="zone zone-r">Jump<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12l5-6 5 6"/></svg></div></div>
   <div class="toast" id="toast" hidden></div>
 
-  <section class="screen" id="screenStart" aria-label="Start">
-    <div class="menu">
-      <div>
-        <p class="eyebrow">Blackout · 5 districts · 0 lights</p>
-        <h1 class="logo">Echo<br><span>Run</span></h1>
-        <p class="lede">Midnight, and the whole city lost power. The letters still have to go out across the rooftops. You cannot see a thing, so you clap and listen: every echo draws the roofs for a second, then the dark takes them back. <strong>Clap before every edge.</strong></p>
-        <dl class="keys">
-          <dt><kbd>Left half</kbd><kbd>A</kbd></dt><dd>Clap. Costs one breath.</dd>
-          <dt><kbd>Right half</kbd><kbd>Space</kbd></dt><dd>Jump. Hold it to go higher.</dd>
-        </dl>
-        <div class="cta-row"><button class="btn" id="btnPlay" type="button"><span>Run</span></button><button class="link-btn" id="btnShop" type="button">Shop <svg class="coin-ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3.5" width="12" height="9" rx="0.5"/><path d="M2.5 4l5.5 4.5L13.5 4"/></svg><span id="bankStart">0</span></button></div>
-        <div class="sub-row"><a class="link-btn" data-hub href="https://lennify44.github.io/arcade/" target="_blank" rel="noopener">All games</a><button class="link-btn" type="button" data-feedback data-feedback-btn>Feedback</button></div>
-        <p class="tip" id="bestStart"></p>
+  <section class="screen start-screen" id="screenStart" aria-label="Start">
+    <div class="start">
+      <div class="start-first">
+        <div class="scene-gap"></div>
+        <div class="start-card">
+          <p class="eyebrow">Blackout · 5 districts · 0 lights</p>
+          <h1 class="logo">Echo<br><span>Run</span></h1>
+          <p class="pitch">The city lost power and the letters still go out. Every clap shows the roofs for a second. <strong>Clap before every edge.</strong></p>
+          <div class="play-block">
+            <p class="best-chip" id="bestStart"></p>
+            <button class="btn play" id="btnPlay" type="button"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9-5.5z" fill="currentColor"/></svg><span>Run</span></button>
+            <div class="sec-row"><button class="btn out" id="btnShop" type="button">Shop <svg class="coin-ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3.5" width="12" height="9" rx="0.5"/><path d="M2.5 4l5.5 4.5L13.5 4"/></svg><span id="bankStart">0</span></button><button class="btn out" id="btnHowto" type="button">How to play</button></div>
+          </div>
+        </div>
       </div>
-      <div class="side">
-        <h2 class="label">How to run blind</h2>
-        <dl class="rules">
-          <dt class="a">Echo</dt><dd>Outlines roofs and hazards, then fades. Breath comes back slowly.</dd>
-          <dt class="r">Red</dt><dd>Chimneys, water towers and cats. Jump them.</dd>
-          <dt class="c">Wire</dt><dd>Hangs at head height. Run under it, do not jump.</dd>
-          <dt>Glass</dt><dd>A skylight. Jump over it or go through it.</dd>
-          <dt>Light</dt><dd>Fireflies and streetlamps glow on their own. Each new district gives a heart back.</dd>
-        </dl>
-        <h2 class="label" style="margin-top:10px">World leaderboard <span id="lbWho"></span></h2>
+      <div class="start-more">
+        <details class="howto" id="howto">
+          <summary>How to run blind <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 6l4.5 4.5L12.5 6"/></svg></summary>
+          <div class="howto-body">
+            <p class="lede">Midnight, and the whole city lost power. The letters still have to go out across the rooftops. You cannot see a thing, so you clap and listen: every echo draws the roofs for a second, then the dark takes them back. <strong>Clap before every edge.</strong></p>
+            <dl class="keys">
+              <dt><kbd>Left half</kbd><kbd>A</kbd></dt><dd>Clap. Costs one breath.</dd>
+              <dt><kbd>Right half</kbd><kbd>Space</kbd></dt><dd>Jump. Hold it to go higher.</dd>
+            </dl>
+            <dl class="rules">
+              <dt class="a">Echo</dt><dd>Outlines roofs and hazards, then fades. Breath comes back slowly.</dd>
+              <dt class="r">Red</dt><dd>Chimneys, water towers and cats. Jump them.</dd>
+              <dt class="c">Wire</dt><dd>Hangs at head height. Run under it, do not jump.</dd>
+              <dt>Glass</dt><dd>A skylight. Jump over it or go through it.</dd>
+              <dt>Light</dt><dd>Fireflies and streetlamps glow on their own. Each new district gives a heart back.</dd>
+            </dl>
+          </div>
+        </details>
+        <h2 class="label">World leaderboard <span id="lbWho"></span></h2>
         <div class="lb-tabs" id="lbTabs"><button type="button" data-lb="alltime" aria-pressed="true">All time</button><button type="button" data-lb="daily" aria-pressed="false">Today</button></div>
         <ol class="toplist" id="lbList"><li class="none">Loading…</li></ol>
+        <div class="sub-row"><a class="link-btn" data-hub href="https://lennify44.github.io/arcade/" target="_blank" rel="noopener">All games</a><button class="link-btn" type="button" data-feedback data-feedback-btn>Feedback</button></div>
       </div>
     </div>
   </section>
@@ -215,16 +295,20 @@ kbd { font: 500 12px var(--font-mono); color: var(--paper); border: 1px solid #4
 
   <section class="screen" id="screenOver" aria-label="Run over" hidden>
     <div class="menu">
-      <div>
+      <div class="over-main">
         <p class="eyebrow" id="overEyebrow">Run over</p>
         <h1 class="logo sm" id="overTitle">Into the dark</h1>
+        <div class="stats-wrap">
+          <span class="stamp" id="overStamp" hidden>New best</span>
+          <dl class="stats" id="overStats">
+            <div><dt>Distance</dt><dd id="overDist">0</dd></div>
+            <div><dt>Letters</dt><dd id="overLetters">0</dd></div>
+            <div><dt>Best</dt><dd id="overBest">0</dd></div>
+          </dl>
+        </div>
+        <button class="btn play" id="btnAgain" type="button"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9-5.5z" fill="currentColor"/></svg><span>Run again</span></button>
+        <div class="over-sec"><button class="btn out" id="btnMenu" type="button">Menu</button><button class="btn out" id="btnShop3" type="button">Shop</button></div>
         <p class="lede" id="overText"></p>
-        <dl class="stats">
-          <div><dt>Distance</dt><dd id="overDist">0</dd></div>
-          <div><dt>Letters</dt><dd id="overLetters">0</dd></div>
-          <div><dt>Best</dt><dd id="overBest">0</dd></div>
-        </dl>
-        <div class="cta-row"><button class="btn" id="btnAgain" type="button"><span>Run again</span></button><button class="link-btn" id="btnMenu" type="button">Menu</button><button class="link-btn" id="btnShop3" type="button">Shop</button></div>
         <div class="sub-row"><button class="link-btn" type="button" data-feedback data-feedback-btn>Feedback</button></div>
       </div>
       <div class="side">
@@ -287,6 +371,10 @@ function reach(drop, speed) {
 }
 
 const L = { W: 0, H: 0, dpr: 1, s: 1 };
+// visual-only state (never read by the simulation): attract scene on the title screen, squash, pops, flashes
+const RM = (() => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } })();
+const attract = { on: false, clapT: 0.4, held: 0 };
+const vis = { land: 0, hit: 0, fade: 0, dying: 0, pops: [], homers: [], streakShown: 0, pulse: 0 };
 function layout() {
   const W = cv.clientWidth || innerWidth, H = cv.clientHeight || innerHeight, dpr = Math.min(2, window.devicePixelRatio || 1);
   cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
@@ -372,7 +460,8 @@ const roofAt = (x) => game.roofs.find((r) => x >= r.x0 && x <= r.x1) || null;
 // ---------- flow
 function newRunner() { return { x: 0, y: 400, vx: 320, vy: 0, ground: true, jumpHeld: false, holdT: 0, buffer: 0, coyote: 0, alive: true }; }
 function startRun() {
-  Sound.init();
+  Sound.init(); attract.on = false; clearTimeout(overTimer);
+  Object.assign(vis, { land: 0, hit: 0, fade: RM ? 0 : 0.22, dying: 0, pops: [], homers: [], streakShown: 0, pulse: 0 });
   Object.assign(game, { id: game.id + 1, running: true, paused: false, ended: false, t: 0, run: newRunner(), roofs: [], items: [], rings: [], genX: 0, hearts: has('heart') ? 4 : 3, letters: 0, breath: maxBreath(), breathT: 0, glow: has('jar') ? 6 : 0, district: 0, flash: 0, bellT: 9, boltT: 5, rainT: 0, parts: [], floats: [], camX: -200, stumble: 0, inv: 0, streak: 0, call: null, shake: 0 });
   gen(4000);
   ['screenStart', 'screenOver', 'screenPause', 'screenShop'].forEach((id) => { $(id).hidden = true; });
@@ -392,8 +481,26 @@ function endRun(why) {
   $('overTitle').textContent = isBest && m > 0 ? 'New best' : WHY[why][0];
   $('overText').textContent = `You ran ${fmt(m)} m through the blackout and delivered ${game.letters} letter${game.letters === 1 ? '' : 's'}.`;
   $('overDist').textContent = `${fmt(m)} m`; $('overLetters').textContent = game.letters; $('overBest').textContent = `${fmt(profile.best)} m`;
-  $('hud').hidden = true; $('zones').hidden = true; $('screenOver').hidden = false;
+  // a short freeze on the last frame (visual only), then the results sheet
+  const runId = game.id, best = isBest && m > 0, showOver = () => {
+    if (game.id !== runId || game.running) return;
+    $('hud').hidden = true; $('zones').hidden = true; $('screenOver').hidden = false;
+    countUp($('overDist'), m, (v) => `${fmt(v)} m`); countUp($('overLetters'), game.letters, (v) => String(v));
+    const st = $('overStats'); st.classList.remove('show'); void st.offsetWidth; st.classList.add('show');
+    const stp = $('overStamp'); stp.hidden = !best; stp.classList.remove('show'); void stp.offsetWidth; stp.classList.add('show');
+    if (best) setTimeout(() => Sound.district(), RM ? 0 : 500);
+  };
+  clearTimeout(overTimer);
+  if (why !== 'quit') { vis.dying = 1; game.shake = RM ? 0 : (why === 'fall' ? 3 : 6); overTimer = setTimeout(showOver, RM ? 150 : 650); } else showOver();
   lbAfterGame(m, dNo);
+}
+let overTimer = 0;
+// results numbers count up with an ease-out (the final value is written first)
+function countUp(el, to, f) {
+  el.textContent = f(to); if (RM || !(to > 1)) return;
+  const t0 = performance.now(), dur = 800, tok = (el._cu = (el._cu || 0) + 1);
+  const step = (now) => { if (el._cu !== tok) return; const k = Math.min(1, (now - t0) / dur); el.textContent = f(Math.round(to * (1 - Math.pow(1 - k, 3)))); if (k < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
 }
 function pause(on) { if (!game.running) return; game.paused = on; pointers.clear(); keys.jump = false; $('screenPause').hidden = !on; }
 let toastTimer = 0;
@@ -407,7 +514,18 @@ function updateHud() {
   if (box.children.length !== mb) { box.textContent = ''; for (let i = 0; i < mb; i++) box.appendChild(mk('span', 'pip')); }
   for (let i = 0; i < mb; i++) box.children[i].classList.toggle('full', i < game.breath);
 }
-function floatText(t, x, y, c) { game.floats.push({ t, x, y, c, life: 1 }); }
+function floatText(t, x, y, c, mono = false) { game.floats.push({ t, x, y, c, life: 1, mono }); }
+// landing dust, a letter pop with sparks flying to the HUD counter (all visual)
+function landFx(x, y) {
+  vis.land = 0.14;
+  for (let i = 0; i < 6; i++) { const d = i % 2 ? 1 : -1; game.parts.push({ x: x + d * rnd(2, 10), y: y - 2, vx: d * rnd(40, 120) + 60, vy: rnd(-90, -20), c: i % 3 ? 'rgba(143,163,181,0.8)' : 'rgba(99,223,233,0.75)', life: rnd(0.22, 0.38), g: 150 }); }
+}
+function letterFx(n, x, y, wx, wy) {
+  vis.pops.push({ x: wx, y: wy, t: 0 });
+  floatText(`+${n}`, x, y, '#e8b64a', true);
+  const el = $('letters');
+  if (!attract.on && el && !$('hud').hidden) { const r = el.getBoundingClientRect(), c = cv.getBoundingClientRect(), sx = (wx - game.camX) * L.s, sy = wy * L.s + (L.H * (L.portrait ? 0.56 : 0.5) - 380 * L.s); for (let i = 0; i < 4; i++) vis.homers.push({ x: sx, y: sy, tx: r.left - c.left + r.width / 2, ty: r.top - c.top + r.height / 2, t: -i * 0.05, d: 0.42 + i * 0.03, ox: rnd(-40, 40) }); }
+}
 // clean landings in a row build a streak (player feedback: more dopamine); letters pay more with it
 function cleanLanding() {
   game.streak++;
@@ -422,6 +540,7 @@ function clap() {
   game.breath--; if (game.breath === maxBreath() - 1) game.breathT = 0;
   const R = DISTRICTS[game.district].radius;
   game.rings.push({ x: game.run.x, y: game.run.y - 20, r: 0, R }); Sound.clap(R); updateHud();
+  const pip = $('breath').children[game.breath]; if (pip && !RM) { pip.classList.remove('bump'); void pip.offsetWidth; pip.classList.add('bump'); }
 }
 function lightAround(x, y, r, v) {
   for (const rf of game.roofs) { if (rf.x1 < x - r || rf.x0 > x + r) continue; for (let i = 0; i < rf.segs.length; i++) { const sx = rf.x0 + (i + 0.5) * SEG; if (Math.hypot(sx - x, rf.y - y) <= r) rf.segs[i] = Math.max(rf.segs[i], v); } }
@@ -458,7 +577,7 @@ function update(dt) {
   for (const it of game.items) if (it.kind === 'cat' && !it.hit) { it.x += it.v * dt; if (it.x < it.roof.x0 + 10) { it.x = it.roof.x0 + 10; it.v = Math.abs(it.v); } }
   stepRunner(dt);
   if (!game.running) return;
-  for (let i = game.parts.length - 1; i >= 0; i--) { const p = game.parts[i]; p.life -= dt; p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 900 * dt; if (p.life <= 0) game.parts.splice(i, 1); }
+  for (let i = game.parts.length - 1; i >= 0; i--) { const p = game.parts[i]; p.life -= dt; p.x += p.vx * dt; p.y += p.vy * dt; p.vy += (p.g === undefined ? 900 : p.g) * dt; if (p.life <= 0) game.parts.splice(i, 1); }
   for (let i = game.floats.length - 1; i >= 0; i--) { const f = game.floats[i]; f.life -= dt; f.y -= 40 * dt; if (f.life <= 0) game.floats.splice(i, 1); }
   // forget what is far behind
   if (game.roofs.length > 40) { const cut = r.x - 1500; game.roofs = game.roofs.filter((rf) => rf.x1 > cut); game.items = game.items.filter((it) => it.x + it.w > cut); }
@@ -480,14 +599,14 @@ function stepRunner(dt) {
   for (const rf of game.roofs) if (r.x + HW <= rf.x0 + 0.5 && nx + HW > rf.x0 && ny > rf.y + 8) { r.vx = 0; r.x = rf.x0 - HW; if (!r.walled) { r.walled = true; floatText('Wall', r.x, r.y - 50, '#e8604c'); Sound.hit(); } break; }
   if (r.vx > 0) r.x = nx;
   const wasGround = r.ground; r.ground = false;
-  if (r.vy >= 0) for (const rf of game.roofs) if (r.x + HW > rf.x0 && r.x - HW * 0.4 < rf.x1 && r.y <= rf.y + 8 && ny >= rf.y) { ny = rf.y; if (!wasGround && r.vy > 500) { Sound.land(); cleanLanding(); } r.vy = 0; r.ground = true; break; }
+  if (r.vy >= 0) for (const rf of game.roofs) if (r.x + HW > rf.x0 && r.x - HW * 0.4 < rf.x1 && r.y <= rf.y + 8 && ny >= rf.y) { ny = rf.y; if (!wasGround && r.vy > 500) { Sound.land(); cleanLanding(); landFx(r.x, rf.y); } r.vy = 0; r.ground = true; break; }
   r.y = ny;
   // hazards
   for (const it of game.items) {
     if (it.hit) continue;
     const over = r.x + HW > it.x && r.x - HW < it.x + it.w;
     if (!over) continue;
-    if (it.kind === 'letter' && Math.abs(r.y - 20 - it.y) < 34) { it.hit = true; const n = 1 + Math.floor(game.streak / 5); game.letters += n; Sound.letter(); if (n > 1) floatText(`+${n}`, r.x, r.y - 70, '#e8b64a'); continue; }
+    if (it.kind === 'letter' && Math.abs(r.y - 20 - it.y) < 34) { it.hit = true; const n = 1 + Math.floor(game.streak / 5); game.letters += n; Sound.letter(); letterFx(n, r.x, r.y - 70, it.x + 8, it.y); continue; }
     if (it.kind === 'firefly' && Math.abs(r.y - 20 - it.y) < 50) { it.hit = true; game.glow = 6; Sound.firefly(); floatText('Firefly', r.x, r.y - 60, '#7fdc9a'); continue; }
     if (it.kind === 'skylight' && r.ground && r.x > it.x + 4 && r.x < it.x + it.w - 4 && Math.abs(r.y - it.y) < 1) { it.hit = true; Sound.glass(); for (let i = 0; i < 14; i++) game.parts.push({ x: r.x, y: r.y, vx: rnd(-200, 200), vy: rnd(-300, -50), c: '#9fd0ea', life: 0.8 }); r.alive = false; endRun('glass'); return; }
     if (!it.close && !r.ground && (it.kind === 'chimney' || it.kind === 'tower' || it.kind === 'cat' || it.kind === 'skylight') && r.y <= it.y - it.h + 2 && r.y > it.y - it.h - 34) { it.close = true; game.letters += 2; game.shake = Math.max(game.shake || 0, 5); Sound.close(); floatText('Close +2', r.x, r.y - 80, '#63dfe9'); }
@@ -501,6 +620,7 @@ function hurt(it) {
   if (game.streak >= 5) floatText(`streak ×${game.streak} lost`, game.run.x, game.run.y - 90, '#e8604c');
   game.streak = 0;
   it.hit = true; game.hearts--; game.inv = 0.8; game.stumble = 0.6; Sound.hit();
+  if (!RM) { vis.hit = 0.18; game.shake = Math.max(game.shake || 0, 6); }
   floatText(it.kind === 'wire' ? 'Wire' : it.kind === 'cat' ? 'Mrrow' : 'Ouch', game.run.x, game.run.y - 60, '#e8604c');
   for (let i = 0; i < 8; i++) game.parts.push({ x: game.run.x, y: game.run.y - 20, vx: rnd(-150, 150), vy: rnd(-250, -50), c: '#e8604c', life: 0.6 });
   if (game.hearts <= 0) endRun('hearts');
@@ -694,7 +814,12 @@ function drawCourier(r, k) {
   const fr = !r.ground ? 'air' : 'run' + (Math.floor(game.t * 12) % 4), sp = ART.courier[fr];
   ctx.drawImage(ART.halo.c, r.x - 40, r.y - 66, 80, 80);
   // the sprite's empty last row sits below the feet, so the soles land on the roof line
-  const k2 = 1.25, foot = fr === 'air' ? 6 : 3; ctx.imageSmoothingEnabled = false; ctx.drawImage(sp.c, r.x - (20 + sp.pad) * k2, r.y - (sp.h - sp.pad - foot) * k2, sp.w * k2, sp.h * k2); ctx.imageSmoothingEnabled = true;
+  const k2 = 1.25, foot = fr === 'air' ? 6 : 3;
+  // squash on landing, stretch while rising (scaled around the feet)
+  let sx = 1, sy = 1;
+  if (!RM && !r.ground && r.vy < -200) { sx = 0.9; sy = 1.12; } else if (!RM && vis.land > 0) { const q = vis.land / 0.14; sx = 1 + 0.16 * q; sy = 1 - 0.16 * q; }
+  ctx.save(); ctx.translate(r.x, r.y); ctx.scale(sx, sy); ctx.translate(-r.x, -r.y);
+  ctx.imageSmoothingEnabled = false; ctx.drawImage(sp.c, r.x - (20 + sp.pad) * k2, r.y - (sp.h - sp.pad - foot) * k2, sp.w * k2, sp.h * k2); ctx.imageSmoothingEnabled = true; ctx.restore();
 }
 
 // ---------- drawing
@@ -705,8 +830,9 @@ function drawFrame() {
   ctx.drawImage(skyFor(game.district).c, 0, 0, W, H);
   if (!game.run) return;
   const r = game.run, viewW = W / s;
-  game.camX += (r.x - viewW * (L.portrait ? 0.2 : 0.28) - game.camX) * 0.2;
-  const oy = H * (L.portrait ? 0.56 : 0.5) - 380 * s;
+  const lead = attract.on ? (L.portrait ? 0.24 : 0.6) : L.portrait ? 0.2 : 0.28;
+  game.camX += (r.x - viewW * lead - game.camX) * 0.2;
+  const oy = H * (attract.on && L.portrait ? 0.32 : L.portrait ? 0.56 : 0.5) - 380 * s;
   // stars and a dead skyline far away
   const st = starStrip(); for (let x = -((game.camX * 0.05) % st.w + st.w) % st.w; x < W; x += st.w) ctx.drawImage(st.c, x, 0, st.w, st.h);
   for (const [cl, par, base] of [[ART.city[0], 0.08, 0.7], [ART.city[1], 0.15, 0.8]]) {
@@ -776,17 +902,27 @@ function drawFrame() {
   for (const p of game.parts) { ctx.globalAlpha = clamp(p.life * 2, 0, 1); ctx.fillStyle = p.c; ctx.fillRect(Math.round(p.x - 2), Math.round(p.y - 2), 4, 4); }
   ctx.globalAlpha = 1;
   ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
-  for (const fl of game.floats) { ctx.globalAlpha = clamp(fl.life * 1.5, 0, 1); ctx.font = '700 19px "Saira Semi Condensed", sans-serif'; ctx.lineWidth = 4; ctx.lineJoin = 'round'; ctx.strokeStyle = 'rgba(5,7,11,0.85)'; ctx.strokeText(fl.t, fl.x, fl.y); ctx.fillStyle = fl.c; ctx.fillText(fl.t, fl.x, fl.y); }
+  // letter pops: 1.0 -> 1.3 -> 0
+  for (const p of vis.pops) { const q = p.t / 0.28, sc = q < 0.4 ? 1 + 0.75 * q : 1.3 * (1 - (q - 0.4) / 0.6); if (sc <= 0) continue; const lw = ART.letter.w * sc, lh = ART.letter.h * sc; ctx.drawImage(ART.letter.c, p.x - lw / 2, p.y - 18 * q - lh / 2, lw, lh); }
+  for (const fl of game.floats) { ctx.globalAlpha = clamp(fl.life * 1.5, 0, 1); ctx.font = fl.mono ? '700 17px "Spline Sans Mono", monospace' : '700 19px "Saira Semi Condensed", sans-serif'; ctx.lineWidth = 4; ctx.lineJoin = 'round'; ctx.strokeStyle = 'rgba(5,7,11,0.85)'; ctx.strokeText(fl.t, fl.x, fl.y); ctx.fillStyle = fl.c; ctx.fillText(fl.t, fl.x, fl.y); }
   ctx.globalAlpha = 1;
   ctx.restore();
   if (game.flash > 0) { ctx.fillStyle = `rgba(210,222,245,${game.flash * 0.22})`; ctx.fillRect(0, 0, W, H); }
+  for (const h of vis.homers) { if (h.t < 0) continue; const q = Math.min(1, h.t / h.d), e = q * q, x = h.x + (h.tx - h.x) * e + h.ox * Math.sin(q * Math.PI), y = h.y + (h.ty - h.y) * e; ctx.fillStyle = q > 0.8 ? '#fff1c8' : '#e8b64a'; ctx.fillRect(Math.round(x) - 2, Math.round(y) - 2, 4, 4); }
+  if (vis.hit > 0) { ctx.fillStyle = `rgba(232,96,76,${vis.hit * 1.3})`; ctx.fillRect(0, 0, W, H); }
+  if (vis.dying > 0) { ctx.fillStyle = `rgba(5,7,11,${(1 - vis.dying) * 0.45})`; ctx.fillRect(0, 0, W, H); }
+  if (vis.fade > 0) { ctx.fillStyle = `rgba(10,12,17,${vis.fade / 0.22})`; ctx.fillRect(0, 0, W, H); }
   // streak meter and calls
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   if (game.running && game.streak >= 3) {
     const y = Math.max(108, H * 0.15), t = `CLEAN ×${game.streak}` + (game.streak >= 5 ? `  ·  LETTERS ×${1 + Math.floor(game.streak / 5)}` : '');
     ctx.font = '700 15px "Spline Sans Mono", monospace'; const tw = ctx.measureText(t).width;
-    ctx.fillStyle = 'rgba(6,8,12,0.75)'; ctx.fillRect(W / 2 - tw / 2 - 12, y - 14, tw + 24, 28);
-    ctx.fillStyle = game.streak >= 10 ? '#e8b64a' : '#63dfe9'; ctx.fillText(t, W / 2, y + 1);
+    if (game.streak > vis.streakShown) vis.pulse = game.streak % 5 === 0 ? 1 : 0.5; vis.streakShown = game.streak;
+    const ps = RM ? 1 : 1 + vis.pulse * 0.16;
+    ctx.save(); ctx.translate(W / 2, y); ctx.scale(ps, ps);
+    ctx.fillStyle = 'rgba(6,8,12,0.75)'; ctx.fillRect(-tw / 2 - 12, -14, tw + 24, 28);
+    if (vis.pulse > 0.5) { ctx.fillStyle = '#63dfe9'; ctx.fillRect(-tw / 2 - 12, 13, tw + 24, 2); }
+    ctx.fillStyle = game.streak >= 10 ? '#e8b64a' : '#63dfe9'; ctx.fillText(t, 0, 1); ctx.restore();
   }
   if (game.call) {
     game.call.t += 1 / 60; const c = game.call, a = Math.max(0, Math.min(1, 1.5 - c.t)), sc = 1 + Math.max(0, 0.2 - c.t) * 1.5, sz = Math.round(Math.min(c.big ? 64 : 50, W / (c.big ? 7 : 8)));
@@ -805,7 +941,56 @@ function frame(now) {
   requestAnimationFrame(frame);
   const dt = Math.min(0.1, (now - (last || now)) / 1000); last = now;
   acc += dt; while (acc >= STEP) { update(STEP); acc -= STEP; }
+  stepVis(dt);
+  if (attract.on && !document.hidden) stepAttract(dt);
   drawFrame();
+}
+function stepVis(dt) {
+  vis.land = Math.max(0, vis.land - dt); vis.hit = Math.max(0, vis.hit - dt); vis.fade = Math.max(0, vis.fade - dt); vis.pulse = Math.max(0, vis.pulse - dt * 3);
+  if (vis.dying > 0) {
+    vis.dying = Math.max(0, vis.dying - dt * 1.5); game.shake = Math.max(0, (game.shake || 0) - dt * 20);
+    for (let i = game.parts.length - 1; i >= 0; i--) { const p = game.parts[i]; p.life -= dt; p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 900 * dt; if (p.life <= 0) game.parts.splice(i, 1); }
+  }
+  for (let i = vis.pops.length - 1; i >= 0; i--) { vis.pops[i].t += dt; if (vis.pops[i].t > 0.28) vis.pops.splice(i, 1); }
+  for (let i = vis.homers.length - 1; i >= 0; i--) { const h = vis.homers[i]; h.t += dt; if (h.t >= h.d) { vis.homers.splice(i, 1); const el = $('letters'); if (el && !RM) { el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); } } }
+}
+// ---------- attract scene: a demo courier runs the dark roofs behind the title and claps (no sim, no sound, no score)
+function startAttract() {
+  attract.on = true; attract.clapT = 0.3; attract.held = 0;
+  Object.assign(game, { run: newRunner(), roofs: [], items: [], rings: [], genX: 0, district: 0, flash: 0, glow: 0, parts: [], floats: [], camX: -200, inv: 0, streak: 0, call: null, shake: 0, t: 0 });
+  game.run.vx = 330; gen(3000);
+  Object.assign(vis, { land: 0, hit: 0, fade: 0, dying: 0, pops: [], homers: [] });
+  layout();
+}
+function stepAttract(dt) {
+  const r = game.run; if (!r) return;
+  game.t += dt; gen(r.x + 3000);
+  const fade = dt / 1.6;
+  for (const rf of game.roofs) for (let i = 0; i < rf.segs.length; i++) if (rf.segs[i] > 0) rf.segs[i] = Math.max(0, rf.segs[i] - fade);
+  for (const it of game.items) if (it.kind !== 'firefly' && it.kind !== 'lamp') it.lit = Math.max(0, it.lit - fade);
+  for (const g of game.rings) { const r0 = g.r; g.r = Math.min(g.R, g.r + RING_V * dt); lightAround(g.x, g.y, g.r, 1); if (r0 === g.R) g.done = true; }
+  game.rings = game.rings.filter((g) => !g.done);
+  for (const it of game.items) if (it.kind === 'lamp' && Math.abs(it.x - r.x) < 900) lightAround(it.x, it.y - 60, 170, 1);
+  for (const it of game.items) if (it.kind === 'cat' && !it.hit) { it.x += it.v * dt; if (it.x < it.roof.x0 + 10) { it.x = it.roof.x0 + 10; it.v = Math.abs(it.v); } }
+  for (let i = game.parts.length - 1; i >= 0; i--) { const p = game.parts[i]; p.life -= dt; p.x += p.vx * dt; p.y += p.vy * dt; p.vy += (p.g === undefined ? 900 : p.g) * dt; if (p.life <= 0) game.parts.splice(i, 1); }
+  for (let i = game.floats.length - 1; i >= 0; i--) { const f = game.floats[i]; f.life -= dt; f.y -= 40 * dt; if (f.life <= 0) game.floats.splice(i, 1); }
+  // clap on a beat, and always right before a jump
+  const ring = () => { game.rings.push({ x: r.x, y: r.y - 20, r: 0, R: DISTRICTS[0].radius }); attract.clapT = rnd(0.9, 1.4); };
+  if ((attract.clapT -= dt) <= 0) ring();
+  // auto-jump: at roof edges and in front of chimneys, towers, cats and skylights (never under a wire)
+  if (r.ground) {
+    const rf = roofAt(r.x), edge = rf && rf.x1 - r.x < 26;
+    const block = game.items.find((it) => !it.hit && (it.kind === 'chimney' || it.kind === 'tower' || it.kind === 'cat' || it.kind === 'skylight') && it.roof === rf && it.x - r.x > 0 && it.x - r.x < (it.kind === 'tower' ? 92 : 70));
+    if (edge || block) { if (attract.clapT > 0.5) ring(); r.vy = -JUMP; r.ground = false; attract.held = HOLD; }
+  }
+  let g = GRAV; if (attract.held > 0 && r.vy < 0) { g *= 0.5; attract.held -= dt; }
+  r.vy += g * dt; const ny = r.y + r.vy * dt; r.x += 330 * dt;
+  let landed = false;
+  if (r.vy >= 0) for (const rf of game.roofs) if (r.x + HW > rf.x0 && r.x - HW * 0.4 < rf.x1 && r.y <= rf.y + 8 && ny >= rf.y) { if (!r.ground && r.vy > 500) landFx(r.x, rf.y); r.y = rf.y; r.vy = 0; r.ground = true; landed = true; break; }
+  if (!landed) { r.y = ny; r.ground = false; }
+  for (const it of game.items) if (it.kind === 'letter' && !it.hit && Math.abs(it.x - r.x) < HW + 8 && Math.abs(r.y - 20 - it.y) < 34) { it.hit = true; letterFx(1, r.x, r.y - 70, it.x + 8, it.y); }
+  if (r.y > 900) startAttract();
+  if (game.roofs.length > 40) { const cut = r.x - 1500; game.roofs = game.roofs.filter((rf) => rf.x1 > cut); game.items = game.items.filter((it) => it.x + it.w > cut); }
 }
 const pointers = new Map(), keys = { jump: false };
 function pressJump() { if (game.running && !game.paused) game.run.buffer = 0.1; }
@@ -826,11 +1011,17 @@ addEventListener('keyup', (e) => { if (e.key === ' ' || e.key === 'ArrowUp' || e
 $('btnPause').addEventListener('click', () => pause(true));
 $('btnResume').addEventListener('click', () => { pause(false); last = 0; });
 $('btnQuit').addEventListener('click', () => { $('screenPause').hidden = true; game.paused = false; endRun('quit'); });
-document.addEventListener('visibilitychange', () => { if (document.hidden) pause(true); });
+document.addEventListener('visibilitychange', () => { if (document.hidden) pause(true); else last = 0; });
 document.addEventListener('gesturestart', (e) => e.preventDefault());
 
 // ---------- menus
-function showStart() { ['screenOver', 'screenShop', 'screenPause'].forEach((id) => { $(id).hidden = true; }); $('bankStart').textContent = fmt(profile.bank); $('bestStart').textContent = profile.best ? `Best: ${fmt(profile.best)} m (${DISTRICTS[Math.max(0, profile.bestDistrict - 1)].name})` : ''; $('screenStart').hidden = false; renderLeaderboard(); layout(); }
+function showStart() { ['screenOver', 'screenShop', 'screenPause'].forEach((id) => { $(id).hidden = true; }); clearTimeout(overTimer); $('bankStart').textContent = fmt(profile.bank); $('bestStart').textContent = profile.best ? `Best: ${fmt(profile.best)} m · ${DISTRICTS[Math.max(0, profile.bestDistrict - 1)].name}` : ''; $('screenStart').hidden = false; renderLeaderboard(); if (!attract.on) startAttract(); layout(); }
+// "How to play": open on the very first visit, then it remembers whether you closed it
+const HOWTO_KEY = 'echo-run-howto', howto = $('howto');
+howto.open = (() => { try { const v = localStorage.getItem(HOWTO_KEY); return v === null ? !profile.best : v === '1'; } catch (e) { return false; } })();
+const saveHowto = () => { try { localStorage.setItem(HOWTO_KEY, howto.open ? '1' : '0'); } catch (e) { /* blocked */ } };
+howto.querySelector('summary').addEventListener('click', () => setTimeout(saveHowto, 0)); // only the player's own choice is remembered
+$('btnHowto').addEventListener('click', () => { howto.open = true; saveHowto(); howto.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'start' }); });
 let shopFrom = 'screenStart';
 function showShop(from) {
   shopFrom = from; ['screenStart', 'screenOver'].forEach((id) => { $(id).hidden = true; });

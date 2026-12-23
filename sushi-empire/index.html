@@ -139,6 +139,89 @@ body { margin: 0; min-height: 100%; background: var(--bg) var(--tex-wall, none) 
 .lb input { min-height: 44px; padding: 6px 8px; border: 1px solid var(--line); border-radius: 3px; background: #0b0c10; color: var(--paper); font: 600 16px var(--font-body); width: 12em; max-width: 100%; }
 #lbSend { color: var(--salmon); }
 button:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid var(--paper); outline-offset: 2px; }
+/* ---------- start screen: a live sushi bar on top, title over its lower edge, one big button in the thumb zone */
+.t-scr { position: fixed; inset: 0; z-index: 20; overflow-y: auto; overscroll-behavior: contain; background: var(--bg) var(--tex-wall, none) repeat; transition: opacity 0.22s ease-out; }
+.t-scr.out { opacity: 0; pointer-events: none; }
+.t-scr.out .t-col { transform: translateY(14px); }
+.t-scene { position: relative; height: 43vh; height: 43svh; min-height: 250px; max-height: 470px; overflow: hidden; }
+.t-scene canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.t-col { position: relative; max-width: 440px; margin: -66px auto 0; padding: 0 max(18px, env(safe-area-inset-right)) max(26px, env(safe-area-inset-bottom)) max(18px, env(safe-area-inset-left)); transition: transform 0.22s ease-out; }
+.t-col .kicker { white-space: normal; }
+.t-title { margin: 4px 0 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(64px, min(21vw, 11vh), 108px); line-height: 0.84; letter-spacing: -0.01em; color: var(--paper); text-shadow: 0 3px 0 rgba(0, 0, 0, 0.55); }
+.t-title span { color: var(--salmon); }
+.t-pitch { margin: 12px 0 0; font-size: 16px; line-height: 1.4; color: var(--dim); max-width: 34ch; }
+.t-pitch strong { color: var(--paper); font-weight: 700; }
+.t-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 0; min-height: 0; }
+.t-chips:empty { display: none; }
+.chip { display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 8px; border: 1px solid var(--line); border-radius: 3px; background: rgba(11, 13, 17, 0.75); font-family: var(--font-mono); font-size: 12px; font-weight: 500; letter-spacing: 0.08em; color: var(--dim); text-transform: uppercase; }
+.chip b { font-weight: 700; color: var(--paper); letter-spacing: 0.02em; }
+.chip.gold b { color: var(--gold); } .chip.green b { color: var(--wasabi); }
+.t-play { display: block; width: 100%; max-width: 360px; min-height: 60px; margin: 12px 0 0; border: 1px solid var(--salmon); border-radius: 3px; background: var(--salmon); color: var(--ink); font-family: var(--font-body); font-weight: 700; font-size: 19px; letter-spacing: 0.16em; text-transform: uppercase; cursor: pointer; box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.25); }
+.t-row { display: flex; gap: 8px; max-width: 360px; margin: 8px 0 0; }
+.t-sec { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 0 10px; border: 1px solid var(--line); border-radius: 3px; background: rgba(11, 13, 17, 0.6); color: var(--paper); font-family: var(--font-body); font-weight: 700; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; }
+.t-sec svg { width: 17px; height: 17px; flex: none; }
+.t-how { max-width: 360px; margin: 18px 0 0; border-top: 1px solid var(--line); }
+.t-how summary { display: flex; align-items: center; justify-content: space-between; min-height: 48px; cursor: pointer; list-style: none; font-weight: 700; font-size: 14px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--paper); }
+.t-how summary::-webkit-details-marker { display: none; }
+.t-how summary::after { content: ""; width: 9px; height: 9px; margin-right: 4px; border-right: 2px solid var(--dim); border-bottom: 2px solid var(--dim); transform: translateY(-3px) rotate(45deg); transition: transform 0.18s; }
+.t-how[open] summary::after { transform: translateY(2px) rotate(-135deg); }
+.t-how ul { margin: 0 0 6px; padding: 0; list-style: none; display: grid; gap: 9px; }
+.t-how li { position: relative; padding-left: 18px; font-size: 14px; line-height: 1.4; color: var(--dim); }
+.t-how li::before { content: ""; position: absolute; left: 2px; top: 0.55em; width: 6px; height: 6px; background: var(--salmon); }
+.t-how li b { color: var(--paper); font-weight: 700; }
+.t-scr .foot { max-width: 360px; margin-top: 12px; border-top: 1px solid var(--line); padding-top: 4px; }
+@media (orientation: landscape) and (max-height: 560px) {
+  .t-scene { position: fixed; inset: 0; height: auto; min-height: 0; max-height: none; }
+  .t-col { margin: 0; max-width: none; width: min(46%, 420px); padding-top: max(16px, env(safe-area-inset-top)); padding-left: max(28px, env(safe-area-inset-left)); }
+  .t-title { font-size: clamp(48px, 17vh, 76px); }
+  .t-pitch { font-size: 14px; margin-top: 8px; }
+  .t-chips { margin-top: 10px; }
+  .t-play { min-height: 56px; margin-top: 10px; }
+}
+/* ---------- game feel */
+.buy, .mgr, .route, .collect, .deal .take, .big-btn, .qty button, .tabs button, .t-play, .t-sec, .icon-btn { transition: transform 0.08s ease-out, filter 0.12s, border-color 0.12s, background-color 0.12s; }
+.buy:active:not(:disabled), .mgr:active:not(:disabled), .route:active, .collect:active, .deal .take:active:not(:disabled), .big-btn:active:not(:disabled), .qty button:active, .tabs button:active, .t-play:active, .t-sec:active, .icon-btn:active { transform: translateY(1px) scale(0.97); }
+@media (hover: hover) {
+  .buy:hover:not(:disabled), .collect:hover, .deal .take:hover:not(:disabled), .big-btn:hover:not(:disabled), .t-play:hover, .tabs button[aria-pressed="true"]:hover { filter: brightness(1.08); }
+  .mgr:hover:not(:disabled), .route:hover, .qty button:hover, .tabs button:hover, .t-sec:hover, .icon-btn:hover { border-color: var(--dim); }
+  .link-btn:hover { color: var(--paper); }
+}
+.t-play:focus-visible, .t-sec:focus-visible, summary:focus-visible { outline: 2px solid var(--paper); outline-offset: 2px; }
+.pop { font-family: var(--font-mono); font-weight: 700; font-size: 15px; letter-spacing: 0.02em; text-shadow: 0 1px 0 #000, 0 0 3px rgba(0, 0, 0, 0.9), 1px 0 0 #000, -1px 0 0 #000; animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.3, 1) forwards; }
+.pop.big { font-size: 20px; }
+@keyframes rise { 0% { transform: translateY(4px) scale(0.7); opacity: 0; } 15% { transform: translateY(-6px) scale(1.12); opacity: 1; } 30% { transform: translateY(-14px) scale(1); } 100% { transform: translateY(-64px); opacity: 0; } }
+.buy.zap { animation: zap 0.26s ease-out; }
+@keyframes zap { 0% { background: var(--paper); border-color: var(--paper); } 100% { background: var(--salmon); } }
+.store .ico.lift { animation: lift 0.32s ease-out; }
+@keyframes lift { 35% { transform: scale(1.1) rotate(-2deg); } 70% { transform: scale(0.97); } }
+.store .lvl.tick { animation: tick 0.3s ease-out; }
+@keyframes tick { 40% { transform: scale(1.45); background: var(--paper); } }
+.store.flash { animation: cardflash 0.5s ease-out; }
+@keyframes cardflash { 0% { border-color: var(--gold); box-shadow: inset 0 0 0 1px var(--gold); } 100% { border-color: var(--line); box-shadow: none; } }
+.glint { position: absolute; width: 10px; height: 10px; pointer-events: none; background: var(--paper); -webkit-mask: var(--star) center/contain no-repeat; mask: var(--star) center/contain no-repeat; animation: glint 0.55s ease-out forwards; }
+@keyframes glint { 0% { transform: translate(0, 0) scale(0.2) rotate(0deg); opacity: 1; } 45% { opacity: 1; } 100% { transform: translate(var(--dx), var(--dy)) scale(1) rotate(120deg); opacity: 0; } }
+.mote { position: absolute; width: 6px; height: 6px; pointer-events: none; border: 1px solid rgba(12, 14, 18, 0.7); }
+.money.tickup { animation: tickup 0.22s ease-out; }
+@keyframes tickup { 40% { transform: scale(1.07); color: var(--gold); } }
+.toast { animation: tin 0.2s ease-out; }
+@keyframes tin { from { transform: translate(-50%, 10px); opacity: 0; } }
+.toast.mile { box-shadow: inset 3px 0 0 var(--gold), 0 6px 18px rgba(0, 0, 0, 0.45); }
+.toast.mile::before { content: "MILESTONE"; display: block; margin-bottom: 2px; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.2em; color: var(--gold); }
+#app > section:not([hidden]) { animation: secin 0.18s ease-out; }
+@keyframes secin { from { opacity: 0; transform: translateY(6px); } }
+.flashf { position: fixed; inset: 0; z-index: 8; pointer-events: none; animation: flashf 0.2s ease-out forwards; }
+@keyframes flashf { from { opacity: 0.32; } to { opacity: 0; } }
+.stamp { position: fixed; inset: 0; z-index: 9; display: grid; place-items: center; align-content: center; gap: 6px; pointer-events: none; background: rgba(11, 13, 17, 0.9); animation: stampbg 1.6s ease-out forwards; text-align: center; }
+.stamp b { font-family: var(--font-display); font-weight: 400; font-size: clamp(56px, 16vw, 110px); line-height: 0.9; color: var(--gold); display: block; animation: stampin 0.36s cubic-bezier(0.2, 1.6, 0.4, 1) both; }
+.stamp span { font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--paper); animation: secin 0.3s 0.2s ease-out both; }
+@keyframes stampin { from { transform: scale(1.8) rotate(-6deg); opacity: 0; } to { transform: scale(1) rotate(-3deg); opacity: 1; } }
+@keyframes stampbg { 0%, 75% { opacity: 1; } 100% { opacity: 0; } }
+.shake { animation: shake 0.2s linear; }
+@keyframes shake { 20% { transform: translate(-4px, 1px); } 40% { transform: translate(3px, -2px); } 60% { transform: translate(-2px, 2px); } 80% { transform: translate(2px, -1px); } }
+@media (prefers-reduced-motion: reduce) {
+  .pop { animation-duration: 0.6s; } .shake, .flashf, .glint, .store .ico.lift { animation: none; }
+  #app > section:not([hidden]), .toast { animation: none; } .t-scr, .t-col { transition-duration: 0.01s; }
+}
 @media (max-height: 500px) and (orientation: landscape) {
   .head { grid-template-columns: auto 1fr auto; align-items: end; }
   .hud { grid-column: auto; grid-row: 1; grid-column-start: 2; margin: 0; text-align: right; }
@@ -190,6 +273,33 @@ button:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid 
 </div>
 <nav class="tabs" aria-label="Sections"><button type="button" data-tab="Stores" aria-pressed="true">Stores</button><button type="button" data-tab="Orders" aria-pressed="false">Orders<i class="dot" id="ordDot" hidden></i></button><button type="button" data-tab="Upgrades" aria-pressed="false">Upgrades<i class="dot" id="upDot" hidden></i></button><button type="button" data-tab="Franchise" aria-pressed="false">Franchise</button></nav>
 <div class="fx" id="fx"></div>
+<div class="t-scr" id="tScr" role="dialog" aria-modal="true" aria-labelledby="tTitle">
+  <div class="t-scene"><canvas id="tScene" aria-hidden="true"></canvas></div>
+  <div class="t-col">
+    <div class="kicker">8 counters · 1 knife · no days off</div>
+    <h1 class="t-title" id="tTitle">Sushi<br><span>Empire</span></h1>
+    <p class="t-pitch">From a market stall to a space station. The stores cook by themselves. <strong>You just sign the cheques.</strong></p>
+    <div class="t-chips" id="tChips"></div>
+    <button class="t-play" id="tPlay" type="button">Open the stall</button>
+    <div class="t-row">
+      <button class="t-sec" id="tBoard" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V11h4v9M10 20V5h4v15M16 20v-7h4v7M3 20h18"/></svg>Leaderboard</button>
+      <button class="t-sec" id="tSound" type="button" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="tsw" d="M17 9a4 4 0 0 1 0 6"/><path class="tsx" d="M17 9l5 6M22 9l-5 6"/></svg><span>Sound on</span></button>
+    </div>
+    <details class="t-how" id="tHow">
+      <summary>How to play</summary>
+      <ul>
+        <li><b>Stores cook and sell by themselves.</b> Buy levels (×1, ×10 or MAX) and every batch pays more. Open the next store to unlock the one after it.</li>
+        <li>At level <b>25, 50, 100, 200, 300, 400 and 500</b> a store earns ×2 and cooks ×1.5 faster.</li>
+        <li><b>Head chefs</b> make a store cook twice as fast. <b>Upgrades</b> multiply one store or all of them.</li>
+        <li><b>Orders:</b> send scooters on routes and collect when they are back. Catering orders pay big if the store cooks enough batches in time, and each one adds +5 % reputation.</li>
+        <li><b>Golden plates</b> drift past now and then. Tap one for a big order or a ×7 rush hour.</li>
+        <li><b>Franchise:</b> sell everything for Michelin stars, +10 % on everything forever. The first star comes at $1.00B earned in total.</li>
+        <li>While you are away the stores keep cooking, up to 4 hours at 80 %.</li>
+      </ul>
+    </details>
+    <div class="foot"><a class="link-btn" data-hub href="https://lennify44.github.io/arcade/" target="_blank" rel="noopener">All games</a><button class="link-btn" type="button" data-feedback data-feedback-btn>Feedback</button></div>
+  </div>
+</div>
 
 <script>
 (() => {
@@ -452,6 +562,40 @@ const SPRITES = {
   },
 };
 for (const k of ['salmon', 'tuna', 'tamago', 'ebi', 'maki', 'kappa']) SPRITES['p_' + k] = (g, R) => { const rim = { salmon: '#3f78a8', tuna: '#c9563a', tamago: '#6f9a52', ebi: '#d9a12a', maki: '#2a2d33', kappa: '#e2dccd' }[k]; plate(g, 24, 36, 21, rim); if (k === 'maki' || k === 'kappa') { piece(g, R, k, 16, 37, 13); piece(g, R, k, 31, 37, 13); } else piece(g, R, k, 24, 36.5, 25); };
+// the start screen's sushi chef: torso (the counter hides the rest) and his knife arm, drawn apart so the arm can chop
+const SKIN = '#d4a07a', SKIN_D = '#a3714f', JACKET = '#e9e5dc', JACKET_D = '#b3ad9f';
+SPRITES.chefman = (g, R) => {
+  solid(g, () => { g.moveTo(9.5, 48); g.lineTo(10, 34.5); g.quadraticCurveTo(10.6, 28.4, 17, 27.4); g.lineTo(31, 27.4); g.quadraticCurveTo(37.4, 28.4, 38, 34.5); g.lineTo(38.5, 48); g.closePath(); }, JACKET, { dark: JACKET_D, s: 1.5, l: 0.9, tex: () => { lines(g, 'rgba(60,50,40,.16)', 0.6, [[15.5, 35, 14.8, 48], [32.5, 35, 33.2, 48], [10.5, 39, 14, 41]]); specks(g, R, 10, 28, 28, 20, 'rgba(120,110,95,.18)', 30, 0.3); } });
+  solid(g, () => { g.moveTo(31.5, 29); g.quadraticCurveTo(38.5, 32, 37.5, 39); g.lineTo(35, 44); g.lineTo(31, 44); g.lineTo(32.6, 38); g.quadraticCurveTo(32.5, 34, 30, 31.5); g.closePath(); }, JACKET, { dark: JACKET_D, s: 0.8, l: 0.5 });
+  solid(g, ell(g, 32.6, 44.2, 3.2, 2.2), SKIN, { dark: SKIN_D, s: 0.6, l: 0.4, lw: 1 });
+  solid(g, () => { g.moveTo(11.2, 28.6); g.quadraticCurveTo(16.5, 28, 17.8, 32); g.lineTo(18.2, 41.5); g.quadraticCurveTo(14, 43.6, 9.6, 41.8); g.lineTo(9.4, 33); g.quadraticCurveTo(9.6, 29.4, 11.2, 28.6); g.closePath(); }, JACKET, { dark: JACKET_D, s: 1, l: 0.6, tex: () => lines(g, 'rgba(60,50,40,.18)', 0.6, [[12.5, 33, 13, 41], [15.6, 31.5, 16.2, 40]]) });
+  solid(g, rr(g, 20.8, 22, 6.4, 7, 1), SKIN, { dark: SKIN_D, s: 0.5, l: 0.3, lw: 1 });
+  inked(g, [19.2, 27.6, 25.2, 37.5], '#2f4a5c', 2.2); inked(g, [28.8, 27.6, 19.6, 45], '#2f4a5c', 2.2);
+  solid(g, ell(g, 16.9, 17.6, 1.7, 2.3), SKIN, { dark: SKIN_D, s: 0.4, l: 0.3, lw: 0.9 }); solid(g, ell(g, 31.1, 17.6, 1.7, 2.3), SKIN, { dark: SKIN_D, s: 0.4, l: 0.3, lw: 0.9 });
+  solid(g, ell(g, 24, 16.6, 7, 8.1), SKIN, { dark: SKIN_D, lit: '#ebc29f', s: 1.5, l: 0.8, lw: 1.2 });
+  solid(g, () => { g.moveTo(16.7, 15.6); g.quadraticCurveTo(16, 7.6, 24, 7.6); g.quadraticCurveTo(32, 7.6, 31.3, 15.6); g.lineTo(30.2, 13.4); g.quadraticCurveTo(24, 11.6, 17.8, 13.4); g.closePath(); }, '#24252b', { lit: '#3a3c44', s: 0.8, l: 0.5, lw: 1 });
+  solid(g, () => { g.moveTo(31.2, 13.8); g.lineTo(35.6, 11.2); g.lineTo(36.6, 14.4); g.lineTo(33.4, 15.4); g.lineTo(36, 18.6); g.lineTo(33, 18.4); g.lineTo(31.4, 16); g.closePath(); }, '#c9563a', { s: 0.5, l: 0.3, lw: 0.9 });
+  solid(g, () => { g.moveTo(16.5, 13.2); g.quadraticCurveTo(24, 10.4, 31.5, 13.2); g.lineTo(31.6, 16); g.quadraticCurveTo(24, 13.3, 16.4, 16); g.closePath(); }, '#c9563a', { lit: '#e07a5a', s: 0.6, l: 0.4, lw: 1, tex: () => lines(g, 'rgba(60,15,8,.35)', 0.5, [[20, 13.4, 20.6, 15], [27.4, 13.4, 26.8, 15]]) });
+  stroke(g, [19.8, 16.3, 22.4, 16.1], '#24252b', 0.8); stroke(g, [25.6, 16.1, 28.2, 16.3], '#24252b', 0.8);
+  g.beginPath(); g.moveTo(20.2, 18.8); g.quadraticCurveTo(21.3, 19.7, 22.4, 18.9); g.moveTo(25.6, 18.9); g.quadraticCurveTo(26.7, 19.7, 27.8, 18.8); g.strokeStyle = INK; g.lineWidth = 0.95; g.lineCap = 'round'; g.stroke();
+  stroke(g, [24.2, 19.6, 24.8, 21.7, 23.7, 21.9], 'rgba(110,62,40,.85)', 0.8);
+  stroke(g, [22.4, 23.9, 25.6, 23.9], 'rgba(80,40,30,.85)', 0.9);
+  lines(g, 'rgba(110,62,40,.3)', 0.5, [[18.4, 21, 19.8, 22.6], [29.6, 21, 28.2, 22.6]]);
+};
+SPRITES.chefarm = (g, R) => {   // the forearm, pivot (8, 24) at the elbow; the knife points right along the board
+  solid(g, () => { g.moveTo(21.5, 24.6); g.lineTo(36.5, 25.4); g.quadraticCurveTo(38.6, 26.4, 36.5, 27.4); g.lineTo(21.5, 27.6); g.closePath(); }, '#c3c8cf', { dark: '#7d848d', lit: '#f2f4f6', s: 0.6, l: 0.45, lw: 1, tex: () => stroke(g, [22.5, 26.8, 36, 26.8], 'rgba(255,255,255,.75)', 0.5) });
+  solid(g, () => { g.moveTo(8, 21.6); g.lineTo(19.5, 23.4); g.lineTo(19.2, 28); g.lineTo(7.6, 26.8); g.closePath(); }, SKIN, { dark: SKIN_D, s: 0.8, l: 0.5 });
+  solid(g, rr(g, 4.4, 20.4, 7, 7.2, 2.4), JACKET, { dark: JACKET_D, s: 0.6, l: 0.4 });
+  solid(g, rr(g, 16.4, 23.8, 6.6, 4, 1.4), '#8a5a34', { s: 0.5, l: 0.3, lw: 1 });
+  solid(g, ell(g, 19.4, 25.8, 3.2, 2.9), SKIN, { dark: SKIN_D, s: 0.8, l: 0.4, lw: 1.1 });
+};
+SPRITES.slab = (g, R) => {   // a block of salmon on the board
+  solid(g, rr(g, 4, 18, 40, 22, 2.5), '#f08a5d', { lit: '#f6ab84', dark: '#c2603a', s: 1.6, l: 1, tex: () => { for (let i = 0; i < 7; i++) stroke(g, [6 + i * 6, 40, 12 + i * 6, 18], 'rgba(255,232,214,.8)', 1.1); } });
+  solid(g, rr(g, 4, 36, 40, 4, 1), '#e9e2d6', { dark: '#bdb4a4', s: 0.5, l: 0.3, lw: 1 });
+};
+SPRITES.slice = (g, R) => {
+  solid(g, () => { g.moveTo(6, 40); g.quadraticCurveTo(20, 10, 42, 20); g.quadraticCurveTo(44, 34, 36, 40); g.closePath(); }, '#f08a5d', { lit: '#f6ab84', dark: '#c2603a', s: 1.4, l: 0.8, tex: () => { for (let i = 0; i < 4; i++) stroke(g, [12 + i * 8, 40, 18 + i * 8, 16], 'rgba(255,232,214,.8)', 1.2); } });
+};
 const sprCanvas = {}, sprURL = {};
 function spriteCanvas(k, px = 144) {
   const id = k + '@' + px; if (sprCanvas[id]) return sprCanvas[id];
@@ -619,8 +763,39 @@ const fx = $('fx');
 function popAt(x, y, text, color) { const e = document.createElement('div'); e.className = 'pop'; e.textContent = text; e.style.left = `${x - 30 + Math.random() * 30}px`; e.style.top = `${y - 20}px`; if (color) e.style.color = color; fx.appendChild(e); setTimeout(() => e.remove(), 950); }
 function crumbs(x, y, n, colors) { for (let i = 0; i < n; i++) { const e = document.createElement('div'); e.className = 'crumb'; const a = Math.random() * Math.PI * 2, d = 40 + Math.random() * 70; e.style.left = `${x}px`; e.style.top = `${y}px`; e.style.background = colors[i % colors.length]; e.style.setProperty('--dx', `${Math.cos(a) * d}px`); e.style.setProperty('--dy', `${Math.sin(a) * d}px`); fx.appendChild(e); setTimeout(() => e.remove(), 650); } }
 let toastT = 0;
-function toast(title, sub) { const old = document.querySelector('.toast'); if (old) old.remove(); const e = document.createElement('div'); e.className = 'toast'; e.textContent = title; if (sub) { const s = document.createElement('span'); s.textContent = sub; e.appendChild(s); } document.body.appendChild(e); clearTimeout(toastT); toastT = setTimeout(() => e.remove(), 2400); }
+function toast(title, sub, cls) { const old = document.querySelector('.toast'); if (old) old.remove(); const e = document.createElement('div'); e.className = 'toast' + (cls ? ' ' + cls : ''); e.textContent = title; if (sub) { const s = document.createElement('span'); s.textContent = sub; e.appendChild(s); } document.body.appendChild(e); clearTimeout(toastT); toastT = setTimeout(() => e.remove(), 2400); }
 function earn(v) { S.money += v; S.earned += v; S.lifetime += v; }
+// juice: own random numbers (the game's dice stay untouched), nothing here changes money or timing
+const RM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+const fxR = seeded(97);
+let offlineNote = null;
+function popFx(x, y, text, color, big) { const e = document.createElement('div'); e.className = 'pop' + (big ? ' big' : ''); e.textContent = text; e.style.left = `${x}px`; e.style.top = `${y - 20}px`; e.style.transform = 'translateX(-50%)'; if (color) e.style.color = color; fx.appendChild(e); setTimeout(() => e.remove(), 950); }
+function glints(x, y, n, col) { if (RM) return; for (let i = 0; i < n; i++) { const e = document.createElement('div'); e.className = 'glint'; const a = fxR() * Math.PI * 2, d = 18 + fxR() * 30; e.style.left = `${x - 5}px`; e.style.top = `${y - 5}px`; if (col) e.style.background = col; e.style.setProperty('--dx', `${Math.cos(a) * d}px`); e.style.setProperty('--dy', `${Math.sin(a) * d}px`); e.style.animationDelay = `${i * 30}ms`; fx.appendChild(e); setTimeout(() => e.remove(), 800); } }
+function bumpMoney() { const m = $('money'); if (!m) return; m.classList.remove('tickup'); void m.offsetWidth; m.classList.add('tickup'); }
+function toMoney(x, y, n, cols) {
+  const m = $('money'); if (!m) return; const b = m.getBoundingClientRect(), tx = b.left + Math.min(b.width, 90) * 0.5, ty = b.top + b.height * 0.5;
+  for (let i = 0; i < n; i++) {
+    const e = document.createElement('div'); e.className = 'mote'; e.style.left = `${x - 3}px`; e.style.top = `${y - 3}px`; e.style.background = cols[i % cols.length]; fx.appendChild(e);
+    const mx = (fxR() - 0.5) * 140, my = -30 - fxR() * 70, dur = RM ? 160 : 560 + i * 45;
+    if (e.animate) { const an = e.animate([{ transform: 'translate(0, 0) rotate(0deg)' }, { transform: `translate(${mx}px, ${my}px) rotate(90deg)`, offset: 0.35 }, { transform: `translate(${tx - x}px, ${ty - y}px) rotate(200deg) scale(0.6)` }], { duration: dur, easing: 'cubic-bezier(.45,0,.7,.5)', fill: 'forwards' }); an.onfinish = () => { e.remove(); bumpMoney(); }; }
+    else setTimeout(() => e.remove(), dur);
+  }
+}
+function flashFx(col) { if (RM) return; const e = document.createElement('div'); e.className = 'flashf'; e.style.background = col; document.body.appendChild(e); setTimeout(() => e.remove(), 240); }
+function shakeFx() { if (RM) return; const a = $('app'); a.classList.remove('shake'); void a.offsetWidth; a.classList.add('shake'); setTimeout(() => a.classList.remove('shake'), 240); }
+const centre = (el) => { const r = el.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
+function cardFx(id, opts) {
+  const el = document.querySelector(`[data-store=${id}]`); if (!el) return;
+  const ic = el.querySelector('.ico'), lv = el.querySelector('.lvl'), b = el.querySelector('[data-k=buy]');
+  const again = (x, c) => { if (!x) return; x.classList.remove(c); void x.offsetWidth; x.classList.add(c); };
+  again(ic, 'lift'); again(lv, 'tick'); if (opts.btn) again(b, 'zap'); if (opts.flash) again(el, 'flash');
+  if (ic) { const [x, y] = centre(ic); glints(x, y, opts.flash ? 9 : 4, opts.flash ? '#e8a317' : '#ebe7df'); if (opts.text) popFx(x + 18, y - 22, opts.text, '#ebe7df'); }
+}
+// milestones: lifetime money, a toast the first time each one falls (new key, the save is untouched)
+const MILES = [[1e3, '$1K earned', 'the stall pays for itself'], [1e6, 'First million', 'the fish market knows your name'], [1e9, 'First billion', 'enough for a Michelin star: see Franchise'], [1e12, 'First trillion', 'the tuna is getting nervous'], [1e15, 'A quadrillion', 'the accountants stopped asking'], [1e18, 'A quintillion', 'there is not enough fish in the sea'], [1e21, 'A sextillion', 'the moon wants a counter']];
+const milesNow = () => MILES.filter((m) => S.lifetime >= m[0]).length;
+let mileSeen = store.get('sushi-empire-miles', null); if (mileSeen === null) { mileSeen = milesNow(); store.set('sushi-empire-miles', mileSeen); }
+function checkMiles() { const n = milesNow(); if (n <= mileSeen) return; mileSeen = n; store.set('sushi-empire-miles', n); const m = MILES[n - 1]; toast(m[1], m[2], 'mile'); Sound.big(); const el = $('money'); if (el) { const [x, y] = centre(el); glints(x, y, 10, '#e8a317'); } }
 
 // ---------- tapping the plate
 const SUSHI = ['salmon', 'tuna', 'ebi', 'tamago', 'maki', 'kappa'];   // the belt up top carries these
@@ -637,7 +812,7 @@ function storeCard(s, i) {
     <div class="bar" data-k="bar"><i data-k="fill"></i><span data-k="bartxt"></span></div>
     ${MANAGERS[s.id] && !st.mgr && unlocked ? `<button class="mgr" type="button" data-k="mgr">Hire head chef · ×2 speed · ${money(MANAGERS[s.id])}</button>` : ''}`;
   el.querySelector('[data-k=buy]').addEventListener('click', () => buyStore(s));
-  const mg = el.querySelector('[data-k=mgr]'); if (mg) mg.addEventListener('click', () => { if (S.money < MANAGERS[s.id]) return; S.money -= MANAGERS[s.id]; st.mgr = true; st.running = true; Sound.big(); toast(`${s.name}: head chef hired`, 'it cooks twice as fast'); renderStores(); save(); });
+  const mg = el.querySelector('[data-k=mgr]'); if (mg) mg.addEventListener('click', () => { if (S.money < MANAGERS[s.id]) return; S.money -= MANAGERS[s.id]; st.mgr = true; st.running = true; Sound.big(); toast(`${s.name}: head chef hired`, 'it cooks twice as fast'); renderStores(); save(); cardFx(s.id, { flash: true, text: '×2 SPEED' }); });
   return el;
 }
 function buyStore(s) {
@@ -645,8 +820,8 @@ function buyStore(s) {
   const c = costOf(s, n); if (S.money < c || n < 1) return;
   const before = st.lvl; S.money -= c; st.lvl += n; Sound.buy();
   if (before === 0) { st.running = true; toast(`${s.name} is open`, 'it cooks and sells by itself'); Sound.big(); }
-  for (const ms of MILESTONES) if (before < ms && st.lvl >= ms) { toast(`${s.name} level ${ms}`, '×2 money and ×1.5 speed'); Sound.big(); const r = document.querySelector(`[data-store=${s.id}]`); if (r) { const b = r.getBoundingClientRect(); crumbs(b.left + 30, b.top + 30, 24, ['#e8a317', '#f08a5d', '#ebe7df']); } }
-  renderStores(); save();
+  let hitMs = false; for (const ms of MILESTONES) if (before < ms && st.lvl >= ms) { hitMs = true; toast(`${s.name} level ${ms}`, '×2 money and ×1.5 speed'); Sound.big(); const r = document.querySelector(`[data-store=${s.id}]`); if (r) { const b = r.getBoundingClientRect(); crumbs(b.left + 30, b.top + 30, 24, ['#e8a317', '#f08a5d', '#ebe7df']); } }
+  renderStores(); save(); cardFx(s.id, { btn: true, flash: hitMs || before === 0, text: `+${n} LV` });
 }
 function renderStores() { const box = $('stores'); box.textContent = ''; STORES.forEach((s, i) => box.appendChild(storeCard(s, i))); refreshStores(); }
 function refreshStores() {
@@ -675,7 +850,7 @@ function renderUpgrades() {
     el.innerHTML = `<div class="ico">${ico(u.icon)}</div><div><div class="nm"></div><div class="info"></div></div><button class="buy" type="button"></button>`;
     el.querySelector('.nm').textContent = u.name; el.querySelector('.info').textContent = u.fx ? u.fx : u.all ? `All stores ×${u.all}` : `${st.name} ×${u.mult}`;
     const b = el.querySelector('.buy'); b.innerHTML = `Buy<small>${money(u.cost)}</small>`; b.disabled = S.money < u.cost;
-    b.addEventListener('click', () => { if (S.money < u.cost) return; S.money -= u.cost; S.ups[u.id] = true; Sound.big(); toast(`${u.name}`, el.querySelector('.info').textContent); renderUpgrades(); save(); });
+    b.addEventListener('click', () => { if (S.money < u.cost) return; const [gx, gy] = centre(el.querySelector('.ico')); S.money -= u.cost; S.ups[u.id] = true; Sound.big(); toast(`${u.name}`, el.querySelector('.info').textContent); renderUpgrades(); save(); glints(gx, gy, 9, '#e8a317'); popFx(gx + 20, gy - 16, u.fx ? 'BOUGHT' : `×${u.mult || u.all}`, '#e8a317', true); });
     box.appendChild(el);
   }
 }
@@ -692,8 +867,15 @@ $('btnFranchise').addEventListener('click', () => {
   if (!$('btnFranchise').dataset.sure) { $('btnFranchise').dataset.sure = '1'; $('btnFranchise').textContent = 'Tap again to franchise'; setTimeout(() => { delete $('btnFranchise').dataset.sure; $('btnFranchise').textContent = 'Franchise'; }, 3000); return; }
   delete $('btnFranchise').dataset.sure; $('btnFranchise').textContent = 'Franchise';
   const keep = { stars: S.stars + gain, lifetime: S.lifetime, muted: S.muted, name: S.name, deviceId: S.deviceId, qty: S.qty, posted: S.posted, taps: S.taps };
-  const fleetN = S.fleet.length; S = Object.assign(fresh(), keep); S.fleet = Array.from({ length: fleetN }, () => ({ route: null, end: 0, pay: 0 })); Sound.big(); toast(`${S.stars} Michelin stars`, `everything earns +${S.stars * 10} %`); save(); renderAll(); lbPostNow();
+  const fleetN = S.fleet.length; S = Object.assign(fresh(), keep); S.fleet = Array.from({ length: fleetN }, () => ({ route: null, end: 0, pay: 0 })); Sound.big(); toast(`${S.stars} Michelin stars`, `everything earns +${S.stars * 10} %`); save(); renderAll(); lbPostNow(); stampFx(gain, `Michelin star${gain === 1 ? '' : 's'} · +${S.stars * 10} % forever`);
 });
+
+function stampFx(n, sub) {
+  const e = document.createElement('div'); e.className = 'stamp'; e.innerHTML = '<b>+0</b><span></span>'; e.querySelector('span').textContent = sub; document.body.appendChild(e);
+  const b = e.querySelector('b'), t0 = performance.now(), dur = RM ? 1 : 750;
+  const step = () => { const k = Math.min(1, (performance.now() - t0) / dur), v = Math.round(n * (1 - Math.pow(1 - k, 3))); b.textContent = '+' + v; if (k < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step); flashFx('#e8a317'); shakeFx(); setTimeout(() => e.remove(), 1650);
+}
 
 // ---------- orders: the delivery fleet and catering contracts (money from decisions, not taps)
 const hasUp = (id) => !!S.ups[id];
@@ -716,7 +898,7 @@ function sendScooter(i, r) {
 function collectScooter(i, btn) {
   const sc = S.fleet[i]; if (!sc || !sc.route || Date.now() < sc.end) return;
   earn(sc.pay); Sound.gold(); const r = btn ? btn.getBoundingClientRect() : { left: innerWidth / 2, top: innerHeight / 2, width: 0 };
-  crumbs(r.left + r.width / 2, r.top, 24, ['#e8a317', '#ebe7df', '#9cc25a']); popAt(r.left + r.width / 2, r.top, '+' + money(sc.pay), '#e8a317');
+  crumbs(r.left + r.width / 2, r.top, 24, ['#e8a317', '#ebe7df', '#9cc25a']); popAt(r.left + r.width / 2, r.top, '+' + money(sc.pay), '#e8a317'); toMoney(r.left + r.width / 2, r.top + 10, 6, ['#e8a317', '#ebe7df']);
   sc.route = null; sc.pay = 0; ordersKey = ''; renderOrders(); renderTop(true); save();
 }
 function takeDeal(id) {
@@ -728,7 +910,7 @@ function tickOrders(dt) {
   const now = Date.now();
   // catering: finished or failed orders, fresh offers
   for (const d of S.active.slice()) {
-    if (d.done >= d.need) { S.active = S.active.filter((x) => x !== d); earn(d.reward); S.rep = (S.rep || 0) + 1; Sound.big(); toast(`${d.client} paid +${money(d.reward)}`, `reputation +5 % (now +${S.rep * 5} %)`); crumbs(innerWidth / 2, innerHeight / 3, 30, ['#9cc25a', '#e8a317', '#f08a5d']); ordersKey = ''; save(); }
+    if (d.done >= d.need) { S.active = S.active.filter((x) => x !== d); earn(d.reward); S.rep = (S.rep || 0) + 1; Sound.big(); toast(`${d.client} paid +${money(d.reward)}`, `reputation +5 % (now +${S.rep * 5} %)`); crumbs(innerWidth / 2, innerHeight / 3, 30, ['#9cc25a', '#e8a317', '#f08a5d']); toMoney(innerWidth / 2, innerHeight / 3, 7, ['#9cc25a', '#e8a317']); ordersKey = ''; save(); }
     else if (now > d.end) { S.active = S.active.filter((x) => x !== d); Sound.lose ? Sound.lose() : null; toast(`${d.client} order missed`, 'too slow this time: no pay'); ordersKey = ''; save(); }
   }
   S.deals = S.deals.filter((d) => d.offerEnd > now);
@@ -789,8 +971,8 @@ function spawnGold() {
   b.style.top = `${18 + Math.random() * 55}%`; b.style.animationDuration = '7s, 0.6s'; document.body.appendChild(b);
   b.addEventListener('pointerdown', (e) => {
     e.preventDefault(); Sound.init(); Sound.gold(); const r = b.getBoundingClientRect(); crumbs(r.left + 39, r.top + 39, 30, ['#e8a317', '#ebe7df', '#f08a5d']); b.remove();
-    if (Math.random() < 0.5) { boostMult = 7; boostT = 25; toast('RUSH HOUR ×7', 'everything earns seven times as much for 25 s'); }
-    else { const v = Math.max(50, incomePerSec() * 150); earn(v); toast(`Big order +${money(v)}`, 'a golden plate'); popAt(r.left + 20, r.top, '+' + money(v), '#e8a317'); }
+    if (Math.random() < 0.5) { boostMult = 7; boostT = 25; toast('RUSH HOUR ×7', 'everything earns seven times as much for 25 s'); flashFx('#e0592c'); shakeFx(); }
+    else { const v = Math.max(50, incomePerSec() * 150); earn(v); toast(`Big order +${money(v)}`, 'a golden plate'); popAt(r.left + 20, r.top, '+' + money(v), '#e8a317'); flashFx('#e8a317'); toMoney(r.left + 39, r.top + 39, 7, ['#e8a317', '#ebe7df']); }
   });
   setTimeout(() => b.remove(), 7200);
 }
@@ -814,13 +996,19 @@ function tick(now) {
   tickOrders(dt);
   nextGold -= dt; if (nextGold <= 0) { nextGold = 40 + Math.random() * 50; spawnGold(); }
   saveT += dt; if (saveT > 5) { saveT = 0; save(); }
-  upT += dt; if (upT > 0.25) { upT = 0; refreshStores(); $('upDot').hidden = !UPGRADES.some((u) => !S.ups[u.id] && (!u.store || S.stores[u.store].lvl > 0) && S.money >= u.cost); if (!$('tabUpgrades').hidden) renderUpgradesLight(); }
+  upT += dt; if (upT > 0.25) { upT = 0; refreshStores(); if (!Title.open) checkMiles(); $('upDot').hidden = !UPGRADES.some((u) => !S.ups[u.id] && (!u.store || S.stores[u.store].lvl > 0) && S.money >= u.cost); if (!$('tabUpgrades').hidden) renderUpgradesLight(); }
   renderTop(false);
 }
 function renderUpgradesLight() { $('upgrades').querySelectorAll('.up').forEach((el, i) => { const b = el.querySelector('.buy'); const u = UPGRADES.filter((x) => !S.ups[x.id] && (!x.store || S.stores[x.store].lvl > 0)).slice(0, 8)[i]; if (u) b.disabled = S.money < u.cost; }); }
 let shown = -1;
+let dispM = null, roll = null;
 function renderTop(bump) {
-  const m = money(S.money); if (m !== shown) { $('money').textContent = m; shown = m; if (bump) { const el = $('money'); el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); } }
+  const tgt = S.money, nowT = performance.now();
+  if (dispM === null || RM) dispM = tgt;
+  else if (roll) { const k = Math.min(1, (nowT - roll.t0) / 380); dispM = roll.from + (tgt - roll.from) * (1 - Math.pow(1 - k, 3)); if (k >= 1) roll = null; }
+  else if (Math.abs(tgt - dispM) > Math.max(2, Math.abs(tgt) * 0.05)) { roll = { from: dispM, t0: nowT }; }
+  else dispM = tgt;
+  const m = money(Math.max(0, dispM)); if (m !== shown) { $('money').textContent = m; shown = m; if (bump) { const el = $('money'); el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); } }
   $('rate').textContent = `${money(incomePerSec())} / s${S.rep ? ` · reputation +${S.rep * 5} %` : ''}`;
   $('stars').textContent = S.stars ? `${S.stars} Michelin stars · +${S.stars * 10} %` : '';
 }
@@ -837,7 +1025,7 @@ addEventListener('pagehide', save);
 // ---------- offline earnings: managers keep cooking while you are away (up to 4 hours)
 (function offline() {
   const away = Math.min(4 * 3600, (Date.now() - (S.last || Date.now())) / 1000);
-  if (away > 30) { const v = incomePerSec() * away * 0.8; if (v > 1) { earn(v); setTimeout(() => { toast(`While you were away: +${money(v)}`, `${Math.round(away / 60)} min of your stores cooking`); Sound.big(); }, 400); } }
+  if (away > 30) { const v = incomePerSec() * away * 0.8; if (v > 1) { earn(v); if ($('tScr')) offlineNote = { v, mins: Math.round(away / 60) }; else setTimeout(() => { toast(`While you were away: +${money(v)}`, `${Math.round(away / 60)} min of your stores cooking`); Sound.big(); }, 400); } }
 })();
 
 // ---------- world leaderboard: score = how big your empire got (10 points per tenfold)
@@ -867,10 +1055,171 @@ async function lbPostNow() {
 $('lbSend').addEventListener('click', lbPostNow);
 $('lbName').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); lbPostNow(); } });
 
+// ---------- start screen: the night shift at the first counter (baked once per size; only the chef's arm, the belt, lanterns and coins move)
+const Attract = {
+  c: null, g: null, on: false, raf: 0, last: 0, t: 0, pops: [], chips: [], chops: 0, popT: 0.5, popI: 0, R: seeded(4242),
+  PAYS: ['$1', '$60', '$540', '$4.32K', '$51.8K', '$622K', '$7.46M', '$89.6M'],
+  start() {
+    this.c = $('tScene'); if (!this.c || !this.c.getContext) return; this.g = this.c.getContext('2d'); if (!this.g) return;
+    this.on = true; this.onR = () => this.bake(); addEventListener('resize', this.onR);
+    this.onV = () => { cancelAnimationFrame(this.raf); if (!document.hidden && this.on) { this.last = 0; this.raf = requestAnimationFrame((t) => this.frame(t)); } };
+    document.addEventListener('visibilitychange', this.onV);
+    this.bake(); this.raf = requestAnimationFrame((t) => this.frame(t));
+  },
+  stop() { this.on = false; cancelAnimationFrame(this.raf); if (this.onR) removeEventListener('resize', this.onR); if (this.onV && document.removeEventListener) document.removeEventListener('visibilitychange', this.onV); },
+  bake() {
+    const r = this.c.getBoundingClientRect(), dpr = Math.min(2, window.devicePixelRatio || 1);
+    const w = Math.max(240, Math.round(r.width || 390)), h = Math.max(160, Math.round(r.height || 360));
+    const land = w > h * 1.35, u = h / 100;
+    this.w = w; this.h = h; this.k = dpr; this.u = u; this.land = land; this.c.width = w * dpr; this.c.height = h * dpr;
+    const cx = Math.round(land ? w * 0.71 : w * 0.5), P = Math.round(Math.min(land ? h * 0.58 : h * 0.53, 230));
+    const cy = Math.round(land ? h * 0.68 : h * 0.66), beltTop = cy + Math.round(4.6 * u), beltBot = beltTop + Math.round(7 * u);
+    Object.assign(this, { cx, P, cy, beltTop, beltBot, ox: cx - P / 2, oy: cy - P * 44.6 / 48 });
+    this.torso = spriteCanvas('chefman', Math.round(P * dpr)); this.arm = spriteCanvas('chefarm', Math.round(P * dpr));
+    this.slab = spriteCanvas('slab', 96); this.slice = spriteCanvas('slice', 64); this.lan = spriteCanvas('bar', 128);
+    const R = seeded(9001), mk = () => { const c = makeCanvas(w * dpr, h * dpr), g = c.getContext('2d'); if (g) g.scale(dpr, dpr); return [c, g]; };
+    // back wall: dark slats, a beam, a noren over the kitchen door, menu tags
+    let [bg, g] = mk(); if (!g) return;
+    g.fillStyle = '#17130f'; g.fillRect(0, 0, w, h);
+    for (let x = 0; x < w; x += 22) { g.fillStyle = R() < 0.5 ? '#1c1712' : '#15110d'; g.fillRect(x, 0, 21, cy); g.fillStyle = 'rgba(0,0,0,.6)'; g.fillRect(x + 21, 0, 1, cy); g.fillStyle = 'rgba(255,230,200,.04)'; g.fillRect(x, 0, 1, cy); }
+    grain(g, R, 0, 0, w, cy, 'rgba(255,225,190,.035)', Math.round(w / 5), false); specks(g, R, 0, 0, w, cy, 'rgba(0,0,0,.35)', Math.round(w * 1.4), 0.5);
+    g.fillStyle = '#0d0b09'; g.fillRect(0, 0, w, Math.round(3.4 * u)); g.fillStyle = '#2a2119'; g.fillRect(0, Math.round(3.4 * u), w, 3); g.fillStyle = 'rgba(255,230,200,.08)'; g.fillRect(0, Math.round(3.4 * u), w, 1);
+    const nw = Math.min(P * 1.25, w * 0.62), nx = cx - nw / 2, ny = Math.round(3.4 * u) + 3, nh = Math.round(19 * u), pw = nw / 4;
+    g.fillStyle = 'rgba(0,0,0,.45)'; g.fillRect(nx - 6, ny - 1, nw + 12, 3);
+    for (let i = 0; i < 4; i++) {
+      const x0 = nx + i * pw + 1.5, x1 = nx + (i + 1) * pw - 1.5;
+      solid(g, () => { g.moveTo(x0, ny); g.lineTo(x1, ny); g.lineTo(x1, ny + nh); g.lineTo(x0, ny + nh - 2); g.closePath(); }, '#283449', { lit: '#34425a', dark: '#1a2232', s: 1.2, l: 0.8, lw: 1.2, tex: () => { lines(g, 'rgba(0,0,0,.25)', 0.8, [[x0 + pw * 0.3, ny, x0 + pw * 0.32, ny + nh], [x0 + pw * 0.7, ny, x0 + pw * 0.68, ny + nh]]); specks(g, R, x0, ny, pw, nh, 'rgba(255,255,255,.05)', 40, 0.5); g.fillStyle = 'rgba(235,231,223,.75)'; g.fillRect(x0, ny + nh - 6, x1 - x0, 1.2); } });
+    }
+    const er = Math.min(nh * 0.36, pw * 0.62), ey = ny + nh * 0.5;
+    solid(g, ell(g, cx, ey, er, er), '#e4dccb', { dark: '#b9b09c', s: 1, l: 0.6, lw: 1.2 });
+    g.save(); g.translate(cx, ey + er * 0.42); g.scale(er / 13, er / 13); piece(g, R, 'salmon', 0, 0, 20); g.restore();
+    const tagRow = (x0, x1) => { const tw = Math.max(12, 3.9 * u), gap = tw * 1.55, ty = Math.round(ny + nh + 7 * u), th = Math.round(15 * u); for (let x = x0; x + tw <= x1; x += gap) { g.fillStyle = 'rgba(0,0,0,.4)'; g.fillRect(x + 2, ty + 2, tw, th); solid(g, rr(g, x, ty, tw, th, 1), '#ddd3be', { dark: '#a99f8a', s: 0.6, l: 0.4, lw: 1, tex: () => { g.fillStyle = 'rgba(12,14,18,.62)'; for (let k = 0; k < 4; k++) g.fillRect(x + tw * 0.38, ty + 4 + k * (th * 0.17), tw * 0.24, th * 0.1); g.fillStyle = '#c9563a'; g.fillRect(x + tw * 0.3, ty + th - tw * 0.55, tw * 0.4, tw * 0.4); } }); } };
+    tagRow(land ? w * 0.47 : 12, cx - P * 0.36); tagRow(cx + P * 0.36 + 6, w - 10);
+    this.bg = bg;
+    // lantern glow: drawn once, its strength flickers
+    const gr = Math.round(22 * u), [gl, gg] = (() => { const c = makeCanvas(gr * 2 * dpr, gr * 2 * dpr), x = c.getContext('2d'); if (x) x.scale(dpr, dpr); return [c, x]; })();
+    if (gg) { const rg = gg.createRadialGradient(gr, gr, 2, gr, gr, gr); rg.addColorStop(0, 'rgba(240,138,93,.28)'); rg.addColorStop(1, 'rgba(240,138,93,0)'); gg.fillStyle = rg; gg.fillRect(0, 0, gr * 2, gr * 2); }
+    this.glow = gl; this.gr = gr; this.lanX = land ? [w * 0.5, w * 0.93] : [Math.max(34, cx - w * 0.37), Math.min(w - 34, cx + w * 0.37)];
+    // the prep counter in front of the chef: hinoki top, glass fish cases, the cutting board
+    let [fg, f] = mk();
+    const ch = Math.round(3.4 * u);
+    f.fillStyle = 'rgba(0,0,0,.45)'; f.fillRect(0, cy - 2, w, 2);
+    f.fillStyle = '#9c7a52'; f.fillRect(0, cy, w, ch); grain(f, R, 0, cy, w, ch, 'rgba(60,35,15,.4)', Math.round(w / 6)); f.fillStyle = '#c7a477'; f.fillRect(0, cy, w, 1.5); f.fillStyle = 'rgba(0,0,0,.35)'; f.fillRect(0, cy + ch - 1, w, 1);
+    f.fillStyle = '#5a4430'; f.fillRect(0, cy + ch, w, beltTop - cy - ch);
+    const caseH = Math.round(9.5 * u), cs = (x0, x1) => {
+      if (x1 - x0 < 30) return; const y0 = cy - caseH;
+      f.fillStyle = '#1d2228'; f.fillRect(x0, y0, x1 - x0, caseH);
+      f.fillStyle = '#d9dee2'; f.fillRect(x0 + 2, cy - 4, x1 - x0 - 4, 3); specks(f, R, x0 + 2, cy - 4, x1 - x0 - 4, 3, 'rgba(120,140,150,.6)', Math.round((x1 - x0) / 3), 0.4);
+      const fish = [['#f08a5d', 'rgba(255,232,214,.8)'], ['#b8323a', 'rgba(255,170,170,.35)'], ['#e9e2d6', 'rgba(170,160,140,.5)'], ['#ee7a4a', '#fbe3d0'], ['#e6c250', 'rgba(140,100,20,.3)']];
+      const fw = Math.max(16, 7.5 * u), fh = Math.round(caseH * 0.36);
+      for (let x = x0 + 5, i = Math.floor(R() * 5); x + fw < x1 - 4; x += fw + 4, i++) { const [c1, c2] = fish[i % fish.length], y = cy - 4 - fh; solid(f, rr(f, x, y, fw, fh, 1.5), c1, { s: 0.8, l: 0.5, lw: 1, tex: () => { for (let k = 0; k < 4; k++) stroke(f, [x + 2 + k * fw / 4, y + fh, x + 5 + k * fw / 4, y], c2, 0.9); } }); }
+      f.fillStyle = 'rgba(170,205,220,.10)'; f.fillRect(x0 + 2, y0 + 2, x1 - x0 - 4, caseH - 6);
+      stroke(f, [x0 + 6, cy - 6, x0 + caseH * 0.7 + 6, y0 + 3], 'rgba(255,255,255,.22)', 1.3); stroke(f, [x0 + 14, cy - 6, x0 + caseH * 0.7 + 14, y0 + 3], 'rgba(255,255,255,.1)', 1);
+      f.fillStyle = '#8a9099'; f.fillRect(x0, y0, x1 - x0, 2); f.fillStyle = '#3a3f48'; f.fillRect(x0, y0, 2, caseH); f.fillRect(x1 - 2, y0, 2, caseH);
+      f.strokeStyle = INK; f.lineWidth = 1; f.strokeRect(x0 + 0.5, y0 + 0.5, x1 - x0 - 1, caseH - 1);
+    };
+    cs(land ? Math.round(w * 0.47) : 4, Math.round(cx - P * 0.42)); cs(Math.round(cx + P * 0.42), w - 4);
+    const bx = cx - P * 0.36, bw2 = P * 0.74, bh = Math.max(4, 1.8 * u);
+    f.fillStyle = 'rgba(0,0,0,.4)'; f.fillRect(bx + 2, cy - bh + 2, bw2, bh);
+    solid(f, rr(f, bx, cy - bh, bw2, bh, 1), '#d8b98a', { lit: '#ecd3a8', dark: '#a8875c', s: 0.6, l: 0.4, lw: 1 });
+    const sw = P * 0.2; f.drawImage(this.slab, cx + P * 0.06, cy - bh - sw * 0.82, sw, sw);
+    this.fg = fg; this.boardY = cy - bh; this.slabX = cx + P * 0.06;
+    // belt strip and the front counter with the scrim the title sits on
+    const bwd = w + 28, bht = beltBot - beltTop, belt = makeCanvas(bwd * dpr, bht * dpr), b2 = belt.getContext('2d'); b2.scale(dpr, dpr);
+    b2.fillStyle = '#7b818a'; b2.fillRect(0, 0, bwd, bht); for (let x = 0; x < bwd; x += 14) { b2.fillStyle = 'rgba(0,0,0,.45)'; b2.fillRect(x, 0, 1, bht); b2.fillStyle = 'rgba(255,255,255,.18)'; b2.fillRect(x + 1, 0, 1, bht); }
+    specks(b2, R, 0, 0, bwd, bht, 'rgba(0,0,0,.18)', bwd, 0.5); b2.fillStyle = 'rgba(255,255,255,.3)'; b2.fillRect(0, 0, bwd, 1); b2.fillStyle = '#3a3f48'; b2.fillRect(0, bht - 3, bwd, 3);
+    this.belt = belt;
+    let [fr, q] = mk();
+    q.fillStyle = '#7a5d3d'; q.fillRect(0, beltBot, w, h - beltBot); grain(q, R, 0, beltBot, w, h - beltBot, 'rgba(40,22,10,.35)', Math.round(w / 3)); grain(q, R, 0, beltBot, w, h - beltBot, 'rgba(255,230,190,.07)', Math.round(w / 5));
+    q.fillStyle = '#a7845a'; q.fillRect(0, beltBot, w, 2); q.fillStyle = 'rgba(0,0,0,.3)'; q.fillRect(0, beltBot + 2, w, 2);
+    for (let x = 30; x < w; x += 120) { q.fillStyle = 'rgba(0,0,0,.25)'; q.fillRect(x, beltBot + 4, 1, h - beltBot); }
+        if (!land) { const y0 = h - Math.round(30 * u), N = 30, sh = (h - y0) / N; for (let i = 0; i < N; i++) { const k = (i + 0.5) / N; q.fillStyle = `rgba(16,18,23,${(0.98 * Math.pow(k, 1.3)).toFixed(3)})`; const a = Math.round(y0 + i * sh), b = Math.round(y0 + (i + 1) * sh); q.fillRect(0, a, w, b - a); } }
+    else { const xa = w * 0.4, x1 = w * 0.64, N = 40, sw2 = (x1 - xa) / N; q.fillStyle = 'rgba(16,18,23,.9)'; q.fillRect(0, 0, Math.round(xa), h); for (let i = 0; i < N; i++) { const k = 1 - (i + 0.5) / N; q.fillStyle = `rgba(16,18,23,${(0.9 * Math.pow(k, 1.3)).toFixed(3)})`; const a = Math.round(xa + i * sw2), b = Math.round(xa + (i + 1) * sw2); q.fillRect(a, 0, b - a, h); } }
+    this.fr = fr; this.last = 0;
+  },
+  chopAngle(t) { const p = (t / 0.64) % 1; if (p < 0.14) { const k = p / 0.14; return -0.6 + 0.66 * k * k; } if (p < 0.22) return 0.06; const k = (p - 0.22) / 0.78; return 0.06 - 0.66 * (1 - (1 - k) * (1 - k)); },
+  frame(t) {
+    if (!this.on) return;
+    this.raf = requestAnimationFrame((tt) => this.frame(tt));
+    if (!this.bg || document.hidden) { this.last = t; return; }
+    const dt = Math.min(0.05, Math.max(0, (t - (this.last || t)) / 1000)); this.last = t; this.t += dt * (RM ? 0.5 : 1);
+    const g = this.g, k = this.k, w = this.w, h = this.h, u = this.u, T = this.t, P = this.P;
+    g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(this.bg, 0, 0);
+    g.setTransform(k, 0, 0, k, 0, 0);
+    // lanterns: a slow swing, a soft flicker
+    for (let i = 0; i < this.lanX.length; i++) {
+      const x = this.lanX[i], top = Math.round(3.4 * u) + 3, L = Math.round(15 * u), a = Math.sin(T * 0.9 + i * 2.1) * 0.05;
+      const fl = 0.82 + Math.sin(T * 7.3 + i) * 0.06 + Math.sin(T * 13.1 + i * 3) * 0.04;
+      g.save(); g.globalAlpha = fl; g.drawImage(this.glow, x - this.gr, top + L * 0.35 - this.gr + 2, this.gr * 2, this.gr * 2); g.restore();
+      g.save(); g.translate(x, top); g.rotate(a); g.drawImage(this.lan, -L / 2, 0, L, L); g.restore();
+    }
+    // the chef: breathing, chopping
+    const bob = Math.sin(T * 1.7) * 0.8, ox = this.ox, oy = this.oy + bob, s = P / 48;
+    g.drawImage(this.torso, ox, oy, P, P);
+    g.drawImage(this.fg, 0, 0, this.fg.width, this.fg.height, 0, 0, w, h);
+    const ang = this.chopAngle(T), cyc = Math.floor(T / 0.64);
+    if (cyc !== this.chops) { this.chops = cyc; if (this.chips.length < 18) for (let i = 0; i < 3; i++) this.chips.push({ x: this.cx - P * 0.02 + this.R() * P * 0.06, y: this.boardY - 1, vx: (this.R() - 0.6) * 60, vy: -40 - this.R() * 50, l: 0.5 }); }
+    const n = cyc % 6, sl = P * 0.1;
+    for (let i = 0; i < n; i++) g.drawImage(this.slice, this.cx - P * 0.3 + i * sl * 0.62, this.boardY - sl * 0.72, sl, sl);
+    g.save(); g.translate(ox + 13.8 * s, oy + 39.6 * s); g.rotate(ang); g.drawImage(this.arm, -8 * s, -24 * s, P, P); g.restore();
+    g.fillStyle = '#f08a5d';
+    for (const c of this.chips) { c.l -= dt; c.vy += 260 * dt; c.x += c.vx * dt; c.y += c.vy * dt; if (c.l > 0) g.fillRect(c.x, c.y, 2, 2); }
+    this.chips = this.chips.filter((c) => c.l > 0);
+    // the belt and its plates
+    const off = (T * 22) % 14;
+    g.drawImage(this.belt, 0, 0, this.belt.width, this.belt.height, off - 14, this.beltTop, w + 28, this.beltBot - this.beltTop);
+    const size = Math.round(12.5 * u), gap = size * 1.9, span = Math.ceil((w + gap) / gap) * gap, kinds = ['p_salmon', 'p_tuna', 'p_tamago', 'p_maki', 'p_ebi', 'p_kappa'];
+    const plates = [];
+    for (let i = 0; i < Math.round(span / gap); i++) { const x = (i * gap + T * 22) % span - gap * 0.5; plates.push(x); g.drawImage(spriteCanvas(kinds[i % kinds.length], 96), x - size / 2, this.beltTop - size * 0.62, size, size); }
+    g.drawImage(this.fr, 0, 0, this.fr.width, this.fr.height, 0, 0, w, h);
+    // money rising off the plates: the eight stores' payouts, one after another
+    this.popT -= dt;
+    if (this.popT <= 0) {
+      this.popT = 1.45; const vis = plates.filter((x) => x > (this.land ? w * 0.5 : 30) && x < w - 30);
+      if (vis.length) { const x = vis[Math.floor(this.R() * vis.length)]; this.pops.push({ x, y: this.beltTop - size * 0.3, a: 0, s: this.PAYS[this.popI++ % this.PAYS.length] }); }
+    }
+    g.font = `700 ${Math.round(Math.max(13, 4.2 * u))}px "Spline Sans Mono", ui-monospace, monospace`; g.textAlign = 'center'; g.lineJoin = 'round';
+    for (const p of this.pops) {
+      p.a += dt; const k2 = Math.min(1, p.a / 1.3), y = p.y - 26 * (1 - (1 - k2) * (1 - k2)), al = k2 < 0.12 ? k2 / 0.12 : 1 - Math.pow((k2 - 0.12) / 0.88, 2);
+      g.globalAlpha = Math.max(0, al); g.lineWidth = 3.5; g.strokeStyle = '#0c0e12'; g.strokeText('+' + p.s, p.x, y); g.fillStyle = '#e8a317'; g.fillText('+' + p.s, p.x, y);
+    }
+    g.globalAlpha = 1; this.pops = this.pops.filter((p) => p.a < 1.3);
+  },
+};
+const Title = {
+  open: false,
+  show() {
+    const scr = $('tScr'); if (!scr) return; this.open = true;
+    const back = S.lifetime > 50, chips = [];
+    $('tPlay').textContent = back ? 'Back to work' : 'Open the stall';
+    if (back) chips.push(`<span class="chip">Empire <b>${money(S.lifetime)}</b></span>`);
+    if (S.stars) chips.push(`<span class="chip gold">Stars <b>${S.stars}</b></span>`);
+    if (offlineNote) chips.push(`<span class="chip green">While away <b>+${money(offlineNote.v)}</b></span>`);
+    $('tChips').innerHTML = chips.join('');
+    const how = $('tHow'), pref = store.get('sushi-empire-howto', null);
+    how.open = pref === null ? !back : !!pref;
+    how.addEventListener('toggle', () => store.set('sushi-empire-howto', how.open ? 1 : 0));
+    this.sound();
+    $('tPlay').addEventListener('click', () => this.close());
+    $('tBoard').addEventListener('click', () => this.close(() => { const b = document.querySelector('.tabs [data-tab=Franchise]'); if (b) b.click(); setTimeout(() => { const lb = document.querySelector('.lb'); if (lb && lb.scrollIntoView) lb.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'start' }); }, 60); }));
+    $('tSound').addEventListener('click', () => { $('btnMute').click(); this.sound(); });
+    Attract.start();
+  },
+  sound() { const b = $('tSound'); b.setAttribute('aria-pressed', String(!S.muted)); b.querySelector('span').textContent = S.muted ? 'Sound off' : 'Sound on'; b.querySelector('.tsw').style.display = S.muted ? 'none' : ''; b.querySelector('.tsx').style.display = S.muted ? '' : 'none'; },
+  close(then) {
+    if (!this.open) return; this.open = false;
+    const scr = $('tScr'); Sound.init(); Sound.buy(); scr.classList.add('out');
+    setTimeout(() => { Attract.stop(); scr.hidden = true; renderTop(false); if (then) then();
+      if (offlineNote) { const v = offlineNote.v; toast(`While you were away: +${money(v)}`, `${offlineNote.mins} min of your stores cooking`); offlineNote = null; Sound.big(); toMoney(innerWidth / 2, innerHeight * 0.6, 8, ['#e8a317', '#9cc25a', '#ebe7df']); }
+      else if (S.lifetime < 10) setTimeout(() => toast('Your first store is cooking', 'tap Buy to level it up: every level pays more'), 300);
+    }, RM ? 10 : 230);
+  },
+};
+
 document.querySelectorAll('a[data-hub]').forEach((a) => { if (location.hostname === 'lennify44.github.io') a.removeAttribute('target'); });
 $('qty').querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x.getAttribute('data-q') === S.qty)));
 if (location.hash === '#bot') window.__game = { S: () => S, STORES, buyStore, incomePerSec, money, save, sendScooter, takeDeal, ROUTES };
-renderMute(); renderAll(); Counter.init(); requestAnimationFrame(tick);
+renderMute(); renderAll(); Counter.init(); requestAnimationFrame(tick); Title.show();
 })();
 </script>
 <!-- /source:body -->

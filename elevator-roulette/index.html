@@ -344,6 +344,96 @@ body:has(.screen:not([hidden])) .bo { display: none; } /* menus scroll; Bo would
   font-family: var(--font-body); font-weight: 700; font-size: 14px; letter-spacing: 0.06em; text-transform: uppercase; opacity: 0; transform: scale(0.6); transform-origin: left bottom; transition: opacity 0.15s, transform 0.15s; }
 .bo .bub::after { content: ""; position: absolute; left: -6px; bottom: 6px; border: 5px solid transparent; border-right-color: var(--chalk); border-left: 0; }
 .bo .bub.on { opacity: 1; transform: scale(1); }
+
+/* ---------- title screen: a small working lift on top (attract loop), title + RIDE UP in the thumb zone */
+.title-screen { display: block; padding: 0; background: var(--sheet); }
+.attract { position: relative; isolation: isolate; height: 42vh; height: 42svh; min-height: 250px; display: grid; place-items: center; padding: max(10px, env(safe-area-inset-top)) 16px 0; overflow: hidden;
+  background-color: #1c140e; background-image: var(--tex-wood); background-size: 256px 256px; box-shadow: inset 0 0 90px rgba(0, 0, 0, 0.6); }
+.att-lift { width: min(100%, 360px); height: 100%; display: grid; grid-template-rows: auto 1fr; gap: 8px; }
+.att-panel { flex-wrap: nowrap; padding: 5px 9px; }
+.att-panel .floor b { font-size: 26px; }
+.att-panel .money b { font-size: 16px; }
+.att-shaft { border-bottom-width: 0; }
+.att-arena { padding: 10px 10px 30px; }
+.att-arena .verdict { font-size: clamp(28px, 8vw, 40px); animation: verdict-in 0.32s cubic-bezier(0.2, 1.5, 0.4, 1) both; }
+.att-shaft .reel { width: min(84%, 280px); padding: 7px 10px 8px; }
+.att-shaft .reel b { font-size: 24px; }
+.att-bo { position: absolute; left: 6px; bottom: 20px; z-index: 4; width: 56px; height: 56px; }
+.att-bo .px { width: 56px; height: 56px; filter: drop-shadow(0 3px 0 rgba(0, 0, 0, 0.45)); }
+.att-bo.cheer { animation: boHop 0.42s ease-out 2; }
+.title-body {
+  position: relative; z-index: 1; display: grid; gap: 30px; align-content: start; background: var(--sheet);
+  padding-block: 0 max(26px, env(safe-area-inset-bottom)); padding-inline: max(18px, env(safe-area-inset-left)) max(18px, env(safe-area-inset-right));
+}
+.title-body::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 70px; pointer-events: none; background: linear-gradient(rgba(13, 10, 8, 0), var(--sheet)); }
+.title-main, .title-body > .side { position: relative; width: 100%; max-width: 520px; margin-inline: auto; }
+.title-main { display: grid; gap: 12px; justify-items: start; margin-top: -26px; }
+.title-screen .logo { font-size: clamp(60px, min(19vw, 10.5vh), 118px); text-shadow: 0 3px 0 rgba(0, 0, 0, 0.6); }
+.title-screen .eyebrow { text-shadow: 0 1px 0 #000; }
+.play-block { display: grid; gap: 8px; width: 100%; max-width: 360px; margin-top: 4px; }
+.best-chip {
+  justify-self: start; margin: 0; padding: 3px 8px 2px; border: 1px solid var(--line); border-radius: 3px; background: rgba(13, 10, 8, 0.7);
+  font: 500 12px var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--amber); font-variant-numeric: tabular-nums;
+}
+.btn-play { width: 100%; min-height: 58px; font-size: 19px; letter-spacing: 0.24em; }
+.sec-row { display: grid; grid-template-columns: 1fr; gap: 8px; }
+.sec-row .btn { min-height: 46px; font-size: 13px; }
+.howto { width: 100%; border-top: 1px solid var(--line); }
+.howto > summary { list-style: none; gap: 10px; color: var(--chalk); }
+.howto summary::-webkit-details-marker { display: none; }
+.howto > summary::after { content: ""; width: 7px; height: 7px; margin-top: -4px; border-right: 1.5px solid var(--haze); border-bottom: 1.5px solid var(--haze); transform: rotate(45deg); transition: transform 0.18s; }
+.howto[open] > summary::after { transform: rotate(-135deg); margin-top: 3px; }
+.howto summary:focus-visible { outline: 2px solid var(--chalk); outline-offset: 3px; }
+.howto-body { display: grid; gap: 12px; padding: 2px 0 8px; }
+.howto-body .lede { font-size: 14px; }
+.howto-body .pairs { margin: 0; }
+@media (orientation: landscape) {
+  .title-screen { display: grid; grid-template-columns: minmax(340px, 46%) 1fr; align-items: start; background-color: #1c140e; background-image: linear-gradient(90deg, rgba(13, 10, 8, 0.93) 0, rgba(13, 10, 8, 0.9) 40%, rgba(13, 10, 8, 0.4) 62%), var(--tex-wood); background-size: auto, 256px 256px; background-attachment: local, local; }
+  .attract { grid-column: 2; grid-row: 1; position: sticky; top: 0; height: 100vh; height: 100svh; padding: 12px 18px; background: none; box-shadow: none; }
+  .att-lift { width: min(100%, 420px); }
+  .title-body { grid-column: 1; grid-row: 1; background: none; padding-block: max(18px, env(safe-area-inset-top)) 22px; gap: 26px; }
+  .title-body::before { display: none; }
+  .title-main, .title-body > .side { margin-inline: 0; }
+  .title-main { margin-top: 0; gap: 10px; }
+  .title-screen .logo { font-size: clamp(48px, min(8.5vw, 17vh), 104px); }
+}
+@media (orientation: landscape) and (max-height: 520px) {
+  .title-main { gap: 8px; }
+  .title-screen .lede { font-size: 14px; line-height: 1.35; }
+  .btn-play { min-height: 56px; }
+  .sec-row .btn { min-height: 44px; }
+}
+
+/* ---------- transitions and feedback */
+.screen:not([hidden]) { animation: screen-in 0.22s ease-out both; }
+@keyframes screen-in { from { opacity: 0; transform: translateY(10px); } }
+#app.enter > .panel, #app.enter > .shaft, #app.enter > .controls { animation: screen-in 0.26s ease-out both; }
+#app.enter > .shaft { animation-delay: 0.04s; } #app.enter > .controls { animation-delay: 0.08s; }
+#app.nudge { animation: nudge 0.22s; }
+@keyframes nudge { 25% { transform: translateX(-4px); } 50% { transform: translateX(4px); } 75% { transform: translateX(-2px); } }
+@keyframes verdict-in { from { opacity: 0; transform: scale(1.35); } }
+.arena .verdict { animation: verdict-in 0.32s cubic-bezier(0.2, 1.5, 0.4, 1) both; }
+.btn, .icon-btn, .lb-tabs button, .item button, .choice, .key { transition: transform 0.08s, filter 0.12s, border-color 0.12s; }
+.btn:active, .icon-btn:active, .lb-tabs button:active, .item button:active, .choice:active, .link-btn:active { transform: translateY(1px) scale(0.97); }
+@media (hover: hover) { .btn.ghost:hover, .icon-btn:hover, .lb-tabs button:hover { border-color: #b39a74; } .link-btn:hover { text-decoration-color: var(--chalk); } }
+.money b, .floor b { transform-origin: left center; }
+.bump { animation: bump 0.3s ease-out; }
+@keyframes bump { 0% { transform: scale(1.3); color: var(--brass-hi); } 100% { transform: scale(1); } }
+.float-pop { position: absolute; z-index: 6; pointer-events: none; font: 700 15px var(--font-mono); color: var(--good); text-shadow: 0 1px 0 #000, 0 0 1px #000; white-space: nowrap; animation: float-up 0.9s ease-out forwards; }
+@keyframes float-up { from { opacity: 0; transform: translateY(6px); } 15% { opacity: 1; } to { opacity: 0; transform: translateY(-34px); } }
+#screenOver .stats div { animation: stat-in 0.3s ease-out both; }
+#screenOver .stats div:nth-child(2) { animation-delay: 0.07s; }
+#screenOver .stats div:nth-child(3) { animation-delay: 0.14s; }
+@keyframes stat-in { from { opacity: 0; transform: translateY(8px); } }
+.newbest { justify-self: start; display: inline-block; margin: 0; padding: 3px 10px; border: 2px solid #a6e6bd; border-radius: 2px; background: var(--good); color: #0b1a10; transform: rotate(-4deg);
+  font: 700 14px var(--font-body); letter-spacing: 0.18em; text-transform: uppercase; }
+.newbest:not([hidden]) { animation: stamp 0.42s cubic-bezier(0.2, 1.5, 0.4, 1) 0.75s both; }
+@keyframes stamp { from { opacity: 0; transform: rotate(-12deg) scale(2.4); } }
+#btnAgain { min-height: 56px; min-width: min(100%, 240px); font-size: 17px; letter-spacing: 0.2em; }
+@media (prefers-reduced-motion: reduce) {
+  .screen:not([hidden]), #app.enter > *, #screenOver .stats div, .newbest:not([hidden]), .arena .verdict, .float-pop { animation-duration: 0.01s; animation-delay: 0s; }
+  .bump, #app.nudge { animation: none; }
+}
 </style>
 <!-- /source:head -->
 </head>
@@ -371,21 +461,58 @@ body:has(.screen:not([hidden])) .bo { display: none; } /* menus scroll; Bo would
   </main>
   <footer class="controls" id="controls"></footer>
 
-  <section class="screen" id="screenStart" aria-label="Start">
-    <div class="menu">
-      <div class="main-col">
+  <section class="screen title-screen" id="screenStart" aria-label="Start">
+    <div class="attract" aria-hidden="true">
+      <div class="att-lift">
+        <div class="panel att-panel">
+          <div class="floor" id="attFloorBox"><span class="arrow"><svg viewBox="0 0 12 12"><path d="M6 1.5 11 10H1z"/></svg></span><b id="attFloor">00</b><small id="attTag">LOBBY</small></div>
+          <div class="money"><div class="pot">Pot<b id="attPot">$100</b></div><div class="cable" id="attCable">Snap risk<b id="attSnap">0%</b></div></div>
+        </div>
+        <div class="shaft att-shaft" id="attShaft">
+          <div class="arena att-arena" id="attArena"></div>
+          <div class="doors" id="attDoors"><div class="door l"></div><div class="door r"></div><div class="lights"></div><div class="reel">NEXT FLOOR<b id="attReel">…</b><span class="mod" id="attMod"></span></div></div>
+          <div class="att-bo" id="attBo"></div>
+        </div>
+      </div>
+    </div>
+    <div class="title-body">
+      <div class="title-main">
         <p class="eyebrow">$100 pot · 1 old cable</p>
         <h1 class="logo">Elevator<br><span>Roulette</span></h1>
-        <p class="lede">The hotel lift still runs on its original cable. On every floor the doors open on one of 19 mini-games. Win and the pot grows, lose once and it is gone. <strong>Get out before the cable does.</strong></p>
-        <dl class="keys">
-          <dt><kbd>Tap</kbd><kbd>Space</kbd></dt><dd>play the floor’s game</dd>
-          <dt><kbd>Hold</kbd></dt><dd>hold the doors, pump the balloon</dd>
-          <dt><kbd>←</kbd><kbd>→</kbd></dt><dd>dodge the falling bolts</dd>
-        </dl>
-        <div class="cta-row">
-          <button class="btn" id="btnStart" type="button"><span>Ride up</span></button>
-          <button class="btn ghost" id="btnShop" type="button"><span>Toolbox · $<span id="shopLink">0</span></span></button>
+        <p class="lede">Every floor opens on a mini-game. Win and the pot grows, lose once and it is gone. <strong>Get out before the cable does.</strong></p>
+        <div class="play-block">
+          <p class="best-chip" id="bestChip" hidden></p>
+          <button class="btn btn-play" id="btnStart" type="button"><span>Ride up</span></button>
+          <div class="sec-row">
+            <button class="btn ghost" id="btnShop" type="button"><span>Toolbox · $<span id="shopLink">0</span></span></button>
+          </div>
         </div>
+        <details class="howto how" id="howto">
+          <summary>How to play</summary>
+          <div class="howto-body">
+            <p class="lede">The hotel lift still runs on its original cable. On every floor the doors open on one of 19 mini-games. Win and the pot grows, lose once and it is gone.</p>
+            <dl class="keys">
+              <dt><kbd>Tap</kbd><kbd>Space</kbd></dt><dd>play the floor’s game</dd>
+              <dt><kbd>Hold</kbd></dt><dd>hold the doors, pump the balloon</dd>
+              <dt><kbd>←</kbd><kbd>→</kbd></dt><dd>dodge the falling bolts</dd>
+            </dl>
+            <dl class="pairs">
+              <div><dt>Start</dt><dd>Every ride starts with a $100 pot.</dd></div>
+              <div><dt>Each floor</dt><dd>Win the mini-game and the pot grows (×1.4, a bit more on every floor). Every 5th floor is a VIP floor: harder, ×2.5.</dd></div>
+              <div><dt>Twists</dt><dd>The second dial can add Double pay, Hot seat, Tip jar, Slow-mo, Free pass or a rare Jackpot floor.</dd></div>
+              <div><dt>Snap risk</dt><dd>From floor 3 on, every ride up can snap the cable. The risk grows each floor and is shown on the button.</dd></div>
+              <div><dt>Express</dt><dd>Skip three floors without games, but the cable snaps one time in three (one in six with cable grease).</dd></div>
+              <div><dt>Bust</dt><dd>Lose a game or snap the cable and the pot is gone. Your bank stays safe.</dd></div>
+            </dl>
+            <p class="hint" id="gameList"></p>
+          </div>
+        </details>
+      </div>
+      <div class="side">
+        <h2 class="label">World leaderboard <span id="lbWho"></span></h2>
+        <div class="lb-tabs" id="lbTabs"><button type="button" data-lb="alltime" aria-pressed="true">All time</button><button type="button" data-lb="daily" aria-pressed="false">Today</button></div>
+        <ol class="toplist" id="lbList"><li class="none">Loading…</li></ol>
+        <h2 class="label">Your lift</h2>
         <dl class="stats">
           <div><dt>Best cash-out</dt><dd id="startBest">$0</dd></div>
           <div><dt>Highest floor</dt><dd id="startFloor">0</dd></div>
@@ -394,23 +521,6 @@ body:has(.screen:not([hidden])) .bo { display: none; } /* menus scroll; Bo would
         <div class="sub-row">
           <a class="link-btn" data-hub href="https://lennify44.github.io/arcade/" target="_blank" rel="noopener">All games</a>
         </div>
-      </div>
-      <div class="side">
-        <h2 class="label">World leaderboard <span id="lbWho"></span></h2>
-        <div class="lb-tabs" id="lbTabs"><button type="button" data-lb="alltime" aria-pressed="true">All time</button><button type="button" data-lb="daily" aria-pressed="false">Today</button></div>
-        <ol class="toplist" id="lbList"><li class="none">Loading…</li></ol>
-        <details class="how">
-          <summary>How it works</summary>
-          <dl class="pairs">
-            <div><dt>Start</dt><dd>Every ride starts with a $100 pot.</dd></div>
-            <div><dt>Each floor</dt><dd>Win the mini-game and the pot grows (×1.4, a bit more on every floor). Every 5th floor is a VIP floor: harder, ×2.5.</dd></div>
-            <div><dt>Twists</dt><dd>The second dial can add Double pay, Hot seat, Tip jar, Slow-mo, Free pass or a rare Jackpot floor.</dd></div>
-            <div><dt>Snap risk</dt><dd>From floor 3 on, every ride up can snap the cable. The risk grows each floor and is shown on the button.</dd></div>
-            <div><dt>Express</dt><dd>Skip three floors without games, but the cable snaps one time in three (one in six with cable grease).</dd></div>
-            <div><dt>Bust</dt><dd>Lose a game or snap the cable and the pot is gone. Your bank stays safe.</dd></div>
-          </dl>
-          <p class="hint" id="gameList"></p>
-        </details>
       </div>
     </div>
   </section>
@@ -443,6 +553,7 @@ body:has(.screen:not([hidden])) .bo { display: none; } /* menus scroll; Bo would
           <div><dt>Bank</dt><dd id="overBank">$0</dd></div>
           <div><dt>Best cash-out</dt><dd id="overBest">$0</dd></div>
         </dl>
+        <p class="newbest" id="overNew" hidden>New best cash-out</p>
       </div>
       <div class="side">
         <div class="lb-post" id="lbPost" hidden>
@@ -1258,7 +1369,7 @@ async function rideUp() {
   doors.classList.add('moving');
   await closeDoors();
   if (Math.random() < p) { await wait(500); return snap(`The cable snapped between floor ${ride.floor} and ${ride.floor + 1}.`); }
-  ride.floor++; updatePanel();
+  ride.floor++; updatePanel(); bump($('floorNum'));
   if (ride.floor % 5 === 0) Sound.vip();
   playFloor();
 }
@@ -1310,6 +1421,7 @@ function floorResult(win) {
     let tip = 0;
     if (mod.id === 'tips') { tip = Math.max(25, Math.round(ride.pot * rnd(0.15, 0.35))); ride.pot += tip; }
     Sound.good(); updatePanel(); Bo.win(ride.floor);
+    countUp($('pot'), before, ride.pot, fmt, 650); bump($('pot').parentNode); floatPop($('pot'), `+$${fmt(ride.pot - before)}`);
     const vip = ride.floor % 5 === 0;
     arena.innerHTML = `<p class="verdict ${vip || mod.id === 'jackpot' ? 'vip' : 'good'}">${mod.id === 'jackpot' ? 'Jackpot floor!' : `Floor ${ride.floor} cleared`}</p>`
       + `<p class="hint">Pot $${fmt(before)} → <b>$${fmt(ride.pot)}</b>${mod.gain && mod.id !== 'jackpot' ? ` (${mod.name})` : ''}${tip ? ` · tip +$${fmt(tip)}` : ''}</p>`
@@ -1317,6 +1429,7 @@ function floorResult(win) {
     rideButtons();
   } else {
     Sound.bad(); Bo.lose();
+    if (!reduceMotion) { const app = $('app'); app.classList.remove('nudge'); void app.offsetWidth; app.classList.add('nudge'); }
     arena.innerHTML = `<p class="verdict bad">${pick(['Wrong floor', 'Doors closed on you', 'Elevator stuck', 'Out of order', 'The muzak got you'])}</p><p class="hint">The $${fmt(ride.pot)} pot is on the line.</p>`;
     if (profile.kit.second > 0) {
       setControls([
@@ -1339,7 +1452,7 @@ async function express() {
   const start = ride.floor, before = ride.pot;
   for (let i = 1; i <= 3; i++) {
     await wait(reduceMotion ? 120 : 650);
-    ride.floor = start + i; ride.pot = Math.round(ride.pot * baseMult(ride.floor)); Sound.tick(); updatePanel();
+    ride.floor = start + i; ride.pot = Math.round(ride.pot * baseMult(ride.floor)); Sound.tick(); updatePanel(); bump($('floorNum')); bump($('pot'));
     if (i === 2 && Math.random() < expressSnap()) { await wait(300); ride.pot = before; return snap('The express was too much for the cable.'); }
   }
   $('reelText').textContent = `FLOOR ${ride.floor}`;
@@ -1369,6 +1482,7 @@ function bust(why) {
 function endRide(cashed, saved = 0, why = '') {
   if (!ride.active) return;
   ride.active = false; stopTimer();
+  const prevBest = profile.best;
   if (ride.cleanup) { ride.cleanup(); ride.cleanup = null; }
   const floorReached = cashed ? ride.floor : Math.max(0, ride.floor - 1);
   profile.floor = Math.max(profile.floor, floorReached); profile.rides++;
@@ -1380,6 +1494,9 @@ function endRide(cashed, saved = 0, why = '') {
     ? `You stepped out on floor ${ride.floor} with $${fmt(ride.pot)}. It is in your bank now.`
     : `${why ? why + ' ' : ''}You made it to floor ${floorReached}.${saved ? ` Insurance paid $${fmt(saved)} into your bank.` : ' Next time, cash out a floor earlier?'}`;
   $('overFloor').textContent = ride.floor; $('overBank').textContent = `$${fmt(profile.bank)}`; $('overBest').textContent = `$${fmt(profile.best)}`;
+  if (cashed) countUp($('overTitle'), 0, ride.pot, (v) => `+$${fmt(v)}`, 850);
+  countUp($('overFloor'), 0, ride.floor, String, 600);
+  $('overNew').hidden = !(cashed && ride.pot > prevBest && prevBest > 0);
   updatePanel(); $('screenOver').hidden = false; setControls([]);
   lbAfterRide(cashed ? ride.pot : 0, ride.floor);
 }
@@ -1391,19 +1508,83 @@ function startRide() {
   if (profile.kit.grease > 0) { profile.kit.grease--; ride.grease = true; packed.push('Cable grease'); }
   saveProfile();
   ['screenStart', 'screenOver', 'screenShop'].forEach((id) => { $(id).hidden = true; });
+  stopAttract(); const app = $('app'); app.classList.remove('enter'); void app.offsetWidth; app.classList.add('enter');
   updatePanel();
   lastGame = '';
   ride.note = packed.length ? `${ICON.box}<span>From the toolbox: ${packed.join(' + ')}</span>` : '';
   rideUp();
 }
+// ---------- title-screen attract: a small lift rides up on its own, spins the reel, opens on a cleared floor (visual only)
+const att = { on: false, t: 0, floor: 0, pot: 100, run: 0 };
+const attWait = (ms) => new Promise((r) => { att.t = setTimeout(r, reduceMotion ? Math.min(ms, 400) : ms); });
+async function attractLoop(run) {
+  const D = $('attDoors'), live = () => att.on && att.run === run && !$('screenStart').hidden;
+  const panel = () => {
+    const vip = att.floor > 0 && att.floor % 5 === 0;
+    $('attFloor').textContent = String(att.floor).padStart(2, '0'); $('attTag').textContent = att.floor === 0 ? 'LOBBY' : vip ? 'VIP FLOOR' : 'FLOOR';
+    $('attFloorBox').classList.toggle('vip', vip); $('attShaft').classList.toggle('vip', vip);
+    $('attPot').textContent = `$${fmt(att.pot)}`; const p = att.floor < 3 ? 0 : Math.min(0.2, (att.floor - 2) * 0.015);
+    $('attSnap').textContent = pct(p); $('attCable').classList.toggle('warn', p >= 0.06);
+  };
+  att.floor = 0; att.pot = 100; panel(); $('attBo').innerHTML = px('bo_idle'); $('attArena').innerHTML = '';
+  await attWait(700);
+  while (live()) {
+    if (document.hidden) { await attWait(500); continue; }
+    $('attReel').textContent = '…'; $('attMod').textContent = '';
+    D.classList.remove('open'); D.classList.add('moving');
+    await attWait(1100); if (!live()) break;
+    att.floor++; panel(); bump($('attFloor'));
+    for (let i = 0; i < 12; i++) { $('attReel').textContent = GAMES[GAME_KEYS[(i * 5 + att.floor) % GAME_KEYS.length]].name; await attWait(55 + i * 12); if (!live()) return; }
+    const key = pick(GAME_KEYS); $('attReel').textContent = GAMES[key].name;
+    if (att.floor % 5 === 0) $('attMod').textContent = 'VIP FLOOR · ×2.5';
+    await attWait(900); if (!live()) break;
+    const before = att.pot; att.pot = Math.round(att.pot * multFor(att.floor));
+    $('attArena').innerHTML = `<p class="verdict ${att.floor % 5 === 0 ? 'vip' : 'good'}">Floor ${att.floor} cleared</p><p class="hint">Pot $${fmt(before)} → <b>$${fmt(att.pot)}</b></p>`;
+    D.classList.remove('moving'); D.classList.add('open');
+    const bo = $('attBo'); bo.innerHTML = px('bo_cheer'); bo.className = 'att-bo'; void bo.offsetWidth; bo.className = 'att-bo cheer';
+    await attWait(500); panel(); bump($('attPot'));
+    await attWait(1300); if (!live()) break;
+    bo.innerHTML = px('bo_idle'); bo.className = 'att-bo';
+    if (att.floor >= 7) {
+      D.classList.remove('open'); await attWait(650); if (!live()) break;
+      $('attReel').textContent = `CASH OUT $${fmt(att.pot)}`; $('attMod').textContent = 'back to the lobby';
+      await attWait(1500); att.floor = 0; att.pot = 100; panel(); $('attArena').innerHTML = '';
+    }
+  }
+}
+function startAttract() { if (att.on && !$('screenStart').hidden) return; att.on = true; att.run++; clearTimeout(att.t); attractLoop(att.run); }
+function stopAttract() { att.on = false; clearTimeout(att.t); }
+const bumpAt = new WeakMap();
+function bump(el, gap = 0) {
+  const now = performance.now(); if (!el || reduceMotion || now - (bumpAt.get(el) || 0) < gap) return;
+  bumpAt.set(el, now); el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump');
+}
+function countUp(el, from, to, f, ms) {
+  if (reduceMotion || to === from) { el.textContent = f(to); return; }
+  const t0 = performance.now();
+  const step = (now) => { const k = clamp((now - t0) / ms, 0, 1); el.textContent = f(Math.round(from + (to - from) * (1 - Math.pow(1 - k, 3)))); if (k < 1) requestAnimationFrame(step); else el.textContent = f(to); };
+  el.textContent = f(from); requestAnimationFrame(step);
+}
+// a small mono "+$40" rises from an element (the pot, the bank)
+function floatPop(el, text, color) {
+  const app = $('app'), r = el.getBoundingClientRect(), a = app.getBoundingClientRect(), s = mk('span', 'float-pop', '');
+  s.textContent = text; if (color) s.style.color = color;
+  s.style.left = `${Math.round(r.left - a.left)}px`; s.style.top = `${Math.round(r.top - a.top - 6)}px`;
+  app.appendChild(s); setTimeout(() => s.remove(), 950);
+}
 function renderLobby() {
   $('shopLink').textContent = fmt(profile.bank); $('startBest').textContent = `$${fmt(profile.best)}`; $('startFloor').textContent = profile.floor; $('startRides').textContent = profile.rides;
   ride.floor = 0; ride.pot = 0; updatePanel(); renderLeaderboard();
+  const chip = $('bestChip'); chip.hidden = !profile.best && !profile.floor;
+  chip.textContent = `Best $${fmt(profile.best)} · floor ${profile.floor}`;
+  startAttract();
 }
+// "How to play" is open on the very first visit, then it remembers what the player chose
+{ const h = $('howto'), v = store.get('elevator-roulette-howto', null); h.open = v === null ? !profile.rides : v === 'open'; let skip = h.open; h.addEventListener('toggle', () => { if (skip) { skip = false; return; } store.set('elevator-roulette-howto', h.open ? 'open' : 'closed'); }); }
 
 // ---------- toolbox
 let shopReturn = 'screenStart';
-function openShop(from) { shopReturn = from; ['screenStart', 'screenOver'].forEach((id) => { $(id).hidden = true; }); renderShop(); $('screenShop').hidden = false; }
+function openShop(from) { shopReturn = from; stopAttract(); ['screenStart', 'screenOver'].forEach((id) => { $(id).hidden = true; }); renderShop(); $('screenShop').hidden = false; }
 function renderShop() {
   $('shopBank').textContent = fmt(profile.bank);
   const box = $('shopItems'); box.innerHTML = '';
@@ -1425,7 +1606,7 @@ $('btnShop2').addEventListener('click', () => openShop('screenOver'));
 $('btnShopBack').addEventListener('click', () => {
   $('screenShop').hidden = true;
   if (shopReturn === 'screenOver') { $('overBank').textContent = `$${fmt(profile.bank)}`; $('screenOver').hidden = false; }
-  else { renderLobby(); $('screenStart').hidden = false; }
+  else { $('screenStart').hidden = false; renderLobby(); }
 });
 
 // ---------- world leaderboard (the shared Cloudflare Worker; only the public GitHub version can reach it)
@@ -1506,7 +1687,7 @@ $('lbName').addEventListener('keydown', (e) => { e.stopPropagation(); if (e.key 
 
 $('btnStart').addEventListener('click', startRide);
 $('btnAgain').addEventListener('click', startRide);
-$('btnMenu').addEventListener('click', () => { $('screenOver').hidden = true; renderLobby(); $('screenStart').hidden = false; closeDoors(); });
+$('btnMenu').addEventListener('click', () => { $('screenOver').hidden = true; $('screenStart').hidden = false; renderLobby(); closeDoors(); });
 document.addEventListener('gesturestart', (e) => e.preventDefault());
 
 // timer bar and timeouts

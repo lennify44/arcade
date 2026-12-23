@@ -444,6 +444,86 @@ summary { min-height: 44px; display: flex; align-items: center; cursor: pointer;
   .stats dd { font-size: 24px; }
 }
 @media (prefers-reduced-motion: reduce) { .zones { transition: none; } }
+
+/* ---------- title screen: the live city with the runner on top (canvas behind), title + PLAY in the thumb zone */
+.title-screen { display: block; padding: 0; background: transparent; }
+.attract-gap { height: 40vh; height: 40svh; min-height: 220px; pointer-events: none; }
+.title-body {
+  position: relative; display: grid; gap: 30px; align-content: start; min-height: 60vh; min-height: 60svh; background: var(--sheet);
+  padding-block: 0 26px; padding-inline: max(18px, env(safe-area-inset-left)) max(18px, env(safe-area-inset-right));
+}
+.title-body::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 110px; pointer-events: none; background: linear-gradient(rgba(11, 13, 17, 0), var(--sheet)); }
+.title-main, .title-body > .side { position: relative; width: 100%; max-width: 520px; margin-inline: auto; }
+.title-main { display: grid; gap: 12px; justify-items: start; margin-top: -58px; }
+.title-screen .logo { font-size: clamp(60px, min(20vw, 11vh), 116px); text-shadow: 0 3px 0 rgba(0, 0, 0, 0.55); }
+.title-screen .kicker { text-shadow: 0 1px 0 #000; }
+@media (max-width: 440px), (orientation: landscape) and (max-height: 520px) { .title-screen .kicker { font-size: 12px; letter-spacing: 0.17em; } }
+.title-screen .lede { color: #b4b1aa; }
+.play-block { display: grid; gap: 8px; width: 100%; max-width: 360px; margin-top: 4px; }
+.best-chip {
+  justify-self: start; margin: 0; padding: 3px 8px 2px; border: 1px solid var(--line); border-radius: 3px; background: rgba(11, 13, 17, 0.7);
+  font: 500 12px var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--brass); font-variant-numeric: tabular-nums;
+}
+.btn-play { width: 100%; min-height: 58px; font-size: 19px; letter-spacing: 0.24em; box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.22); }
+.sec-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.sec-row .btn { min-height: 46px; padding: 0 10px; font-size: 13px; letter-spacing: 0.12em; }
+.sec-row .btn b { color: var(--brass); font-weight: 700; }
+.howto { width: 100%; max-width: 520px; padding-top: 0; }
+.howto > summary, .howto details > summary { list-style: none; gap: 10px; }
+.howto summary::-webkit-details-marker { display: none; }
+.howto summary::after { content: ""; width: 7px; height: 7px; margin-top: -4px; border-right: 1.5px solid var(--dim); border-bottom: 1.5px solid var(--dim); transform: rotate(45deg); transition: transform 0.18s; }
+.howto details[open] > summary::after, .howto[open] > summary::after { transform: rotate(-135deg); margin-top: 3px; }
+.howto-body { display: grid; gap: 12px; padding: 4px 0 8px; }
+.howto-body .lede { font-size: 14px; }
+@media (orientation: landscape) {
+  .title-screen { background: linear-gradient(90deg, rgba(11, 13, 17, 0.92) 0, rgba(11, 13, 17, 0.86) 36%, rgba(11, 13, 17, 0.35) 54%, rgba(11, 13, 17, 0) 68%); }
+  .attract-gap { display: none; }
+  .title-body { width: min(100%, max(360px, 46%)); min-height: 0; margin: 0; background: none; padding-block: 18px 22px; gap: 26px; }
+  .title-body::before { display: none; }
+  .title-main, .title-body > .side { margin-inline: 0; }
+  .title-main { margin-top: 0; gap: 10px; }
+  .title-screen .logo { font-size: clamp(48px, min(9vw, 17vh), 104px); }
+  .title-body > .side { padding: 14px; background: var(--sheet); border: 1px solid var(--line); border-radius: 4px; }
+}
+@media (orientation: landscape) and (max-height: 520px) {
+  .title-main { gap: 7px; }
+  .title-screen .lede { font-size: 14px; line-height: 1.35; }
+  .play-block { gap: 7px; margin-top: 2px; }
+  .btn-play { min-height: 56px; }
+  .sec-row .btn { min-height: 44px; }
+}
+
+/* ---------- transitions and feedback */
+.screen:not([hidden]) { animation: screen-in 0.22s ease-out both; }
+@keyframes screen-in { from { opacity: 0; transform: translateY(10px); } }
+.hud:not([hidden]) { animation: hud-in 0.25s ease-out both; }
+@keyframes hud-in { from { opacity: 0; transform: translateY(-10px); } }
+.fade-cover { position: absolute; inset: 0; pointer-events: none; background: #0b0d11; opacity: 0; }
+.fade-cover.go { animation: cover-out 0.32s ease-out both; }
+@keyframes cover-out { from { opacity: 1; } to { opacity: 0; } }
+.btn, .link-btn, .icon-btn, .tabs button, .lb-tabs button, .item button { transition: transform 0.08s, border-color 0.12s, background-color 0.12s, filter 0.12s; }
+.btn:active, .link-btn:active, .icon-btn:active, .item button:active, .tabs button:active { transform: translateY(1px) scale(0.97); }
+@media (hover: hover) {
+  .btn-alt:hover, .link-btn:hover, .icon-btn:hover, .tabs button:hover, .lb-tabs button:hover { border-color: #8a8f99; }
+  .btn:not(.btn-alt):hover { filter: brightness(1.1); }
+}
+.combo-text, .hud-score b { display: inline-block; transform-origin: left center; }
+.bump { animation: bump 0.24s ease-out; }
+@keyframes bump { 0% { transform: scale(1.28); } 100% { transform: scale(1); } }
+/* results: stats come in one after another, the new-best stamp lands, "again" is the big first button */
+#screenOver .stats div { animation: stat-in 0.3s ease-out both; }
+#screenOver .stats div:nth-child(2) { animation-delay: 0.07s; }
+#screenOver .stats div:nth-child(3) { animation-delay: 0.14s; }
+#screenOver .stats div:nth-child(4) { animation-delay: 0.21s; }
+@keyframes stat-in { from { opacity: 0; transform: translateY(8px); } }
+#screenOver .newbest { transform: rotate(-4deg); padding: 3px 10px; border: 2px solid #9fe6bd; font-size: 14px; }
+#screenOver .newbest:not([hidden]) { animation: stamp 0.42s cubic-bezier(0.2, 1.5, 0.4, 1) 0.75s both; }
+@keyframes stamp { from { opacity: 0; transform: rotate(-12deg) scale(2.4); } }
+#btnAgain { min-height: 56px; min-width: min(100%, 240px); font-size: 17px; letter-spacing: 0.2em; }
+@media (prefers-reduced-motion: reduce) {
+  .screen:not([hidden]), .hud:not([hidden]), #screenOver .stats div, #screenOver .newbest:not([hidden]) { animation-duration: 0.01s; animation-delay: 0s; }
+  .bump { animation: none; }
+}
 </style>
 <!-- /source:head -->
 </head>
@@ -452,6 +532,7 @@ summary { min-height: 44px; display: flex; align-items: center; cursor: pointer;
 <div id="stage">
   <canvas id="game" aria-label="Rooftop Roulette game"></canvas>
   <div class="annoy" id="annoy"></div>
+  <div class="fade-cover" id="fadeCover" aria-hidden="true"></div>
 
   <div class="hud" id="hud" hidden>
     <div class="hud-stats">
@@ -497,26 +578,62 @@ summary { min-height: 44px; display: flex; align-items: center; cursor: pointer;
     <div class="zone zone-right" id="zoneRight">JUMP<small>hold for height</small></div>
   </div>
 
-  <section class="screen" id="screenStart" aria-label="Start">
-    <div class="menu">
-      <div>
+  <section class="screen title-screen" id="screenStart" aria-label="Start">
+    <div class="attract-gap" aria-hidden="true"></div>
+    <div class="title-body">
+      <div class="title-main">
         <p class="kicker">150 m a gate · 5 wheels · 1 last chance</p>
         <h1 class="logo" aria-label="Rooftop Roulette">Rooftop<br><span class="logo-r">Roulette</span></h1>
-        <p class="lede">Run the rooftops, stack your combo and gamble with everything you earn. Every gate spins new rules, a new pest and new spam onto your screen. Pests and bosses can't be beaten. <strong>You can only outrun them.</strong></p>
-        <dl class="keys">
-          <div><dt><kbd>Right half</kbd><kbd>Space</kbd></dt><dd>Jump. Hold for height.</dd></div>
-          <div><dt><kbd>Left half</kbd><kbd>S</kbd></dt><dd>Slide. In the air: drop and roll.</dd></div>
-        </dl>
-        <div class="cta-row">
-          <button class="btn" id="btnStart" type="button"><span>Run</span></button>
-          <button class="btn btn-alt" id="btnDaily" type="button"><span>Daily city</span></button>
+        <p class="lede">Run the roofs and gamble everything you earn. Every gate spins a new rule and a new pest. <strong>You can only outrun them.</strong></p>
+        <div class="play-block">
+          <p class="best-chip" id="bestStart">No best run yet</p>
+          <button class="btn btn-play" id="btnStart" type="button"><span>Play</span></button>
+          <div class="sec-row">
+            <button class="btn btn-alt" id="btnDaily" type="button"><span>Daily city</span></button>
+            <button class="btn btn-alt" id="btnShop" type="button">Shop <b>$<span id="bankStart">0</span></b></button>
+          </div>
         </div>
-        <p class="best" id="bestStart">No best run yet</p>
-        <div class="sub-row">
-          <button class="link-btn" id="btnShop" type="button">Shop · bank $<span id="bankStart">0</span></button>
-          <a class="link-btn" data-hub href="https://lennify44.github.io/arcade/" target="_blank" rel="noopener">All games</a>
-        </div>
-        <p class="rotate-hint">Turn your phone sideways to see further ahead.</p>
+        <details class="howto" id="howto">
+          <summary>How to play</summary>
+          <div class="howto-body">
+            <dl class="keys">
+              <div><dt><kbd>Right half</kbd><kbd>Space</kbd></dt><dd>Jump. Hold for height.</dd></div>
+              <div><dt><kbd>Left half</kbd><kbd>S</kbd></dt><dd>Slide. In the air: drop and roll.</dd></div>
+            </dl>
+            <h2 class="label">Controls</h2>
+            <dl class="pairs">
+              <div><dt>Right side</dt><dd>Jump. Hold longer to jump higher.</dd></div>
+              <div><dt>Left side</dt><dd>Slide under pipes and birds. In the air: drop fast, keep holding to roll.</dd></div>
+              <div><dt>Walls</dt><dd>Grab the ledge, tap jump to climb. Hold jump when you hit it to wall-run.</dd></div>
+              <div><dt>Obstacles</dt><dd>Crash through vents, nets or bins: +20% speed each, up to +60%. Pipes still knock you out. The faster you run, the more room between obstacles.</dd></div>
+              <div><dt>Action</dt><dd>Red barrels blast you up and forward. Cracked roofs collapse. Jump up to grab zip lines. Jetpack: hold jump to fly.</dd></div>
+              <div><dt>Keyboard</dt><dd>Space, W or Up jump · S or Down slide · B bet · P pause</dd></div>
+            </dl>
+            <details>
+            <summary>Wheels, gambles, bosses and districts</summary>
+            <dl class="pairs">
+              <div><dt>Every 500 m</dt><dd>A new <b>district</b> and a <b>roulette table</b>: bet on red, black or zero.</dd></div>
+              <div><dt>Every 1000 m</dt><dd>A <b>boss chase</b>: a giant pigeon or a helicopter. Survive 20 seconds.</dd></div>
+              <div><dt>Run start</dt><dd><b>City</b> wheel picks the weather and the skyline.</dd></div>
+              <div><dt>Every 150 m</dt><dd><b>Rule</b> and <b>Pest</b> wheels change the city and send someone after you.</dd></div>
+              <div><dt>Every 150 m</dt><dd><b>Spam</b> wheel fills your screen: ads, chat, flies, stickers, fake errors.</dd></div>
+              <div><dt>Every 15 chips</dt><dd><b>Bonus</b> wheel: shield, magnet, double jump … or bankrupt.</dd></div>
+              <div><dt>? boxes</dt><dd><b>Slots</b>: 7-7-7 wins the jackpot, three skulls bust you.</dd></div>
+              <div><dt>After a gate</dt><dd><b>Double or nothing</b> on the cash since the last gate.</dd></div>
+              <div><dt>Combo</dt><dd>Chips, tricks, close calls and dodges, up to <b>×5</b>. A stumble breaks it.</dd></div>
+              <div><dt>When you crash</dt><dd><b>Last chance</b> wheel: tap to spin, 3 in 8 get you back.</dd></div>
+              <div><dt>Daily city</dt><dd>The same city for everyone today. Your ghost races you on replays.</dd></div>
+            </dl>
+              <div class="wheel-lists">
+                <div><h3>Rules</h3><ul class="rules" id="ruleList"></ul></div>
+                <div><h3>Pests</h3><ul class="rules" id="pestList"></ul></div>
+                <div><h3>Spam</h3><ul class="rules" id="spamList"></ul></div>
+                <div><h3>Bonus</h3><ul class="rules" id="bonusList"></ul></div>
+                <div><h3>City</h3><ul class="rules" id="cityList"></ul></div>
+              </div>
+            </details>
+          </div>
+        </details>
       </div>
       <div class="side">
         <h2 class="label">World leaderboard <span id="lbWho"></span></h2>
@@ -526,38 +643,10 @@ summary { min-height: 44px; display: flex; align-items: center; cursor: pointer;
         <ol class="toplist" id="topList"></ol>
         <h2 class="label">Missions · they pay into your bank</h2>
         <ul class="missions" id="missionList"></ul>
-        <h2 class="label">Controls</h2>
-        <dl class="pairs">
-          <div><dt>Right side</dt><dd>Jump. Hold longer to jump higher.</dd></div>
-          <div><dt>Left side</dt><dd>Slide under pipes and birds. In the air: drop fast, keep holding to roll.</dd></div>
-          <div><dt>Walls</dt><dd>Grab the ledge, tap jump to climb. Hold jump when you hit it to wall-run.</dd></div>
-          <div><dt>Obstacles</dt><dd>Crash through vents, nets or bins: +20% speed each, up to +60%. Pipes still knock you out. The faster you run, the more room between obstacles.</dd></div>
-          <div><dt>Action</dt><dd>Red barrels blast you up and forward. Cracked roofs collapse. Jump up to grab zip lines. Jetpack: hold jump to fly.</dd></div>
-          <div><dt>Keyboard</dt><dd>Space, W or Up jump · S or Down slide · B bet · P pause</dd></div>
-        </dl>
-        <details>
-        <summary>Wheels, gambles, bosses and districts</summary>
-        <dl class="pairs">
-          <div><dt>Every 500 m</dt><dd>A new <b>district</b> and a <b>roulette table</b>: bet on red, black or zero.</dd></div>
-          <div><dt>Every 1000 m</dt><dd>A <b>boss chase</b>: a giant pigeon or a helicopter. Survive 20 seconds.</dd></div>
-          <div><dt>Run start</dt><dd><b>City</b> wheel picks the weather and the skyline.</dd></div>
-          <div><dt>Every 150 m</dt><dd><b>Rule</b> and <b>Pest</b> wheels change the city and send someone after you.</dd></div>
-          <div><dt>Every 150 m</dt><dd><b>Spam</b> wheel fills your screen: ads, chat, flies, stickers, fake errors.</dd></div>
-          <div><dt>Every 15 chips</dt><dd><b>Bonus</b> wheel: shield, magnet, double jump … or bankrupt.</dd></div>
-          <div><dt>? boxes</dt><dd><b>Slots</b>: 7-7-7 wins the jackpot, three skulls bust you.</dd></div>
-          <div><dt>After a gate</dt><dd><b>Double or nothing</b> on the cash since the last gate.</dd></div>
-          <div><dt>Combo</dt><dd>Chips, tricks, close calls and dodges, up to <b>×5</b>. A stumble breaks it.</dd></div>
-          <div><dt>When you crash</dt><dd><b>Last chance</b> wheel: tap to spin, 3 in 8 get you back.</dd></div>
-          <div><dt>Daily city</dt><dd>The same city for everyone today. Your ghost races you on replays.</dd></div>
-        </dl>
-          <div class="wheel-lists">
-            <div><h3>Rules</h3><ul class="rules" id="ruleList"></ul></div>
-            <div><h3>Pests</h3><ul class="rules" id="pestList"></ul></div>
-            <div><h3>Spam</h3><ul class="rules" id="spamList"></ul></div>
-            <div><h3>Bonus</h3><ul class="rules" id="bonusList"></ul></div>
-            <div><h3>City</h3><ul class="rules" id="cityList"></ul></div>
-          </div>
-        </details>
+        <p class="rotate-hint">Turn your phone sideways to see further ahead.</p>
+        <div class="sub-row">
+          <a class="link-btn" data-hub href="https://lennify44.github.io/arcade/" target="_blank" rel="noopener">All games</a>
+        </div>
       </div>
     </div>
   </section>
@@ -1355,7 +1444,7 @@ function tryJump(ph) {
       game.bulletT = 0.6; popup('BIG JUMP', '#f3eee5');
     }
     P.vy = -ph.j; P.onGround = false; P.coyote = 0; P.jumping = true; P.diving = false;
-    setState('air'); Sound.jump(); puff(P.x, P.y, 4);
+    setState('air'); Sound.jump(); puff(P.x, P.y, 4); P.jumpAt = game.time;
     return true;
   }
   if (game.fx.dbl > 0 && P.airJumps > 0 && (P.state === 'air' || P.state === 'stumble')) {
@@ -1380,7 +1469,7 @@ function land(b, ph) {
   const impact = P.vy;
   P.y = b.roof; P.vy = 0; P.onGround = true; P.jumping = false; P.coyote = 0; P.airJumps = 1; P.lastGround = b;
   const wasDiving = P.diving; P.diving = false;
-  Sound.land(impact);
+  Sound.land(impact); P.landAt = game.time;
   puff(P.x, P.y, impact > 700 ? 8 : 4);
   if (P.takeoff && P.takeoff !== b && P.x - b.x < 40 && P.x - b.x > -hw()) trick('Precision', 20);
   P.takeoff = null;
@@ -1476,7 +1565,7 @@ function startGrab(b) {
 function die(cause) {
   if (P.dead) return;
   P.dead = true; game.cause = cause; game.deadT = 0; P.onGround = false; game.deathX = P.x;
-  Sound.die(); chatSay('dead'); if (!reduceMotion) game.shake = 0.4;
+  Sound.die(); chatSay('dead'); if (!reduceMotion) { game.shake = 0.4; deathFx.flash = 1; deathFx.freeze = 0.1; }
   if (cause === 'pipe') { P.vy = -420; P.deadVx = -70; } else if (cause === 'slam' || cause === 'guard') { P.vy = cause === 'guard' ? -200 : 0; P.deadVx = -90; } else P.deadVx = 0;
 }
 function underPipe() {
@@ -2890,7 +2979,7 @@ function update(dt) {
     if (dx * dx + dy * dy < grab * grab) {
       t.got = true;
       addScore(t.gold ? 30 : 10); Sound.token(); addCombo(1); missionEvent('chips');
-      puff(t.x, t.y, 6, t.gold ? '#ffd36b' : '#e5484d', 160);
+      puff(t.x, t.y, 6, t.gold ? '#ffd36b' : '#e5484d', 160); chipPop(t.x, t.y, t.gold, Math.round((t.gold ? 30 : 10) * curMult()));
       if (++game.tokenCount >= BONUS_EVERY && !bonusWheel.spinning) { game.tokenCount = 0; spinBonus(); }
     }
   }
@@ -2983,10 +3072,15 @@ function resize() {
 }
 // the faster you run, the further the camera zooms out and looks ahead
 let baseScale = 1;
+const deathFx = { flash: 0, freeze: 0 };
+const attract = { k: 1, air: false, landAt: -9, jumpAt: -9, t: 0, pops: [], texts: [] };
 function applyZoom() {
-  scale = baseScale * (1 - 0.22 * game.zoomF);
+  // title screen on a tall phone: zoom in a little and lift the roofs into the top 40 % (the attract scene)
+  const a = H > W * 1.1 ? attract.k : 0;
+  scale = baseScale * (1 - 0.22 * game.zoomF) * (1 + 0.5 * a);
   viewW = W / scale; viewH = H / scale;
-  offY = Math.max(0, (viewH - BAND) * 0.62);
+  const playOff = Math.max(0, (viewH - BAND) * 0.62), menuOff = Math.max(0, H * 0.25 / scale - 262);
+  offY = lerp(playOff, menuOff, a);
   worldBottom = viewH - offY + 20;
 }
 const camLead = () => 0.3 - 0.08 * game.zoomF;
@@ -3924,6 +4018,97 @@ function drawBlasts(dt) {
   }
   game.blasts = game.blasts.filter((bl) => bl.t < 0.45);
 }
+// ---------- attract scene: on the title screen the runner loops over the menu city on a fixed path (visual only)
+function buildingBefore(x) {
+  const c = game.city; let best = null;
+  for (let i = c.first; i < c.buildings.length; i++) { const b = c.buildings[i]; if (b.x + b.w <= x) best = b; else break; }
+  return best;
+}
+function demoArc(x, a, z, y0, y1, h) {
+  const k = clamp((x - a) / (z - a), 0, 1), lift = h || Math.max(64, y0 - Math.min(y0, y1) + 64, (z - a) * 0.2);
+  return { y: lerp(y0, y1, k) - lift * 4 * k * (1 - k), k };
+}
+function demoAt(x) {
+  const city = game.city, b = city.at(x);
+  if (b) {
+    const edge = b.x + b.w;
+    if (edge - x < 40) { const nb = city.after(edge - 1); if (nb) return demoArc(x, edge - 40, nb.x + 40, b.roof, nb.roof); }
+    if (x - b.x < 40) { const pb = buildingBefore(b.x); if (pb) return demoArc(x, pb.x + pb.w - 40, b.x + 40, pb.roof, b.roof); }
+    for (const o of b.obs) {
+      if (o.type === 'pipe') { if (x > o.x - 34 && x < o.x + o.w + 14) return { y: b.roof, k: -1, slide: true }; continue; }
+      if (x > o.x - 48 && x < o.x + o.w + 48) return demoArc(x, o.x - 48, o.x + o.w + 48, b.roof, b.roof, (o.h || 30) + 30);
+    }
+    return { y: b.roof, k: -1 };
+  }
+  const nb = city.after(x), pb = buildingBefore(x);
+  if (nb && pb) return demoArc(x, pb.x + pb.w - 40, nb.x + 40, pb.roof, nb.roof);
+  return { y: 280, k: -1 };
+}
+function drawAttractRunner(dt, t) {
+  if (game.state !== 'menu' || !game.city) return;
+  attract.t += dt;
+  const x = game.camX + viewW * (H > W * 1.1 ? 0.4 : 0.64), d = demoAt(x), air = d.k >= 0 && d.k < 1;
+  if (air && !attract.air) attract.jumpAt = attract.t;
+  if (!air && attract.air) { attract.landAt = attract.t; puff(x, d.y, 5); }
+  attract.air = air;
+  const pz = d.slide ? { hipY: -11, lean: -1.15, legs: [[1.45, 1.55], [1.05, 2.3]], arms: [[-2.1, -1.5], [-1.6, -0.9]] }
+    : air ? airPose(d.k) : simplePose(x, -1, 0.28);
+  // grab the chips on the way, like a real run
+  const city = game.city;
+  for (let i = city.firstToken; i < city.tokens.length; i++) {
+    const tk = city.tokens[i]; if (tk.x > x + 30) break;
+    if (!tk.got && Math.abs(tk.x - x) < 24 && Math.abs(tk.y - (d.y - 28)) < 40) { tk.got = true; chipPop(tk.x, tk.y, tk.gold, tk.gold ? 30 : 10); }
+  }
+  const j = joints(pz);
+  scarf.unshift([x + j.neck[0] - 2, d.y + j.neck[1] + 2]);
+  if (scarf.length > 14) scarf.pop();
+  for (const s of scarf) s[1] += Math.sin(t * 9 + s[0] * 0.05) * 0.5;
+  if (P.size === undefined) P.size = 1;
+  drawScarf(profile.equip.trail, t);
+  ctx.save(); squashAt(x, d.y, attract.t - attract.landAt, attract.t - attract.jumpAt);
+  drawStick(0, 0, pz, 1, runnerColors()); ctx.restore();
+}
+// landing squash and take-off stretch, scaled around the feet (drawing only)
+function squashAt(x, y, sinceLand, sinceJump) {
+  ctx.translate(x, y);
+  if (reduceMotion) return;
+  let sx = 1, sy = 1;
+  if (sinceLand >= 0 && sinceLand < 0.16) { const k = 1 - sinceLand / 0.16; sx += 0.2 * k; sy -= 0.16 * k; }
+  else if (sinceJump >= 0 && sinceJump < 0.14) { const k = 1 - sinceJump / 0.14; sx -= 0.1 * k; sy += 0.12 * k; }
+  ctx.scale(sx, sy);
+}
+// a collected chip pops (1 -> 1.3 -> 0) and leaves a small mono "+$10"
+function chipPop(x, y, gold, v) {
+  attract.pops.push({ x, y, gold, t: 0 }); if (attract.pops.length > 24) attract.pops.shift();
+  // chips picked up in a row add up in one rising number instead of a pile of texts
+  const last = attract.texts[attract.texts.length - 1];
+  if (last && last.t < 0.35 && last.gold === gold) { last.v += v; last.x = x; last.y = Math.min(last.y, y); last.t = Math.min(last.t, 0.08); last.n++; }
+  else attract.texts.push({ x, y, gold, v, t: 0, n: 1 });
+}
+function drawChipPops(dt) {
+  if (!attract.pops.length) return;
+  const t = performance.now() / 1000;
+  for (const p of attract.pops) {
+    p.t += dt;
+    const s = p.t < 0.07 ? 1 + 0.3 * p.t / 0.07 : Math.max(0, 1.3 * (1 - (p.t - 0.07) / 0.15));
+    if (s > 0.02) { ctx.save(); ctx.translate(p.x, p.y); ctx.scale(s, s); drawChip(0, 0, p.gold, t); ctx.restore(); }
+  }
+  attract.pops = attract.pops.filter((p) => p.t < 0.3);
+}
+// the "+$10" texts in screen space (stays readable under the mirror rule)
+function drawChipTexts(dt) {
+  if (!attract.texts.length) return;
+  ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.lineWidth = 3; ctx.lineJoin = 'round'; ctx.strokeStyle = OUTLINE;
+  for (const p of attract.texts) {
+    p.t += dt;
+    const a = clamp(1.6 - p.t / 0.5, 0, 1); if (a <= 0) continue;
+    const s = toScreen(p.x, p.y), yy = s.y - 16 - p.t * 50, txt = `+$${fmt(p.v)}`;
+    ctx.font = `700 ${Math.min(17, 12 + p.n)}px ${MONO}`;
+    ctx.globalAlpha = a; ctx.strokeText(txt, s.x, yy); ctx.fillStyle = p.gold ? '#ffd36b' : '#efe7d4'; ctx.fillText(txt, s.x, yy);
+  }
+  ctx.globalAlpha = 1;
+  attract.texts = attract.texts.filter((p) => p.t < 0.8);
+}
 function drawRunner(t) {
   const pz = pose(t), j = joints(pz);
   if (!P.dead && game.state === 'play') {
@@ -3945,7 +4130,8 @@ function drawRunner(t) {
       ctx.beginPath(); ctx.moveTo(bx - 4 * s, by + 16 * s); ctx.lineTo(bx + 4 * s, by + 16 * s); ctx.lineTo(bx, by + (28 + Math.random() * 8) * s); ctx.closePath(); ctx.fill();
     }
   }
-  drawStick(P.x, P.y, pz, P.size, runnerColors());
+  if (P.dead || P.state === 'roll' || P.state === 'grab' || P.state === 'climb') drawStick(P.x, P.y, pz, P.size, runnerColors());
+  else { squashAt(P.x, P.y, game.time - (P.landAt ?? -9), game.time - (P.jumpAt ?? -9)); drawStick(0, 0, pz, P.size, runnerColors()); }
   ctx.restore();
   if (game.fx.shield) {
     const a = 0.45 + 0.25 * Math.sin(t * 6), r = 36 * P.size, cy = P.y - 28 * P.size;
@@ -4243,6 +4429,8 @@ function render(dt, t) {
   drawObstacles(x0, x1);
   const playing = game.state !== 'menu';
   game.ghostPos = null;
+  drawChipPops(dt);
+  if (!playing) drawAttractRunner(dt, t);
   if (playing) {
     for (const c of game.pestCtl) c.drawBack(t);
     drawBestGhost();
@@ -4253,6 +4441,7 @@ function render(dt, t) {
   drawParticles(dt);
   drawBlasts(dt);
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  drawChipTexts(dt);
   drawWeather(dt, t);
   applyCanvasFx(t);
   if (!playing) return;
@@ -4316,6 +4505,7 @@ function render(dt, t) {
     ctx.strokeStyle = comboColor(game.comboMult); ctx.globalAlpha = 0.25 + 0.45 * beat;
     ctx.lineWidth = 3 + 5 * beat * (game.comboMult / 5); ctx.strokeRect(0, 0, W, H); ctx.globalAlpha = 1;
   }
+  if (deathFx.flash > 0) { ctx.fillStyle = `rgba(255,250,240,${(deathFx.flash * 0.55).toFixed(3)})`; ctx.fillRect(0, 0, W, H); deathFx.flash = Math.max(0, deathFx.flash - dt * 7); }
   drawBanner(dt);
   drawWheels(dt);
   drawSlots(dt);
@@ -4331,13 +4521,30 @@ function render(dt, t) {
 const hudDist = $('hudDist'), hudScore = $('hudScore'), hudRules = $('hudRules'), guardMeter = $('guardMeter'), guardDist = $('guardDist');
 const hudJack = $('hudJack'), comboBox = $('combo'), comboText = $('comboText'), comboBar = $('comboBar');
 let lastDist = -1, lastScore = -1, lastGuard = -1, lastChipKey = '', lastJack = -1, lastCombo = -1;
+const bumpAt = new WeakMap();
+function bump(el, gap) {
+  const now = performance.now(); if (reduceMotion || now - (bumpAt.get(el) || 0) < gap) return;
+  bumpAt.set(el, now); el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump');
+}
+// results: numbers count up with an ease-out
+function countUp(el, to, f, ms) {
+  if (reduceMotion || to <= 0) { el.textContent = f(to); return; }
+  const t0 = performance.now();
+  const step = (now) => { const k = clamp((now - t0) / ms, 0, 1); el.textContent = f(Math.round(to * (1 - Math.pow(1 - k, 3)))); if (k < 1 && !$('screenOver').hidden) requestAnimationFrame(step); else el.textContent = f(to); };
+  el.textContent = f(0); requestAnimationFrame(step);
+}
+function fadeCover() {
+  const c = $('fadeCover'); if (!c || reduceMotion) return;
+  c.classList.remove('go'); void c.offsetWidth; c.classList.add('go');
+}
 function updateHud() {
   const d = Math.floor(Math.max(0, P.x) / UNITS_PER_M), s = Math.floor(game.score), j = Math.floor(game.jackpot / 10) * 10;
   if (d !== lastDist) { hudDist.textContent = fmt(d); lastDist = d; missionEvent('run', d); }
   if (game.tableOffer) $('tableTimer').style.transform = `scaleX(${clamp(game.tableOffer.t / game.tableOffer.total, 0, 1).toFixed(3)})`;
-  if (s !== lastScore) { hudScore.textContent = fmt(s); lastScore = s; }
+  if (s !== lastScore) { if (s > lastScore && lastScore >= 0) bump(hudScore.parentNode, 140); hudScore.textContent = fmt(s); lastScore = s; }
   if (j !== lastJack) { hudJack.textContent = fmt(j); lastJack = j; }
   if (game.comboMult !== lastCombo) {
+    if (game.comboMult > lastCombo && lastCombo > 0) bump(comboText, 0);
     lastCombo = game.comboMult; comboBox.hidden = game.comboMult < 1.5;
     comboText.textContent = `COMBO ${multText(game.comboMult)}`; comboBox.style.setProperty('--cc', comboColor(game.comboMult));
   }
@@ -4376,8 +4583,17 @@ function showZones(seconds) {
 function cityCode(seed) { let s = ''; for (let i = 0; i < 4; i++) { s = String.fromCharCode(65 + (seed % 26)) + s; seed = Math.floor(seed / 26); } return s; }
 function renderBest() {
   const best = store.get(BEST_KEY, null), daily = profile.daily[todayKey()];
-  $('bestStart').textContent = (best ? `Best: $${fmt(best.score)} · ${fmt(best.dist)} m` : 'No best run yet')
-    + (daily ? ` · Daily city today: $${fmt(daily)}` : '');
+  $('bestStart').textContent = (best ? `Best $${fmt(best.score)} · ${fmt(best.dist)} m` : 'No best run yet')
+    + (daily ? ` · Daily $${fmt(daily)}` : '');
+  $('bestStart').hidden = !best && !daily;
+}
+// "How to play" is open on the very first visit, then it remembers what the player chose
+const HOWTO_KEY = 'rooftop-roulette-howto';
+{
+  const h = $('howto'), v = store.get(HOWTO_KEY, null);
+  h.open = v === null ? !store.get(BEST_KEY, null) : v === 'open';
+  let skip = h.open;   // setting open fires one toggle event: that one is not the player's choice
+  h.addEventListener('toggle', () => { if (skip) { skip = false; return; } store.set(HOWTO_KEY, h.open ? 'open' : 'closed'); });
 }
 function renderMenu() {
   renderBest();
@@ -4430,7 +4646,7 @@ function startRun(seed, daily) {
   lastDist = lastScore = lastGuard = -1; lastChipKey = '';
   initWeather();
   game.camX = P.x - viewW * camLead();
-  show(null); $('hud').hidden = false; guardMeter.hidden = true;
+  show(null); $('hud').hidden = false; guardMeter.hidden = true; fadeCover();
   showZones(4.5);
   cityWheel.spin(game.city.themeIdx, 1.7, 3, 0.9);
   cityWheel.onStop = (i) => {
@@ -4493,8 +4709,8 @@ function gameOver() {
   $('overTip').innerHTML = tip;
   $('overChance').textContent = game.chanceResult === 'revived' ? 'The last-chance wheel saved you once this run.'
     : game.chanceResult === 'lost' ? 'The last-chance wheel said no.' : '';
-  $('overDist').textContent = `${fmt(dist)} m`;
-  $('overScore').textContent = `$${fmt(score)}`;
+  countUp($('overDist'), dist, (v) => `${fmt(v)} m`, 700);
+  countUp($('overScore'), score, (v) => `$${fmt(v)}`, 850);
   $('overCombo').textContent = multText(game.bestCombo);
   $('overBest').textContent = `$${fmt(isBest ? score : best.score)}`;
   $('overNew').hidden = !(isBest && score > 0 && best);
@@ -4526,7 +4742,7 @@ function quitToMenu() {
   game.city = new City(Math.floor(Math.random() * 456976)); game.camX = 0; game.rules = []; game.pests = []; game.pestCtl = [];
   game.mirror = game.mirrorTarget = 1; game.theme = 'dusk'; game.zoomF = 0; applyZoom(); initWeather();
   for (const w of [ruleWheel, pestWheel, spamWheel, bonusWheel, chanceWheel, cityWheel]) Object.assign(w, { visible: false, alpha: 0, spinning: false });
-  renderMenu(); show('screenStart');
+  scarf = []; renderMenu(); show('screenStart');
 }
 
 // ---------- input
@@ -4654,10 +4870,14 @@ function frame(now) {
   } else if (game.state === 'chance') {
     updateChance(dt);
   } else if (game.state === 'menu' && game.city) {
-    game.camX += dt * 110;
+    if (document.hidden) return;
+    game.camX += dt * 250;
     game.city.ensure(game.camX + viewW + 800);
     game.city.prune(game.camX);
   }
+  const want = game.state === 'menu' ? 1 : 0;
+  if (attract.k !== want) { attract.k = want ? Math.min(1, attract.k + dt / 0.45) : Math.max(0, attract.k - dt / 0.35); applyZoom(); if (game.state === 'play' && !P.dead) game.camX = P.x - viewW * camLead(); }
+  if (deathFx.freeze > 0) { deathFx.freeze -= dt; return; }   // hold the last drawn frame for a beat (the sim keeps running)
   const live = game.state === 'play' || game.state === 'menu';
   render(live ? dt * (game.state === 'play' ? game.timeScale : 1) : (game.state === 'chance' ? dt * 0.0001 : 0), t);
 }

@@ -155,6 +155,64 @@ kbd { font: 500 12px var(--font-mono); color: var(--paper); border: 1px solid #4
 .lb-row input { width: 12em; max-width: 100%; min-height: 44px; padding: 6px 10px; border: 1px solid #4a505c; border-radius: 3px; background: #171a20; color: var(--paper); font: 600 16px var(--font-body); }
 .tip { margin: 6px 0 0; font: 500 13px var(--font-mono); color: var(--good); }
 @media (max-height: 520px) { .logo { font-size: clamp(46px, 8.5vw, 72px); } .logo.small { font-size: clamp(38px, 7vw, 58px); } .lede { font-size: 15px; } .tool { height: 54px; } .tool span { width: 22px; height: 22px; } .score { font-size: 24px; } }
+/* ---------- start screen v2 (2026-12-23): the town lives on top (neighbours ask, the sky answers), title over its lower edge, one big button */
+.screen:not([hidden]) { animation: scrIn 0.22s ease-out both; }
+@keyframes scrIn { from { opacity: 0; } }
+.screen.start { display: block; padding-top: calc(var(--att, 300px) + 28px);
+  background: linear-gradient(to bottom, rgba(11, 13, 17, 0) 0, rgba(11, 13, 17, 0) calc(var(--att, 300px) - 10px), rgba(11, 13, 17, 0.88) calc(var(--att, 300px) + 70px), var(--sheet) calc(var(--att, 300px) + 140px)) local; }
+.start .menu { align-items: start; }
+.start .main { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: start; }
+.start .logo { margin: 4px 0 12px; font-size: clamp(60px, 17vw, 112px); text-shadow: 0 3px 0 #08090c; }
+.start .pitch { margin: 0 0 16px; font-size: 16px; line-height: 1.4; max-width: 34ch; color: #b9bcc3; }
+.play { display: grid; gap: 10px; width: 100%; max-width: 360px; }
+.btn.big { width: 100%; min-height: 58px; font-size: 18px; letter-spacing: 0.16em; }
+.sec-row { display: flex; flex-wrap: wrap; gap: 8px; width: 100%; max-width: 360px; margin-top: 10px; }
+.btn.sm { flex: 1 1 auto; min-height: 44px; padding: 6px 12px; font-size: 13px; letter-spacing: 0.1em; display: inline-flex; align-items: center; justify-content: center; gap: 0.35em; }
+.btn.ghost:hover { border-color: var(--sun); filter: none; }
+.btn:active, .tool:active, .icon-btn:active, .season:not(:disabled):active, .item button:not(:disabled):active, .lb-tabs button:active { transform: translateY(1px) scale(0.97); }
+.best-chip { margin: 10px 0 0; padding: 4px 9px; border: 1px solid var(--line); border-radius: 3px; background: rgba(11, 13, 17, 0.7); font: 500 11px var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--dim); }
+.best-chip b { color: var(--sun); font-weight: 700; }
+.how { border: 1px solid var(--line); border-radius: 4px; background: #171a20; margin-bottom: 14px; }
+.how summary { list-style: none; display: flex; align-items: center; justify-content: space-between; min-height: 48px; padding: 0 14px; cursor: pointer; }
+.how summary .label { margin: 0; color: var(--paper); }
+.how summary::-webkit-details-marker { display: none; }
+.how summary:focus-visible { outline: 2px solid var(--paper); outline-offset: 2px; }
+.how[open] summary { border-bottom: 1px solid var(--line); }
+.how > :not(summary) { margin-left: 14px; margin-right: 14px; }
+.how > .lede { margin-top: 12px; font-size: 15px; }
+.how > .rules { margin-bottom: 12px; }
+.chev { width: 18px; height: 18px; color: var(--dim); transition: transform 0.18s; }
+.how[open] .chev { transform: rotate(180deg); }
+.start .side { margin-top: 26px; }
+/* season over: stars land one by one, stats stagger, a NEW BEST stamp */
+.bigstars .st { animation: starIn 0.36s cubic-bezier(0.3, 1.6, 0.5, 1) both; }
+.bigstars .st:nth-child(1) { animation-delay: 0.2s; } .bigstars .st:nth-child(2) { animation-delay: 0.38s; } .bigstars .st:nth-child(3) { animation-delay: 0.56s; }
+@keyframes starIn { from { opacity: 0; transform: scale(2) rotate(-20deg); } }
+.over-stats { display: flex; align-items: flex-end; flex-wrap: wrap; gap: 8px 18px; margin: 0 0 14px; }
+.over-stats .stats { margin: 0; }
+.over-stats .stats > div { animation: statIn 0.32s cubic-bezier(0.2, 0.8, 0.3, 1) 0.1s both; }
+.over-stats .stats > div:nth-child(2) { animation-delay: 0.17s; } .over-stats .stats > div:nth-child(3) { animation-delay: 0.24s; }
+@keyframes statIn { from { opacity: 0; transform: translateY(8px); } }
+#overScore { font-size: 40px; }
+.stamp { align-self: center; padding: 4px 10px 3px; border: 2px solid var(--rust); border-radius: 3px; color: var(--rust); font-family: var(--font-display); font-size: 22px; line-height: 1; text-transform: uppercase; transform: rotate(-7deg); animation: stamp 0.34s cubic-bezier(0.3, 1.6, 0.5, 1) 0.9s both; }
+@keyframes stamp { from { opacity: 0; transform: rotate(-7deg) scale(2.2); } }
+#screenOver .main { display: grid; grid-template-columns: minmax(0, 1fr); }
+#screenOver .play { margin-bottom: 4px; }
+/* HUD score ticks and pulses when sunshine arrives */
+.score.bump { animation: bump 0.3s ease-out; }
+@keyframes bump { 35% { transform: scale(1.18); color: var(--sun); } }
+.streak.grow { animation: bump 0.3s ease-out; transform-origin: left center; }
+@media (orientation: landscape) and (max-height: 600px) {
+  .screen.start { padding-top: max(16px, env(safe-area-inset-top)); background: linear-gradient(90deg, var(--sheet) 0, rgba(11, 13, 17, 0.88) 40%, rgba(11, 13, 17, 0.3) 56%, rgba(11, 13, 17, 0) 70%); }
+  .start .menu { grid-template-columns: minmax(0, min(46%, 430px)); margin: 0; max-width: none; }
+  .start .logo { font-size: clamp(48px, 8.5vw, 72px); margin: 2px 0 8px; }
+  .start .pitch { font-size: 14px; margin-bottom: 12px; }
+  .start .side { margin-top: 18px; padding: 12px 14px; background: rgba(11, 13, 17, 0.9); border: 1px solid var(--line); border-radius: 4px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .screen:not([hidden]) { animation-duration: 0.08s; }
+  .stamp, .bigstars .st, .over-stats .stats > div, .score.bump, .streak.grow { animation: none; }
+}
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></symbol>
@@ -185,30 +243,36 @@ kbd { font: 500 12px var(--font-mono); color: var(--paper); border: 1px solid #4
   <div class="tools" id="tools" role="toolbar" aria-label="Weather tools"></div>
   <div class="toast" id="toast" hidden></div>
 
-  <section class="screen" id="screenStart" aria-label="Start">
+  <section class="screen start" id="screenStart" aria-label="Start">
     <div class="menu">
-      <div>
+      <div class="main">
         <p class="eyebrow">150 seconds · 7 neighbours · 1 sky</p>
         <h1 class="logo">Weather<br><span>Machine</span></h1>
-        <p class="lede">Somebody handed you the controls for the sky over a very small town. The gardens want rain, the laundry wants sun, the kite kid wants wind, and all of them want it now. <strong>Nobody ever thanks the weather.</strong></p>
-        <div class="cta-row"><button class="btn" id="btnPlay" type="button"><span>Make weather</span></button><button class="link-btn" id="btnShop" type="button">Workshop · <span id="bankStart">0</span> <svg class="ic sunc" aria-label="sunshine"><use href="#i-sun"/></svg></button></div>
-        <div class="sub-row"><a class="link-btn" data-hub href="https://lennify44.github.io/arcade/" target="_blank" rel="noopener">All games</a><button class="link-btn" type="button" data-feedback data-feedback-btn>Feedback</button></div>
+        <p class="lede pitch">You run the sky over a very small town, and everybody wants something different, now. <strong>Nobody ever thanks the weather.</strong></p>
+        <div class="play"><button class="btn big" id="btnPlay" type="button"><span>Make weather</span></button></div>
+        <p class="best-chip" id="bestChip" hidden></p>
+        <div class="sec-row"><button class="btn ghost sm" id="btnShop" type="button">Workshop · <span id="bankStart">0</span> <svg class="ic sunc" aria-label="sunshine"><use href="#i-sun"/></svg></button></div>
       </div>
       <div class="side">
-        <h2 class="label">Controls</h2>
+        <details class="how" id="howFold">
+          <summary><span class="label">How to play</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+          <p class="lede">Somebody handed you the controls for the sky over a very small town. The gardens want rain, the laundry wants sun, the kite kid wants wind, and all of them want it now. <strong>Nobody ever thanks the weather.</strong></p>
+          <h3 class="label">Controls</h3>
         <dl class="keys">
           <dt><kbd>Tool</kbd><kbd>Sky</kbd></dt><dd>Pick a tool at the bottom, then tap the sky above the house that asks for it. Or drag the tool there.</dd>
         </dl>
-        <h2 class="label">How it works</h2>
+          <h3 class="label">How it works</h3>
         <ul class="rules">
           <li><svg class="ic" aria-hidden="true"><use href="#i-cloud"/></svg><span>Rain and snow clouds drift with the wind. Drop them a little upwind.</span></li>
           <li><svg class="ic" aria-hidden="true"><use href="#i-cross"/></svg><span>Weather a neighbour hates (rain on laundry, sun on the sledge hill) makes the town grumpy. Lightning sets roofs on fire.</span></li>
           <li><svg class="ic" aria-hidden="true"><use href="#i-rainbow"/></svg><span>Six happy requests in a row earn a rainbow that fixes everything at once.</span></li>
           <li><svg class="ic" aria-hidden="true"><use href="#i-gauge"/></svg><span>Keep the town’s mood up until the season ends.</span></li>
         </ul>
+        </details>
         <h2 class="label">World leaderboard <span id="lbWho"></span></h2>
         <div class="lb-tabs" id="lbTabs"><button type="button" data-lb="alltime" aria-pressed="true">All time</button><button type="button" data-lb="daily" aria-pressed="false">Today</button></div>
         <ol class="toplist" id="lbList"><li class="none">Loading…</li></ol>
+        <div class="sub-row"><a class="link-btn" data-hub href="https://lennify44.github.io/arcade/" target="_blank" rel="noopener">All games</a><button class="link-btn" type="button" data-feedback data-feedback-btn>Feedback</button></div>
       </div>
     </div>
   </section>
@@ -247,17 +311,18 @@ kbd { font: 500 12px var(--font-mono); color: var(--paper); border: 1px solid #4
 
   <section class="screen" id="screenOver" aria-label="Season over" hidden>
     <div class="menu">
-      <div>
+      <div class="main">
         <p class="eyebrow" id="overEyebrow">Season over</p>
         <h1 class="logo small" id="overTitle">Lovely weather</h1>
         <p class="bigstars" id="overStars"></p>
-        <p class="lede" id="overText"></p>
-        <div class="cta-row"><button class="btn" id="btnAgain" type="button"><span>Again</span></button><button class="link-btn" id="btnNext" type="button">Seasons</button><button class="link-btn" id="btnShop3" type="button">Workshop</button><button class="link-btn" type="button" data-feedback data-feedback-btn>Feedback</button></div>
-        <dl class="stats">
+        <div class="over-stats"><dl class="stats">
           <div><dt>Score</dt><dd id="overScore">0</dd></div>
           <div><dt>Requests</dt><dd id="overDone">0</dd></div>
           <div><dt>Best streak</dt><dd id="overStreak">0</dd></div>
-        </dl>
+        </dl><span class="stamp" id="overStamp" hidden>New best</span></div>
+        <p class="lede" id="overText"></p>
+        <div class="play"><button class="btn big" id="btnAgain" type="button"><span>Again</span></button></div>
+        <div class="cta-row"><button class="link-btn" id="btnNext" type="button">Seasons</button><button class="link-btn" id="btnShop3" type="button">Workshop</button><button class="link-btn" type="button" data-feedback data-feedback-btn>Feedback</button></div>
       </div>
       <div class="side">
         <div class="lb-post" id="lbPost" hidden>
@@ -371,6 +436,8 @@ function layout() {
   const bar = $('tools').hidden || $('tools').style.display !== 'flex' ? 0 : ($('tools').getBoundingClientRect().height || 78);
   const groundH = clamp(H * 0.22, 80, 170);
   Object.assign(L, { W, H, dpr, ground: H - bar - groundH, groundH });
+  // start screen on a portrait screen: the town stands at the bottom of the top third, the menu sits below it
+  if (!$('screenStart').hidden && !(W > H && H <= 600)) { L.ground = Math.round(clamp(H * 0.36, 200, 380)); $('screenStart').style.setProperty('--att', `${L.ground}px`); }
   const n = game.town.length || 7;
   L.spacing = W / n; L.R = L.spacing * 0.8 * (has('big') ? 1.25 : 1);
   // houses, their request bubbles and the cloud layer scale to the sky height, so clouds never cover a bubble
@@ -413,6 +480,7 @@ function fulfill(b) {
   game.score += pts; mood(r.wedding ? 12 : 3); b.happyT = 1.2;
   Sound.happy(game.streak);
   floatText(`+${pts}`, b.x, L.ground - 70, game.festival > 0 ? '#e8a317' : '#f2c230', 1, 1.1 + Math.min(game.streak, 10) * 0.06);
+  homing(b.x, L.ground - 50, 6);
   burst(b.x, L.ground - 40, ['#f2c230', '#4fc27a', '#ebe7df'], 22, 220);
   // more reward (player feedback "not enough dopamine"): shake, streak calls, a festival when the town is overjoyed
   game.shake = Math.max(game.shake || 0, 4 + Math.min(game.streak, 10)); game.streakBump = 1;
@@ -477,7 +545,7 @@ function startSeason(season) {
   Sound.init();
   game.season = season;
   Object.assign(game, { id: game.id + 1, hates: 0, running: true, paused: false, t: 0, timeLeft: season.endless ? Infinity : 150, score: 0, mood: 70, streak: 0, bestStreak: 0, done: 0, failed: 0, weather: [], parts: [], floats: [], cooldown: {}, selected: null, wind: 0, windTarget: 0, nextWind: 0, nextReq: 1.2, nextEvent: rnd(18, 28), rainbow: has('rainbow') ? 1 : 0, flash: 0, ended: false, festival: 0, call: null, shake: 0, streakBump: 0 });
-  game.town = makeTown(season);
+  game.town = makeTown(season); SC.shown = null; homers.length = 0;
   game.hint = profile.tutorial ? 0 : 1;
   ['screenStart', 'screenSeasons', 'screenOver', 'screenPause', 'screenShop'].forEach((id) => { $(id).hidden = true; });
   $('hud').hidden = false; $('tools').style.display = 'flex';
@@ -500,6 +568,7 @@ function endSeason(why) {
   const next = SEASONS[SEASONS.indexOf(S) + 1];
   $('overText').textContent = `${game.done} requests made happy${wasBest && score > 0 ? ', a new best here' : ''}. ${score} sunshine goes to the workshop.${!S.endless ? ` Stars at ${S.stars.join(' / ')}${why === 'mood' ? ' (at most one star if the town votes you out)' : ''}.` : ''}${next && stars > 0 ? ` ${next.name} is open.` : ''}`;
   $('overScore').textContent = fmt(score); $('overDone').textContent = game.done; $('overStreak').textContent = game.bestStreak;
+  $('overStamp').hidden = !(wasBest && score > 0); countUp($('overScore'), score);
   $('hud').hidden = true; $('tools').style.display = 'none'; $('screenOver').hidden = false;
   lbAfterGame(score, SEASONS.indexOf(S) + 1);
 }
@@ -507,13 +576,14 @@ function pause(on) { if (!game.running) return; game.paused = on; $('screenPause
 let toastTimer = 0;
 function toast(text) { const el = $('toast'); el.textContent = text; el.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => { el.hidden = true; }, 1800); }
 function updateHud() {
-  $('score').textContent = fmt(game.score);
+  tweenScore(game.score);
   $('clock').textContent = game.season.endless ? `${Math.floor(game.t / 60)}:${String(Math.floor(game.t % 60)).padStart(2, '0')}` : `${Math.floor(Math.max(0, game.timeLeft) / 60)}:${String(Math.ceil(Math.max(0, game.timeLeft)) % 60).padStart(2, '0')}`;
   $('seasonName').textContent = game.season.name;
   $('moodBar').style.width = `${game.mood}%`;
   $('moodFace').textContent = game.mood > 70 ? 'Happy' : game.mood > 45 ? 'Fine' : game.mood > 25 ? 'Grumpy' : 'Furious';
   $('moodBar').style.background = game.mood > 45 ? '#4fc27a' : game.mood > 25 ? '#f2c230' : '#e0592c';
   $('streak').textContent = game.streak >= 2 ? `Streak ${game.streak}${game.rainbow ? ' · rainbow ready' : ''}` : game.rainbow ? 'Rainbow ready' : '';
+  if (game.streak >= 2 && game.streak > SC.streak) jolt($('streak'), 'grow'); SC.streak = game.streak;
 }
 function renderTools() {
   const box = $('tools'), list = game.season.tools.concat(game.rainbow ? ['rainbow'] : []);
@@ -978,11 +1048,13 @@ function drawFrame() {
   for (const p of game.parts) { ctx.globalAlpha = clamp(p.life / p.max, 0, 1); ctx.fillStyle = p.c; if (p.rain) ctx.fillRect(p.x, p.y, 1.5, 9); else ctx.fillRect(p.x - p.s / 2, p.y - p.s / 2, p.s, p.s); }
   ctx.globalAlpha = 1;
   for (const f of game.floats) {
-    ctx.globalAlpha = clamp((f.life / f.max) * 1.5, 0, 1); ctx.font = `700 ${Math.round(17 * f.size)}px ${BODY}`;
+    const age = f.max - f.life, popK = age < 0.12 && !REDUCED ? 1.35 - 0.35 * (age / 0.12) : 1;
+    ctx.globalAlpha = clamp((f.life / f.max) * 1.5, 0, 1); ctx.font = /^\+\d/.test(f.t) ? `700 ${Math.round(16 * f.size * popK)}px ${MONO}` : `700 ${Math.round(17 * f.size * popK)}px ${BODY}`;
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     const x = clamp(f.x, 70, L.W - 70); ctx.fillStyle = 'rgba(8,9,12,0.85)'; ctx.fillText(f.t, x + 1, f.y + 1.5); ctx.fillStyle = f.c; ctx.fillText(f.t, x, f.y);
   }
   ctx.globalAlpha = 1;
+  drawHoming();
   drawGhost(); drawHint();
   ctx.setTransform(L.dpr, 0, 0, L.dpr, 0, 0);
   // streak meter, calls and festival plate
@@ -1009,13 +1081,95 @@ function drawFrame() {
   if (game.flash > 0) { ctx.fillStyle = `rgba(255,248,225,${game.flash * 1.1})`; ctx.fillRect(0, 0, L.W, L.H); }
 }
 
+// ---------- start screen attract + game feel (2026-12-23). Visual only: the demo runs only while no season is running
+// (startSeason resets everything it touches), and the effects never change score, mood, timers or requests.
+const REDUCED = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+const HOW_KEY = 'weather-machine-howto';
+$('howFold').querySelector('summary').addEventListener('click', () => setTimeout(() => store.set(HOW_KEY, $('howFold').open ? 'open' : 'closed'), 0));
+const vr = mulberry(9157);   // own random numbers for the demo and the sparks
+const vrange = (a, b) => a + vr() * (b - a);
+function jolt(el, cls) { if (!el || REDUCED) return; el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); setTimeout(() => el.classList.remove(cls), 380); }
+// the HUD score ticks up as the sparks from a happy house arrive
+const SC = { shown: null, from: 0, to: 0, t0: 0, streak: 0 };
+function tweenScore(v) {
+  if (SC.shown === null || REDUCED || !game.running) { SC.shown = SC.from = SC.to = v; $('score').textContent = fmt(v); return; }
+  if (v === SC.to) return;
+  SC.from = SC.shown; SC.to = v; SC.t0 = performance.now() + 420;
+}
+function countUp(el, to) {
+  if (REDUCED || to <= 0) return;
+  const t0 = performance.now() + 120, dur = 800;
+  const step = (now) => { const k = clamp((now - t0) / dur, 0, 1), e = 1 - Math.pow(1 - k, 3); el.textContent = fmt(to * e); if (k < 1 && !$('screenOver').hidden) requestAnimationFrame(step); else el.textContent = fmt(to); };
+  el.textContent = '0'; requestAnimationFrame(step);
+}
+const homers = [];
+function homing(x, y, n) {
+  if (REDUCED || !game.running) return;
+  const r = $('score').getBoundingClientRect(), c = cv.getBoundingClientRect(), tx = r.left - c.left + r.width / 2, ty = r.top - c.top + r.height / 2;
+  for (let i = 0; i < n && homers.length < 40; i++) homers.push({ x0: x + vrange(-14, 14), y0: y + vrange(-10, 10), cx: x + vrange(-90, 90), cy: y - vrange(60, 160), tx, ty, t: -i * 0.03, dur: 0.5 + vr() * 0.15 });
+}
+function stepHoming(dt) {
+  for (let i = homers.length - 1; i >= 0; i--) { const h = homers[i]; h.t += dt; if (h.t >= h.dur) { homers.splice(i, 1); if (!homers.length) jolt($('score'), 'bump'); } }
+  if (SC.shown !== null && SC.shown !== SC.to) {
+    const now = performance.now(), k = clamp((now - SC.t0) / 450, 0, 1), e = 1 - Math.pow(1 - k, 3);
+    SC.shown = k >= 1 ? SC.to : Math.round(SC.from + (SC.to - SC.from) * e); $('score').textContent = fmt(SC.shown);
+  }
+}
+function drawHoming() {
+  for (const h of homers) {
+    if (h.t < 0) continue;
+    const k = h.t / h.dur, e = k * k, u = 1 - e, x = u * u * h.x0 + 2 * u * e * h.cx + e * e * h.tx, y = u * u * h.y0 + 2 * u * e * h.cy + e * e * h.ty, s = 5 - k * 2;
+    ctx.fillStyle = OUT; ctx.fillRect(x - s / 2 - 1, y - s / 2 - 1, s + 2, s + 2); ctx.fillStyle = k < 0.5 ? '#f7d460' : '#f2c230'; ctx.fillRect(x - s / 2, y - s / 2, s, s);
+  }
+}
+// the attract loop: a neighbour asks, the sky answers with the right weather, the house hops and a score pops up
+const D = { t: 1, b: null, stage: 'wait' };
+function resetAttract() {
+  Object.assign(game, { weather: [], parts: [], floats: [], wind: 0, windTarget: 0, flash: 0, shake: 0, call: null, festival: 0, streak: 0 });
+  for (const b of game.town) { b.req = null; b.burnT = 0; b.happyT = 0; b.angryT = 0; b.wet = 0; b.spin = 0; }
+  D.t = 1; D.b = null; D.stage = 'wait'; homers.length = 0;
+}
+function demoStep(dt) {
+  if ($('screenStart').hidden || document.hidden || !game.town.length) return;
+  const R = L.R;
+  for (const w of game.weather) {
+    w.t += dt;
+    if ((w.kind === 'rain' || w.kind === 'snow') && vr() < dt * 30) game.parts.push({ x: w.x + vrange(-R * 0.7, R * 0.7), y: L.cloudY + 20, vx: 0, vy: w.kind === 'rain' ? 520 : 90, life: 2, max: 2, c: w.kind === 'rain' ? '#3d6d94' : '#f7f9fb', s: w.kind === 'rain' ? 2 : 3.5, g: 0, rain: w.kind === 'rain', floor: L.ground });
+  }
+  game.weather = game.weather.filter((w) => w.t < w.life);
+  for (const b of game.town) { b.happyT = Math.max(0, b.happyT - dt); b.spin = Math.max(0, b.spin - dt); b.wet = Math.max(0, b.wet - dt * 0.3); if (b.req) b.req.time = Math.max(1, b.req.time - dt * 0.6); }
+  for (let i = game.parts.length - 1; i >= 0; i--) { const p = game.parts[i]; p.life -= dt; p.vy += (p.g || 0) * dt; p.x += p.vx * dt; p.y += p.vy * dt; if (p.life <= 0 || (p.floor && p.y > p.floor)) game.parts.splice(i, 1); }
+  for (let i = game.floats.length - 1; i >= 0; i--) { const f = game.floats[i]; f.life -= dt; f.y -= 28 * dt; if (f.life <= 0) game.floats.splice(i, 1); }
+  const happy = (b) => { b.req = null; b.happyT = 1.2; floatText(`+${10 + Math.floor(vr() * 9)}`, b.x, L.ground - 70, '#f2c230', 1, 1.15); burst(b.x, L.ground - 40, ['#f2c230', '#4fc27a', '#ebe7df'], 16, 200); D.stage = 'wait'; D.t = 1.4; };
+  D.t -= dt;
+  if (D.stage === 'wait' && D.t <= 0) {
+    // on a landscape phone the left part sits under the menu: only the houses on the right ask
+    const tools = game.season.tools, side = L.W > L.H && L.H <= 600 ? L.W * 0.5 : -1, free = game.town.filter((b) => !b.req && b.x > side && b.B.needs.some((n) => tools.includes(n)));
+    if (!free.length) { D.t = 1; return; }
+    const b = free[Math.floor(vr() * free.length)], need = b.B.needs.filter((n) => tools.includes(n))[0];
+    b.req = { need, amount: 1.3, progress: 0, time: 10, max: 10, fire: false, wedding: false }; D.b = b; D.stage = 'ask'; D.t = 1.1;
+  } else if (D.stage === 'ask' && D.t <= 0) {
+    const b = D.b, need = b.req && b.req.need;
+    if (!need) { D.stage = 'wait'; D.t = 1; return; }
+    if (need === 'gust') { game.weather.push({ kind: 'gustfx', x: b.x, t: 0, life: 0.8 }); b.spin = 1.5; happy(b); }
+    else if (need === 'bolt') { game.weather.push({ kind: 'boltfx', x: b.x, t: 0, life: 0.35 }); game.flash = 0.2; happy(b); }
+    else { game.weather.push({ kind: need, x: b.x, vx: 0, t: 0, life: 2.6, wild: false }); D.stage = 'pour'; }
+  } else if (D.stage === 'pour') {
+    const b = D.b; if (!b.req) { D.stage = 'wait'; D.t = 1; return; }
+    if (b.req.need === 'rain') b.wet = Math.min(1, b.wet + dt);
+    b.req.progress += dt; if (b.req.progress >= b.req.amount) happy(b);
+  }
+  if (game.flash > 0) game.flash = Math.max(0, game.flash - dt);
+}
+
 // ---------- loop and input
 let last = 0, acc = 0;
 const STEP = 1 / 120;
 function frame(now) {
   requestAnimationFrame(frame);
   const dt = Math.min(0.1, (now - (last || now)) / 1000); last = now;
-  acc += dt; while (acc >= STEP) { if (game.running) update(STEP); else game.t += STEP; acc -= STEP; }
+  acc += dt; while (acc >= STEP) { if (game.running) update(STEP); else { game.t += STEP; demoStep(STEP); } acc -= STEP; }
+  stepHoming(dt);
   drawFrame();
 }
 cv.addEventListener('pointerdown', (e) => {
@@ -1042,7 +1196,11 @@ document.addEventListener('gesturestart', (e) => e.preventDefault());
 function showStart() {
   ['screenSeasons', 'screenOver', 'screenShop', 'screenPause'].forEach((id) => { $(id).hidden = true; });
   $('bankStart').textContent = fmt(profile.bank); $('screenStart').hidden = false; renderLeaderboard();
-  if (!game.town.length) { game.season = SEASONS[0]; game.town = makeTown(SEASONS[0]); layout(); }
+  if (!game.town.length) { game.season = SEASONS[0]; game.town = makeTown(SEASONS[0]); }
+  resetAttract(); layout();
+  const best = Math.max(0, ...Object.values(profile.best || {})), stars = Object.values(profile.stars || {}).reduce((a, b) => a + b, 0);
+  $('bestChip').innerHTML = best ? `Best <b>${fmt(best)}</b> · <b>${stars}</b>/12 stars` : ''; $('bestChip').hidden = !best;
+  { const pref = store.get(HOW_KEY, null); $('howFold').open = pref ? pref === 'open' : !profile.tutorial; }
 }
 const unlocked = (i) => i === 0 || (profile.stars[SEASONS[i - 1].id] || 0) >= 1;
 function showSeasons() {

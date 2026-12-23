@@ -53,7 +53,7 @@ body {
 #game { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; background: var(--wall); }
 .hud { position: absolute; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; pointer-events: none;
   padding: max(8px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) 0 max(12px, env(safe-area-inset-left)); text-shadow: 0 1px 0 #000; }
-.score { font-family: var(--display); font-size: 34px; line-height: 1; letter-spacing: 0.01em; font-variant-numeric: tabular-nums; color: var(--paper); }
+.score { transform-origin: 0 70%; font-family: var(--display); font-size: 34px; line-height: 1; letter-spacing: 0.01em; font-variant-numeric: tabular-nums; color: var(--paper); }
 .sub { margin-top: 4px; display: flex; gap: 0.5em; align-items: baseline; font-family: var(--mono); font-weight: 500; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--dim); font-variant-numeric: tabular-nums; }
 .sub b { color: var(--paper); font-weight: 700; margin-right: 0.6em; }
 .hprow { margin-top: 5px; display: flex; align-items: center; gap: 8px; font: 500 11px var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--dim); }
@@ -157,6 +157,84 @@ kbd { font: 500 12px var(--mono); color: var(--paper); border: 1px solid #484e5b
 .card span { color: #c4c8d0; }
 .card i { background: #1a1d25; border-color: #5a6274; }
 .cards p { color: #b4b8c0; }
+/* ---- design pass 2 (2026-12-23): live attract scene, title over its lower edge, one big PLAY, the rules folded away */
+#screenStart { display: block; padding: 0; background: transparent; }
+.start { min-height: 100%; display: flex; flex-direction: column; }
+.start-scene { flex: none; height: 42vh; height: 42svh; min-height: 190px; pointer-events: none; }
+.start-body { position: relative; flex: 1 0 auto; padding: 0 max(20px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left)); background: rgba(var(--scrim), 0.95); }
+.start-body::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 130px; pointer-events: none; background: linear-gradient(rgba(var(--scrim), 0), rgba(var(--scrim), 0.95)); }
+.start-col { position: relative; width: 100%; max-width: 440px; margin-inline: auto; display: grid; gap: 14px; }
+.start-col > * { margin: 0; min-width: 0; }
+.start-head { margin-top: -104px; display: grid; gap: 4px; }
+.start-head .kicker { text-shadow: 0 1px 0 rgba(0, 0, 0, 0.6); }
+.start .logo { font-size: clamp(66px, min(20vw, 11.5vh), 108px); line-height: 0.84; text-shadow: 0 3px 0 rgba(0, 0, 0, 0.35); }
+.pitch { margin: 0; max-width: 34em; color: var(--dim); font-size: 16px; line-height: 1.42; text-wrap: pretty; }
+.pitch strong { color: var(--paper); font-weight: 600; }
+.play-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 2px; }
+.btn-play { flex: 1 1 100%; max-width: 360px; min-height: 58px; display: inline-flex; align-items: center; justify-content: center; gap: 12px; font-size: 18px; letter-spacing: 0.18em; }
+.btn-play svg { width: 16px; height: 16px; flex: none; }
+.chip { margin: 0; padding: 4px 9px; border: 1px solid var(--line); border-radius: 3px; background: rgba(11, 13, 17, 0.55); font: 500 12px var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--dim); font-variant-numeric: tabular-nums; }
+.chip b { color: var(--acc); font-weight: 700; }
+.chip:empty { display: none; }
+.sec-row { display: flex; flex-wrap: wrap; gap: 8px; max-width: 360px; }
+.sec-btn { flex: 1 1 0; min-width: max-content; min-height: 44px; padding: 0 14px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid #4a505c; border-radius: 3px; background: rgba(11, 13, 17, 0.45); color: var(--paper); cursor: pointer; font: 700 12px var(--body); letter-spacing: 0.14em; text-transform: uppercase; white-space: nowrap; }
+.sec-btn svg { width: 16px; height: 16px; flex: none; }
+.sec-btn[aria-expanded="true"] { border-color: var(--acc); color: var(--acc); }
+.howto { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.howto > summary { min-height: 48px; display: flex; align-items: center; justify-content: space-between; cursor: pointer; list-style: none; font: 600 12px var(--body); letter-spacing: 0.24em; text-transform: uppercase; color: var(--paper); }
+.howto > summary::-webkit-details-marker { display: none; }
+.howto > summary::after { content: ""; width: 8px; height: 8px; margin-right: 6px; border-right: 2px solid var(--dim); border-bottom: 2px solid var(--dim); transform: translateY(-2px) rotate(45deg); transition: transform 0.2s; }
+.howto[open] > summary::after { transform: translateY(2px) rotate(-135deg); }
+.howto > summary:focus-visible { outline: 2px solid var(--paper); outline-offset: 2px; }
+.howto-body { display: grid; gap: 14px; padding: 2px 0 18px; }
+.howto-body > * { margin: 0; }
+.start-more { display: grid; gap: 10px; margin-top: 6px; }
+.start-more > * { margin: 0; }
+/* buttons: pressed, hover (desktop), focus */
+.btn, .link-btn, .sec-btn, .lb-tabs button, .icon-btn { transition: transform 0.08s ease-out, filter 0.12s, border-color 0.12s, background-color 0.12s; }
+.btn:active, .link-btn:active, .sec-btn:active, .lb-tabs button:active, .icon-btn:active { transform: translateY(1px) scale(0.97); }
+@media (hover: hover) { .sec-btn:hover, .link-btn.ghost:hover, .lb-tabs button:hover { border-color: var(--paper); } .icon-btn:hover { background: rgba(235, 231, 223, 0.14); } }
+.sec-btn:focus-visible { outline: 2px solid var(--paper); outline-offset: 3px; }
+/* screen transitions */
+.screen:not([hidden]) { animation: scr-in 0.22s ease-out both; }
+@keyframes scr-in { from { opacity: 0; } }
+.screen:not([hidden]) .start-col, .screen:not([hidden]) .menu { animation: scr-up 0.24s ease-out both; }
+@keyframes scr-up { from { transform: translateY(10px); } }
+.hud:not([hidden]) { animation: hud-in 0.25s ease-out 0.05s both; }
+@keyframes hud-in { from { opacity: 0; transform: translateY(-8px); } }
+.fader { position: absolute; inset: 0; z-index: 4; pointer-events: none; opacity: 0; background: var(--night); }
+.fader.go { animation: fade-out 0.24s ease-out both; }
+@keyframes fade-out { from { opacity: 0.85; } to { opacity: 0; } }
+/* results: score counts up, NEW BEST stamp, stats one after another, the big "again" button first */
+.score-wrap { position: relative; display: flex; align-items: flex-end; gap: 14px; flex-wrap: wrap; }
+.stamp { align-self: center; padding: 5px 10px 4px; border: 2px solid var(--acc); border-radius: 3px; color: var(--acc); font: 400 18px var(--display); letter-spacing: 0.08em; text-transform: uppercase; transform: rotate(-7deg); background: rgba(11, 13, 17, 0.5); }
+.stamp:not([hidden]) { animation: stamp-in 0.32s cubic-bezier(0.2, 1.6, 0.4, 1) 0.75s both; }
+@keyframes stamp-in { from { opacity: 0; transform: rotate(-7deg) scale(2.2); } }
+#screenOver:not([hidden]) .stats > div { animation: stat-in 0.28s ease-out both; }
+#screenOver:not([hidden]) .stats > div:nth-child(1) { animation-delay: 0.28s; }
+#screenOver:not([hidden]) .stats > div:nth-child(2) { animation-delay: 0.35s; }
+#screenOver:not([hidden]) .stats > div:nth-child(3) { animation-delay: 0.42s; }
+#screenOver:not([hidden]) .stats > div:nth-child(4) { animation-delay: 0.49s; }
+#screenOver:not([hidden]) .stats > div:nth-child(5) { animation-delay: 0.56s; }
+@keyframes stat-in { from { opacity: 0; transform: translateY(8px); } }
+#screenOver .cta-row .btn { flex: 1 1 100%; max-width: 360px; min-height: 56px; font-size: 17px; letter-spacing: 0.16em; }
+@media (min-aspect-ratio: 5/4) {
+  #screenStart { background: linear-gradient(90deg, rgba(var(--scrim), 0.94) 0, rgba(var(--scrim), 0.88) 36%, rgba(var(--scrim), 0.35) 52%, rgba(var(--scrim), 0) 64%); }
+  .start { display: block; }
+  .start-scene { display: none; }
+  .start-body { width: min(48%, 500px); background: none; padding: max(16px, env(safe-area-inset-top)) 16px max(18px, env(safe-area-inset-bottom)) max(26px, env(safe-area-inset-left)); }
+  .start-body::before { display: none; }
+  .start-col { margin: 0; max-width: none; gap: 11px; }
+  .start-head { margin-top: 0; }
+  .start .logo { font-size: clamp(50px, min(15.5vh, 8vw), 112px); }
+  .pitch { font-size: 15px; line-height: 1.38; }
+  .btn-play { min-height: 56px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .screen:not([hidden]), .screen:not([hidden]) .start-col, .screen:not([hidden]) .menu, .hud:not([hidden]), #screenOver:not([hidden]) .stats > div, .stamp:not([hidden]) { animation-duration: 0.01s; animation-delay: 0s; }
+  .fader.go { animation: none; }
+}
+#stage { --scrim: 18, 16, 20; }
 </style>
 <!-- /source:head -->
 </head>
@@ -175,30 +253,46 @@ kbd { font: 500 12px var(--mono); color: var(--paper); border: 1px solid #484e5b
     </div>
   </div>
   <div class="hint" id="hint" hidden>Drag to move · double-tap to BLAST</div>
+  <div class="fader" id="fader" aria-hidden="true"></div>
   <div class="cards" id="cards" hidden><div class="box"><p class="kicker">Workbench</p><h2 id="cardsTitle">Wave cleared</h2><p>Bolt one part on. It stays for the whole run.</p><div class="row" id="cardRow"></div></div></div>
 
   <section class="screen" id="screenStart" aria-label="Start">
-    <div class="menu">
-      <div class="main">
-        <p class="kicker">Scrap · stick · blast</p>
-        <h1 class="logo">Magnet<br><span>core</span></h1>
-        <p class="lede">You are a magnet with ambitions, loose in a junkyard full of robots that want you switched off. Everything metal sticks to you, the robots included. <strong>Then you let go of all of it at once.</strong></p>
-        <dl class="keys">
-          <dt><kbd>Drag</kbd></dt><dd>The core follows your thumb. Scrap it touches sticks and the blob grows, and gets slower.</dd>
-          <dt><kbd>Double-tap</kbd> <kbd>Space</kbd></dt><dd>Blast: every stuck piece flies outward and wrecks the first robot it meets. Needs 3 pieces.</dd>
-          <dt><kbd>Crowd</kbd></dt><dd>Each extra robot in one blast is worth more. Let them pile on first.</dd>
-          <dt><kbd>Bullets</kbd></dt><dd>Knock pieces off the blob. A hit on the bare core costs a heart.</dd>
-        </dl>
-        <div class="cta-row"><button class="btn" id="btnPlay" type="button"><span>Switch on</span></button><button class="link-btn ghost" id="btnDaily" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="1.5"/><path d="M4 10h16M8.5 3v4M15.5 3v4"/><path d="M8 14h2M14 14h2M8 17h2"/></svg>Daily challenge</button></div>
-        <p class="best" id="bestStart"></p>
-        <div class="skins"><p class="label" id="skinLabel">Core</p><div class="skin-row" id="skinRow"></div></div>
-        <div class="sub-row"><a class="link-btn" data-hub href="https://lennify44.github.io/arcade/" target="_blank" rel="noopener">All games</a></div>
-      </div>
-      <div class="side">
-        <h2 class="label">World leaderboard <span id="lbWho"></span></h2>
-        <div class="lb-tabs" id="lbTabs"><button type="button" data-lb="alltime" aria-pressed="true">All time</button><button type="button" data-lb="daily" aria-pressed="false">Today</button><button type="button" data-lb="challenge" aria-pressed="false">Daily challenge</button></div>
-        <ol class="toplist" id="lbList"><li class="none">Loading…</li></ol>
-      </div>
+    <div class="start">
+      <div class="start-scene" aria-hidden="true"></div>
+      <div class="start-body"><div class="start-col">
+        <div class="start-head">
+          <p class="kicker">Scrap · stick · blast</p>
+          <h1 class="logo">Magnet<br><span>Core</span></h1>
+        </div>
+        <p class="pitch">A magnet loose in a junkyard. Scrap sticks to you, so do the robots. <strong>Then you let go of all of it at once.</strong></p>
+        <div class="play-row">
+          <button class="btn btn-play" id="btnPlay" type="button"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg><span>Switch on</span></button>
+          <p class="best chip" id="bestStart"></p>
+        </div>
+        <div class="sec-row">
+          <button class="sec-btn" id="btnDaily" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="1.5"/><path d="M4 10h16M8.5 3v4M15.5 3v4"/><path d="M8 14h2M14 14h2M8 17h2"/></svg>Daily challenge</button>
+          <button class="sec-btn" id="btnSkins" type="button" aria-expanded="false" aria-controls="panelSkins">Core</button>
+        </div>
+        <div class="skins" id="panelSkins" hidden><p class="label" id="skinLabel">Core</p><div class="skin-row" id="skinRow"></div></div>
+        <details class="howto" id="howto">
+          <summary>How to play</summary>
+          <div class="howto-body">
+            <p class="lede">You are a magnet with ambitions, loose in a junkyard full of robots that want you switched off. Everything metal sticks to you, the robots included. <strong>Then you let go of all of it at once.</strong></p>
+            <dl class="keys">
+              <dt><kbd>Drag</kbd></dt><dd>The core follows your thumb. Scrap it touches sticks and the blob grows, and gets slower.</dd>
+              <dt><kbd>Double-tap</kbd> <kbd>Space</kbd></dt><dd>Blast: every stuck piece flies outward and wrecks the first robot it meets. Needs 3 pieces.</dd>
+              <dt><kbd>Crowd</kbd></dt><dd>Each extra robot in one blast is worth more. Let them pile on first.</dd>
+              <dt><kbd>Bullets</kbd></dt><dd>Knock pieces off the blob. A hit on the bare core costs a heart.</dd>
+            </dl>
+          </div>
+        </details>
+        <div class="start-more">
+          <h2 class="label">World leaderboard <span id="lbWho"></span></h2>
+          <div class="lb-tabs" id="lbTabs"><button type="button" data-lb="alltime" aria-pressed="true">All time</button><button type="button" data-lb="daily" aria-pressed="false">Today</button><button type="button" data-lb="challenge" aria-pressed="false">Daily challenge</button></div>
+          <ol class="toplist" id="lbList"><li class="none">Loading…</li></ol>
+          <div class="sub-row"><a class="link-btn" data-hub href="https://lennify44.github.io/arcade/" target="_blank" rel="noopener">All games</a></div>
+        </div>
+      </div></div>
     </div>
   </section>
 
@@ -215,7 +309,7 @@ kbd { font: 500 12px var(--mono); color: var(--paper); border: 1px solid #484e5b
     <div class="menu">
       <div class="main">
         <p class="kicker" id="overEyebrow">Core scrapped</p>
-        <h1 class="logo" id="overTitle" style="font-size: clamp(52px, min(14vw, 20vh), 104px)">0</h1>
+        <div class="score-wrap"><h1 class="logo" id="overTitle" style="font-size: clamp(52px, min(14vw, 20vh), 104px)">0</h1><span class="stamp" id="overStamp" hidden>New best</span></div>
         <dl class="stats">
           <div><dt>Wave</dt><dd id="overWave">1</dd></div>
           <div><dt>Robots</dt><dd id="overKills">0</dd></div>
@@ -403,6 +497,7 @@ function startRun(daily) {
   $('hud').hidden = false; $('hint').hidden = false; $('hint').classList.remove('fade');
   game.coach = profile.runs < 2 ? 0 : -1; if (game.coach < 0) setTimeout(() => $('hint').classList.add('fade'), 4000); else coachSay();
   scatterScrap(16); nextWave(); Sound.startBeat(); updateHud();
+  ATT.on = false; HUDFX.length = 0; fadeIn(); hudTarget();
 }
 function nextWave() {
   game.wave++; game.picking = false; $('cards').hidden = true;
@@ -437,7 +532,7 @@ function endRun() {
   if (game.daily) { const k = todayKey(); profile.daily = profile.daily && profile.daily.day === k ? profile.daily : { day: k, best: 0 }; profile.daily.best = Math.max(profile.daily.best, sc); }
   profile.best = Math.max(profile.best, sc); profile.bestWave = Math.max(profile.bestWave, game.wave); profile.bestBlast = Math.max(profile.bestBlast, game.bestBlast); profile.runs++; saveProfile();
   $('overEyebrow').textContent = game.daily ? `Daily challenge · today's best ${fmt(profile.daily.best)}` : isBest && sc > 0 ? 'New best score' : 'Core scrapped';
-  $('overTitle').textContent = fmt(sc);
+  $('overTitle').textContent = fmt(sc); countUp($('overTitle'), sc); $('overStamp').hidden = !(isBest && sc > 0);
   $('overWave').textContent = game.wave; $('overKills').textContent = game.kills; $('overBlast').textContent = game.bestBlast; $('overBest').textContent = fmt(profile.best);
   $('overTip').textContent = game.blasts < 2 ? 'Double-tap to BLAST: every stuck piece flies out and wrecks a robot.' : game.bestBlast < 5 ? 'Wait until robots crowd around you, then blast: every extra robot in one blast is worth more.' : 'Shooters knock pieces off your blob. Ram them first, or blast before they whittle you down.';
   $('hud').hidden = true; $('hint').hidden = true; $('cards').hidden = true; $('screenOver').hidden = false;
@@ -625,7 +720,7 @@ function hitFoe(f, dmg, how) {
   let mult = 1;
   if (how === 'blast' || how === 'chain') { game.blastKills++; mult = game.blastKills; game.bestBlast = Math.max(game.bestBlast, game.blastKills); }
   else if (how === 'ram') game.rams++;
-  const pts = K.pts * mult; game.score += pts;
+  const pts = K.pts * mult; game.score += pts; sparksToHud(f.x, f.y, K.col, BOSSES.has(f.kind) ? 8 : mult >= 3 ? 3 : 2);
   pop(mult > 1 ? `+${fmt(pts)} ×${mult}` : `+${fmt(pts)}`, f.x, f.y - 20, mult >= 5 ? '#e2732f' : mult >= 3 ? '#d8a22a' : '#ebe7df', 0.9, Math.min(1.8, 0.9 + mult * 0.06));
   if (how === 'blast' && has('heal') && game.blastKills === 6 && game.hp < game.maxHp) { game.hp++; pop('+1 HEART', game.core.x, game.core.y - 50, '#9ccf7a', 1.1, 1.3); updateHud(); }
   const CALLS = { 3: 'NICE', 5: 'SMASHING', 10: 'MEGA BLAST', 15: 'SCRAPOCALYPSE', 25: 'JUNKYARD KING' }; if ((how === 'blast' || how === 'chain') && CALLS[game.blastKills]) { game.call = { text: CALLS[game.blastKills], t: 0, big: game.blastKills >= 10 }; Sound.perfect(); }
@@ -640,7 +735,7 @@ function hitFoe(f, dmg, how) {
 }
 function hurtCore() {
   if (game.hurtT > 0 || game.dying) return;
-  game.hp--; game.hurtT = 1; game.shake = 22; game.flash = 0.35; game.freeze = 0.08; Sound.hurt(); updateHud();
+  game.hp--; game.hurtT = 1; game.shake = 22; game.flash = 0.35; game.freeze = 0.08; Sound.hurt(); updateHud(); shakeEl($('hp'));
   burst(game.core.x, game.core.y, '#e0503c', 22, 360);
   if (game.hp <= 0) { game.dying = 1.2; Sound.over(); Sound.stopBeat(); burst(game.core.x, game.core.y, '#5ec8dc', 60, 600); game.call = { text: 'CORE SCRAPPED', t: 0, big: true }; }
 }
@@ -809,7 +904,7 @@ function drawFrame() {
   if (!ART.grain) initArt();
   const fk = Math.ceil(L.AH); if (!ART.floor || ART.floor.key !== fk) { ART.floor = floorArt(L.AH); ART.floor.key = fk; }
   ctx.fillStyle = '#101217'; ctx.fillRect(0, 0, W, H);
-  const sh = game.shake;
+  const sh = RM ? 0 : game.shake;
   ctx.save(); ctx.translate(L.ox + (sh ? rnd(-sh, sh) * 0.5 : 0), L.oy + (sh ? rnd(-sh, sh) * 0.5 : 0)); ctx.scale(s, s);
   // the junkyard floor
   ctx.drawImage(ART.floor, 0, 0, AW, fk);
@@ -833,7 +928,7 @@ function drawFrame() {
   for (const p of game.parts) { ctx.globalAlpha = clamp(p.life / p.max * 1.5, 0, 1); ctx.fillStyle = p.c; const z = Math.max(2, Math.round(p.r * 1.6)); ctx.fillRect(Math.round(p.x - z / 2), Math.round(p.y - z / 2), z, z); }
   ctx.globalAlpha = 1;
   ctx.textAlign = 'center'; ctx.lineJoin = 'round';
-  for (const p of game.pops) { ctx.globalAlpha = clamp(p.life / p.max * 2, 0, 1); const big = p.size >= 1.2, sz = Math.round((big ? 21 : 19) * p.size); ctx.font = big ? `${sz}px "Saira Stencil One", Impact, sans-serif` : `700 ${sz}px "Saira Semi Condensed", "Arial Narrow", sans-serif`; ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(11,13,17,0.9)'; ctx.strokeText(p.t, p.x, p.y); ctx.fillStyle = p.c; ctx.fillText(p.t, p.x, p.y); }
+  for (const p of game.pops) { ctx.globalAlpha = clamp(p.life / p.max * 2, 0, 1); const big = p.size >= 1.2, sz = Math.round((big ? 21 : 19) * p.size); ctx.font = big ? `${sz}px "Saira Stencil One", Impact, sans-serif` : `700 ${Math.round(sz * 0.9)}px "Spline Sans Mono", ui-monospace, monospace`; ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(11,13,17,0.9)'; ctx.strokeText(p.t, p.x, p.y); ctx.fillStyle = p.c; ctx.fillText(p.t, p.x, p.y); }
   ctx.globalAlpha = 1;
   ctx.restore();
   ctx.fillStyle = ART.grainPat || 'rgba(0,0,0,0)'; ctx.fillRect(0, 0, W, H);
@@ -851,8 +946,158 @@ function drawFrame() {
   }
   if (game.call) { game.call.t += 1 / 60; const cl = game.call, a = clamp(1.4 - cl.t, 0, 1), sc = 1 + Math.max(0, 0.25 - cl.t) * 2; ctx.save(); ctx.translate(W / 2, H * 0.26); ctx.scale(sc, sc); ctx.globalAlpha = a; ctx.font = `${Math.round(Math.min(cl.big ? 58 : 48, W / 8))}px "Saira Stencil One", Impact, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round'; ctx.lineWidth = 8; ctx.strokeStyle = 'rgba(11,13,17,0.92)'; ctx.strokeText(cl.text, 0, 0); ctx.fillStyle = cl.big ? ACC : BRASS; ctx.fillText(cl.text, 0, 0); ctx.restore(); ctx.globalAlpha = 1; if (cl.t > 1.4) game.call = null; }
   if (game.slow > 0) { ctx.fillStyle = `rgba(216,162,42,${0.1 * Math.min(1, game.slow * 4)})`; ctx.fillRect(0, 0, W, H); }
-  if (game.flash > 0) { ctx.fillStyle = game.hurtT > 0.6 ? `rgba(224,80,60,${game.flash})` : `rgba(235,231,223,${game.flash * 0.7})`; ctx.fillRect(0, 0, W, H); }
+  drawHudFx();
+  if (game.flash > 0 && !RM) { ctx.fillStyle = game.hurtT > 0.6 ? `rgba(224,80,60,${game.flash})` : `rgba(235,231,223,${game.flash * 0.7})`; ctx.fillRect(0, 0, W, H); }
 }
+
+// ---------- feel helpers (2026-12-23): reduced motion, fades, results count-up, points that fly into the score
+const RM = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+let FXDT = 0, countTok = 0;
+function fadeIn() { const f = $('fader'); if (!f || RM) return; f.classList.remove('go'); void f.offsetWidth; f.classList.add('go'); }
+function countUp(el, to, ms = 800) {
+  const tok = ++countTok, t0 = performance.now();
+  if (RM || to <= 0) { el.textContent = fmt(to); return; }
+  const step = (now) => { if (tok !== countTok) return; const k = Math.min(1, (now - t0) / ms); el.textContent = fmt(to * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); };
+  el.textContent = '0'; requestAnimationFrame(step);
+}
+function bestChip(el, best, extra) { el.textContent = ''; if (!best) return; const b = mk('b'); b.textContent = fmt(best); el.append('Best ', b, extra ? ` · ${extra}` : ''); }
+function shakeEl(el) { if (!RM && el && el.animate) el.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-5px)' }, { transform: 'translateX(4px)' }, { transform: 'translateX(-2px)' }, { transform: 'translateX(0)' }], { duration: 260, easing: 'ease-out' }); }
+const HUDFX = [], HUDT = { x: 46, y: 26 };
+function hudTarget() { const r = $('score').getBoundingClientRect(), c = cv.getBoundingClientRect(); if (r && r.width) { HUDT.x = r.left - c.left + Math.min(46, r.width / 2); HUDT.y = r.top - c.top + r.height * 0.55; } }
+function bumpScore() { const el = $('score'); if (!RM && el.animate) el.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.16)', offset: 0.35 }, { transform: 'scale(1)' }], { duration: 240, easing: 'ease-out' }); }
+function sparksToHud(x, y, c, n) {
+  if (RM) { bumpScore(); return; }
+  const sx = L.ox + x * L.s, sy = L.oy + y * L.s;
+  for (let i = 0; i < n && HUDFX.length < 40; i++) HUDFX.push({ x0: sx, y0: sy, cx: sx - rnd(40, 160), cy: sy - rnd(30, 120), c, t: -i * 0.045, d: rnd(0.42, 0.55), last: i === n - 1 });
+}
+function drawHudFx() {
+  for (let i = HUDFX.length - 1; i >= 0; i--) {
+    const p = HUDFX[i]; p.t += FXDT; if (p.t < 0) continue;
+    const k = Math.min(1, p.t / p.d), e = k * k, u = 1 - e;
+    const x = u * u * p.x0 + 2 * u * e * p.cx + e * e * HUDT.x, y = u * u * p.y0 + 2 * u * e * p.cy + e * e * HUDT.y, q = k > 0.85 ? 4 : 6;
+    ctx.fillStyle = INK; ctx.fillRect(Math.round(x - q / 2 - 1.5), Math.round(y - q / 2 - 1.5), q + 3, q + 3); ctx.fillStyle = p.c; ctx.fillRect(Math.round(x - q / 2), Math.round(y - q / 2), q, q);
+    if (k >= 1) { HUDFX.splice(i, 1); if (p.last) bumpScore(); }
+  }
+}
+
+// ---------- attract scene on the start screen: the core gathers scrap, robots pile on, then it all goes off at once.
+// Its own tiny world drawn with the game's sprites; it never touches `game` and stops as soon as a run starts.
+const ATT = { on: false, t: 0, phase: 'gather', pt: 0, core: { x: 210, y: 120, spin: 0 }, pieces: [], free: [], foes: null, shards: [], parts: [], pops: [], rings: [], shake: 0, flash: 0, box: { w: 420, h: 300 } };
+const ATT_KINDS = ['walker', 'runner', 'walker', 'shooter', 'walker', 'charger'];
+function attBlobR() { const n = ATT.pieces.length; return n ? CORE_R + PIECE_R * 2 + PIECE_R * 1.2 * Math.sqrt(n - 1) : CORE_R; }
+function attractReset() {
+  const B = ATT.box; Object.assign(ATT, { t: 0, phase: 'gather', pt: 0, shake: 0, flash: 0 }); ATT.core.x = B.w / 2; ATT.core.y = B.h / 2;
+  ATT.pieces.length = 0; ATT.shards.length = 0; ATT.parts.length = 0; ATT.pops.length = 0; ATT.rings.length = 0;
+  ATT.free = Array.from({ length: 14 }, () => { const p = newPiece(); return { x: rnd(30, B.w - 30), y: rnd(24, B.h - 24), c: p.c, shape: p.shape, rot: p.rot, fly: 0 }; });
+  ATT.foes = ATT_KINDS.map((kind, i) => { const a = i / ATT_KINDS.length * TAU + 0.4, K = KINDS[kind]; return { kind, r: K.r, x: B.w / 2 + Math.cos(a) * (B.w * 0.62), y: B.h / 2 + Math.sin(a) * (B.h * 0.7), spin: rnd(0, 6), cling: false, ca: 0, wait: i * 0.55, dead: false }; });
+}
+function attBurst(x, y, c, n, sp) { for (let i = 0; i < n; i++) { const a = rnd(0, TAU), v = rnd(sp * 0.3, sp); ATT.parts.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: rnd(0.3, 0.7), max: 0.7, c, r: rnd(2, 5) }); } }
+function attractUpdate(dt) {
+  if (!ATT.foes) attractReset();
+  ATT.t += dt; ATT.pt += dt; ATT.shake = Math.max(0, ATT.shake - dt * 50); ATT.flash = Math.max(0, ATT.flash - dt);
+  const B = ATT.box, c = ATT.core, R = attBlobR();
+  if (ATT.phase === 'gather') {
+    // a lazy figure eight through the yard, slowing as the blob grows
+    const sp = 0.55 / (1 + ATT.pieces.length * 0.03), tx = B.w / 2 + Math.sin(ATT.pt * sp * 1.3) * B.w * 0.27, ty = B.h / 2 + Math.sin(ATT.pt * sp * 2.6) * B.h * 0.16;
+    const ox = c.x, oy = c.y; c.x = lerp(c.x, tx, 1 - Math.pow(0.1, dt)); c.y = lerp(c.y, ty, 1 - Math.pow(0.1, dt)); c.spin += Math.hypot(c.x - ox, c.y - oy) * 0.02 + dt * 0.6;
+    for (const s of ATT.free) {
+      if (!s.fly && Math.hypot(s.x - c.x, s.y - c.y) < R + 60) s.fly = 1;
+      if (s.fly) { s.x = lerp(s.x, c.x, 1 - Math.pow(0.0005, dt)); s.y = lerp(s.y, c.y, 1 - Math.pow(0.0005, dt)); if (Math.hypot(s.x - c.x, s.y - c.y) < R) { s.gone = true; ATT.pieces.push({ c: s.c, shape: s.shape, rot: s.rot }); ATT.rings.push({ x: s.x, y: s.y, r: 4, max: 16, life: 0.2, c: '#d8a22a' }); } }
+    }
+    ATT.free = ATT.free.filter((s) => !s.gone);
+    for (const f of ATT.foes) {
+      if (f.dead) continue; f.wait -= dt; if (f.wait > 0) continue;
+      if (f.cling) { f.ca += dt * 0.6; const d = attBlobR() + f.r * 0.55; f.x = c.x + Math.cos(f.ca) * d; f.y = c.y + Math.sin(f.ca) * d; f.spin += dt * 3; continue; }
+      const a = Math.atan2(c.y - f.y, c.x - f.x), v = KINDS[f.kind].speed * 0.7; f.x += Math.cos(a) * v * dt; f.y += Math.sin(a) * v * dt; f.spin += dt;
+      if (Math.hypot(f.x - c.x, f.y - c.y) < R + f.r * 0.6) { f.cling = true; f.ca = Math.atan2(f.y - c.y, f.x - c.x); ATT.rings.push({ x: f.x, y: f.y, r: 6, max: 26, life: 0.2, c: '#5ec8dc' }); }
+    }
+    const stuck = ATT.foes.filter((f) => f.cling && !f.dead).length;
+    if ((ATT.pieces.length >= 9 && stuck >= 3) || ATT.pt > 9) attractBlast();
+  } else if (ATT.phase === 'blast') {
+    if (ATT.pt > 1.6) { attractReset(); }
+  }
+  for (const sd of ATT.shards) {
+    sd.life -= dt; sd.x += sd.vx * dt; sd.y += sd.vy * dt; sd.vx *= Math.pow(0.05, dt); sd.vy *= Math.pow(0.05, dt); sd.rot += dt * 8;
+    for (const f of ATT.foes) if (!f.dead && Math.hypot(f.x - sd.x, f.y - sd.y) < f.r + PIECE_R) attKill(f);
+  }
+  ATT.shards = ATT.shards.filter((sd) => sd.life > 0);
+  for (let i = ATT.parts.length - 1; i >= 0; i--) { const p = ATT.parts[i]; p.life -= dt; p.x += p.vx * dt; p.y += p.vy * dt; p.vx *= Math.pow(0.2, dt); p.vy *= Math.pow(0.2, dt); if (p.life <= 0) ATT.parts.splice(i, 1); }
+  for (let i = ATT.pops.length - 1; i >= 0; i--) { const p = ATT.pops[i]; p.life -= dt; p.y -= 40 * dt; if (p.life <= 0) ATT.pops.splice(i, 1); }
+  for (let i = ATT.rings.length - 1; i >= 0; i--) { const r = ATT.rings[i]; r.life -= dt; r.r = lerp(r.r, r.max, 0.2); if (r.life <= 0) ATT.rings.splice(i, 1); }
+}
+function attractBlast() {
+  const c = ATT.core, n = ATT.pieces.length, R = attBlobR();
+  ATT.phase = 'blast'; ATT.pt = 0; ATT.kills = 0;
+  for (let i = 0; i < n; i++) { const a = i * 2.39996 + c.spin, d = CORE_R + PIECE_R + PIECE_R * 1.2 * Math.sqrt(i), p = ATT.pieces[i], v = rnd(560, 720); ATT.shards.push({ x: c.x + Math.cos(a) * d, y: c.y + Math.sin(a) * d, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 0.6, c: p.c, shape: p.shape, rot: p.rot }); }
+  ATT.pieces.length = 0;
+  for (const f of ATT.foes) if (!f.dead && (f.cling || Math.hypot(f.x - c.x, f.y - c.y) < R * 1.6 + 60)) attKill(f);
+  ATT.rings.push({ x: c.x, y: c.y, r: CORE_R, max: R * 1.6 + 60, life: 0.45, c: BRASS }, { x: c.x, y: c.y, r: CORE_R, max: (R * 1.6 + 60) * 0.7, life: 0.35, c: ACC });
+  ATT.shake = 10; ATT.flash = 0.18;
+}
+function attKill(f) {
+  f.dead = true; ATT.kills = (ATT.kills || 0) + 1; const K = KINDS[f.kind], m = ATT.kills;
+  ATT.pops.push({ t: m > 1 ? `+${fmt(K.pts * m)} ×${m}` : `+${fmt(K.pts)}`, x: f.x, y: f.y - 18, c: m >= 5 ? ACC : m >= 3 ? BRASS : '#ebe7df', life: 0.9, max: 0.9 });
+  if (m === 3) ATT.pops.push({ t: 'NICE', x: ATT.core.x, y: ATT.core.y - 60, c: BRASS, life: 1.1, max: 1.1, big: true });
+  if (m === 5) ATT.pops.push({ t: 'SMASHING', x: ATT.core.x, y: ATT.core.y - 60, c: ACC, life: 1.2, max: 1.2, big: true });
+  attBurst(f.x, f.y, K.col, 14, 300); attBurst(f.x, f.y, '#ebe7df', 4, 200);
+  ATT.rings.push({ x: f.x, y: f.y, r: f.r, max: f.r * 2.6, life: 0.3, c: K.col });
+}
+function drawAttract() {
+  const { W, H } = L, land = W / H >= 1.25;
+  ctx.setTransform(L.dpr, 0, 0, L.dpr, 0, 0);
+  if (!ART.grain) initArt();
+  const fk = Math.ceil(L.AH); if (!ART.floor || ART.floor.key !== fk) { ART.floor = floorArt(L.AH); ART.floor.key = fk; }
+  ctx.fillStyle = '#101217'; ctx.fillRect(0, 0, W, H);
+  // a patch of the yard: full width in portrait (top 42 %), the right part of the screen in landscape
+  const bx = land ? W * 0.42 : 0, bw = W - bx, bh = land ? H : H * 0.42, k = land ? Math.max(bw / AW, bh / 420) : bw / AW, boxH = Math.min(fk, bh / k);
+  const actH = land ? boxH : Math.max(160, (bh - 100) / k);
+  if (ATT.box.w !== AW || Math.abs(ATT.box.h - actH) > 1) { ATT.box = { w: AW, h: actH }; ATT.foes = null; attractReset(); }
+  const sh = RM ? 0 : ATT.shake;
+  ctx.save(); ctx.translate(Math.round(bx + (bw - AW * k) / 2 + (sh ? rnd(-sh, sh) * 0.4 : 0)), Math.round(sh ? rnd(-sh, sh) * 0.4 : 0)); ctx.scale(k, k);
+  // the yard's plates without its hazard-striped rim, tiled across the whole width in landscape
+  const fy = Math.max(0, Math.min(fk - boxH, fk * 0.3)), tx0 = land ? -Math.ceil((bx + (bw - AW * k) / 2) / (AW * k)) * AW : 0;
+  for (let x = tx0; x < (land ? W / k : AW); x += AW) ctx.drawImage(ART.floor, 36, fy * 2, (AW - 36) * 2, boxH * 2, x, 0, AW, boxH);
+  const c = ATT.core;
+  if (ATT.phase === 'gather') { ctx.strokeStyle = 'rgba(94,200,220,0.35)'; ctx.lineWidth = 2; ctx.setLineDash([6, 10]); ctx.lineDashOffset = -ATT.t * 40; ctx.beginPath(); ctx.arc(c.x, c.y, attBlobR() + 60, 0, TAU); ctx.stroke(); ctx.setLineDash([]); ctx.lineDashOffset = 0; }
+  for (const s of ATT.free) drawScrap(s.x, s.y, s.c, s.shape, s.rot);
+  for (const f of ATT.foes || []) {
+    if (f.dead || f.wait > 0) continue;
+    const face = Math.atan2(c.y - f.y, c.x - f.x), D = Math.ceil(f.r * 2.4 + 8);
+    ctx.save(); ctx.translate(f.x, f.y);
+    ctx.fillStyle = 'rgba(0,0,0,0.3)'; ctx.beginPath(); ctx.ellipse(3, 5, f.r * 1.02, f.r * 0.9, 0, 0, TAU); ctx.fill();
+    ctx.rotate(face);
+    for (const sd of [-1, 1]) { const w = f.cling ? 0 : Math.sin(f.spin * 14 + sd) * 5; ctx.beginPath(); ctx.moveTo(-f.r * 0.3, sd * f.r * 0.6); ctx.lineTo(-f.r * 0.9 + w, sd * f.r * 1.05); ctx.strokeStyle = INK; ctx.lineWidth = 5; ctx.stroke(); ctx.strokeStyle = '#5a626c'; ctx.lineWidth = 2; ctx.stroke(); }
+    if (f.kind === 'shooter') { ctx.fillStyle = INK; ctx.fillRect(f.r * 0.5 - 1.5, -5.5, f.r * 0.8 + 3, 11); ctx.fillStyle = '#4a515a'; ctx.fillRect(f.r * 0.5, -4, f.r * 0.8, 8); }
+    ctx.drawImage(foeSprite(f.kind, false), -D / 2, -D / 2, D, D);
+    ctx.restore();
+  }
+  if (ATT.phase === 'gather') {
+    const n = ATT.pieces.length;
+    ctx.fillStyle = 'rgba(0,0,0,0.35)'; ctx.beginPath(); ctx.ellipse(c.x + 4, c.y + 6, CORE_R + 4, CORE_R + 2, 0, 0, TAU); ctx.fill();
+    if (n >= 3) { ctx.strokeStyle = `rgba(216,162,42,${0.45 + 0.25 * Math.sin(ATT.t * 6)})`; ctx.lineWidth = 2; ctx.setLineDash([4, 6]); ctx.beginPath(); ctx.arc(c.x, c.y, attBlobR() + 9, 0, TAU); ctx.stroke(); ctx.setLineDash([]); }
+    for (let i = n - 1; i >= 0; i--) { const a = i * 2.39996 + c.spin, d = CORE_R + PIECE_R + PIECE_R * 1.2 * Math.sqrt(i), p = ATT.pieces[i]; drawScrap(c.x + Math.cos(a) * d, c.y + Math.sin(a) * d, p.c, p.shape, p.rot + c.spin); }
+  }
+  drawCore(c);
+  for (const sd of ATT.shards) { ctx.globalAlpha = 0.35; ctx.strokeStyle = sd.c; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(sd.x, sd.y); ctx.lineTo(sd.x - sd.vx * 0.03, sd.y - sd.vy * 0.03); ctx.stroke(); ctx.globalAlpha = 1; drawScrap(sd.x, sd.y, sd.c, sd.shape, sd.rot); }
+  for (const r of ATT.rings) { ctx.globalAlpha = clamp(r.life * 3, 0, 1); ctx.strokeStyle = INK; ctx.lineWidth = 7; ctx.beginPath(); ctx.arc(r.x, r.y, r.r, 0, TAU); ctx.stroke(); ctx.strokeStyle = r.c; ctx.lineWidth = 3.5; ctx.stroke(); }
+  for (const p of ATT.parts) { ctx.globalAlpha = clamp(p.life / p.max * 1.5, 0, 1); ctx.fillStyle = p.c; const z = Math.max(2, Math.round(p.r * 1.6)); ctx.fillRect(Math.round(p.x - z / 2), Math.round(p.y - z / 2), z, z); }
+  ctx.globalAlpha = 1; ctx.textAlign = 'center'; ctx.lineJoin = 'round';
+  for (const p of ATT.pops) {
+    ctx.globalAlpha = clamp(p.life / p.max * 2, 0, 1); const sz = Math.round((p.big ? 34 : 17) * (1 + Math.max(0, p.life - p.max + 0.12) * 3));
+    ctx.font = p.big ? `${sz}px "Saira Stencil One", Impact, sans-serif` : `700 ${sz}px "Spline Sans Mono", ui-monospace, monospace`;
+    ctx.lineWidth = p.big ? 7 : 4; ctx.strokeStyle = 'rgba(11,13,17,0.9)'; ctx.strokeText(p.t, p.x, p.y); ctx.fillStyle = p.c; ctx.fillText(p.t, p.x, p.y);
+  }
+  ctx.globalAlpha = 1; ctx.restore();
+  ctx.fillStyle = ART.grainPat || 'rgba(0,0,0,0)'; ctx.fillRect(0, 0, W, H);
+  if (ATT.flash > 0 && !RM) { ctx.fillStyle = `rgba(235,231,223,${ATT.flash * 0.6})`; ctx.fillRect(bx, 0, bw, bh); }
+}
+$('btnSkins').addEventListener('click', () => { const pnl = $('panelSkins'), open = pnl.hidden; pnl.hidden = !open; $('btnSkins').setAttribute('aria-expanded', String(open)); });
+const HOWTO_KEY = 'magnet-core-howto';
+(() => {
+  const d = $('howto'); let v = null; try { v = localStorage.getItem(HOWTO_KEY); } catch (e) { /* blocked */ }
+  d.open = v ? v === 'open' : !profile.runs;
+  const sum = d.querySelector('summary'); if (sum) sum.addEventListener('click', () => setTimeout(() => { try { localStorage.setItem(HOWTO_KEY, d.open ? 'open' : 'closed'); } catch (e) { /* blocked */ } }, 0));
+})();
 
 // ---------- loop and input
 let last = 0, acc = 0;
@@ -860,7 +1105,8 @@ function frame(now) {
   requestAnimationFrame(frame);
   const dt = Math.min(0.1, (now - (last || now)) / 1000); last = now;
   acc += dt; while (acc >= STEP) { update(STEP); acc -= STEP; }
-  drawFrame();
+  if (ATT.on && !document.hidden) attractUpdate(dt);
+  FXDT = dt; if (ATT.on) drawAttract(); else drawFrame();
 }
 function aimAt(sx, sy) { if (!game.running || game.paused) return; const [x, y] = toWorld(sx, sy); game.target.x = clamp(x, 0, AW); game.target.y = clamp(y, 0, L.AH); }
 let dragging = false, lastTap = { t: 0, x: 0, y: 0 };
@@ -885,7 +1131,7 @@ $('btnQuit').addEventListener('click', () => { $('screenPause').hidden = true; g
 document.addEventListener('visibilitychange', () => { if (document.hidden) pause(true); });
 document.addEventListener('gesturestart', (e) => e.preventDefault());
 function renderSkins() {
-  const row = $('skinRow'); row.textContent = ''; $('skinLabel').textContent = `Core · ${skin().name}`;
+  const row = $('skinRow'); row.textContent = ''; $('skinLabel').textContent = `Core · ${skin().name}`; $('btnSkins').textContent = `Core · ${skin().name}`;
   for (const k of SKINS) {
     const open = profile.best >= k.need, b = mk('button', 'skin'); b.setAttribute('aria-pressed', String(skin().id === k.id)); b.setAttribute('aria-label', open ? k.name : `${k.name}: score ${fmt(k.need)} to unlock`); b.disabled = !open;
     if (open) b.innerHTML = coreSvg(k);
@@ -894,7 +1140,7 @@ function renderSkins() {
     row.appendChild(b);
   }
 }
-function showStart() { renderSkins(); ['screenOver', 'screenPause'].forEach((id) => { $(id).hidden = true; }); $('bestStart').textContent = profile.best ? `Best: ${fmt(profile.best)} · wave ${profile.bestWave} · blast ×${profile.bestBlast}` : ''; $('screenStart').hidden = false; renderLeaderboard(); layout(); }
+function showStart() { renderSkins(); ['screenOver', 'screenPause'].forEach((id) => { $(id).hidden = true; }); bestChip($('bestStart'), profile.best, `wave ${profile.bestWave}`); $('screenStart').hidden = false; renderLeaderboard(); layout(); ATT.on = true; if (!ATT.foes) attractReset(); }
 $('btnPlay').addEventListener('click', () => startRun(false));
 $('btnDaily').addEventListener('click', () => startRun(true));
 $('btnAgain').addEventListener('click', () => startRun(game.daily));

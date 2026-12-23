@@ -33,6 +33,7 @@ img { max-width: 100%; }
   --dim: #8f939c;
   --line: #2c313c;
   --film: #e8813a;
+  --acc: #e8813a;
   --gold: #f0b44a;
   --rust: #e0592c;
   --good: #9fd67a;
@@ -151,10 +152,82 @@ kbd { font: 500 12px var(--font-mono); color: var(--paper); border: 1px solid #4
 .lb-row .link-btn { border: 1px solid #4a505c; border-radius: 3px; padding: 0 16px; color: var(--paper); }
 .lb-row input { width: 12em; max-width: 100%; min-height: 44px; padding: 6px 10px; border: 1px solid #4a505c; border-radius: 3px; background: #171a20; color: var(--paper); font: 600 16px var(--font-body); }
 .tip { margin: 0; font-size: 14px; color: var(--dim); }
-#bestStart { font: 500 13px var(--font-mono); color: var(--gold); font-variant-numeric: tabular-nums; }
-#bestStart:empty { display: none; }
 .icon-btn:focus-visible, .btn:focus-visible, .link-btn:focus-visible, .item button:focus-visible, .lb-tabs button:focus-visible, .lb-row input:focus-visible { outline: 2px solid var(--paper); outline-offset: 3px; }
 @media (max-height: 520px) { .logo { font-size: clamp(44px, 7vw, 60px); } .logo.sm { font-size: clamp(36px, 6vw, 54px); } .lede { font-size: 15px; max-width: 64ch; } .menu > div:first-child { gap: 11px; } .screen { padding-block: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-bottom)); } .polaroid { width: 118px; top: calc(max(8px, env(safe-area-inset-top)) + 50px); } .polaroid .pic { height: 54px; } }
+/* ---------- start screen (design pass 2): live attract scene on top, title over its lower edge, PLAY in the thumb zone */
+.screen.start-screen { display: block; padding: 0; overflow-x: hidden; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.start { position: relative; max-width: 460px; margin: 0 auto; padding-inline: max(20px, env(safe-area-inset-left)) max(20px, env(safe-area-inset-right)); }
+.start-first { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; padding-top: max(14px, env(safe-area-inset-top)); padding-bottom: max(18px, env(safe-area-inset-bottom)); }
+.scene-gap { flex: 1 0 34vh; }
+.start-card { position: relative; z-index: 0; display: grid; gap: 12px; }
+.start-card::before { content: ''; position: absolute; z-index: -1; left: -100vw; right: -100vw; top: -70px; bottom: calc(-1 * max(18px, env(safe-area-inset-bottom))); pointer-events: none;
+  background: linear-gradient(180deg, rgba(11, 13, 17, 0) 0, rgba(11, 13, 17, 0.8) 96px, rgba(11, 13, 17, 0.94) 150px); }
+.start-card .eyebrow { text-shadow: 0 1px 0 rgba(0, 0, 0, 0.7); }
+.start-card .logo { font-size: clamp(64px, min(22vw, 11vh), 100px); text-shadow: 0 3px 0 rgba(0, 0, 0, 0.45); }
+.pitch { margin: 0; max-width: 34ch; color: var(--dim); font-size: 16px; line-height: 1.4; text-wrap: pretty; }
+.pitch strong { color: var(--paper); font-weight: 600; }
+.play-block { display: grid; gap: 10px; margin-top: 10px; }
+.best-chip { justify-self: start; margin: 0 0 -2px; padding: 3px 8px; border: 1px solid var(--line); border-radius: 3px; background: rgba(16, 18, 23, 0.85); font: 500 12px var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--acc); font-variant-numeric: tabular-nums; }
+.best-chip:empty { display: none; }
+.btn.play { justify-content: center; width: 100%; max-width: 360px; min-height: 58px; padding: 14px 22px; font-size: 18px; letter-spacing: 0.2em; }
+.btn.play svg { width: 14px; height: 14px; }
+.sec-row { display: flex; gap: 8px; max-width: 360px; }
+.sec-row > .btn { flex: 1 1 0; justify-content: center; min-height: 46px; padding: 0 10px; font-size: 13px; letter-spacing: 0.12em; white-space: nowrap; }
+.start-more { position: relative; z-index: 0; display: grid; gap: 14px; padding-block: 6px max(26px, env(safe-area-inset-bottom)); }
+.start-more::before { content: ''; position: absolute; z-index: -1; left: -100vw; right: -100vw; top: 0; bottom: 0; background: rgba(11, 13, 17, 0.94); pointer-events: none; }
+.howto { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.howto summary { display: flex; align-items: center; justify-content: space-between; min-height: 50px; cursor: pointer; list-style: none; font: 700 13px var(--font-body); letter-spacing: 0.22em; text-transform: uppercase; color: var(--paper); }
+.howto summary::-webkit-details-marker { display: none; }
+.howto summary svg { width: 16px; height: 16px; color: var(--acc); transition: transform 0.18s; }
+.howto[open] summary svg { transform: rotate(180deg); }
+.howto summary:focus-visible { outline: 2px solid var(--paper); outline-offset: 3px; }
+.howto-body { display: grid; gap: 14px; padding: 2px 0 16px; }
+.start-more .sub-row { padding-top: 4px; }
+@media (min-aspect-ratio: 11/10) {
+  .screen.start-screen { background: linear-gradient(90deg, rgba(11, 13, 17, 0.93) 0, rgba(11, 13, 17, 0.9) 42%, rgba(11, 13, 17, 0.4) 54%, rgba(11, 13, 17, 0) 64%); }
+  .start { width: min(50%, 440px); max-width: none; margin: 0; padding-left: max(28px, env(safe-area-inset-left)); padding-right: 8px; }
+  .scene-gap { display: none; }
+  .start-first { justify-content: center; padding-block: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-bottom)); }
+  .start-card { gap: 10px; }
+  .start-card .eyebrow { font-size: 12px; letter-spacing: 0.22em; }
+  .sec-row > .btn { letter-spacing: 0.08em; font-size: 12px; }
+  .start-card::before, .start-more::before { display: none; }
+  .start-card .logo { font-size: clamp(44px, min(13vh, 7vw), 92px); }
+  .pitch { font-size: 15px; }
+  .play-block { gap: 8px; margin-top: 2px; }
+  .btn.play { min-height: 56px; }
+}
+/* screen transitions and pressed states */
+.screen:not([hidden]) { animation: scr-in 0.2s ease-out; }
+.hud:not([hidden]) { animation: hud-in 0.25s ease-out; }
+@keyframes scr-in { from { opacity: 0; transform: translateY(10px); } }
+@keyframes hud-in { from { opacity: 0; } }
+.btn, .link-btn, .icon-btn, .item button, .lb-tabs button { transition: transform 0.08s, filter 0.12s, border-color 0.12s, color 0.12s; }
+.btn:active, .link-btn:active, .icon-btn:active, .item button:active, .lb-tabs button:active { transform: translateY(1px) scale(0.97); }
+@media (hover: hover) { .btn.out:hover, .btn.ghost:hover { border-color: var(--paper); } .icon-btn:hover { border-color: rgba(235, 231, 223, 0.55); } }
+/* results: big again button first, stats stagger in, a NEW BEST stamp */
+.over-main { position: relative; display: grid; gap: 14px; align-content: start; }
+.stats-wrap { display: grid; justify-items: start; gap: 14px; } /* the stamp sits on its own row above the stats, never over a value */
+.stats.show > div { animation: stat-in 0.32s ease-out backwards; }
+.stats.show > div:nth-child(2) { animation-delay: 0.07s; } .stats.show > div:nth-child(3) { animation-delay: 0.14s; } .stats.show > div:nth-child(4) { animation-delay: 0.21s; }
+@keyframes stat-in { from { opacity: 0; transform: translateY(8px); } }
+.stamp { flex: none; margin: 4px 0 0 4px; padding: 4px 10px 3px; border: 2px solid var(--acc); border-radius: 3px; color: var(--acc); background: rgba(11, 13, 17, 0.7); font: 400 22px var(--font-display); letter-spacing: 0.06em; text-transform: uppercase; transform: rotate(-7deg); pointer-events: none; }
+.stamp.show { animation: stamp-in 0.34s cubic-bezier(0.2, 1.6, 0.4, 1) 0.5s backwards; }
+@keyframes stamp-in { from { opacity: 0; transform: rotate(-16deg) scale(1.9); } }
+.over-sec { display: flex; flex-wrap: wrap; gap: 8px; max-width: 360px; }
+.over-sec > .btn { flex: 1 1 0; justify-content: center; min-height: 46px; padding: 0 12px; font-size: 13px; }
+.bump { animation: bump 0.22s ease-out; }
+@keyframes bump { 40% { transform: scale(1.35); } }
+.bump { display: inline-block; }
+@media (prefers-reduced-motion: reduce) {
+  .screen:not([hidden]), .hud:not([hidden]), .stats.show > div, .stamp.show, .bump { animation-duration: 0.01s; animation-delay: 0s; }
+  .btn:active, .link-btn:active, .icon-btn:active { transform: none; }
+}
+.btn.out { background: transparent; color: var(--paper); border-color: #4a505c; }
+.sec-row.three > .btn { font-size: 12px; letter-spacing: 0.06em; padding: 0 6px; }
+.polaroid.snap { animation: pol-in 0.32s cubic-bezier(0.2, 1.5, 0.4, 1); }
+@keyframes pol-in { from { transform: rotate(-4deg) translateY(-14px) scale(1.15); } }
+@media (prefers-reduced-motion: reduce) { .polaroid.snap { animation: none; } }
 </style>
 <!-- /source:head -->
 </head>
@@ -177,32 +250,43 @@ kbd { font: 500 12px var(--font-mono); color: var(--paper); border: 1px solid #4
   <div class="toast" id="toast" hidden></div>
   <div class="polaroid fade" id="polaroid"><div class="pic" id="polPic"></div><b id="polPts">0</b><span id="polName"></span><div class="stars" id="polStars"></div></div>
 
-  <section class="screen" id="screenStart" aria-label="Start">
-    <div class="menu">
-      <div>
-        <p class="eyebrow">Golden hour · 24 frames</p>
-        <h1 class="logo">Shutter<br><span>Run</span></h1>
-        <p class="lede">You shoot for the city paper, and you shoot on the run. Freerun the rooftops at golden hour and catch birds, kites and fireworks at their best moment. <strong>Mid-air shots sell better.</strong></p>
-        <dl class="keys">
-          <dt><kbd>Left half</kbd><kbd>Left</kbd></dt><dd>Hold to raise the camera, let go to shoot</dd>
-          <dt><kbd>Right half</kbd><kbd>Space</kbd></dt><dd>Jump, hold for higher</dd>
-        </dl>
-        <div class="cta-row"><button class="btn" id="btnPlay" type="button"><span>Run</span></button><button class="link-btn" id="btnAlbum" type="button">Album <span><span id="albumCount">0</span>/10</span></button><button class="link-btn" id="btnShop" type="button">Shop <svg class="coin-ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><circle cx="8" cy="8" r="6"/><circle cx="8" cy="8" r="2.25"/></svg><span id="bankStart">0</span></button></div>
-        <div class="sub-row"><a class="link-btn" data-hub href="https://lennify44.github.io/arcade/" target="_blank" rel="noopener">All games</a><button class="link-btn" type="button" data-feedback data-feedback-btn>Feedback</button></div>
-        <p class="tip" id="bestStart"></p>
+  <section class="screen start-screen" id="screenStart" aria-label="Start">
+    <div class="start">
+      <div class="start-first">
+        <div class="scene-gap"></div>
+        <div class="start-card">
+          <p class="eyebrow">Golden hour · 24 frames</p>
+          <h1 class="logo">Shutter<br><span>Run</span></h1>
+          <p class="pitch">Freerun the rooftops at golden hour and catch every bird at its best moment. <strong>Mid-air shots sell better.</strong></p>
+          <div class="play-block">
+            <p class="best-chip" id="bestStart"></p>
+            <button class="btn play" id="btnPlay" type="button"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9-5.5z" fill="currentColor"/></svg><span>Run</span></button>
+            <div class="sec-row three"><button class="btn out" id="btnAlbum" type="button">Album <span><span id="albumCount">0</span>/10</span></button><button class="btn out" id="btnShop" type="button">Shop <svg class="coin-ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><circle cx="8" cy="8" r="6"/><circle cx="8" cy="8" r="2.25"/></svg><span id="bankStart">0</span></button><button class="btn out" id="btnHowto" type="button">How to play</button></div>
+          </div>
+        </div>
       </div>
-      <div class="side">
-        <h2 class="label">How to shoot</h2>
-        <dl class="rules">
-          <dt class="g">Focus</dt><dd>Time slows while the camera is up, until the focus bar runs dry.</dd>
-          <dt class="f">Frame</dt><dd>Centre the subject at its best moment: wings spread, a firework at its peak. Jumping lifts the viewfinder.</dd>
-          <dt>Deadline</dt><dd>Good photos buy seconds. An empty frame costs two.</dd>
-          <dt class="r">Bump</dt><dd>Chimneys and washing lines knock two frames out of the camera. Skylights break.</dd>
-          <dt>Film out</dt><dd>Run to the newsroom roof with the red flag.</dd>
-        </dl>
-        <h2 class="label" style="margin-top:10px">World leaderboard <span id="lbWho"></span></h2>
+      <div class="start-more">
+        <details class="howto" id="howto">
+          <summary>How to shoot <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 6l4.5 4.5L12.5 6"/></svg></summary>
+          <div class="howto-body">
+            <p class="lede">You shoot for the city paper, and you shoot on the run. Freerun the rooftops at golden hour and catch birds, kites and fireworks at their best moment. <strong>Mid-air shots sell better.</strong></p>
+            <dl class="keys">
+              <dt><kbd>Left half</kbd><kbd>Left</kbd></dt><dd>Hold to raise the camera, let go to shoot</dd>
+              <dt><kbd>Right half</kbd><kbd>Space</kbd></dt><dd>Jump, hold for higher</dd>
+            </dl>
+            <dl class="rules">
+              <dt class="g">Focus</dt><dd>Time slows while the camera is up, until the focus bar runs dry.</dd>
+              <dt class="f">Frame</dt><dd>Centre the subject at its best moment: wings spread, a firework at its peak. Jumping lifts the viewfinder.</dd>
+              <dt>Deadline</dt><dd>Good photos buy seconds. An empty frame costs two.</dd>
+              <dt class="r">Bump</dt><dd>Chimneys and washing lines knock two frames out of the camera. Skylights break.</dd>
+              <dt>Film out</dt><dd>Run to the newsroom roof with the red flag.</dd>
+            </dl>
+          </div>
+        </details>
+        <h2 class="label">World leaderboard <span id="lbWho"></span></h2>
         <div class="lb-tabs" id="lbTabs"><button type="button" data-lb="alltime" aria-pressed="true">All time</button><button type="button" data-lb="daily" aria-pressed="false">Today</button></div>
         <ol class="toplist" id="lbList"><li class="none">Loading…</li></ol>
+        <div class="sub-row"><a class="link-btn" data-hub href="https://lennify44.github.io/arcade/" target="_blank" rel="noopener">All games</a><button class="link-btn" type="button" data-feedback data-feedback-btn>Feedback</button></div>
       </div>
     </div>
   </section>
@@ -241,16 +325,20 @@ kbd { font: 500 12px var(--font-mono); color: var(--paper); border: 1px solid #4
 
   <section class="screen" id="screenOver" aria-label="Run over" hidden>
     <div class="menu">
-      <div>
+      <div class="over-main">
         <p class="eyebrow" id="overEyebrow">Run over</p>
         <h1 class="logo sm" id="overTitle">Front page</h1>
+        <div class="stats-wrap">
+          <span class="stamp" id="overStamp" hidden>New best</span>
+          <dl class="stats" id="overStats">
+            <div><dt>Points</dt><dd id="overPts">0</dd></div>
+            <div><dt>Best shot</dt><dd id="overShot">0</dd></div>
+            <div><dt>Fee</dt><dd id="overFee">0</dd></div>
+          </dl>
+        </div>
+        <button class="btn play" id="btnAgain" type="button"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9-5.5z" fill="currentColor"/></svg><span>Run again</span></button>
+        <div class="over-sec"><button class="btn out" id="btnMenu" type="button">Menu</button><button class="btn out" id="btnAlbum3" type="button">Album</button><button class="btn out" id="btnShop3" type="button">Shop</button></div>
         <p class="lede" id="overText"></p>
-        <div class="cta-row"><button class="btn" id="btnAgain" type="button"><span>Run again</span></button><button class="link-btn" id="btnMenu" type="button">Menu</button><button class="link-btn" id="btnAlbum3" type="button">Album</button><button class="link-btn" id="btnShop3" type="button">Shop</button></div>
-        <dl class="stats">
-          <div><dt>Points</dt><dd id="overPts">0</dd></div>
-          <div><dt>Best shot</dt><dd id="overShot">0</dd></div>
-          <div><dt>Fee</dt><dd id="overFee">0</dd></div>
-        </dl>
         <div class="sub-row"><button class="link-btn" type="button" data-feedback data-feedback-btn>Feedback</button></div>
       </div>
       <div class="side">
@@ -323,7 +411,12 @@ function reach(drop, speed) {
   while (t < 3) { const g = held > 0 && vy < 0 ? GRAV * 0.5 : GRAV; held -= 1 / 240; vy += g / 240; y += vy / 240; t += 1 / 240; if (vy > 0 && y >= drop) break; }
   return speed * t;
 }
-const L = { W: 0, H: 0, dpr: 1, s: 1 };
+const L = { W: 0, H: 0, dpr: 1, s: 1, oy: 0 };
+// visual-only state (never read by the simulation): attract scene on the title screen, squash, pops, flashes
+const RM = (() => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } })();
+const attract = { on: false, aimT: 0, cool: 1.2, held: 0 };
+const vis = { land: 0, hit: 0, fade: 0, dying: 0, pops: [], homers: [], ground: true };
+const w2s = (x, y) => ({ x: (x - game.camX) * L.s, y: y * L.s + L.oy });
 function layout() {
   const W = cv.clientWidth || innerWidth, H = cv.clientHeight || innerHeight, dpr = Math.min(2, window.devicePixelRatio || 1);
   cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
@@ -432,7 +525,8 @@ function spawnSub() {
 function newRunner() { return { x: 0, y: 420, vx: 300, vy: 0, ground: true, jumpHeld: false, holdT: 0, buffer: 0, coyote: 0, alive: true }; }
 const maxFilm = () => (has('film') ? 30 : 24);
 function startRun() {
-  Sound.init();
+  Sound.init(); attract.on = false; clearTimeout(overTimer);
+  Object.assign(vis, { land: 0, hit: 0, fade: RM ? 0 : 0.22, dying: 0, pops: [], homers: [], ground: true });
   Object.assign(game, { id: game.id + 1, running: true, paused: false, ended: false, t: 0, run: newRunner(), roofs: [], items: [], subs: [], genX: 0, film: maxFilm(), pts: 0, shots: [], deadline: 40, streak: 0, call: null, shake: 0, focus: 1, aiming: false, slow: false, district: 0, nextSub: 1.2, gust: 0, gustT: 8, deliver: null, flash: 0, parts: [], floats: [], camX: -200, stumble: 0, inv: 0 });
   gen(4000);
   ['screenStart', 'screenOver', 'screenPause', 'screenShop', 'screenAlbum'].forEach((id) => { $(id).hidden = true; });
@@ -455,8 +549,26 @@ function endRun(why) {
   $('overTitle').textContent = isBest && total > 0 ? 'New record' : WHY[why][0];
   $('overText').textContent = game.shots.length ? `${game.shots.length} photo${game.shots.length === 1 ? '' : 's'} in ${fmt(m)} m. Best: ${SUBJECTS[best.kind].name}, ${best.pts} points.` : `No photos this time. Hold the left half, then let go when a bird is in the frame.`;
   $('overPts').textContent = fmt(total); $('overShot').textContent = best ? best.pts : 0; $('overFee').innerHTML = `${COIN_SVG} ${fee}`;
-  $('hud').hidden = true; $('zones').hidden = true; $('polaroid').classList.add('fade'); $('screenOver').hidden = false;
+  // falls, glass and the deadline get a short freeze on the last frame (visual only), then the results sheet
+  const runId = game.id, rec = isBest && total > 0, showOver = () => {
+    if (game.id !== runId || game.running) return;
+    $('hud').hidden = true; $('zones').hidden = true; $('polaroid').classList.add('fade'); $('screenOver').hidden = false;
+    countUp($('overPts'), total, fmt); countUp($('overShot'), best ? best.pts : 0, String);
+    const st = $('overStats'); st.classList.remove('show'); void st.offsetWidth; st.classList.add('show');
+    const stp = $('overStamp'); stp.hidden = !rec; stp.classList.remove('show'); void stp.offsetWidth; stp.classList.add('show');
+    if (rec) setTimeout(() => Sound.great(), RM ? 0 : 500);
+  };
+  clearTimeout(overTimer);
+  if (why === 'fall' || why === 'glass' || why === 'deadline') { vis.dying = 1; game.shake = RM ? 0 : 7; overTimer = setTimeout(showOver, RM ? 150 : 650); } else showOver();
   lbAfterGame(total, dNo);
+}
+let overTimer = 0;
+// results numbers count up with an ease-out (the final value is written first)
+function countUp(el, to, f) {
+  el.textContent = f(to); if (RM || !(to > 1)) return;
+  const t0 = performance.now(), dur = 800, tok = (el._cu = (el._cu || 0) + 1);
+  const step = (now) => { if (el._cu !== tok) return; const k = Math.min(1, (now - t0) / dur); el.textContent = f(Math.round(to * (1 - Math.pow(1 - k, 3)))); if (k < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
 }
 function pause(on) { if (!game.running) return; game.paused = on; pointers.clear(); keys.jump = false; keys.cam = false; game.aiming = false; $('screenPause').hidden = !on; }
 let toastTimer = 0;
@@ -465,7 +577,18 @@ function updateHud() {
   $('pts').textContent = fmt(game.pts); $('film').textContent = game.film; $('deadline').textContent = Math.max(0, Math.ceil(game.deadline)); $('dist').textContent = fmt(metres()); $('district').textContent = DISTRICTS[game.district].name;
   $('focusBar').style.width = `${Math.round(game.focus * 100)}%`;
 }
-function floatText(t, x, y, c) { game.floats.push({ t, x, y, c, life: 1 }); }
+function floatText(t, x, y, c, mono = false) { game.floats.push({ t, x, y, c, life: 1, mono }); }
+// a photo: the subject pops, points rise from it and a few sparks fly to the points counter (all visual)
+function photoFx(s, total, st) {
+  vis.pops.push({ x: s.x, y: s.y, t: 0, r: s.r });
+  if (total) floatText(`+${total}`, s.x, s.y - s.r - 14, st >= 3 ? '#ffd27a' : '#f0b44a', true);
+  const el = $('pts');
+  if (!attract.on && el && !$('hud').hidden && total) { const r = el.getBoundingClientRect(), c = cv.getBoundingClientRect(), p = w2s(s.x, s.y); for (let i = 0; i < 3 + st; i++) vis.homers.push({ x: p.x, y: p.y, tx: r.left - c.left + r.width / 2, ty: r.top - c.top + r.height / 2, t: -i * 0.05, d: 0.45 + i * 0.03, ox: rnd(-50, 50) }); }
+}
+function landFx(x, y) {
+  vis.land = 0.14;
+  for (let i = 0; i < 6; i++) { const d = i % 2 ? 1 : -1; game.parts.push({ x: x + d * rnd(2, 10), y: y - 2, vx: d * rnd(40, 110) + 60, vy: rnd(-90, -20), c: i % 3 ? 'rgba(214,190,160,0.85)' : 'rgba(255,236,200,0.8)', life: rnd(0.22, 0.36), g: 150 }); }
+}
 
 // ---------- the camera: the viewfinder sits ahead of and above the runner, in world space
 function frameRect() {
@@ -506,7 +629,7 @@ function snap() {
   const gain = q >= 0.65 ? 11 : q >= 0.45 ? 8 : q >= 0.25 ? 5 : 3; game.deadline = Math.min(60, game.deadline + gain);
   const CALLS = { 2: 'GREAT SHOT', 4: 'FRONT PAGE', 6: 'COVER STORY', 8: 'PULITZER' };
   if (CALLS[game.streak]) { game.call = { text: CALLS[game.streak], t: 0 }; Sound.great(); }
-  if (gain) floatText(`+${gain} s`, game.run.x + 120, game.run.y - 140, '#9fd67a');
+  if (gain) floatText(`+${gain} s`, game.run.x + 120, game.run.y - 140, '#9fd67a', true);
   for (const h of hits) h.s.shot = true;
   game.pts += total; game.shots.push({ kind: main.s.kind, pts: total });
   const S = SUBJECTS[main.s.kind], prev = profile.album[main.s.kind] || 0;
@@ -514,6 +637,7 @@ function snap() {
   const st = starsFor(main.s.kind, total);
   showPolaroid(main.s.kind, total, `${S.name}${hits.length > 1 ? ` +${hits.length - 1}` : ''}${game.streak >= 2 ? ` · ×${smult}` : ''}${total > prev ? ' · new best' : ''}`, st);
   game.shake = Math.max(game.shake, 4 + st * 3);
+  photoFx(main.s, total, st);
   if (st === 3) Sound.great();
   updateHud();
 }
@@ -522,7 +646,7 @@ let polTimer = 0;
 const STAR = (on) => `<svg class="star" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1l1.5 3.2 3.5.4-2.6 2.4.7 3.5L6 8.8 2.9 10.5l.7-3.5L1 4.6l3.5-.4z" fill="${on ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/></svg>`;
 const THUMBS = {};
 function thumb(kind, w, h) { const key = `${kind}:${w}x${h}`; if (!THUMBS[key]) THUMBS[key] = subjectThumb(kind, w, h); return THUMBS[key]; }
-function showPolaroid(kind, pts, name, st = 0) { const el = $('polaroid'), pic = $('polPic'); pic.textContent = ''; pic.appendChild(thumb(kind, 118, 66)); $('polPts').textContent = pts ? `${pts} pts` : '—'; $('polName').textContent = name; $('polStars').innerHTML = STAR(1).repeat(st); el.classList.remove('fade'); clearTimeout(polTimer); polTimer = setTimeout(() => el.classList.add('fade'), 1800); }
+function showPolaroid(kind, pts, name, st = 0) { const el = $('polaroid'), pic = $('polPic'); pic.textContent = ''; pic.appendChild(thumb(kind, 118, 66)); $('polPts').textContent = pts ? `${pts} pts` : '—'; $('polName').textContent = name; $('polStars').innerHTML = STAR(1).repeat(st); el.classList.remove('fade'); el.classList.remove('snap'); void el.offsetWidth; el.classList.add('snap'); clearTimeout(polTimer); polTimer = setTimeout(() => el.classList.add('fade'), 1800); }
 
 // ---------- update
 function update(dtReal) {
@@ -558,7 +682,7 @@ function update(dtReal) {
   stepRunner(dt);
   if (!game.running) return;
   if (game.deliver && game.deliver !== 'pending' && r.ground && roofAt(r.x) === game.deliver && r.x > game.deliver.x0 + 80) { endRun('delivered'); return; }
-  for (let i = game.parts.length - 1; i >= 0; i--) { const p = game.parts[i]; p.life -= dt; p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 900 * dt; if (p.life <= 0) game.parts.splice(i, 1); }
+  for (let i = game.parts.length - 1; i >= 0; i--) { const p = game.parts[i]; p.life -= dt; p.x += p.vx * dt; p.y += p.vy * dt; p.vy += (p.g === undefined ? 900 : p.g) * dt; if (p.life <= 0) game.parts.splice(i, 1); }
   for (let i = game.floats.length - 1; i >= 0; i--) { const f = game.floats[i]; f.life -= dt; f.y -= 40 * dt; if (f.life <= 0) game.floats.splice(i, 1); }
   if (game.roofs.length > 30) { const cut = r.x - 1500; game.roofs = game.roofs.filter((rf) => rf.x1 > cut); game.items = game.items.filter((it) => it.x + it.w > cut); }
   updateHud();
@@ -590,6 +714,7 @@ function stepRunner(dt) {
 }
 function bump(it) {
   it.hit = true; game.inv = 0.8; game.stumble = 0.6; Sound.bump();
+  if (!RM) { vis.hit = 0.16; game.shake = Math.max(game.shake || 0, 6); }
   const lost = Math.min(2, game.film); game.film -= lost;
   floatText(lost ? `Bump · −${lost} film` : 'Bump', game.run.x, game.run.y - 60, '#e0592c');
   for (let i = 0; i < 8; i++) game.parts.push({ x: game.run.x, y: game.run.y - 20, vx: rnd(-150, 150), vy: rnd(-250, -50), c: it.kind === 'laundry' ? '#e8e2d4' : '#94482f', life: 0.6 });
@@ -873,9 +998,14 @@ function subjectThumb(kind, w, h) {
 function drawPhotographer(r, k) {
   // drawn a fifth bigger than the hitbox so the character reads on a phone
   const legs = !r.ground ? 'air' : 'run' + (Math.floor(game.t * 12) % 4), sp = ART.runner[(game.aiming ? 'a' : 'n') + legs], k2 = 1.2;
+  if (r.ground && !vis.ground) landFx(r.x, r.y);
+  vis.ground = r.ground;
+  let sx = 1, sy = 1;
+  if (!RM && !r.ground && r.vy < -200) { sx = 0.9; sy = 1.12; } else if (!RM && vis.land > 0) { const q = vis.land / 0.14; sx = 1 + 0.15 * q; sy = 1 - 0.15 * q; }
+  ctx.save(); ctx.translate(r.x, r.y); ctx.scale(sx, sy); ctx.translate(-r.x, -r.y);
   ctx.imageSmoothingEnabled = false;
   ctx.drawImage(sp.c, r.x - (21 + sp.pad) * k2, r.y - (sp.h - sp.pad - (legs === 'air' ? 6 : 3)) * k2, sp.w * k2, sp.h * k2);
-  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingEnabled = true; ctx.restore();
 }
 
 // ---------- drawing
@@ -886,8 +1016,9 @@ function drawFrame() {
   ctx.drawImage(skyFor(game.district).c, 0, 0, W, H);
   if (!game.run) return;
   const r = game.run, viewW = W / s;
-  game.camX += (r.x - viewW * (L.portrait ? 0.1 : 0.22) - game.camX) * 0.2;
-  const oy = H * (L.portrait ? 0.6 : 0.5) - 360 * s;
+  const lead = attract.on ? (L.portrait ? 0.08 : 0.5) : L.portrait ? 0.1 : 0.22;
+  game.camX += (r.x - viewW * lead - game.camX) * 0.2;
+  const oy = H * (attract.on && L.portrait ? 0.36 : L.portrait ? 0.6 : 0.5) - 360 * s; L.oy = oy;
   for (const [layer, par, base] of [[0, 0.06, 0.72], [1, 0.15, 0.8]]) {
     const cl = cityFor(game.district, layer), y = H * base - cl.h * 0.75; let x0 = -((game.camX * par) % cl.w + cl.w) % cl.w;
     for (let x = x0; x < W; x += cl.w) ctx.drawImage(cl.c, x, y, cl.w, cl.h);
@@ -959,7 +1090,9 @@ function drawFrame() {
   for (const p of game.parts) { ctx.globalAlpha = clamp(p.life * 2, 0, 1); ctx.fillStyle = p.c; ctx.fillRect(Math.round(p.x - 2), Math.round(p.y - 2), 4, 4); }
   ctx.globalAlpha = 1;
   ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
-  for (const fl of game.floats) { ctx.globalAlpha = clamp(fl.life * 1.5, 0, 1); ctx.font = '700 20px "Saira Semi Condensed", sans-serif'; ctx.lineWidth = 4; ctx.lineJoin = 'round'; ctx.strokeStyle = 'rgba(22,18,26,0.8)'; ctx.strokeText(fl.t, fl.x, fl.y); ctx.fillStyle = fl.c; ctx.fillText(fl.t, fl.x, fl.y); }
+  // the photographed subject pops: a bright ring 1.0 -> 1.3 -> 0 around it
+  for (const p of vis.pops) { const q = p.t / 0.3, sc = q < 0.4 ? 1 + 0.75 * q : 1.3 * (1 - (q - 0.4) / 0.6); if (sc <= 0) continue; ctx.strokeStyle = `rgba(255,246,228,${0.9 * (1 - q)})`; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(p.x, p.y, (p.r + 10) * sc, 0, Math.PI * 2); ctx.stroke(); }
+  for (const fl of game.floats) { ctx.globalAlpha = clamp(fl.life * 1.5, 0, 1); ctx.font = fl.mono ? '700 18px "Spline Sans Mono", monospace' : '700 20px "Saira Semi Condensed", sans-serif'; ctx.lineWidth = 4; ctx.lineJoin = 'round'; ctx.strokeStyle = 'rgba(22,18,26,0.8)'; ctx.strokeText(fl.t, fl.x, fl.y); ctx.fillStyle = fl.c; ctx.fillText(fl.t, fl.x, fl.y); }
   ctx.globalAlpha = 1;
   ctx.restore();
   if (game.running && game.deadline < 8) { ctx.fillStyle = `rgba(208,68,58,${0.12 + 0.08 * Math.sin(game.t * 12)})`; ctx.fillRect(0, 0, W, H); }
@@ -972,6 +1105,10 @@ function drawFrame() {
   }
   if (game.slow) ctx.drawImage(ART.vignette.c, 0, 0, W, H);
   if (game.flash > 0) { ctx.fillStyle = `rgba(255,250,240,${game.flash * 4})`; ctx.fillRect(0, 0, W, H); }
+  for (const h of vis.homers) { if (h.t < 0) continue; const q = Math.min(1, h.t / h.d), e = q * q, x = h.x + (h.tx - h.x) * e + h.ox * Math.sin(q * Math.PI), y = h.y + (h.ty - h.y) * e; ctx.fillStyle = q > 0.8 ? '#fff1c8' : '#f0b44a'; ctx.fillRect(Math.round(x) - 2, Math.round(y) - 2, 4, 4); }
+  if (vis.hit > 0) { ctx.fillStyle = `rgba(224,89,44,${vis.hit * 1.4})`; ctx.fillRect(0, 0, W, H); }
+  if (vis.dying > 0) { ctx.fillStyle = `rgba(22,18,26,${(1 - vis.dying) * 0.4})`; ctx.fillRect(0, 0, W, H); }
+  if (vis.fade > 0) { ctx.fillStyle = `rgba(16,18,23,${vis.fade / 0.22})`; ctx.fillRect(0, 0, W, H); }
 }
 
 // ---------- loop and input
@@ -980,7 +1117,60 @@ function frame(now) {
   requestAnimationFrame(frame);
   const dt = Math.min(0.1, (now - (last || now)) / 1000); last = now;
   acc += dt; while (acc >= STEP) { update(STEP); acc -= STEP; }
+  stepVis(dt);
+  if (attract.on && !document.hidden) stepAttract(dt);
   drawFrame();
+}
+function stepVis(dt) {
+  vis.land = Math.max(0, vis.land - dt); vis.hit = Math.max(0, vis.hit - dt); vis.fade = Math.max(0, vis.fade - dt);
+  if (vis.dying > 0) {
+    vis.dying = Math.max(0, vis.dying - dt * 1.5); game.shake = Math.max(0, (game.shake || 0) - dt * 20);
+    for (let i = game.parts.length - 1; i >= 0; i--) { const p = game.parts[i]; p.life -= dt; p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 900 * dt; if (p.life <= 0) game.parts.splice(i, 1); }
+  }
+  for (let i = vis.pops.length - 1; i >= 0; i--) { vis.pops[i].t += dt; if (vis.pops[i].t > 0.3) vis.pops.splice(i, 1); }
+  for (let i = vis.homers.length - 1; i >= 0; i--) { const h = vis.homers[i]; h.t += dt; if (h.t >= h.d) { vis.homers.splice(i, 1); const el = $('pts'); if (el && !RM) { el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); } } }
+}
+// ---------- attract scene: a demo photographer runs the golden-hour roofs and snaps birds (no sim, no sound, no score)
+function startAttract() {
+  Object.assign(attract, { on: true, aimT: 0, cool: 1.2, held: 0 });
+  Object.assign(game, { run: newRunner(), roofs: [], items: [], subs: [], genX: 0, district: 0, flash: 0, gust: 0, parts: [], floats: [], camX: -200, inv: 0, aiming: false, slow: false, call: null, shake: 0, t: 0, deliver: null, nextSub: 0.2 });
+  gen(3000);
+  Object.assign(vis, { land: 0, hit: 0, fade: 0, dying: 0, pops: [], homers: [], ground: true });
+  layout();
+}
+function stepAttract(dt) {
+  const r = game.run; if (!r) return;
+  game.t += dt; gen(r.x + 3000); game.flash = Math.max(0, game.flash - dt); game.shake = Math.max(0, (game.shake || 0) - dt * 30);
+  if ((game.nextSub -= dt) <= 0) { spawnSub(); game.nextSub = rnd(1.1, 1.8); }
+  for (const s of game.subs) {
+    s.t += dt; s.x += s.vx * dt;
+    if (s.kind === 'kite') s.y = s.y0 + Math.sin(s.t * 1.7) * 18;
+    else if (s.kind === 'gull') { const k = (s.t % 3.2) / 3.2; s.y = s.y0 + (k > 0.55 && k < 0.8 ? Math.sin((k - 0.55) / 0.25 * Math.PI) * 60 : 0); }
+    else if (s.kind === 'heron' || s.kind === 'pigeon') s.y = s.y0 + Math.sin(s.t * 1.3) * 10;
+    else if (s.kind === 'balloon') s.y += s.vy * dt;
+    if (s.x < r.x - 700) s.gone = true;
+  }
+  game.subs = game.subs.filter((s) => !s.gone);
+  for (let i = game.parts.length - 1; i >= 0; i--) { const p = game.parts[i]; p.life -= dt; p.x += p.vx * dt; p.y += p.vy * dt; p.vy += (p.g === undefined ? 900 : p.g) * dt; if (p.life <= 0) game.parts.splice(i, 1); }
+  for (let i = game.floats.length - 1; i >= 0; i--) { const f = game.floats[i]; f.life -= dt; f.y -= 40 * dt; if (f.life <= 0) game.floats.splice(i, 1); }
+  // raise the camera when a fresh subject is well inside the viewfinder, shoot a moment later
+  attract.cool -= dt;
+  const F = frameRect(), inF = game.subs.find((s) => !s.shot && s.x > F.x0 + s.r && s.x < F.x1 - s.r && s.y > F.y0 + s.r && s.y < F.y1 - s.r);
+  if (!game.aiming && inF && attract.cool <= 0) { game.aiming = true; attract.aimT = 0.35; }
+  if (game.aiming && (attract.aimT -= dt) <= 0) { game.aiming = false; attract.cool = 1.4; game.flash = RM ? 0 : 0.18; const s = inF || game.subs.find((q) => !q.shot && q.x > F.x0 && q.x < F.x1 && q.y > F.y0 && q.y < F.y1); if (s) { s.shot = true; photoFx(s, Math.round(SUBJECTS[s.kind].base * (0.7 + pose(s) * 0.5)), 2); game.shake = RM ? 0 : 5; } }
+  // auto-jump at roof edges, chimneys and skylights (runs under washing lines)
+  if (r.ground) {
+    const rf = roofAt(r.x), edge = rf && rf.x1 - r.x < 26;
+    const block = game.items.find((it) => !it.hit && !it.deco && (it.kind === 'chimney' || it.kind === 'skylight') && it.roof === rf && it.x - r.x > 0 && it.x - r.x < 70);
+    if (edge || block) { r.vy = -JUMP; r.ground = false; attract.held = HOLD; }
+  }
+  let g = GRAV; if (attract.held > 0 && r.vy < 0) { g *= 0.5; attract.held -= dt; }
+  r.vy += g * dt; const ny = r.y + r.vy * dt; r.x += 300 * dt;
+  let landed = false;
+  if (r.vy >= 0) for (const rf of game.roofs) if (r.x + HW > rf.x0 && r.x - HW * 0.4 < rf.x1 && r.y <= rf.y + 8 && ny >= rf.y) { r.y = rf.y; r.vy = 0; r.ground = true; landed = true; break; }
+  if (!landed) { r.y = ny; r.ground = false; }
+  if (r.y > 900) startAttract();
+  if (game.roofs.length > 30) { const cut = r.x - 1500; game.roofs = game.roofs.filter((rf) => rf.x1 > cut); game.items = game.items.filter((it) => it.x + it.w > cut); }
 }
 const pointers = new Map(), keys = { jump: false, cam: false };
 function pressJump() { if (game.running && !game.paused) game.run.buffer = 0.1; }
@@ -1006,12 +1196,18 @@ addEventListener('keyup', (e) => {
 $('btnPause').addEventListener('click', () => pause(true));
 $('btnResume').addEventListener('click', () => { pause(false); last = 0; });
 $('btnQuit').addEventListener('click', () => { $('screenPause').hidden = true; game.paused = false; endRun('quit'); });
-document.addEventListener('visibilitychange', () => { if (document.hidden) pause(true); });
+document.addEventListener('visibilitychange', () => { if (document.hidden) pause(true); else last = 0; });
 document.addEventListener('gesturestart', (e) => e.preventDefault());
 
 // ---------- menus
 const albumDone = () => SUBJECT_IDS.filter((k) => profile.album[k]).length;
-function showStart() { ['screenOver', 'screenShop', 'screenPause', 'screenAlbum'].forEach((id) => { $(id).hidden = true; }); $('bankStart').textContent = fmt(profile.bank); $('albumCount').textContent = albumDone(); $('bestStart').textContent = profile.best ? `Best run: ${fmt(profile.best)} points (${DISTRICTS[Math.max(0, profile.bestDistrict - 1)].name})` : ''; $('screenStart').hidden = false; renderLeaderboard(); layout(); }
+function showStart() { ['screenOver', 'screenShop', 'screenPause', 'screenAlbum'].forEach((id) => { $(id).hidden = true; }); $('bankStart').textContent = fmt(profile.bank); $('albumCount').textContent = albumDone(); $('bestStart').textContent = profile.best ? `Best run: ${fmt(profile.best)} points · ${DISTRICTS[Math.max(0, profile.bestDistrict - 1)].name}` : ''; $('screenStart').hidden = false; clearTimeout(overTimer); renderLeaderboard(); if (!attract.on) startAttract(); layout(); }
+// "How to play": open on the very first visit, then it remembers whether you closed it
+const HOWTO_KEY = 'shutter-run-howto', howto = $('howto');
+howto.open = (() => { try { const v = localStorage.getItem(HOWTO_KEY); return v === null ? !profile.best : v === '1'; } catch (e) { return false; } })();
+const saveHowto = () => { try { localStorage.setItem(HOWTO_KEY, howto.open ? '1' : '0'); } catch (e) { /* blocked */ } };
+howto.querySelector('summary').addEventListener('click', () => setTimeout(saveHowto, 0)); // only the player's own choice is remembered
+$('btnHowto').addEventListener('click', () => { howto.open = true; saveHowto(); howto.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'start' }); });
 let albumFrom = 'screenStart';
 function showAlbum(from) {
   albumFrom = from; ['screenStart', 'screenOver'].forEach((id) => { $(id).hidden = true; });

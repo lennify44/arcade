@@ -52,7 +52,7 @@ body {
 #game { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; background: var(--wall); }
 .hud { position: absolute; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; pointer-events: none;
   padding: max(8px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) 0 max(12px, env(safe-area-inset-left)); text-shadow: 0 1px 0 #000; }
-.score { font-family: var(--display); font-size: 34px; line-height: 1; letter-spacing: 0.01em; font-variant-numeric: tabular-nums; color: var(--paper); }
+.score { transform-origin: 0 70%; font-family: var(--display); font-size: 34px; line-height: 1; letter-spacing: 0.01em; font-variant-numeric: tabular-nums; color: var(--paper); }
 .sub { margin-top: 4px; display: flex; gap: 0.5em; align-items: baseline; font-family: var(--mono); font-weight: 500; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--dim); font-variant-numeric: tabular-nums; }
 .sub b { color: var(--paper); font-weight: 700; margin-right: 0.6em; }
 .hprow { margin-top: 5px; display: flex; align-items: center; gap: 8px; font: 500 11px var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--dim); }
@@ -136,6 +136,86 @@ kbd { font: 500 12px var(--mono); color: var(--paper); border: 1px solid #484e5b
 @media (max-height: 520px) { .main > .skins { order: 3; } }
 #screenPause, #screenOver { background: rgba(30, 18, 34, 0.6); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
 #screenStart { background: rgba(24, 14, 28, 0.8); }
+/* ---- design pass 2 (2026-12-23): live attract scene, title over its lower edge, one big PLAY, the rules folded away */
+#screenStart { display: block; padding: 0; background: transparent; }
+.start { min-height: 100%; display: flex; flex-direction: column; }
+.start-scene { flex: none; height: 42vh; height: 42svh; min-height: 190px; pointer-events: none; }
+.start-body { position: relative; flex: 1 0 auto; padding: 0 max(20px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left)); background: rgba(var(--scrim), 0.95); }
+.start-body::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 130px; pointer-events: none; background: linear-gradient(rgba(var(--scrim), 0), rgba(var(--scrim), 0.95)); }
+.start-col { position: relative; width: 100%; max-width: 440px; margin-inline: auto; display: grid; gap: 14px; }
+.start-col > * { margin: 0; min-width: 0; }
+.start-head { margin-top: -104px; display: grid; gap: 4px; }
+.start-head .kicker { text-shadow: 0 1px 0 rgba(0, 0, 0, 0.6); }
+.start .logo { font-size: clamp(66px, min(20vw, 11.5vh), 108px); line-height: 0.84; text-shadow: 0 3px 0 rgba(0, 0, 0, 0.35); }
+.pitch { margin: 0; max-width: 34em; color: var(--dim); font-size: 16px; line-height: 1.42; text-wrap: pretty; }
+.pitch strong { color: var(--paper); font-weight: 600; }
+.play-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 2px; }
+.btn-play { flex: 1 1 100%; max-width: 360px; min-height: 58px; display: inline-flex; align-items: center; justify-content: center; gap: 12px; font-size: 18px; letter-spacing: 0.18em; }
+.btn-play svg { width: 16px; height: 16px; flex: none; }
+.chip { margin: 0; padding: 4px 9px; border: 1px solid var(--line); border-radius: 3px; background: rgba(11, 13, 17, 0.55); font: 500 12px var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--dim); font-variant-numeric: tabular-nums; }
+.chip b { color: var(--acc); font-weight: 700; }
+.chip:empty { display: none; }
+.sec-row { display: flex; flex-wrap: wrap; gap: 8px; max-width: 360px; }
+.sec-btn { flex: 1 1 0; min-width: max-content; min-height: 44px; padding: 0 14px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid #4a505c; border-radius: 3px; background: rgba(11, 13, 17, 0.45); color: var(--paper); cursor: pointer; font: 700 12px var(--body); letter-spacing: 0.14em; text-transform: uppercase; white-space: nowrap; }
+.sec-btn svg { width: 16px; height: 16px; flex: none; }
+.sec-btn[aria-expanded="true"] { border-color: var(--acc); color: var(--acc); }
+.howto { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.howto > summary { min-height: 48px; display: flex; align-items: center; justify-content: space-between; cursor: pointer; list-style: none; font: 600 12px var(--body); letter-spacing: 0.24em; text-transform: uppercase; color: var(--paper); }
+.howto > summary::-webkit-details-marker { display: none; }
+.howto > summary::after { content: ""; width: 8px; height: 8px; margin-right: 6px; border-right: 2px solid var(--dim); border-bottom: 2px solid var(--dim); transform: translateY(-2px) rotate(45deg); transition: transform 0.2s; }
+.howto[open] > summary::after { transform: translateY(2px) rotate(-135deg); }
+.howto > summary:focus-visible { outline: 2px solid var(--paper); outline-offset: 2px; }
+.howto-body { display: grid; gap: 14px; padding: 2px 0 18px; }
+.howto-body > * { margin: 0; }
+.start-more { display: grid; gap: 10px; margin-top: 6px; }
+.start-more > * { margin: 0; }
+/* buttons: pressed, hover (desktop), focus */
+.btn, .link-btn, .sec-btn, .lb-tabs button, .icon-btn { transition: transform 0.08s ease-out, filter 0.12s, border-color 0.12s, background-color 0.12s; }
+.btn:active, .link-btn:active, .sec-btn:active, .lb-tabs button:active, .icon-btn:active { transform: translateY(1px) scale(0.97); }
+@media (hover: hover) { .sec-btn:hover, .link-btn.ghost:hover, .lb-tabs button:hover { border-color: var(--paper); } .icon-btn:hover { background: rgba(235, 231, 223, 0.14); } }
+.sec-btn:focus-visible { outline: 2px solid var(--paper); outline-offset: 3px; }
+/* screen transitions */
+.screen:not([hidden]) { animation: scr-in 0.22s ease-out both; }
+@keyframes scr-in { from { opacity: 0; } }
+.screen:not([hidden]) .start-col, .screen:not([hidden]) .menu { animation: scr-up 0.24s ease-out both; }
+@keyframes scr-up { from { transform: translateY(10px); } }
+.hud:not([hidden]) { animation: hud-in 0.25s ease-out 0.05s both; }
+@keyframes hud-in { from { opacity: 0; transform: translateY(-8px); } }
+.fader { position: absolute; inset: 0; z-index: 4; pointer-events: none; opacity: 0; background: var(--night); }
+.fader.go { animation: fade-out 0.24s ease-out both; }
+@keyframes fade-out { from { opacity: 0.85; } to { opacity: 0; } }
+/* results: score counts up, NEW BEST stamp, stats one after another, the big "again" button first */
+.score-wrap { position: relative; display: flex; align-items: flex-end; gap: 14px; flex-wrap: wrap; }
+.stamp { align-self: center; padding: 5px 10px 4px; border: 2px solid var(--acc); border-radius: 3px; color: var(--acc); font: 400 18px var(--display); letter-spacing: 0.08em; text-transform: uppercase; transform: rotate(-7deg); background: rgba(11, 13, 17, 0.5); }
+.stamp:not([hidden]) { animation: stamp-in 0.32s cubic-bezier(0.2, 1.6, 0.4, 1) 0.75s both; }
+@keyframes stamp-in { from { opacity: 0; transform: rotate(-7deg) scale(2.2); } }
+#screenOver:not([hidden]) .stats > div { animation: stat-in 0.28s ease-out both; }
+#screenOver:not([hidden]) .stats > div:nth-child(1) { animation-delay: 0.28s; }
+#screenOver:not([hidden]) .stats > div:nth-child(2) { animation-delay: 0.35s; }
+#screenOver:not([hidden]) .stats > div:nth-child(3) { animation-delay: 0.42s; }
+#screenOver:not([hidden]) .stats > div:nth-child(4) { animation-delay: 0.49s; }
+#screenOver:not([hidden]) .stats > div:nth-child(5) { animation-delay: 0.56s; }
+@keyframes stat-in { from { opacity: 0; transform: translateY(8px); } }
+#screenOver .cta-row .btn { flex: 1 1 100%; max-width: 360px; min-height: 56px; font-size: 17px; letter-spacing: 0.16em; }
+@media (min-aspect-ratio: 5/4) {
+  #screenStart { background: linear-gradient(90deg, rgba(var(--scrim), 0.94) 0, rgba(var(--scrim), 0.88) 36%, rgba(var(--scrim), 0.35) 52%, rgba(var(--scrim), 0) 64%); }
+  .start { display: block; }
+  .start-scene { display: none; }
+  .start-body { width: min(48%, 500px); background: none; padding: max(16px, env(safe-area-inset-top)) 16px max(18px, env(safe-area-inset-bottom)) max(26px, env(safe-area-inset-left)); }
+  .start-body::before { display: none; }
+  .start-col { margin: 0; max-width: none; gap: 11px; }
+  .start-head { margin-top: 0; }
+  .start .logo { font-size: clamp(50px, min(15.5vh, 8vw), 112px); }
+  .pitch { font-size: 15px; line-height: 1.38; }
+  .btn-play { min-height: 56px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .screen:not([hidden]), .screen:not([hidden]) .start-col, .screen:not([hidden]) .menu, .hud:not([hidden]), #screenOver:not([hidden]) .stats > div, .stamp:not([hidden]) { animation-duration: 0.01s; animation-delay: 0s; }
+  .fader.go { animation: none; }
+}
+#stage { --scrim: 24, 16, 30; }
+.start .logo { font-size: clamp(50px, min(14.5vw, 10vh), 96px); }
+@media (min-aspect-ratio: 5/4) { .start .logo { font-size: clamp(46px, min(14vh, 7.4vw), 104px); } }
 </style>
 <!-- /source:head -->
 </head>
@@ -154,29 +234,45 @@ kbd { font: 500 12px var(--mono); color: var(--paper); border: 1px solid #484e5b
     </div>
   </div>
   <div class="hint" id="hint" hidden>Tap at the height to throw · hold = nose up</div>
+  <div class="fader" id="fader" aria-hidden="true"></div>
 
   <section class="screen" id="screenStart" aria-label="Start">
-    <div class="menu">
-      <div class="main">
-        <p class="kicker">6 letters max · 3 hearts · 1 street</p>
-        <h1 class="logo">Paper plane<br><span>post</span></h1>
-        <p class="lede">The mail room is across the street from everyone who is waiting for a letter, and the stairs are out. When a window lights up, someone is waiting. Throw a paper plane through it before the inbox overflows. <strong>The pigeons do not care about your deadlines.</strong></p>
-        <dl class="keys">
-          <dt><kbd>Tap</kbd></dt><dd>Throw toward that height. Aim a little high, planes sink.</dd>
-          <dt><kbd>Hold</kbd></dt><dd>Nose up: it climbs and slows. Let go and it dives.</dd>
-          <dt><kbd>Centre</kbd></dt><dd>Dead centre of the window is a perfect, double points.</dd>
-          <dt><kbd>Gold</kbd> <kbd>Pink</kbd></dt><dd>Express pays ×3. A love letter into a heart window pays ×5 and a heart.</dd>
-        </dl>
-        <div class="cta-row"><button class="btn" id="btnPlay" type="button"><span>Start shift</span></button><button class="link-btn ghost" id="btnDaily" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="1.5"/><path d="M4 10h16M8.5 3v4M15.5 3v4"/><path d="M8 14h2M14 14h2M8 17h2"/></svg>Daily challenge</button></div>
-        <p class="best" id="bestStart"></p>
-        <div class="skins"><p class="label" id="skinLabel">Plane</p><div class="skin-row" id="skinRow"></div></div>
-        <div class="sub-row"><a class="link-btn" data-hub href="https://lennify44.github.io/arcade/" target="_blank" rel="noopener">All games</a></div>
-      </div>
-      <div class="side">
-        <h2 class="label">World leaderboard <span id="lbWho"></span></h2>
-        <div class="lb-tabs" id="lbTabs"><button type="button" data-lb="alltime" aria-pressed="true">All time</button><button type="button" data-lb="daily" aria-pressed="false">Today</button><button type="button" data-lb="challenge" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="1.5"/><path d="M4 10h16M8.5 3v4M15.5 3v4"/><path d="M8 14h2M14 14h2M8 17h2"/></svg>Daily</button></div>
-        <ol class="toplist" id="lbList"><li class="none">Loading…</li></ol>
-      </div>
+    <div class="start">
+      <div class="start-scene" aria-hidden="true"></div>
+      <div class="start-body"><div class="start-col">
+        <div class="start-head">
+          <p class="kicker">6 letters · 3 hearts · 1 street</p>
+          <h1 class="logo">Paper Plane<br><span>Post</span></h1>
+        </div>
+        <p class="pitch">A window lights up across the street, someone is waiting for a letter, the stairs are out. Throw it. <strong>The pigeons do not care about your deadlines.</strong></p>
+        <div class="play-row">
+          <button class="btn btn-play" id="btnPlay" type="button"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg><span>Start shift</span></button>
+          <p class="best chip" id="bestStart"></p>
+        </div>
+        <div class="sec-row">
+          <button class="sec-btn" id="btnDaily" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="1.5"/><path d="M4 10h16M8.5 3v4M15.5 3v4"/><path d="M8 14h2M14 14h2M8 17h2"/></svg>Daily challenge</button>
+          <button class="sec-btn" id="btnSkins" type="button" aria-expanded="false" aria-controls="panelSkins">Plane</button>
+        </div>
+        <div class="skins" id="panelSkins" hidden><p class="label" id="skinLabel">Plane</p><div class="skin-row" id="skinRow"></div></div>
+        <details class="howto" id="howto">
+          <summary>How to play</summary>
+          <div class="howto-body">
+            <p class="lede">The mail room is across the street from everyone who is waiting for a letter, and the stairs are out. When a window lights up, someone is waiting. Throw a paper plane through it before the inbox overflows. <strong>The pigeons do not care about your deadlines.</strong></p>
+            <dl class="keys">
+              <dt><kbd>Tap</kbd></dt><dd>Throw toward that height. Aim a little high, planes sink.</dd>
+              <dt><kbd>Hold</kbd></dt><dd>Nose up: it climbs and slows. Let go and it dives.</dd>
+              <dt><kbd>Centre</kbd></dt><dd>Dead centre of the window is a perfect, double points.</dd>
+              <dt><kbd>Gold</kbd> <kbd>Pink</kbd></dt><dd>Express pays ×3. A love letter into a heart window pays ×5 and a heart.</dd>
+            </dl>
+          </div>
+        </details>
+        <div class="start-more">
+          <h2 class="label">World leaderboard <span id="lbWho"></span></h2>
+          <div class="lb-tabs" id="lbTabs"><button type="button" data-lb="alltime" aria-pressed="true">All time</button><button type="button" data-lb="daily" aria-pressed="false">Today</button><button type="button" data-lb="challenge" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="ico" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="1.5"/><path d="M4 10h16M8.5 3v4M15.5 3v4"/><path d="M8 14h2M14 14h2M8 17h2"/></svg>Daily</button></div>
+          <ol class="toplist" id="lbList"><li class="none">Loading…</li></ol>
+          <div class="sub-row"><a class="link-btn" data-hub href="https://lennify44.github.io/arcade/" target="_blank" rel="noopener">All games</a></div>
+        </div>
+      </div></div>
     </div>
   </section>
 
@@ -193,7 +289,7 @@ kbd { font: 500 12px var(--mono); color: var(--paper); border: 1px solid #484e5b
     <div class="menu">
       <div class="main">
         <p class="kicker" id="overEyebrow">Shift over</p>
-        <h1 class="logo" id="overTitle" style="font-size: clamp(52px, min(14vw, 20vh), 104px)">0</h1>
+        <div class="score-wrap"><h1 class="logo" id="overTitle" style="font-size: clamp(52px, min(14vw, 20vh), 104px)">0</h1><span class="stamp" id="overStamp" hidden>New best</span></div>
         <dl class="stats">
           <div><dt>Letters</dt><dd id="overLetters">0</dd></div>
           <div><dt>Best streak</dt><dd id="overStreak">0</dd></div>
@@ -333,6 +429,7 @@ function startRun(daily) {
   $('hud').hidden = false; $('hint').hidden = false; $('hint').classList.remove('fade');
   game.coach = profile.runs < 2 ? 0 : -1; $('hint').textContent = game.coach === 0 ? 'Tap level with a lit window to throw' : 'Tap at the height to throw · hold = nose up'; if (game.coach < 0) setTimeout(() => $('hint').classList.add('fade'), 4000);
   game.call = { text: daily ? 'DAILY · BLOCK 1' : 'BLOCK 1', t: 0, big: true }; Sound.startBeat(); updateHud();
+  ATT.on = false; HUDFX.length = 0; fadeIn(); hudTarget();
 }
 function nextBlock() {
   game.block++; game.wave = game.block;
@@ -355,7 +452,7 @@ function endRun() {
   profile.best = Math.max(profile.best, sc); profile.bestLetters = Math.max(profile.bestLetters, game.letters); profile.bestStreak = Math.max(profile.bestStreak, game.bestStreak); profile.runs++; saveProfile();
   if (game.daily) { const k = todayKey(); profile.daily = profile.daily && profile.daily.day === k ? profile.daily : { day: k, best: 0 }; profile.daily.best = Math.max(profile.daily.best, sc); saveProfile(); }
   $('overEyebrow').textContent = game.daily ? `Daily challenge · today's best ${fmt(profile.daily.best)}` : isBest && sc > 0 ? 'New best score' : 'The inbox won';
-  $('overTitle').textContent = fmt(sc);
+  $('overTitle').textContent = fmt(sc); countUp($('overTitle'), sc); $('overStamp').hidden = !(isBest && sc > 0);
   $('overLetters').textContent = game.letters; $('overStreak').textContent = game.bestStreak; $('overPerfect').textContent = game.perfects; $('overBest').textContent = fmt(profile.best);
   $('overTip').textContent = game.letters < 5 ? 'Tap level with a lit window to throw at it, then hold to climb and let go to dive. Aim a little high: planes sink.' : game.perfects < 3 ? 'Hit the middle of a window for PERFECT: double points.' : 'Keep the streak alive: every 3 deliveries in a row raise the multiplier, up to ×8.';
   $('hud').hidden = true; $('hint').hidden = true; $('screenOver').hidden = false;
@@ -364,7 +461,7 @@ function endRun() {
 function pause(on) { if (!game.running) return; game.paused = on; $('screenPause').hidden = !on; if (on) Sound.stopBeat(); else Sound.startBeat(); }
 function loseHeart(why) {
   if (game.hurtT > 0 || game.dying) return;
-  game.hp--; game.hurtT = 1; game.shake = 16; game.flash = 0.3; Sound.hurt(); pop(why, AW * 0.3, L.AH * 0.35, '#e06a5a', 1.2, 1.2); updateHud();
+  game.hp--; game.hurtT = 1; game.shake = 16; game.flash = 0.3; Sound.hurt(); pop(why, AW * 0.3, L.AH * 0.35, '#e06a5a', 1.2, 1.2); updateHud(); shakeEl($('hp'));
   if (game.hp <= 0) { game.dying = 1.2; Sound.over(); Sound.stopBeat(); game.call = { text: 'SHIFT OVER', t: 0, big: true }; }
 }
 function breakStreak() { if (game.streak >= 3) pop(`streak ${game.streak} lost`, AW * 0.5, L.AH * 0.2, '#e0907e', 0.9); game.streak = 0; updateHud(); }
@@ -445,7 +542,7 @@ function deliver(p, f, lit) {
   const centre = f.y + f.h / 2, perfect = (p.entry == null ? Math.abs(p.y - centre) : p.entry) < f.h / 3;
   game.streak++; game.bestStreak = Math.max(game.bestStreak, game.streak); game.letters++;
   const love = p.love && lit.heart;
-  const pts = 100 * mult() * (perfect ? 2 : 1) * (p.express ? 3 : 1) * (love ? 5 : 1); game.score += pts;
+  const pts = 100 * mult() * (perfect ? 2 : 1) * (p.express ? 3 : 1) * (love ? 5 : 1); game.score += pts; sparksToHud(FACADE, f.y + f.h / 2, p.express ? '#e8a317' : love ? ROSE : LAMP, perfect ? 5 : 3);
   if (love) { pop('LOVE LETTER ×5', FACADE - 50, centre + 34, '#d8809a', 1.2, 1.1); if (game.hp < 3) { game.hp++; pop('+1 HEART', AW * 0.3, L.AH * 0.35, '#d8809a', 1.1, 1.3); } burst(FACADE, centre, '#d8809a', 24, 300); }
   lit.dead = true; game.lit = game.lit.filter((l) => !l.dead); game.plane = null;
   if (perfect) { game.perfects++; game.slow = 0.25; game.flash = 0.18; }
@@ -623,6 +720,38 @@ function drawCleaner(c) {
   ctx.fillStyle = '#7c8696'; ctx.fillRect(x, c.y - 4, 32, 18); ctx.fillStyle = '#c4ccd8'; ctx.fillRect(x, c.y - 4, 32, 1);
   ctx.fillStyle = '#4a525e'; for (let k = 2; k < 32; k += 6) ctx.fillRect(x + k, c.y - 2, 2, 14);
 }
+// a lit window across the street (someone waiting, waving, with the patience ring) and the inbox tray; shared by the game and the start screen
+function drawLitWin(f, lit, t) {
+  const k = lit.t / lit.max, col = lit.heart ? ROSE : LAMP;
+  const glow = ctx.createRadialGradient(FACADE, f.y + f.h / 2, 2, FACADE, f.y + f.h / 2, f.h * 1.3); glow.addColorStop(0, lit.heart ? 'rgba(216,128,154,0.3)' : 'rgba(240,184,74,0.3)'); glow.addColorStop(1, 'rgba(240,184,74,0)');
+  ctx.fillStyle = glow; ctx.fillRect(FACADE - f.h * 1.3, f.y - f.h, f.h * 1.3, f.h * 3);
+  ctx.fillStyle = col; ctx.fillRect(FACADE, f.y, 30, f.h);
+  ctx.fillStyle = 'rgba(120,60,20,0.35)'; ctx.fillRect(FACADE, f.y + f.h * 0.62, 30, f.h * 0.38);
+  ctx.fillStyle = 'rgba(255,245,220,0.6)'; ctx.fillRect(FACADE + 20, f.y + 2, 6, 2);
+  // whoever is waiting, waving
+  ctx.fillStyle = INK; ctx.beginPath(); ctx.arc(FACADE + 18, f.y + f.h * 0.42, f.h * 0.16, 0, TAU); ctx.fill(); ctx.fillRect(FACADE + 13, f.y + f.h * 0.58, 10, f.h * 0.42);
+  const wave = Math.sin(t * 10) * 0.5; ctx.strokeStyle = INK; ctx.lineWidth = 3; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(FACADE + 14, f.y + f.h * 0.62); ctx.lineTo(FACADE + 6, f.y + f.h * (0.32 + wave * 0.15)); ctx.stroke(); ctx.lineCap = 'butt';
+  ctx.strokeStyle = INK; ctx.lineWidth = 2; ctx.strokeRect(FACADE + 1, f.y + 1, 28, f.h - 2);
+  if (lit.heart) { const hs = Math.max(4, f.h * 0.2); heartPath(ctx, FACADE - 10, f.y + f.h * 0.5, hs + 1.5); ctx.fillStyle = INK; ctx.fill(); heartPath(ctx, FACADE - 10, f.y + f.h * 0.5, hs); ctx.fillStyle = ROSE; ctx.fill(); }
+  // how long they will wait: a ring that empties
+  ctx.strokeStyle = INK; ctx.lineWidth = 7; ctx.beginPath(); ctx.arc(FACADE + 60, f.y + f.h / 2, 12, 0, TAU); ctx.stroke();
+  ctx.strokeStyle = k < 0.3 ? '#e0503c' : '#ebe7df'; ctx.lineWidth = 3.5; ctx.beginPath(); ctx.arc(FACADE + 60, f.y + f.h / 2, 12, -Math.PI / 2, -Math.PI / 2 + TAU * k); ctx.stroke();
+}
+function drawInbox(inbox, lp) {
+  // the inbox: real envelopes stacked in the tray, the tray edge turns red when nearly full
+  const full = inbox.length >= INBOX_MAX - 1;
+  for (let i = 0; i < inbox.length; i++) {
+    const l = inbox[i], ey = lp.y + 26 + i * 11;
+    ctx.fillStyle = INK; ctx.fillRect(9, ey - 1, 32, 11);
+    ctx.fillStyle = l.express ? '#e8b84a' : l.love ? ROSE : '#e6e1d6'; ctx.fillRect(10, ey, 30, 9);
+    ctx.fillStyle = 'rgba(0,0,0,0.18)'; ctx.fillRect(10, ey + 6, 30, 3);
+    ctx.strokeStyle = l.express ? '#9a7418' : l.love ? '#9a4460' : '#9a958a'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(10.5, ey + 0.5); ctx.lineTo(25, ey + 5.5); ctx.lineTo(39.5, ey + 0.5); ctx.stroke();
+    if (l.express) { ctx.fillStyle = '#c8402e'; ctx.fillRect(33, ey + 1, 5, 4); }
+  }
+  if (full) { ctx.strokeStyle = '#e0503c'; ctx.lineWidth = 2; ctx.strokeRect(7, lp.y + 22, 36, INBOX_MAX * 11 + 6); }
+  { const ly = lp.y + 26 + INBOX_MAX * 11 + 16; ctx.fillStyle = INK; ctx.fillRect(8, ly - 9, 12, 9); ctx.fillStyle = full ? '#e06a5a' : LAMP; ctx.fillRect(9, ly - 8, 10, 7); ctx.strokeStyle = INK; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(9, ly - 8); ctx.lineTo(14, ly - 4.5); ctx.lineTo(19, ly - 8); ctx.stroke();
+    ctx.font = '700 13px "Spline Sans Mono", ui-monospace, monospace'; ctx.textAlign = 'left'; ctx.lineWidth = 3; ctx.strokeStyle = INK; ctx.strokeText(`${inbox.length}/${INBOX_MAX}`, 23, ly); ctx.fillStyle = full ? '#e06a5a' : '#ebe7df'; ctx.fillText(`${inbox.length}/${INBOX_MAX}`, 23, ly); }
+}
 function drawFrame() {
   const { W, H, s } = L, AH = L.AH, b = game.block, FL = floors();
   ctx.setTransform(L.dpr, 0, 0, L.dpr, 0, 0);
@@ -631,7 +760,7 @@ function drawFrame() {
   const fk = AH + '|' + FL.length + '|' + (FL[0] ? FL[0].h : 0);
   if (!ART.facade || ART.facade.key !== fk) { ART.facade = facadeArt(AH, FL); ART.facade.key = fk; }
   ctx.fillStyle = '#101217'; ctx.fillRect(0, 0, W, H);
-  const sh = game.shake;
+  const sh = RM ? 0 : game.shake;
   ctx.save(); ctx.translate(L.ox + (sh ? rnd(-sh, sh) * 0.5 : 0), L.oy + (sh ? rnd(-sh, sh) * 0.5 : 0)); ctx.scale(s, s);
   // dusk sky that darkens block by block
   const dusk = Math.min(1, (b - 1) / 5), sky = ctx.createLinearGradient(0, 0, 0, AH);
@@ -643,39 +772,14 @@ function drawFrame() {
   // your mail room building
   ctx.imageSmoothingEnabled = false; ctx.drawImage(ART.left, 0, 0);
   const lp = LAUNCH();
-  // the inbox: real envelopes stacked in the tray, the tray edge turns red when nearly full
-  const full = game.inbox.length >= INBOX_MAX - 1;
-  for (let i = 0; i < game.inbox.length; i++) {
-    const l = game.inbox[i], ey = lp.y + 26 + i * 11;
-    ctx.fillStyle = INK; ctx.fillRect(9, ey - 1, 32, 11);
-    ctx.fillStyle = l.express ? '#e8b84a' : l.love ? ROSE : '#e6e1d6'; ctx.fillRect(10, ey, 30, 9);
-    ctx.fillStyle = 'rgba(0,0,0,0.18)'; ctx.fillRect(10, ey + 6, 30, 3);
-    ctx.strokeStyle = l.express ? '#9a7418' : l.love ? '#9a4460' : '#9a958a'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(10.5, ey + 0.5); ctx.lineTo(25, ey + 5.5); ctx.lineTo(39.5, ey + 0.5); ctx.stroke();
-    if (l.express) { ctx.fillStyle = '#c8402e'; ctx.fillRect(33, ey + 1, 5, 4); }
-  }
-  if (full) { ctx.strokeStyle = '#e0503c'; ctx.lineWidth = 2; ctx.strokeRect(7, lp.y + 22, 36, INBOX_MAX * 11 + 6); }
-  { const ly = lp.y + 26 + INBOX_MAX * 11 + 16; ctx.fillStyle = INK; ctx.fillRect(8, ly - 9, 12, 9); ctx.fillStyle = full ? '#e06a5a' : LAMP; ctx.fillRect(9, ly - 8, 10, 7); ctx.strokeStyle = INK; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(9, ly - 8); ctx.lineTo(14, ly - 4.5); ctx.lineTo(19, ly - 8); ctx.stroke();
-    ctx.font = '700 13px "Spline Sans Mono", ui-monospace, monospace'; ctx.textAlign = 'left'; ctx.lineWidth = 3; ctx.strokeStyle = INK; ctx.strokeText(`${game.inbox.length}/${INBOX_MAX}`, 23, ly); ctx.fillStyle = full ? '#e06a5a' : '#ebe7df'; ctx.fillText(`${game.inbox.length}/${INBOX_MAX}`, 23, ly); }
+  drawInbox(game.inbox, lp);
   if (!game.plane && game.inbox.length && game.running) drawPlane(lp.x + 4, lp.y - 4, -0.28, game.inbox[0], 0.9 + 0.08 * Math.sin(game.t * 6));
   // the building across the street, with its floors
   ctx.drawImage(ART.facade, FACADE, 0); ctx.imageSmoothingEnabled = true;
   for (const f of FL) {
     const lit = game.lit.find((l) => l.i === f.i);
     if (!lit) continue;
-    const k = lit.t / lit.max, col = lit.heart ? ROSE : LAMP;
-    const glow = ctx.createRadialGradient(FACADE, f.y + f.h / 2, 2, FACADE, f.y + f.h / 2, f.h * 1.3); glow.addColorStop(0, lit.heart ? 'rgba(216,128,154,0.3)' : 'rgba(240,184,74,0.3)'); glow.addColorStop(1, 'rgba(240,184,74,0)');
-    ctx.fillStyle = glow; ctx.fillRect(FACADE - f.h * 1.3, f.y - f.h, f.h * 1.3, f.h * 3);
-    ctx.fillStyle = col; ctx.fillRect(FACADE, f.y, 30, f.h);
-    ctx.fillStyle = 'rgba(120,60,20,0.35)'; ctx.fillRect(FACADE, f.y + f.h * 0.62, 30, f.h * 0.38);
-    ctx.fillStyle = 'rgba(255,245,220,0.6)'; ctx.fillRect(FACADE + 20, f.y + 2, 6, 2);
-    // whoever is waiting, waving
-    ctx.fillStyle = INK; ctx.beginPath(); ctx.arc(FACADE + 18, f.y + f.h * 0.42, f.h * 0.16, 0, TAU); ctx.fill(); ctx.fillRect(FACADE + 13, f.y + f.h * 0.58, 10, f.h * 0.42);
-    const wave = Math.sin(game.t * 10) * 0.5; ctx.strokeStyle = INK; ctx.lineWidth = 3; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(FACADE + 14, f.y + f.h * 0.62); ctx.lineTo(FACADE + 6, f.y + f.h * (0.32 + wave * 0.15)); ctx.stroke(); ctx.lineCap = 'butt';
-    ctx.strokeStyle = INK; ctx.lineWidth = 2; ctx.strokeRect(FACADE + 1, f.y + 1, 28, f.h - 2);
-    if (lit.heart) { const hs = Math.max(4, f.h * 0.2); heartPath(ctx, FACADE - 10, f.y + f.h * 0.5, hs + 1.5); ctx.fillStyle = INK; ctx.fill(); heartPath(ctx, FACADE - 10, f.y + f.h * 0.5, hs); ctx.fillStyle = ROSE; ctx.fill(); }
-    // how long they will wait: a ring that empties
-    ctx.strokeStyle = INK; ctx.lineWidth = 7; ctx.beginPath(); ctx.arc(FACADE + 60, f.y + f.h / 2, 12, 0, TAU); ctx.stroke();
-    ctx.strokeStyle = k < 0.3 ? '#e0503c' : '#ebe7df'; ctx.lineWidth = 3.5; ctx.beginPath(); ctx.arc(FACADE + 60, f.y + f.h / 2, 12, -Math.PI / 2, -Math.PI / 2 + TAU * k); ctx.stroke();
+    drawLitWin(f, lit, game.t);
   }
   if (game.cleaner) drawCleaner(game.cleaner);
   // the street
@@ -700,14 +804,145 @@ function drawFrame() {
   for (const q of game.parts) { ctx.globalAlpha = clamp(q.life / q.max * 1.5, 0, 1); ctx.fillStyle = q.c; const z = Math.max(2, Math.round(q.r)); ctx.fillRect(Math.round(q.x - z / 2), Math.round(q.y - z / 2), z, z); }
   ctx.globalAlpha = 1;
   ctx.textAlign = 'center'; ctx.lineJoin = 'round';
-  for (const q of game.pops) { ctx.globalAlpha = clamp(q.life / q.max * 2, 0, 1); const big = q.size >= 1.2, sz = Math.round((big ? 20 : 18) * q.size); ctx.font = big ? `${sz}px "Saira Stencil One", Impact, sans-serif` : `700 ${sz}px "Saira Semi Condensed", "Arial Narrow", sans-serif`; ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(11,13,17,0.9)'; ctx.strokeText(q.t, q.x, q.y); ctx.fillStyle = q.c; ctx.fillText(q.t, q.x, q.y); }
+  for (const q of game.pops) { ctx.globalAlpha = clamp(q.life / q.max * 2, 0, 1); const big = q.size >= 1.2, sz = Math.round((big ? 20 : 18) * q.size); ctx.font = big ? `${sz}px "Saira Stencil One", Impact, sans-serif` : `700 ${Math.round(sz * 0.9)}px "Spline Sans Mono", ui-monospace, monospace`; ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(11,13,17,0.9)'; ctx.strokeText(q.t, q.x, q.y); ctx.fillStyle = q.c; ctx.fillText(q.t, q.x, q.y); }
   ctx.globalAlpha = 1;
   ctx.restore();
   ctx.fillStyle = ART.grainPat || 'rgba(0,0,0,0)'; ctx.fillRect(0, 0, W, H);
   if (game.call) { game.call.t += 1 / 60; const cl = game.call, a = clamp(1.4 - cl.t, 0, 1), sc = 1 + Math.max(0, 0.25 - cl.t) * 2; ctx.save(); ctx.translate(W / 2, H * 0.24); ctx.scale(sc, sc); ctx.globalAlpha = a; ctx.font = `${Math.round(Math.min(cl.big ? 52 : 44, W / 9))}px "Saira Stencil One", Impact, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round'; ctx.lineWidth = 7; ctx.strokeStyle = 'rgba(11,13,17,0.9)'; ctx.strokeText(cl.text, 0, 0); ctx.fillStyle = cl.big ? '#ebe7df' : LAMP; ctx.fillText(cl.text, 0, 0); ctx.restore(); ctx.globalAlpha = 1; if (cl.t > 1.4) game.call = null; }
   if (game.slow > 0) { ctx.fillStyle = `rgba(240,184,74,${0.1 * Math.min(1, game.slow * 4)})`; ctx.fillRect(0, 0, W, H); }
-  if (game.flash > 0) { ctx.fillStyle = game.hurtT > 0.6 ? `rgba(224,80,60,${game.flash})` : `rgba(235,231,223,${game.flash * 0.7})`; ctx.fillRect(0, 0, W, H); }
+  drawHudFx();
+  if (game.flash > 0 && !RM) { ctx.fillStyle = game.hurtT > 0.6 ? `rgba(224,80,60,${game.flash})` : `rgba(235,231,223,${game.flash * 0.7})`; ctx.fillRect(0, 0, W, H); }
 }
+
+// ---------- feel helpers (2026-12-23): reduced motion, fades, results count-up, points that fly into the score
+const RM = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+let FXDT = 0, countTok = 0;
+function fadeIn() { const f = $('fader'); if (!f || RM) return; f.classList.remove('go'); void f.offsetWidth; f.classList.add('go'); }
+function countUp(el, to, ms = 800) {
+  const tok = ++countTok, t0 = performance.now();
+  if (RM || to <= 0) { el.textContent = fmt(to); return; }
+  const step = (now) => { if (tok !== countTok) return; const k = Math.min(1, (now - t0) / ms); el.textContent = fmt(to * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); };
+  el.textContent = '0'; requestAnimationFrame(step);
+}
+function bestChip(el, best, extra) { el.textContent = ''; if (!best) return; const b = mk('b'); b.textContent = fmt(best); el.append('Best ', b, extra ? ` · ${extra}` : ''); }
+function shakeEl(el) { if (!RM && el && el.animate) el.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-5px)' }, { transform: 'translateX(4px)' }, { transform: 'translateX(-2px)' }, { transform: 'translateX(0)' }], { duration: 260, easing: 'ease-out' }); }
+const HUDFX = [], HUDT = { x: 46, y: 26 };
+function hudTarget() { const r = $('score').getBoundingClientRect(), c = cv.getBoundingClientRect(); if (r && r.width) { HUDT.x = r.left - c.left + Math.min(46, r.width / 2); HUDT.y = r.top - c.top + r.height * 0.55; } }
+function bumpScore() { const el = $('score'); if (!RM && el.animate) el.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.16)', offset: 0.35 }, { transform: 'scale(1)' }], { duration: 240, easing: 'ease-out' }); }
+function sparksToHud(x, y, c, n) {
+  if (RM) { bumpScore(); return; }
+  const sx = L.ox + x * L.s, sy = L.oy + y * L.s;
+  for (let i = 0; i < n && HUDFX.length < 40; i++) HUDFX.push({ x0: sx, y0: sy, cx: sx - rnd(40, 160), cy: sy - rnd(30, 120), c, t: -i * 0.045, d: rnd(0.42, 0.55), last: i === n - 1 });
+}
+function drawHudFx() {
+  for (let i = HUDFX.length - 1; i >= 0; i--) {
+    const p = HUDFX[i]; p.t += FXDT; if (p.t < 0) continue;
+    const k = Math.min(1, p.t / p.d), e = k * k, u = 1 - e;
+    const x = u * u * p.x0 + 2 * u * e * p.cx + e * e * HUDT.x, y = u * u * p.y0 + 2 * u * e * p.cy + e * e * HUDT.y, q = k > 0.85 ? 4 : 6;
+    ctx.fillStyle = INK; ctx.fillRect(Math.round(x - q / 2 - 1.5), Math.round(y - q / 2 - 1.5), q + 3, q + 3); ctx.fillStyle = p.c; ctx.fillRect(Math.round(x - q / 2), Math.round(y - q / 2), q, q);
+    if (k >= 1) { HUDFX.splice(i, 1); if (p.last) bumpScore(); }
+  }
+}
+
+// ---------- attract scene on the start screen: windows light up across the street and planes go out on a loop.
+// Its own tiny world drawn with the game's art; it never touches `game` and stops as soon as a shift starts.
+const ATT = { on: false, t: 0, wins: null, lit: [], litT: 0.3, plane: null, wait: 0.9, n: 0, inbox: [], inboxT: 1.5, parts: [], pops: [], rings: [], pigeon: null, pigT: 2.5, facade: null, key: '', view: null };
+function attFloors() { const out = []; for (let y = 70, i = 0; y + 40 < STREET() - 20; y += 58, i++) out.push({ i, y, h: 40 }); return out; }
+const attLetter = () => { const r = Math.random(); return { express: r < 0.15, love: r > 0.88 }; };
+function attractReset() {
+  Object.assign(ATT, { t: 0, wins: true, litT: 0.3, plane: null, wait: 0.9, n: 0, inboxT: 1.5, pigeon: null, pigT: 2.5 });
+  ATT.lit.length = 0; ATT.parts.length = 0; ATT.pops.length = 0; ATT.rings.length = 0; ATT.inbox = [attLetter(), attLetter(), attLetter(), attLetter()];
+}
+function attBurst(x, y, c, n, sp) { for (let i = 0; i < n; i++) { const a = rnd(0, TAU), v = rnd(sp * 0.3, sp); ATT.parts.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: rnd(0.3, 0.8), max: 0.8, c, r: rnd(2, 5) }); } }
+function attractUpdate(dt) {
+  if (!ATT.wins) attractReset();
+  ATT.t += dt;
+  const FL = attFloors(), V = ATT.view || { y0: 0, y1: L.AH }, vis = FL.filter((f) => f.y > V.y0 + 14 && f.y + f.h < V.y1 - 8);
+  ATT.litT -= dt;
+  if (ATT.litT <= 0 && ATT.lit.length < 2) { const free = vis.filter((f) => !ATT.lit.some((l) => l.i === f.i)); if (free.length) { const f = free[Math.floor(Math.random() * free.length)]; ATT.lit.push({ i: f.i, t: 6, max: 6, heart: Math.random() < 0.3 }); } ATT.litT = rnd(0.5, 1.1); }
+  for (const l of ATT.lit) l.t = Math.max(1.2, l.t - dt);
+  ATT.inboxT -= dt; if (ATT.inboxT <= 0) { ATT.inboxT = 1.4; if (ATT.inbox.length < 5) ATT.inbox.push(attLetter()); }
+  const P = ATT.plane;
+  if (!P) {
+    ATT.wait -= dt;
+    const tg = ATT.lit.filter((l) => l.t < l.max - 0.5).sort((a, b) => a.t - b.t)[0];
+    if (ATT.wait <= 0 && tg && ATT.inbox.length) {
+      const f = FL[tg.i], lp = LAUNCH(), to = { x: FACADE - 2, y: f.y + f.h / 2 }, from = { x: lp.x + 4, y: lp.y - 4 };
+      ATT.plane = { x: from.x, y: from.y, a: -0.3, from, to, c: { x: 205, y: Math.min(from.y, to.y) - rnd(60, 110) }, u: 0, d: rnd(0.95, 1.2), letter: ATT.inbox.shift(), lit: tg, trail: [] };
+      for (let i = 0; i < 5; i++) ATT.parts.push({ x: from.x, y: from.y, vx: rnd(-90, -20), vy: rnd(-60, 40), life: 0.35, max: 0.35, c: '#ebe7df', r: rnd(2, 3) });
+    }
+  } else {
+    P.u = Math.min(1, P.u + dt / P.d); const u = P.u, v = 1 - u;
+    P.x = v * v * P.from.x + 2 * v * u * P.c.x + u * u * P.to.x; P.y = v * v * P.from.y + 2 * v * u * P.c.y + u * u * P.to.y;
+    P.a = Math.atan2(2 * v * (P.c.y - P.from.y) + 2 * u * (P.to.y - P.c.y), 2 * v * (P.c.x - P.from.x) + 2 * u * (P.to.x - P.c.x));
+    P.trail.push([P.x, P.y]); if (P.trail.length > 26) P.trail.shift();
+    if (u >= 1) {
+      ATT.plane = null; ATT.wait = rnd(0.45, 0.8); ATT.n++; ATT.lit = ATT.lit.filter((l) => l !== P.lit);
+      const perfect = ATT.n % 2 === 1, love = P.letter.love && P.lit.heart, pts = 100 * (1 + Math.floor((ATT.n % 12) / 3)) * (perfect ? 2 : 1) * (P.letter.express ? 3 : 1) * (love ? 5 : 1), cy = P.to.y;
+      ATT.pops.push({ t: `+${fmt(pts)}`, x: FACADE - 46, y: cy - 16, c: perfect ? LAMP : '#ebe7df', life: 1, max: 1 });
+      if (perfect) ATT.pops.push({ t: 'PERFECT', x: FACADE - 56, y: cy - 42, c: LAMP, life: 1, max: 1, big: true });
+      if (love) ATT.pops.push({ t: 'LOVE LETTER ×5', x: FACADE - 70, y: cy + 30, c: ROSE, life: 1.1, max: 1.1 });
+      attBurst(FACADE, cy, love ? ROSE : LAMP, perfect ? 26 : 16, 320); attBurst(FACADE, cy, '#e8a317', 8, 200);
+      ATT.rings.push({ x: FACADE, y: cy, r: 6, max: perfect ? 64 : 42, life: 0.35, c: perfect ? LAMP : '#ebe7df' });
+    }
+  }
+  ATT.pigT -= dt;
+  if (!ATT.pigeon && ATT.pigT <= 0) { const dir = Math.random() < 0.5 ? 1 : -1; ATT.pigeon = { x: dir > 0 ? 90 : FACADE - 10, y: rnd(V.y0 + 30, Math.max(V.y0 + 40, Math.min(V.y1 - 50, LAUNCH().y + 30))), vx: dir * rnd(55, 80), flap: 0 }; ATT.pigT = rnd(4, 7); }
+  if (ATT.pigeon) { const pg = ATT.pigeon; pg.x += pg.vx * dt; pg.flap += dt * 12; pg.y += Math.sin(pg.flap * 0.4) * 10 * dt; if (pg.x < 80 || pg.x > FACADE) ATT.pigeon = null; }
+  for (let i = ATT.parts.length - 1; i >= 0; i--) { const q = ATT.parts[i]; q.life -= dt; q.x += q.vx * dt; q.y += q.vy * dt; q.vy += 300 * dt; q.vx *= Math.pow(0.3, dt); if (q.life <= 0) ATT.parts.splice(i, 1); }
+  for (let i = ATT.pops.length - 1; i >= 0; i--) { const q = ATT.pops[i]; q.life -= dt; q.y -= 40 * dt; if (q.life <= 0) ATT.pops.splice(i, 1); }
+  for (let i = ATT.rings.length - 1; i >= 0; i--) { const r = ATT.rings[i]; r.life -= dt; r.r = lerp(r.r, r.max, 0.2); if (r.life <= 0) ATT.rings.splice(i, 1); }
+}
+function drawAttract() {
+  const { W, H } = L, AH = L.AH, land = W / H >= 1.25, FL = attFloors(), lp = LAUNCH();
+  ctx.setTransform(L.dpr, 0, 0, L.dpr, 0, 0);
+  if (!ART.grain) initArt();
+  if (!ART.left || ART.left.key !== AH) { ART.left = leftWall(AH); ART.left.key = AH; ART.street = streetArt(AH); }
+  if (!ATT.facade || ATT.key !== AH) { ATT.facade = facadeArt(AH, FL); ATT.key = AH; }
+  ctx.fillStyle = '#101217'; ctx.fillRect(0, 0, W, H);
+  // portrait: the street canyon at the launch height fills the top; landscape: the whole lower canyon on the right
+  const bx = land ? W * 0.44 : 0, bw = W - bx, bh = land ? H : H * 0.42;
+  const k = land ? Math.min(bw / AW, bh / 300) : Math.min(bw / AW, bh / 330), cover = land ? 0 : 104, y0 = land ? clamp(AH - bh / k, 0, AH) : clamp(Math.max(lp.y - (bh - cover) / k * 0.52, lp.y + 112 - (bh - cover - 10) / k), 0, AH - bh / k);
+  ATT.view = { y0, y1: y0 + (bh - cover) / k };
+  ctx.save(); ctx.translate(Math.round(bx + (bw - AW * k) / 2), Math.round(-y0 * k)); ctx.scale(k, k);
+  const sky = ctx.createLinearGradient(0, 0, 0, AH); sky.addColorStop(0, '#3e2e58'); sky.addColorStop(0.55, '#744260'); sky.addColorStop(0.85, '#b8665c'); sky.addColorStop(1, '#d68a54');
+  ctx.fillStyle = sky; ctx.fillRect(0, 0, AW, AH);
+  ctx.imageSmoothingEnabled = false; ctx.drawImage(ART.sky, 64, STREET() - 300 + 4); ctx.drawImage(ART.left, 0, 0);
+  drawInbox(ATT.inbox, lp);
+  if (!ATT.plane && ATT.inbox.length) drawPlane(lp.x + 4, lp.y - 4, -0.28, ATT.inbox[0], 0.9 + 0.08 * Math.sin(ATT.t * 6));
+  ctx.drawImage(ATT.facade, FACADE, 0); ctx.imageSmoothingEnabled = true;
+  for (const l of ATT.lit) { const f = FL[l.i]; if (f) drawLitWin(f, l, ATT.t); }
+  ctx.imageSmoothingEnabled = false; ctx.drawImage(ART.street, 0, STREET()); ctx.imageSmoothingEnabled = true;
+  if (land) {
+    ctx.save(); ctx.beginPath(); ctx.rect(0, STREET(), AW, AH - STREET()); ctx.clip();
+    for (const car of CARS) {
+      car.x = ((car.x + car.v / 60) % (AW + 80) + AW + 80) % (AW + 80);
+      const spr = ART.cars[car.c] || (ART.cars[car.c] = carArt(car.c)), x = Math.round(car.x - 41), y = Math.round(STREET() + 16);
+      ctx.save(); if (car.v < 0) { ctx.translate(x * 2 + 36, 0); ctx.scale(-1, 1); } ctx.drawImage(spr, x, y); ctx.restore();
+    }
+    ctx.restore();
+  }
+  if (ATT.pigeon) drawPigeon(ATT.pigeon);
+  const P = ATT.plane;
+  if (P) { ctx.strokeStyle = P.letter.express ? 'rgba(240,184,74,0.85)' : 'rgba(235,231,223,0.75)'; ctx.lineWidth = 2; ctx.setLineDash([4, 6]); ctx.beginPath(); P.trail.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y))); ctx.stroke(); ctx.setLineDash([]); drawPlane(P.x, P.y, P.a, P.letter, 1.3); }
+  for (const r of ATT.rings) { ctx.globalAlpha = clamp(r.life * 3, 0, 1); ctx.strokeStyle = INK; ctx.lineWidth = 5; ctx.beginPath(); ctx.arc(r.x, r.y, r.r, 0, TAU); ctx.stroke(); ctx.strokeStyle = r.c; ctx.lineWidth = 2.5; ctx.stroke(); }
+  for (const q of ATT.parts) { ctx.globalAlpha = clamp(q.life / q.max * 1.5, 0, 1); ctx.fillStyle = q.c; const z = Math.max(2, Math.round(q.r)); ctx.fillRect(Math.round(q.x - z / 2), Math.round(q.y - z / 2), z, z); }
+  ctx.globalAlpha = 1; ctx.textAlign = 'center'; ctx.lineJoin = 'round';
+  for (const q of ATT.pops) {
+    ctx.globalAlpha = clamp(q.life / q.max * 2, 0, 1); const sz = Math.round((q.big ? 26 : 17) * (1 + Math.max(0, q.life - q.max + 0.12) * 3));
+    ctx.font = q.big ? `${sz}px "Saira Stencil One", Impact, sans-serif` : `700 ${sz}px "Spline Sans Mono", ui-monospace, monospace`;
+    ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(11,13,17,0.9)'; ctx.strokeText(q.t, q.x, q.y); ctx.fillStyle = q.c; ctx.fillText(q.t, q.x, q.y);
+  }
+  ctx.globalAlpha = 1; ctx.restore();
+  ctx.fillStyle = ART.grainPat || 'rgba(0,0,0,0)'; ctx.fillRect(0, 0, W, H);
+}
+$('btnSkins').addEventListener('click', () => { const pnl = $('panelSkins'), open = pnl.hidden; pnl.hidden = !open; $('btnSkins').setAttribute('aria-expanded', String(open)); });
+const HOWTO_KEY = 'paper-plane-howto';
+(() => {
+  const d = $('howto'); let v = null; try { v = localStorage.getItem(HOWTO_KEY); } catch (e) { /* blocked */ }
+  d.open = v ? v === 'open' : !profile.runs;
+  const sum = d.querySelector('summary'); if (sum) sum.addEventListener('click', () => setTimeout(() => { try { localStorage.setItem(HOWTO_KEY, d.open ? 'open' : 'closed'); } catch (e) { /* blocked */ } }, 0));
+})();
 
 // ---------- loop and input: tap throws, holding lifts the nose
 let last = 0, acc = 0;
@@ -715,7 +950,8 @@ function frame(now) {
   requestAnimationFrame(frame);
   const dt = Math.min(0.1, (now - (last || now)) / 1000); last = now;
   acc += dt; while (acc >= STEP) { update(STEP); acc -= STEP; }
-  drawFrame();
+  if (ATT.on && !document.hidden) attractUpdate(dt);
+  FXDT = dt; if (ATT.on) drawAttract(); else drawFrame();
 }
 function press(sy) { Sound.init(); game.holding = true; if (!game.plane) throwPlane(sy == null ? null : (sy - L.oy) / L.s); }
 function release() { game.holding = false; }
@@ -729,7 +965,7 @@ $('btnQuit').addEventListener('click', () => { $('screenPause').hidden = true; g
 document.addEventListener('visibilitychange', () => { if (document.hidden) pause(true); });
 document.addEventListener('gesturestart', (e) => e.preventDefault());
 function renderSkins() {
-  const row = $('skinRow'); row.textContent = ''; $('skinLabel').textContent = `Plane · ${planeSkin().name}`;
+  const row = $('skinRow'); row.textContent = ''; $('skinLabel').textContent = `Plane · ${planeSkin().name}`; $('btnSkins').textContent = `Plane · ${planeSkin().name}`;
   for (const k of PLANES) {
     const open = profile.best >= k.need, b = mk('button', 'skin'); b.setAttribute('aria-pressed', String(planeSkin().id === k.id)); b.setAttribute('aria-label', open ? k.name : `${k.name}: score ${fmt(k.need)} to unlock`); b.disabled = !open;
     if (open) { b.innerHTML = `<svg viewBox="-17 -12 34 24" aria-hidden="true"><path d="M15 0L-14-10-9 0-14 10z" fill="#0b0d11" stroke="#0b0d11" stroke-width="3" stroke-linejoin="round"/><path d="M14 0L-14-9-9 0z" fill="${k.fill}"/><path d="M14 0L-9 0-14 9z" fill="${k.fill}"/><path d="M14 0L-9 0-14 9z" fill="rgba(0,0,0,0.28)"/><path d="M14 0H-9" stroke="${k.line}" stroke-width="1.2"/></svg>`; }
@@ -738,7 +974,7 @@ function renderSkins() {
     row.appendChild(b);
   }
 }
-function showStart() { renderSkins(); ['screenOver', 'screenPause'].forEach((id) => { $(id).hidden = true; }); $('bestStart').textContent = profile.best ? `Best: ${fmt(profile.best)} · ${profile.bestLetters} letters · streak ${profile.bestStreak}` : ''; $('screenStart').hidden = false; renderLeaderboard(); layout(); }
+function showStart() { renderSkins(); ['screenOver', 'screenPause'].forEach((id) => { $(id).hidden = true; }); bestChip($('bestStart'), profile.best, `${profile.bestLetters} letters`); $('screenStart').hidden = false; renderLeaderboard(); layout(); ATT.on = true; if (!ATT.wins) attractReset(); }
 $('btnPlay').addEventListener('click', () => startRun(false));
 $('btnDaily').addEventListener('click', () => startRun(true));
 $('btnAgain').addEventListener('click', () => startRun(game.daily));
