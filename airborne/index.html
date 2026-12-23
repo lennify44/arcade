@@ -91,7 +91,7 @@ body {
 .menu { width: 100%; max-width: 940px; margin-inline: auto; display: grid; align-items: start; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 22px 48px; }
 .menu > * { min-width: 0; }
 .menu > div:first-child { display: grid; gap: 16px; align-content: start; }
-.eyebrow { margin: 0; font-size: 13px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--pink); }
+.eyebrow { margin: 0; font-size: 16px; letter-spacing: 0.01em; text-transform: none; color: var(--pink); }
 .label { margin: 0; font: 600 12px var(--font-body); letter-spacing: 0.24em; text-transform: uppercase; color: var(--dim); }
 .logo { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(56px, min(16vw, 20vh), 116px); line-height: 0.86; letter-spacing: -0.01em; text-wrap: balance; color: var(--paper); }
 .logo span { color: var(--pink); }
@@ -121,7 +121,7 @@ kbd { font: 500 12px var(--font-mono); color: var(--paper); border: 1px solid #4
 .stats dd { margin: 0; font: 700 26px var(--font-mono); line-height: 1.1; font-variant-numeric: tabular-nums; }
 .stats div:nth-child(3) dd { color: var(--pink); }
 .lb-tabs { display: flex; gap: 6px; }
-.lb-tabs button { min-height: 36px; padding: 0 12px; border: 1px solid #4a505c; border-radius: 3px; background: transparent; color: var(--dim); cursor: pointer; font: 600 12px var(--font-body); letter-spacing: 0.16em; text-transform: uppercase; }
+.lb-tabs button { min-height: 44px; padding: 0 12px; border: 1px solid #4a505c; border-radius: 3px; background: transparent; color: var(--dim); cursor: pointer; font: 600 12px var(--font-body); letter-spacing: 0.16em; text-transform: uppercase; }
 .lb-tabs button[aria-pressed="true"] { background: #1d2129; color: var(--paper); border-color: var(--pink); }
 .toplist { list-style: none; margin: 0; padding: 0; display: grid; font-variant-numeric: tabular-nums; }
 .toplist li { display: grid; grid-template-columns: 26px 1.2fr 1fr 1fr; gap: 8px; align-items: baseline; padding: 4px 0; border-bottom: 1px solid #1d2129; font-size: 14px; }
@@ -142,7 +142,7 @@ kbd { font: 500 12px var(--font-mono); color: var(--paper); border: 1px solid #4
 .suit canvas { width: 48px; height: 48px; display: block; }
 .suit[aria-pressed="true"] { border-color: var(--pink); background: #22181e; }
 .suit.locked canvas { filter: brightness(0) opacity(0.55); }
-.suit .need { position: absolute; left: 0; right: 0; bottom: 2px; text-align: center; font: 500 11px var(--font-mono); color: var(--dim); }
+.suit .need { position: absolute; left: 0; right: 0; bottom: 2px; text-align: center; font: 500 12px var(--font-mono); color: var(--dim); }
 .suit:focus-visible { outline: 2px solid var(--paper); outline-offset: 2px; }
 .unlock { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: 24px; line-height: 1.1; color: var(--mint); }
 @media (max-height: 520px) { .logo { font-size: clamp(44px, 7vw, 60px); } .logo.sm { font-size: clamp(36px, 6vw, 54px); } .lede { font-size: 15px; max-width: 64ch; } .menu > div:first-child { gap: 11px; } .screen { padding-block: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-bottom)); } .pad button { width: 64px; height: 64px; } .pad button.jump { width: 84px; height: 84px; } }
@@ -181,7 +181,7 @@ kbd { font: 500 12px var(--font-mono); color: var(--paper); border: 1px solid #4
   .scene-gap { display: none; }
   .start-first { justify-content: center; padding-block: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-bottom)); }
   .start-card { gap: 10px; }
-  .start-card .eyebrow { font-size: 12px; letter-spacing: 0.22em; }
+  .start-card .eyebrow { font-size: 15px; }
   .sec-row > .btn { letter-spacing: 0.08em; font-size: 12px; }
   .start-card::before, .start-more::before { display: none; }
   .start-card .logo { font-size: clamp(44px, min(13vh, 7vw), 92px); }
@@ -258,7 +258,7 @@ kbd { font: 500 12px var(--font-mono); color: var(--paper); border: 1px solid #4
           <p class="pitch">Jump island to island, stomp the drones and stay ahead of the storm that eats the sky. <strong>It never stops.</strong></p>
           <div class="play-block">
             <p class="best-chip" id="bestStart"></p>
-            <button class="btn play" id="btnPlay" type="button"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9-5.5z" fill="currentColor"/></svg><span>Play</span></button>
+            <button class="btn play" id="btnPlay" type="button"><span>Play</span></button>
             <div class="sec-row"><button class="btn out" id="btnSuit" type="button"><span class="swatch" id="suitSwatch"></span>Suits</button><button class="btn out" id="btnHowto" type="button">How to play</button></div>
           </div>
         </div>
@@ -313,7 +313,7 @@ kbd { font: 500 12px var(--font-mono); color: var(--paper); border: 1px solid #4
             <div><dt>Best</dt><dd id="overBest">0</dd></div>
           </dl>
         </div>
-        <button class="btn play" id="btnAgain" type="button"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9-5.5z" fill="currentColor"/></svg><span>Fly again</span></button>
+        <button class="btn play" id="btnAgain" type="button"><span>Fly again</span></button>
         <div class="over-sec"><button class="btn out" id="btnMenu" type="button">Menu</button></div>
         <div class="sub-row"><button class="link-btn" type="button" data-feedback data-feedback-btn>Feedback</button></div>
       </div>

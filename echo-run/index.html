@@ -96,7 +96,7 @@ body {
 .menu { width: 100%; max-width: 940px; margin-inline: auto; display: grid; align-items: start; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 22px 48px; }
 .menu > * { min-width: 0; }
 .menu > div:first-child { display: grid; gap: 16px; align-content: start; }
-.eyebrow { margin: 0; font-size: 13px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--amber); }
+.eyebrow { margin: 0; font-size: 16px; letter-spacing: 0.01em; text-transform: none; color: var(--amber); }
 .label { margin: 0; font: 600 12px var(--font-body); letter-spacing: 0.24em; text-transform: uppercase; color: var(--dim); }
 .logo { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(56px, min(16vw, 20vh), 116px); line-height: 0.86; letter-spacing: -0.01em; text-wrap: balance; color: var(--paper); }
 .logo span { color: var(--amber); }
@@ -135,7 +135,7 @@ kbd { font: 500 12px var(--font-mono); color: var(--paper); border: 1px solid #4
 .stats div:nth-child(2) dd { color: var(--coin); }
 .item button .coin-ic, .btn .coin-ic { color: currentColor; }
 .lb-tabs { display: flex; gap: 6px; }
-.lb-tabs button { min-height: 36px; padding: 0 12px; border: 1px solid #4a505c; border-radius: 3px; background: transparent; color: var(--dim); cursor: pointer; font: 600 12px var(--font-body); letter-spacing: 0.16em; text-transform: uppercase; }
+.lb-tabs button { min-height: 44px; padding: 0 12px; border: 1px solid #4a505c; border-radius: 3px; background: transparent; color: var(--dim); cursor: pointer; font: 600 12px var(--font-body); letter-spacing: 0.16em; text-transform: uppercase; }
 .lb-tabs button[aria-pressed="true"] { background: #1d2129; color: var(--paper); border-color: var(--amber); }
 .toplist { list-style: none; margin: 0; padding: 0; display: grid; font-variant-numeric: tabular-nums; }
 .toplist li { display: grid; grid-template-columns: 26px 1.2fr 1fr 1fr; gap: 8px; align-items: baseline; padding: 4px 0; border-bottom: 1px solid #1d2129; font-size: 14px; }
@@ -186,7 +186,7 @@ kbd { font: 500 12px var(--font-mono); color: var(--paper); border: 1px solid #4
   .scene-gap { display: none; }
   .start-first { justify-content: center; padding-block: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-bottom)); }
   .start-card { gap: 10px; }
-  .start-card .eyebrow { font-size: 12px; letter-spacing: 0.22em; }
+  .start-card .eyebrow { font-size: 15px; }
   .sec-row > .btn { letter-spacing: 0.08em; font-size: 12px; }
   .start-card::before, .start-more::before { display: none; }
   .start-card .logo { font-size: clamp(44px, min(13vh, 7vw), 92px); }
@@ -250,7 +250,7 @@ kbd { font: 500 12px var(--font-mono); color: var(--paper); border: 1px solid #4
           <p class="pitch">The city lost power and the letters still go out. Every clap shows the roofs for a second. <strong>Clap before every edge.</strong></p>
           <div class="play-block">
             <p class="best-chip" id="bestStart"></p>
-            <button class="btn play" id="btnPlay" type="button"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9-5.5z" fill="currentColor"/></svg><span>Run</span></button>
+            <button class="btn play" id="btnPlay" type="button"><span>Run</span></button>
             <div class="sec-row"><button class="btn out" id="btnShop" type="button">Shop <svg class="coin-ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3.5" width="12" height="9" rx="0.5"/><path d="M2.5 4l5.5 4.5L13.5 4"/></svg><span id="bankStart">0</span></button><button class="btn out" id="btnHowto" type="button">How to play</button></div>
           </div>
         </div>
@@ -284,7 +284,7 @@ kbd { font: 500 12px var(--font-mono); color: var(--paper); border: 1px solid #4
   <section class="screen" id="screenShop" aria-label="Shop" hidden>
     <div class="menu">
       <div>
-        <p class="eyebrow">Shop · paid in delivered letters</p>
+        <p class="eyebrow">Paid with delivered letters</p>
         <h1 class="logo sm">Night<br><span>gear</span></h1>
         <p class="lede">In the bag: <b><svg class="coin-ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3.5" width="12" height="9" rx="0.5"/><path d="M2.5 4l5.5 4.5L13.5 4"/></svg> <span id="shopBank">0</span></b> letters. Gear stays bought.</p>
         <div class="cta-row"><button class="btn ghost" id="btnShopBack" type="button"><span>Back</span></button></div>
@@ -315,7 +315,7 @@ kbd { font: 500 12px var(--font-mono); color: var(--paper); border: 1px solid #4
             <div><dt>Best</dt><dd id="overBest">0</dd></div>
           </dl>
         </div>
-        <button class="btn play" id="btnAgain" type="button"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9-5.5z" fill="currentColor"/></svg><span>Run again</span></button>
+        <button class="btn play" id="btnAgain" type="button"><span>Run again</span></button>
         <div class="over-sec"><button class="btn out" id="btnMenu" type="button">Menu</button><button class="btn out" id="btnShop3" type="button">Shop</button></div>
         <p class="lede" id="overText"></p>
         <div class="sub-row"><button class="link-btn" type="button" data-feedback data-feedback-btn>Feedback</button></div>
@@ -486,7 +486,7 @@ function endRun(why) {
   const m = metres(), dNo = Math.min(DISTRICTS.length, Math.floor(m / DISTRICT_M) + 1), isBest = m > profile.best;
   profile.best = Math.max(profile.best, m); profile.bestDistrict = Math.max(profile.bestDistrict, dNo); profile.bank += game.letters; saveProfile();
   const WHY = { fall: ['Into the dark', 'missed a roof'], glass: ['Through the glass', 'crashed through a skylight'], hearts: ['Out cold', 'ran into one thing too many'], quit: ['Run over', 'gave up the run'] };
-  $('overEyebrow').textContent = `${districtAt(m).name} · ${WHY[why][1]}`;
+  $('overEyebrow').textContent = `${districtAt(m).name}: you ${WHY[why][1]}`;
   $('overTitle').textContent = isBest && m > 0 ? 'New best' : WHY[why][0];
   $('overText').textContent = `You ran ${fmt(m)} m through the blackout and delivered ${game.letters} letter${game.letters === 1 ? '' : 's'}.`;
   $('overDist').textContent = `${fmt(m)} m`; $('overLetters').textContent = game.letters; $('overBest').textContent = `${fmt(profile.best)} m`;

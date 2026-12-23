@@ -65,7 +65,7 @@ body {
 .score { transform-origin: 0 70%; font-family: var(--display); font-size: 34px; line-height: 1; letter-spacing: 0.01em; font-variant-numeric: tabular-nums; color: var(--paper); }
 .sub { margin-top: 4px; display: flex; gap: 0.5em; align-items: baseline; font-family: var(--mono); font-weight: 500; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--dim); font-variant-numeric: tabular-nums; }
 .sub b { color: var(--paper); font-weight: 700; margin-right: 0.6em; }
-.hprow { margin-top: 5px; display: flex; align-items: center; gap: 8px; font: 500 11px var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--dim); }
+.hprow { margin-top: 5px; display: flex; align-items: center; gap: 8px; font: 500 12px var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--dim); }
 .hpbar { width: 92px; height: 8px; padding: 1px; border: 1px solid #4a505c; border-radius: 2px; background: rgba(11, 13, 17, 0.7); overflow: hidden; }
 .hpbar i { display: block; height: 100%; width: 100%; background: repeating-linear-gradient(90deg, var(--hull) 0 7px, transparent 7px 9px); transition: width 0.25s; }
 .hud-btns { display: flex; gap: 8px; pointer-events: auto; }
@@ -81,7 +81,7 @@ body {
 .menu > * { min-width: 0; }
 .main { display: grid; gap: 16px; align-content: start; }
 .main > * { margin: 0; }
-.kicker { margin: 0; font-size: 13px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--ice); }
+.kicker { margin: 0; font-size: 16px; letter-spacing: 0.01em; text-transform: none; color: var(--ice); }
 .label { margin: 0; font: 600 12px var(--body); letter-spacing: 0.24em; text-transform: uppercase; color: var(--dim); }
 .logo { margin: 0; font-family: var(--display); font-weight: 400; font-size: clamp(56px, min(16vw, 22vh), 118px); line-height: 0.86; letter-spacing: -0.01em; color: var(--paper); }
 .logo span { color: var(--ice); }
@@ -124,7 +124,7 @@ kbd { font: 500 12px var(--mono); color: var(--paper); border: 1px solid #484e5b
 .pick canvas { width: 44px; height: 44px; display: block; }
 .pick[aria-pressed="true"] { border-color: var(--ice); box-shadow: inset 0 0 0 1px var(--ice); background: #1b2228; }
 .pick.locked canvas { filter: brightness(0) opacity(0.5); }
-.pick .need { position: absolute; left: 0; right: 0; bottom: 2px; text-align: center; font: 500 11px var(--mono); color: var(--dim); }
+.pick .need { position: absolute; left: 0; right: 0; bottom: 2px; text-align: center; font: 500 12px var(--mono); color: var(--dim); }
 .pick:focus-visible { outline: 2px solid var(--paper); outline-offset: 2px; }
 .unlock { margin: 0; font: 600 16px var(--body); color: var(--ice); }
 .unlock:empty { display: none; }
@@ -244,7 +244,7 @@ kbd { font: 500 12px var(--mono); color: var(--paper); border: 1px solid #484e5b
         </div>
         <p class="pitch">One dash, a storm under your boots, drones to smash for the next one. <strong>The storm does not get tired.</strong></p>
         <div class="play-row">
-          <button class="btn btn-play" id="btnPlay" type="button"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg><span>Start climb</span></button>
+          <button class="btn btn-play" id="btnPlay" type="button"><span>Start climb</span></button>
           <p class="best chip" id="bestStart"></p>
         </div>
         <div class="sec-row">

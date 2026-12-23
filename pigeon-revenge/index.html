@@ -65,7 +65,7 @@ body {
   text-shadow: 0 1px 0 #000;
 }
 .hud-top { display: flex; align-items: baseline; gap: 10px; }
-.hud-k { font: 500 11px var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--dim); }
+.hud-k { font: 500 12px var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--dim); }
 .score { font-family: var(--font-display); font-size: 34px; line-height: 1; color: var(--paper); font-variant-numeric: tabular-nums; }
 .sub { margin-top: 2px; display: flex; gap: 14px; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--dim); font-variant-numeric: tabular-nums; }
 .sub b { font-weight: 700; color: var(--paper); text-transform: none; }
@@ -96,7 +96,7 @@ body {
 }
 .menu { width: 100%; max-width: 980px; margin-inline: auto; display: grid; align-items: center; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 22px 48px; }
 .menu > * { min-width: 0; }
-.eyebrow { margin: 0; font-size: 13px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--sodium); }
+.eyebrow { margin: 0; font-size: 16px; letter-spacing: 0.01em; text-transform: none; color: var(--sodium); }
 .label { margin: 0 0 8px; font: 600 12px var(--font-body); letter-spacing: 0.24em; text-transform: uppercase; color: var(--dim); }
 .logo { margin: 10px 0 18px; font-family: var(--font-display); font-weight: 400; font-size: clamp(56px, min(15vw, 21vh), 118px); line-height: 0.86; letter-spacing: -0.01em; color: var(--paper); text-wrap: balance; }
 .logo span { color: var(--sodium); }
@@ -116,7 +116,7 @@ kbd { font: 500 12px var(--font-mono); color: var(--paper); border: 1px solid #4
 .pairs { margin: 0 0 6px; display: grid; }
 .pairs div { display: grid; grid-template-columns: 104px 1fr; gap: 12px; align-items: baseline; padding: 6px 0; border-bottom: 1px solid #1d2129; }
 .pairs div:first-child { border-top: 1px solid var(--line); }
-.pairs dt { font: 600 11px var(--font-body); letter-spacing: 0.2em; text-transform: uppercase; color: var(--sodium); }
+.pairs dt { font: 600 12px var(--font-body); letter-spacing: 0.2em; text-transform: uppercase; color: var(--sodium); }
 .pairs dd { margin: 0; font-size: 14px; color: var(--dim); }
 .pairs dd b { color: var(--paper); font-weight: 600; }
 .side { display: grid; gap: 8px; }
@@ -1163,7 +1163,7 @@ function gameOver() {
   const score = Math.floor(game.score), best = store.get(BEST_KEY, 0);
   if (score > best) store.set(BEST_KEY, score);
   $('overCause').textContent = game.cause ? `${game.cause.replace('!', '')} got you` : 'Out of feathers';
-  $('overEyebrow').textContent = score > best && best > 0 ? 'Flight over · new best' : 'Flight over';
+  $('overEyebrow').textContent = score > best && best > 0 ? 'New best flight' : 'Flight over';
   countUp($('overScore'), score, (v) => `$${fmt(v)}`, 850); countUp($('overDist'), Math.floor(bird.x / UNITS_PER_M), (v) => `${fmt(v)} m`, 700); $('overBest').textContent = `$${fmt(Math.max(score, best))}`;
   $('overNew').hidden = !(score > best && best > 0);
   const entries = Object.entries(game.loot);
@@ -1171,7 +1171,7 @@ function gameOver() {
   $('hud').hidden = true; $('zones').hidden = true; renderBest(); show('screenOver');
   lbAfterGame(score, Math.floor(bird.x / UNITS_PER_M));
 }
-function pause() { if (game.state !== 'play') return; game.state = 'paused'; $('pauseInfo').textContent = `${fmt(bird.x / UNITS_PER_M)} m · $${fmt(game.score)}`; show('screenPause'); }
+function pause() { if (game.state !== 'play') return; game.state = 'paused'; $('pauseInfo').textContent = `${fmt(bird.x / UNITS_PER_M)} m so far, $${fmt(game.score)}`; show('screenPause'); }
 function resume() { if (game.state !== 'paused') return; game.state = 'play'; show(null); Sound.init(); }
 function quit() { game.state = 'menu'; resize(); demo.target = null; $('hud').hidden = true; $('zones').hidden = true; renderBest(); show('screenStart'); renderLeaderboard(); }
 

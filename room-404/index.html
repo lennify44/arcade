@@ -72,12 +72,12 @@ svg.ic { display: inline-block; vertical-align: -0.15em; overflow: visible; }
 .bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .clock { display: flex; align-items: baseline; gap: 8px; font-family: var(--font-mono); padding: 2px 8px 3px; background: #0c0a0c; border: 1px solid var(--line); border-radius: 3px; }
 .clock b { font-size: 24px; font-weight: 700; color: var(--led); font-variant-numeric: tabular-nums; letter-spacing: 0.02em; }
-.clock small { font-size: 11px; font-weight: 500; color: var(--haze); text-transform: uppercase; letter-spacing: 0.1em; }
+.clock small { font-size: 12px; font-weight: 500; color: var(--haze); text-transform: uppercase; letter-spacing: 0.1em; }
 .clock.low b { animation: blink 1s steps(2) infinite; }
 @keyframes blink { 50% { opacity: 0.35; } }
 .loc { flex: 1; min-width: 0; text-align: center; font-family: var(--font-body); font-weight: 700; font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--brass); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .clock small { white-space: nowrap; }
-@media (max-width: 440px) { .clock { flex-direction: column; align-items: flex-start; gap: 0; line-height: 1.05; padding: 3px 7px 4px; } .clock b { font-size: 21px; } .clock small { font-size: 11px; letter-spacing: 0.06em; } .loc { font-size: 12px; letter-spacing: 0.08em; white-space: normal; line-height: 1.15; } .bar { gap: 8px; } .tool { min-width: 44px; padding: 0 10px; } }
+@media (max-width: 440px) { .clock { flex-direction: column; align-items: flex-start; gap: 0; line-height: 1.05; padding: 3px 7px 4px; } .clock b { font-size: 21px; } .clock small { font-size: 12px; letter-spacing: -0.02em; } .loc { font-size: 12px; letter-spacing: 0.05em; white-space: normal; line-height: 1.15; } .bar { gap: 8px; } .tool { min-width: 44px; padding: 0 10px; } }
 .tools { display: flex; gap: 6px; }
 .tool { min-width: 44px; height: 44px; padding: 0 12px; display: grid; place-items: center; border: 1px solid #3a353b; border-radius: 6px; background: rgba(12, 10, 12, 0.72); color: var(--chalk); cursor: pointer; font-family: var(--font-body); font-weight: 700; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; }
 .tool svg { width: 18px; height: 18px; }
@@ -98,10 +98,10 @@ svg.ic { display: inline-block; vertical-align: -0.15em; overflow: visible; }
 .say { margin: 0; min-height: 3em; padding: 9px 12px 10px; background: rgba(15, 13, 16, 0.92); border: 1px solid var(--line); border-left: 2px solid var(--brass); border-radius: 3px; font-size: 15px; }
 .say i, .say em { color: var(--haze); }
 .inv { display: flex; gap: 8px; min-height: 64px; overflow-x: auto; padding-bottom: 2px; }
-.inv .empty { align-self: center; color: var(--haze); font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; }
+.inv .empty { align-self: center; color: var(--haze); font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; }
 .item { flex: 0 0 auto; width: auto; min-width: 66px; max-width: 108px; height: auto; min-height: 64px; display: grid; place-items: center; align-content: center; gap: 1px; padding: 5px 6px 4px; border: 1px solid var(--line); border-radius: 4px; background: linear-gradient(#232025, #19161a); color: var(--chalk); cursor: pointer; font-family: var(--font-body); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 2px 0 #0a080a; }
 .item span { font-size: 36px; line-height: 1; }
-.item small { font-size: 11px; line-height: 1.15; color: var(--haze); text-align: center; overflow-wrap: normal; word-break: normal; -webkit-hyphens: auto; hyphens: auto; }
+.item small { font-size: 12px; line-height: 1.15; color: var(--haze); text-align: center; overflow-wrap: normal; word-break: normal; -webkit-hyphens: auto; hyphens: auto; }
 .item[aria-pressed="true"] { border-color: var(--brass); box-shadow: inset 0 0 0 1px var(--brass), 0 2px 0 #0a080a; background: linear-gradient(#2c261f, #1d1915); }
 .item[aria-pressed="true"] small { color: var(--brass); }
 .item.new { animation: pop 0.45s; }
@@ -142,8 +142,8 @@ svg.ic { display: inline-block; vertical-align: -0.15em; overflow: visible; }
   background: radial-gradient(ellipse 70% 60% at 78% 20%, rgba(255, 200, 120, 0.07), rgba(255, 200, 120, 0) 70%), radial-gradient(ellipse 120% 100% at 40% 40%, rgba(12, 10, 13, 0.55) 30%, rgba(8, 7, 9, 0.96) 100%), var(--grain), var(--paper-wall), var(--wall); }
 .menu { width: 100%; max-width: 980px; margin: auto;   /* auto margins centre it but never cut the top off when it is taller than the screen */ display: grid; align-items: center; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 18px 44px; }
 .menu > * { min-width: 0; }
-.eyebrow { margin: 0; font-family: var(--font-mono); font-weight: 500; font-size: 12px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--brass); }
-.label { margin: 0; font-family: var(--font-mono); font-weight: 500; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--haze); }
+.eyebrow { margin: 0; font-family: var(--font-mono); font-weight: 600; font-size: 16px; letter-spacing: 0.01em; text-transform: none; color: var(--brass); }
+.label { margin: 0; font-family: var(--font-mono); font-weight: 500; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--haze); }
 .logo { margin: 10px 0 14px; font-family: var(--font-display); font-weight: 400; font-size: clamp(64px, 17vw, 128px); line-height: 0.86; color: var(--chalk); letter-spacing: -0.005em; }
 .logo span { display: block; color: var(--brass); }
 .lede { margin: 0 0 18px; max-width: 46ch; color: #b9b3ac; font-size: 16px; }
@@ -160,15 +160,15 @@ svg.ic { display: inline-block; vertical-align: -0.15em; overflow: visible; }
 .side { display: grid; gap: 8px; align-content: start; }
 #screenStart .side { padding: 14px 16px 12px; background: rgba(15, 13, 16, 0.82); border: 1px solid var(--line); border-radius: 4px; }
 .stats { margin: 14px 0 0; display: flex; flex-wrap: wrap; gap: 10px 28px; }
-.stats dt { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--haze); }
+.stats dt { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--haze); }
 .stats dd { margin: 0; font-family: var(--font-mono); font-weight: 700; font-size: 28px; line-height: 1.15; color: var(--brass); font-variant-numeric: tabular-nums; }
 .lb-tabs { display: flex; gap: 6px; }
-.lb-tabs button { min-height: 32px; padding: 3px 12px; border: 1px solid rgba(235, 231, 223, 0.3); border-radius: 3px; background: transparent; color: var(--chalk); cursor: pointer; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; }
+.lb-tabs button { min-height: 44px; padding: 3px 12px; border: 1px solid rgba(235, 231, 223, 0.3); border-radius: 3px; background: transparent; color: var(--chalk); cursor: pointer; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; }
 .lb-tabs button[aria-pressed="true"] { background: var(--chalk); color: var(--night); border-color: var(--chalk); }
 .toplist { list-style: none; margin: 0 0 6px; padding: 0; display: grid; gap: 0; font-variant-numeric: tabular-nums; }
 .toplist li { display: grid; grid-template-columns: 22px 1.3fr 1fr 0.9fr; gap: 8px; align-items: baseline; padding: 4px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
 .toplist b { font-family: var(--font-mono); font-weight: 700; font-size: 14px; color: var(--brass); }
-.toplist li span:last-child { font-family: var(--font-mono); font-size: 11px; color: var(--haze); }
+.toplist li span:last-child { font-family: var(--font-mono); font-size: 12px; color: var(--haze); }
 .toplist li.me span:nth-child(2) { color: var(--brass); font-weight: 600; }
 .toplist .none { display: block; color: var(--haze); border-bottom: 0; }
 .toplist a { color: var(--chalk); }
@@ -217,7 +217,7 @@ svg.ic { display: inline-block; vertical-align: -0.15em; overflow: visible; }
 .pipe { width: var(--pp); height: var(--pp); padding: 0; border: 0; background: none; cursor: pointer; border-radius: 4px; }
 .pipe.lit svg { filter: drop-shadow(0 0 3px rgba(95, 207, 143, 0.8)); }
 .pipe:focus-visible { outline: 2px solid var(--brass); }
-.plug { font-family: var(--font-mono); font-weight: 700; font-size: 11px; line-height: 1.2; text-align: center; color: var(--brass); }
+.plug { font-family: var(--font-mono); font-weight: 700; font-size: 12px; line-height: 1.2; text-align: center; color: var(--brass); }
 .plug svg.ic { font-size: 12px; }
 .plug.ok { color: var(--good); }
 .fish { animation: swim 3.2s ease-in-out infinite; }
@@ -257,7 +257,7 @@ svg.ic { display: inline-block; vertical-align: -0.15em; overflow: visible; }
 .play { display: grid; gap: 10px; width: 100%; max-width: 360px; }
 .btn.big { width: 100%; min-height: 58px; font-size: 18px; letter-spacing: 0.16em; }
 .btn.big.ghost { min-height: 46px; font-size: 14px; }
-.best-chip { margin: 10px 0 0; padding: 4px 9px; border: 1px solid var(--line); border-radius: 3px; background: rgba(10, 9, 11, 0.7); font-family: var(--font-mono); font-weight: 500; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--haze); }
+.best-chip { margin: 10px 0 0; padding: 4px 9px; border: 1px solid var(--line); border-radius: 3px; background: rgba(10, 9, 11, 0.7); font-family: var(--font-mono); font-weight: 500; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--haze); }
 .best-chip b { color: var(--brass); font-weight: 700; }
 .sec-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; width: 100%; max-width: 360px; margin-top: 12px; }
 .btn.sm { min-height: 44px; padding: 6px 6px; font-size: 12px; letter-spacing: 0.08em; display: inline-flex; align-items: center; justify-content: center; gap: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -552,7 +552,7 @@ const TXT = {
       refresh: ['The exit is “not found”. Where have you seen “404 not found” before?', 'The spa voucher from the robe says: “Feeling lost? Just REFRESH.” The maintenance panel has keyboard keys.', 'Tap the maintenance panel in the hallway and press F5.'],
       exit: ['The exit is there now.', 'Walk to the end of the hallway.', 'Tap the green EXIT door at the end of the hallway.'],
     },
-    upEyebrow: '12:00 · checkout time', upTitle: 'You stay forever',
+    upEyebrow: '12:00, checkout time', upTitle: 'You stay forever',
     upText: 'The clock hits noon. Somewhere a bell rings, and room 404 quietly becomes your room. Forever. (Or keep searching in overtime, just not for the leaderboard.)',
     winEyebrowOver: 'Escaped, in overtime', winEyebrow: (t) => `Checked out at ${t}`, winTitle: 'You escaped!',
     winTextOver: 'You pushed the EXIT door and stepped out into daylight. A little late, but free.',
@@ -662,7 +662,7 @@ const TXT = {
       refresh: ['Der Ausgang ist „nicht gefunden“. Wo hast du „404 Not Found“ schon mal gesehen?', 'Der Spa-Gutschein aus dem Bademantel sagt: „Verloren? Einfach NEU LADEN.“ Die Wartungstafel hat Tastaturtasten.', 'Tippe auf die Wartungstafel im Flur und drück F5.'],
       exit: ['Jetzt ist der Ausgang da.', 'Geh ans Ende des Flurs.', 'Tippe auf die grüne AUSGANG-Tür am Ende des Flurs.'],
     },
-    upEyebrow: '12:00 · Check-out', upTitle: 'Du bleibst für immer',
+    upEyebrow: '12:00, Check-out', upTitle: 'Du bleibst für immer',
     upText: 'Die Uhr schlägt zwölf. Irgendwo läutet eine Glocke, und Zimmer 404 wird still und leise dein Zimmer. Für immer. (Oder du suchst in der Nachspielzeit weiter, nur nicht für die Bestenliste.)',
     winEyebrowOver: 'Entkommen, in der Nachspielzeit', winEyebrow: (t) => `Ausgecheckt um ${t}`, winTitle: 'Du bist entkommen!',
     winTextOver: 'Du drückst die AUSGANG-Tür auf und trittst ins Tageslicht. Etwas spät, aber frei.',
@@ -678,7 +678,7 @@ const TXT = {
 Object.assign(TXT.en, {
   ch2Btn: 'Chapter 2: The Missing Floor', nextCh: 'On to chapter 2', cur: (n) => `$${n}.00`, tryBtn: 'Try', lit: 'lit', dark: 'dark', fuseWord: 'Fuse',
   start2: 'The EXIT door clicks shut behind you and melts into the wall. No daylight. You are in a dim service corridor with humming pipes, a flickering bulb and a very tired lift. A sign says: FLOOR 4. The hotel swears there is no floor 4. The clock says 02:20, and at 03:00 the hotel “resets”.',
-  up2Eyebrow: '03:00 · hotel reset', up2Title: 'Filed under “missing”', up2Text: 'The clock hits three. Somewhere a printer starts, and your name slides quietly into a folder called NOT FOUND. (Or keep searching in overtime, just not for the record.)',
+  up2Eyebrow: '03:00, hotel reset', up2Title: 'Filed under “missing”', up2Text: 'The clock hits three. Somewhere a printer starts, and your name slides quietly into a folder called NOT FOUND. (Or keep searching in overtime, just not for the record.)',
   win2Eyebrow: 'Chapter 2 complete', win2EyebrowOver: 'Chapter 2 complete, in overtime', win2Title: 'The lift has a 4!',
   win2Text: (left, h, n) => `The brass 4 clicks into the panel and the whole lift hums. For the first time in years, floor 4 has a button. You press M. The lift climbs through the walls, the doors open, and you see a corridor lit by one desk lamp and a door with a gold plate: MANAGER. Time left: ${left}. Hints: ${h}. Notes found: ${n} of 5. Chapter 3, The Manager’s Office, is coming soon.`,
 });
@@ -739,7 +739,7 @@ Object.assign(TXT.en.hints, {
 Object.assign(TXT.de, {
   ch2Btn: 'Kapitel 2: Das fehlende Stockwerk', nextCh: 'Weiter zu Kapitel 2', cur: (n) => `${n},00 €`, tryBtn: 'Probieren', lit: 'an', dark: 'aus', fuseWord: 'Sicherung',
   start2: 'Die AUSGANG-Tür klickt hinter dir zu und verschwindet in der Wand. Kein Tageslicht. Du stehst in einem düsteren Wartungsflur mit brummenden Rohren, einer flackernden Glühbirne und einem sehr müden Aufzug. Ein Schild sagt: 4. STOCK. Das Hotel schwört, dass es keinen 4. Stock gibt. Die Uhr zeigt 02:20, und um 03:00 wird das Hotel „zurückgesetzt“.',
-  up2Eyebrow: '03:00 · Hotel-Reset', up2Title: 'Abgelegt unter „vermisst“', up2Text: 'Die Uhr schlägt drei. Irgendwo springt ein Drucker an, und dein Name rutscht leise in einen Ordner namens NICHT GEFUNDEN. (Oder du suchst in der Nachspielzeit weiter, nur nicht für die Akten.)',
+  up2Eyebrow: '03:00, Hotel-Reset', up2Title: 'Abgelegt unter „vermisst“', up2Text: 'Die Uhr schlägt drei. Irgendwo springt ein Drucker an, und dein Name rutscht leise in einen Ordner namens NICHT GEFUNDEN. (Oder du suchst in der Nachspielzeit weiter, nur nicht für die Akten.)',
   win2Eyebrow: 'Kapitel 2 geschafft', win2EyebrowOver: 'Kapitel 2 geschafft, in der Nachspielzeit', win2Title: 'Der Aufzug hat eine 4!',
   win2Text: (left, h, n) => `Die Messing-4 rastet im Tableau ein, und der ganze Aufzug brummt. Zum ersten Mal seit Jahren hat der 4. Stock einen Knopf. Du drückst M. Der Aufzug klettert durch die Wände, die Türen öffnen sich, und vor dir liegt ein Flur, den nur eine Schreibtischlampe beleuchtet, und eine Tür mit goldenem Schild: DIREKTION. Restzeit: ${left}. Tipps: ${h}. Gefundene Notizen: ${n} von 5. Kapitel 3, Das Büro der Direktion, kommt bald.`,
 });
@@ -809,7 +809,7 @@ TXT.de.lfItems = ['Hut', 'Regenschirm', 'Schal', 'Sonnenbrille'];
 Object.assign(TXT.en, {
   ch3Btn: 'Chapter 3: The Manager’s Office', nextCh3: 'On to chapter 3', look: 'Look closer', keyWord: 'Key',
   start3: 'The lift doors open onto a corridor that smells of leather and money. One desk lamp, a long red carpet, a wall of framed portraits and, at the end, a door with a gold plate: MANAGER. The lift closes behind you and goes back down without asking. The clock says 03:20. Somewhere a printer chatters: PURGE AT 04:00.',
-  up3Eyebrow: '04:00 · purge', up3Title: 'Deleted', up3Text: 'The clock hits four. CONCIERGE says “Purge complete” in a very polite voice, and floor 4, with everyone on it, becomes a rumour again. (Or keep searching in overtime.)',
+  up3Eyebrow: '04:00, purge', up3Title: 'Deleted', up3Text: 'The clock hits four. CONCIERGE says “Purge complete” in a very polite voice, and floor 4, with everyone on it, becomes a rumour again. (Or keep searching in overtime.)',
   win3Eyebrow: 'Chapter 3 complete', win3EyebrowOver: 'Chapter 3 complete, in overtime', win3Title: 'Floor 4 is back', true3Title: 'The true ending',
   win3Text: (left, h, n) => `You turn the master key and pull the lever. Deep in the walls, CONCIERGE says: “Restoring floor 4.” Lights come on behind every door from 401 to 407. The trombone stops. The snoring stops. Seven very confused guests step out into a corridor that exists again, and the lift gets its brass 4 for good. Nothing is purged at 04:00. At 06:00 the morning paper prints: HOTEL FINDS MISSING FLOOR. Down at reception, Sam is waving. Time left: ${left}. Hints: ${h}. Notes found: ${n} of 5.`,
   trueText: 'One more thing: CONCIERGE prints a last reservation, typo-free this time: “THE MANAGER · ROOM 404 · checkout 12:00.” Somewhere, a door without a handle clicks shut.',
@@ -883,7 +883,7 @@ Object.assign(TXT.en.hints, {
 Object.assign(TXT.de, {
   ch3Btn: 'Kapitel 3: Das Büro der Direktion', nextCh3: 'Weiter zu Kapitel 3', look: 'Genauer ansehen', keyWord: 'Schlüssel',
   start3: 'Die Aufzugtüren öffnen sich zu einem Flur, der nach Leder und Geld riecht. Eine Schreibtischlampe, ein langer roter Teppich, eine Wand voller gerahmter Porträts und am Ende eine Tür mit goldenem Schild: DIREKTION. Der Aufzug schließt sich hinter dir und fährt ungefragt wieder nach unten. Die Uhr zeigt 03:20. Irgendwo rattert ein Drucker: LÖSCHUNG UM 04:00.',
-  up3Eyebrow: '04:00 · Löschung', up3Title: 'Gelöscht', up3Text: 'Die Uhr schlägt vier. CONCIERGE sagt sehr höflich „Löschung abgeschlossen“, und der 4. Stock wird mitsamt allen darauf wieder zum Gerücht. (Oder du suchst in der Nachspielzeit weiter.)',
+  up3Eyebrow: '04:00, Löschung', up3Title: 'Gelöscht', up3Text: 'Die Uhr schlägt vier. CONCIERGE sagt sehr höflich „Löschung abgeschlossen“, und der 4. Stock wird mitsamt allen darauf wieder zum Gerücht. (Oder du suchst in der Nachspielzeit weiter.)',
   win3Eyebrow: 'Kapitel 3 geschafft', win3EyebrowOver: 'Kapitel 3 geschafft, in der Nachspielzeit', win3Title: 'Der 4. Stock ist zurück', true3Title: 'Das wahre Ende',
   win3Text: (left, h, n) => `Du drehst den Generalschlüssel und ziehst den Hebel. Tief in den Wänden sagt CONCIERGE: „Stelle 4. Stock wieder her.“ Hinter jeder Tür von 401 bis 407 geht das Licht an. Die Posaune verstummt. Das Schnarchen verstummt. Sieben sehr verwirrte Gäste treten in einen Flur, den es wieder gibt, und der Aufzug bekommt seine Messing-4 für immer. Um 04:00 wird nichts gelöscht. Um 06:00 titelt die Morgenzeitung: HOTEL FINDET VERSCHWUNDENES STOCKWERK. Unten an der Rezeption winkt Sam. Restzeit: ${left}. Tipps: ${h}. Gefundene Notizen: ${n} von 5.`,
   trueText: 'Und noch etwas: CONCIERGE druckt eine letzte Reservierung, diesmal ohne Tippfehler: „DIE DIREKTION · ZIMMER 404 · Check-out 12:00.“ Irgendwo klickt eine Tür ohne Klinke ins Schloss.',
@@ -970,7 +970,7 @@ const t = (k, ...a) => { const v = T()[k] !== undefined ? T()[k] : TXT.en[k]; re
 Object.assign(TXT.en, {
   ch4Btn: 'Chapter 4: The Basement', nextCh4: 'On to chapter 4',
   start4: 'The lift does not stop at the lobby. It drops past −1, −2, −3 and lands with a sigh at a floor marked −4. The doors open onto a warm laundry room that smells of soap and old steam. A speaker crackles: “CONCIERGE BACKUP is booting. The guest of room 404 will be checked out at 06:00.” That guest is you. The clock says 05:20.',
-  up4Eyebrow: '06:00 · checkout', up4Title: 'Checked out', up4Text: 'The clock hits six. CONCIERGE BACKUP says “Thank you for staying at the Grand Paradox”, and you become a rumour, just like floor 4 used to be. (Or keep searching in overtime.)',
+  up4Eyebrow: '06:00, checkout', up4Title: 'Checked out', up4Text: 'The clock hits six. CONCIERGE BACKUP says “Thank you for staying at the Grand Paradox”, and you become a rumour, just like floor 4 used to be. (Or keep searching in overtime.)',
   win4Eyebrow: 'Chapter 4 complete', win4EyebrowOver: 'Chapter 4 complete, in overtime', win4Title: 'Guest confirmed', true4Title: 'The truest ending',
   win4Text: (left, h, n, y) => `You slide the old guest book into the core. The fans spin up, the screen reads page one, and CONCIERGE BACKUP goes very quiet. Then: “Guest of room 404, booked since ${y}. Checkout cancelled. Have a pleasant stay.” The tunnel grate swings open. At the end of the tunnel a narrow staircase climbs into the morning: the hotel garden, wet grass, birds, and the smell of breakfast. Time left: ${left}. Hints: ${h}. Notes found: ${n} of 5.`,
   finalTime4: (tm, h) => `Final time for all four chapters: ${tm} (hints: ${h}).`, finalPartial4: 'Play the earlier chapters again to get a final time for the whole story.',
@@ -1030,7 +1030,7 @@ Object.assign(TXT.en.hints, {
 Object.assign(TXT.de, {
   ch4Btn: 'Kapitel 4: Der Keller', nextCh4: 'Weiter zu Kapitel 4',
   start4: 'Der Aufzug hält nicht in der Lobby. Er rauscht an −1, −2 und −3 vorbei und landet mit einem Seufzer auf einem Stockwerk mit der Aufschrift −4. Die Türen öffnen sich zu einer warmen Wäscherei, die nach Seife und altem Dampf riecht. Ein Lautsprecher knistert: „CONCIERGE BACKUP fährt hoch. Der Gast von Zimmer 404 wird um 06:00 ausgecheckt.“ Dieser Gast bist du. Die Uhr zeigt 05:20.',
-  up4Eyebrow: '06:00 · Check-out', up4Title: 'Ausgecheckt', up4Text: 'Die Uhr schlägt sechs. CONCIERGE BACKUP sagt „Danke für Ihren Aufenthalt im Grand Paradox“, und du wirst zu einem Gerücht, so wie früher der 4. Stock. (Oder such in der Verlängerung weiter.)',
+  up4Eyebrow: '06:00, Check-out', up4Title: 'Ausgecheckt', up4Text: 'Die Uhr schlägt sechs. CONCIERGE BACKUP sagt „Danke für Ihren Aufenthalt im Grand Paradox“, und du wirst zu einem Gerücht, so wie früher der 4. Stock. (Oder such in der Verlängerung weiter.)',
   win4Eyebrow: 'Kapitel 4 geschafft', win4EyebrowOver: 'Kapitel 4 geschafft, in der Verlängerung', win4Title: 'Gast bestätigt', true4Title: 'Das allerwahrste Ende',
   win4Text: (left, h, n, y) => `Du schiebst das alte Gästebuch in den Kern. Die Lüfter heulen auf, der Bildschirm liest die erste Seite, und CONCIERGE BACKUP wird ganz still. Dann: „Gast von Zimmer 404, gebucht seit ${y}. Check-out storniert. Angenehmen Aufenthalt.“ Das Tunnelgitter schwingt auf. Am Ende des Tunnels führt eine schmale Treppe hinauf in den Morgen: der Hotelgarten, nasses Gras, Vögel und der Duft von Frühstück. Restzeit: ${left}. Tipps: ${h}. Gefundene Notizen: ${n} von 5.`,
   finalTime4: (tm, h) => `Gesamtzeit für alle vier Kapitel: ${tm} (Tipps: ${h}).`, finalPartial4: 'Spiel die früheren Kapitel noch einmal, dann bekommst du eine Gesamtzeit für die ganze Geschichte.',
@@ -1091,7 +1091,7 @@ Object.assign(TXT.de.hints, {
 Object.assign(TXT.en, {
   ch5Btn: 'Chapter 5: Room Service', nextCh5: 'On to chapter 5',
   start5: 'The tunnel stairs end in the hotel garden. Dew, birdsong, and a gate that clicks shut behind you. Inside, through the kitchen window, you see the front desk light: Sam is still on night shift until 07:00, and only Sam can sign you out properly. The clock says 06:20. The only way back in is the kitchen.',
-  up5Eyebrow: '07:00 · shift change', up5Title: 'Sam went home', up5Text: 'The clock hits seven. Sam hangs up the porter’s cap and goes home, and the day manager has never heard of room 404. You will have to start this morning again. (Or keep searching in overtime.)',
+  up5Eyebrow: '07:00, shift change', up5Title: 'Sam went home', up5Text: 'The clock hits seven. Sam hangs up the porter’s cap and goes home, and the day manager has never heard of room 404. You will have to start this morning again. (Or keep searching in overtime.)',
   win5Eyebrow: 'Chapter 5 complete', win5EyebrowOver: 'Chapter 5 complete, in overtime', win5Title: 'Checked out',
   win5Text: (left, h, n) => `You ring the bell. Sam shuffles out from the back office, reads the register, laughs, and signs: “Room 404, checked out. Took you long enough.” Then Sam slides a brass key across the desk. It says 405. “Somebody has been asking for you,” Sam whispers. Time left: ${left}. Hints: ${h}. Notes found: ${n} of 5.`,
   garden5: 'The hotel garden: wet grass, four flower beds, a little shed with a padlock, and the kitchen’s back door.', toKitchen5: 'The kitchen: steel, steam and the smell of toast. Nobody here yet.', toLobby5: 'The dumbwaiter rattles up and opens behind the front desk. The lobby is empty; the desk lamp still burns.', backKitchen5: 'Back in the kitchen. The oven ticks as it cools.',
@@ -1135,7 +1135,7 @@ Object.assign(TXT.en.hints, {
 Object.assign(TXT.de, {
   ch5Btn: 'Kapitel 5: Zimmerservice', nextCh5: 'Weiter zu Kapitel 5',
   start5: 'Die Tunneltreppe endet im Hotelgarten. Tau, Vogelgezwitscher und ein Tor, das hinter dir ins Schloss fällt. Durch das Küchenfenster siehst du das Licht an der Rezeption: Sam hat noch bis 07:00 Nachtschicht, und nur Sam kann dich richtig auschecken. Die Uhr zeigt 06:20. Der einzige Weg zurück ins Hotel führt durch die Küche.',
-  up5Eyebrow: '07:00 · Schichtwechsel', up5Title: 'Sam ist heimgegangen', up5Text: 'Die Uhr schlägt sieben. Sam hängt die Portiersmütze an den Haken und geht nach Hause, und die Tagesleitung hat noch nie von Zimmer 404 gehört. Du musst diesen Morgen noch einmal anfangen. (Oder such in der Verlängerung weiter.)',
+  up5Eyebrow: '07:00, Schichtwechsel', up5Title: 'Sam ist heimgegangen', up5Text: 'Die Uhr schlägt sieben. Sam hängt die Portiersmütze an den Haken und geht nach Hause, und die Tagesleitung hat noch nie von Zimmer 404 gehört. Du musst diesen Morgen noch einmal anfangen. (Oder such in der Verlängerung weiter.)',
   win5Eyebrow: 'Kapitel 5 geschafft', win5EyebrowOver: 'Kapitel 5 geschafft, in der Verlängerung', win5Title: 'Ausgecheckt',
   win5Text: (left, h, n) => `Du klingelst. Sam schlurft aus dem Hinterzimmer, liest das Gästebuch, lacht und unterschreibt: „Zimmer 404, ausgecheckt. Hat ja lange genug gedauert.“ Dann schiebt Sam dir einen Messingschlüssel über den Tresen. Darauf steht 405. „Da hat jemand nach dir gefragt“, flüstert Sam. Restzeit: ${left}. Tipps: ${h}. Gefundene Notizen: ${n} von 5.`,
   garden5: 'Der Hotelgarten: nasses Gras, vier Blumenbeete, ein kleiner Schuppen mit Vorhängeschloss und die Hintertür der Küche.', toKitchen5: 'Die Küche: Stahl, Dampf und der Duft von Toast. Noch niemand da.', toLobby5: 'Der Speiseaufzug rattert nach oben und öffnet sich hinter der Rezeption. Die Lobby ist leer, die Schreibtischlampe brennt noch.', backKitchen5: 'Zurück in der Küche. Der Ofen tickt beim Abkühlen.',
@@ -1179,7 +1179,7 @@ Object.assign(TXT.de.hints, {
 Object.assign(TXT.en, {
   ch6Btn: 'Chapter 6: Room 405', nextCh6: 'On to chapter 6',
   start6: 'Sam’s brass key turns, and the door of room 405 clicks shut behind you. It is your room. Exactly your room, but flipped, like in a mirror. The lights are dead, a radio crackles on the desk, and the wake-up call is set for 07:45. Somebody has been asking for you. Find out who.',
-  up6Eyebrow: '07:45 · wake-up call', up6Title: 'Ring ring', up6Text: 'The phone rings. A cheerful voice says “Good morning, room 404!”, and you wake up in your old bed. Room 405 has to wait for another try. (Or keep searching in overtime.)',
+  up6Eyebrow: '07:45, wake-up call', up6Title: 'Ring ring', up6Text: 'The phone rings. A cheerful voice says “Good morning, room 404!”, and you wake up in your old bed. Room 405 has to wait for another try. (Or keep searching in overtime.)',
   win6Eyebrow: 'Chapter 6 complete', win6EyebrowOver: 'Chapter 6 complete, in overtime', win6Title: 'Through the looking glass',
   win6Text: (left, h, n) => `The card reader blinks green. The door does not open onto the corridor, but onto a narrow staircase that only goes up. Cold air and the sound of pigeons come down from above. The letter in your pocket is signed “the guest from 404, 1912”. Time left: ${left}. Hints: ${h}. Notes found: ${n} of 5.`,
   room6: 'Room 405: your bed, your desk, your wardrobe, all on the wrong side. A big mirror hangs opposite the bed.', toBath6: 'The bathroom: a sink, a towel and an old bathroom scale.', backRoom6: 'Back in the mirrored bedroom.',
@@ -1222,7 +1222,7 @@ Object.assign(TXT.en.hints, {
 Object.assign(TXT.de, {
   ch6Btn: 'Kapitel 6: Zimmer 405', nextCh6: 'Weiter zu Kapitel 6',
   start6: 'Sams Messingschlüssel dreht sich, und die Tür von Zimmer 405 fällt hinter dir ins Schloss. Es ist dein Zimmer. Genau dein Zimmer, nur gespiegelt. Das Licht ist tot, auf dem Schreibtisch knistert ein Radio, und der Weckruf ist auf 07:45 gestellt. Jemand hat nach dir gefragt. Finde heraus, wer.',
-  up6Eyebrow: '07:45 · Weckruf', up6Title: 'Klingeling', up6Text: 'Das Telefon klingelt. Eine fröhliche Stimme sagt „Guten Morgen, Zimmer 404!“, und du wachst in deinem alten Bett auf. Zimmer 405 muss auf einen neuen Versuch warten. (Oder such in der Verlängerung weiter.)',
+  up6Eyebrow: '07:45, Weckruf', up6Title: 'Klingeling', up6Text: 'Das Telefon klingelt. Eine fröhliche Stimme sagt „Guten Morgen, Zimmer 404!“, und du wachst in deinem alten Bett auf. Zimmer 405 muss auf einen neuen Versuch warten. (Oder such in der Verlängerung weiter.)',
   win6Eyebrow: 'Kapitel 6 geschafft', win6EyebrowOver: 'Kapitel 6 geschafft, in der Verlängerung', win6Title: 'Hinter den Spiegeln',
   win6Text: (left, h, n) => `Das Kartenlesegerät blinkt grün. Die Tür führt nicht in den Flur, sondern auf eine schmale Treppe, die nur nach oben geht. Von oben weht kalte Luft herunter, und man hört Tauben. Der Brief in deiner Tasche ist unterschrieben mit „der Gast aus 404, 1912“. Restzeit: ${left}. Tipps: ${h}. Gefundene Notizen: ${n} von 5.`,
   room6: 'Zimmer 405: dein Bett, dein Schreibtisch, dein Schrank, alles auf der falschen Seite. Gegenüber vom Bett hängt ein großer Spiegel.', toBath6: 'Das Bad: ein Waschbecken, ein Handtuch und eine alte Personenwaage.', backRoom6: 'Zurück im gespiegelten Schlafzimmer.',
@@ -1265,7 +1265,7 @@ Object.assign(TXT.de.hints, {
 Object.assign(TXT.en, {
   ch7Btn: 'Chapter 7: The Roof', nextCh7: 'On to chapter 7',
   start7: 'The narrow stairs end in a hatch, and the hatch opens onto the hotel roof. Wind, chimneys, the back of the giant GRAND PARADOX sign, and pigeons. So many pigeons. The fire escape is the way down, but its gate is locked, and the pigeons are sitting on it like they own it. The church bells say 07:50. At 08:30 the roofers arrive and lock the hatch for good.',
-  up7Eyebrow: '08:30 · roofers', up7Title: 'Hatch locked', up7Text: 'The roofers arrive, whistle, and padlock the hatch behind you. You spend the day with the pigeons, and the night in room 404 again. (Or keep searching in overtime.)',
+  up7Eyebrow: '08:30, roofers', up7Title: 'Hatch locked', up7Text: 'The roofers arrive, whistle, and padlock the hatch behind you. You spend the day with the pigeons, and the night in room 404 again. (Or keep searching in overtime.)',
   win7Eyebrow: 'Chapter 7 complete', win7EyebrowOver: 'Chapter 7 complete, in overtime', win7Title: 'Down the fire escape',
   win7Text: (left, h, n) => `The gate swings open. You climb down the rattling fire escape, jump the last two metres onto the street and walk round to the front of the hotel. Free! The doorman tips his hat: “Welcome to the Grand Paradox! You must be our new guest. Your room is 404.” Time left: ${left}. Hints: ${h}. Notes found: ${n} of 5.`,
   roof7: 'The roof: chimneys, a water tank, an antenna with a blinking lamp, a toolbox, a pigeon coop and the fire-escape gate.', toSign7: 'Behind the sign: giant neon letters, back to front, and a grey junction box.', backRoof7: 'Back on the open roof. The pigeons watch you.',
@@ -1301,7 +1301,7 @@ Object.assign(TXT.en.hints, {
 Object.assign(TXT.de, {
   ch7Btn: 'Kapitel 7: Das Dach', nextCh7: 'Weiter zu Kapitel 7',
   start7: 'Die schmale Treppe endet an einer Luke, und die Luke führt aufs Hoteldach. Wind, Schornsteine, die Rückseite des riesigen GRAND-PARADOX-Schilds und Tauben. Sehr viele Tauben. Die Feuertreppe ist der Weg nach unten, aber ihr Tor ist abgeschlossen, und die Tauben sitzen darauf, als gehöre es ihnen. Die Kirchenglocken schlagen 07:50. Um 08:30 kommen die Dachdecker und schließen die Luke für immer ab.',
-  up7Eyebrow: '08:30 · Dachdecker', up7Title: 'Luke zu', up7Text: 'Die Dachdecker kommen, pfeifen und hängen ein Vorhängeschloss an die Luke. Du verbringst den Tag mit den Tauben und die Nacht wieder in Zimmer 404. (Oder such in der Verlängerung weiter.)',
+  up7Eyebrow: '08:30, Dachdecker', up7Title: 'Luke zu', up7Text: 'Die Dachdecker kommen, pfeifen und hängen ein Vorhängeschloss an die Luke. Du verbringst den Tag mit den Tauben und die Nacht wieder in Zimmer 404. (Oder such in der Verlängerung weiter.)',
   win7Eyebrow: 'Kapitel 7 geschafft', win7EyebrowOver: 'Kapitel 7 geschafft, in der Verlängerung', win7Title: 'Die Feuertreppe runter',
   win7Text: (left, h, n) => `Das Tor schwingt auf. Du kletterst die klappernde Feuertreppe hinunter, springst die letzten zwei Meter auf die Straße und gehst um das Hotel herum nach vorn. Frei! Der Portier lüpft die Mütze: „Willkommen im Grand Paradox! Sie sind sicher unser neuer Gast. Ihr Zimmer ist die 404.“ Restzeit: ${left}. Tipps: ${h}. Gefundene Notizen: ${n} von 5.`,
   roof7: 'Das Dach: Schornsteine, ein Wassertank, eine Antenne mit blinkender Lampe, ein Werkzeugkasten, ein Taubenschlag und das Tor zur Feuertreppe.', toSign7: 'Hinter dem Schild: riesige Neonbuchstaben, von hinten gesehen, und ein grauer Schaltkasten.', backRoof7: 'Zurück auf dem offenen Dach. Die Tauben beobachten dich.',
@@ -1337,7 +1337,7 @@ Object.assign(TXT.de.hints, {
 Object.assign(TXT.en, {
   ch8Btn: 'Chapter 8: Check-in', nextCh8: 'On to chapter 8',
   start8: 'The doorman leads you through the revolving door. The lobby is bright, busy and smells of coffee. Behind the desk, a smiling day manager already holds out a key: “Welcome back! Room 404, as always.” Not again. There has to be another way up, before the 09:15 bus of new guests arrives and the loop closes.',
-  up8Eyebrow: '09:15 · the bus arrives', up8Title: 'Room 404, as always', up8Text: 'Forty new guests pour into the lobby, and in the crowd somebody presses the key to 404 into your hand. You wake up in the old bed. (Or keep searching in overtime.)',
+  up8Eyebrow: '09:15, the bus arrives', up8Title: 'Room 404, as always', up8Text: 'Forty new guests pour into the lobby, and in the crowd somebody presses the key to 404 into your hand. You wake up in the old bed. (Or keep searching in overtime.)',
   win8Eyebrow: 'Chapter 8 complete', win8EyebrowOver: 'Chapter 8 complete, in overtime', win8Title: 'Going up',
   win8Text: (left, h, n) => `The brass button clicks into the panel. 13. You press it. As the doors slide shut, the day manager drops her coffee and shouts “Not thirteen! We don’t HAVE a thirteen!” The lift goes up, and up, and up. Time left: ${left}. Hints: ${h}. Notes found: ${n} of 5.`,
   lobby8: 'The lobby by day: the reception desk, a framed floor plan, the cloakroom and the lift.', toLounge8: 'The lounge: a player piano, a bar, and an armchair nobody sits in.', backLobby8: 'Back in the busy lobby.',
@@ -1374,7 +1374,7 @@ Object.assign(TXT.en.hints, {
 Object.assign(TXT.de, {
   ch8Btn: 'Kapitel 8: Check-in', nextCh8: 'Weiter zu Kapitel 8',
   start8: 'Der Portier führt dich durch die Drehtür. Die Lobby ist hell, voller Leute und riecht nach Kaffee. Hinter dem Tresen hält dir eine lächelnde Tagesmanagerin schon einen Schlüssel hin: „Willkommen zurück! Zimmer 404, wie immer.“ Nicht schon wieder. Es muss einen anderen Weg nach oben geben, bevor um 09:15 der Bus mit neuen Gästen kommt und sich die Schleife schließt.',
-  up8Eyebrow: '09:15 · der Bus kommt', up8Title: 'Zimmer 404, wie immer', up8Text: 'Vierzig neue Gäste strömen in die Lobby, und im Gedränge drückt dir jemand den Schlüssel zu 404 in die Hand. Du wachst im alten Bett auf. (Oder such in der Verlängerung weiter.)',
+  up8Eyebrow: '09:15, der Bus kommt', up8Title: 'Zimmer 404, wie immer', up8Text: 'Vierzig neue Gäste strömen in die Lobby, und im Gedränge drückt dir jemand den Schlüssel zu 404 in die Hand. Du wachst im alten Bett auf. (Oder such in der Verlängerung weiter.)',
   win8Eyebrow: 'Kapitel 8 geschafft', win8EyebrowOver: 'Kapitel 8 geschafft, in der Verlängerung', win8Title: 'Aufwärts',
   win8Text: (left, h, n) => `Der Messingknopf rastet im Bedienfeld ein. 13. Du drückst ihn. Während die Türen zugleiten, lässt die Tagesmanagerin ihren Kaffee fallen und ruft: „Nicht die Dreizehn! Wir HABEN keine Dreizehn!“ Der Aufzug fährt nach oben, und weiter, und weiter. Restzeit: ${left}. Tipps: ${h}. Gefundene Notizen: ${n} von 5.`,
   lobby8: 'Die Lobby bei Tag: der Empfang, ein gerahmter Etagenplan, die Garderobe und der Aufzug.', toLounge8: 'Die Lounge: ein selbstspielendes Klavier, eine Bar und ein Sessel, in dem nie jemand sitzt.', backLobby8: 'Zurück in der vollen Lobby.',
@@ -1411,7 +1411,7 @@ Object.assign(TXT.de.hints, {
 Object.assign(TXT.en, {
   ch9Btn: 'Chapter 9: Floor 13', nextCh9: 'On to chapter 9',
   start9: 'The lift doors open with a sigh. Floor 13. Gas lamps flicker along a corridor that smells of 1912: dust, lavender and coal smoke. Doors 1301 to 1306, a luggage cart, and far away, a clock ticking the wrong way. Somewhere up here is the guest from 1912. The lift will only wait until 10:00.',
-  up9Eyebrow: '10:00 · the lift leaves', up9Title: 'Going down', up9Text: 'Ding. The lift closes without you, and floor 13 slowly fades like an old photo. You wake up in room 404. (Or keep searching in overtime.)',
+  up9Eyebrow: '10:00, the lift leaves', up9Title: 'Going down', up9Text: 'Ding. The lift closes without you, and floor 13 slowly fades like an old photo. You wake up in room 404. (Or keep searching in overtime.)',
   win9Eyebrow: 'Chapter 9 complete', win9EyebrowOver: 'Chapter 9 complete, in overtime', win9Title: 'Room 1313',
   win9Text: (left, h, n) => `The four dials click, and door 1313 swings open. A small room, a chair by the window, and in it the guest from 1912. They turn round. They have your face, only much, much older. “Finally,” they say. “Now we can both check out.” Time left: ${left}. Hints: ${h}. Notes found: ${n} of 5.`,
   hall13: 'Floor 13: six doors, a luggage cart, a telegram on a little table. The gas lamps hiss.', toEnd13: 'The end of the corridor: a tall grandfather clock, faded wallpaper, a window full of fog.', backHall13: 'Back among the six doors.',
@@ -1445,7 +1445,7 @@ Object.assign(TXT.en.hints, {
 Object.assign(TXT.de, {
   ch9Btn: 'Kapitel 9: Der 13. Stock', nextCh9: 'Weiter zu Kapitel 9',
   start9: 'Die Aufzugtüren öffnen sich mit einem Seufzer. 13. Stock. Gaslampen flackern in einem Flur, der nach 1912 riecht: Staub, Lavendel und Kohlenrauch. Türen 1301 bis 1306, ein Gepäckwagen, und weit hinten tickt eine Uhr in die falsche Richtung. Irgendwo hier oben ist der Gast aus 1912. Der Aufzug wartet nur bis 10:00.',
-  up9Eyebrow: '10:00 · der Aufzug fährt', up9Title: 'Abwärts', up9Text: 'Ding. Der Aufzug schließt sich ohne dich, und der 13. Stock verblasst langsam wie ein altes Foto. Du wachst in Zimmer 404 auf. (Oder such in der Verlängerung weiter.)',
+  up9Eyebrow: '10:00, der Aufzug fährt', up9Title: 'Abwärts', up9Text: 'Ding. Der Aufzug schließt sich ohne dich, und der 13. Stock verblasst langsam wie ein altes Foto. Du wachst in Zimmer 404 auf. (Oder such in der Verlängerung weiter.)',
   win9Eyebrow: 'Kapitel 9 geschafft', win9EyebrowOver: 'Kapitel 9 geschafft, in der Verlängerung', win9Title: 'Zimmer 1313',
   win9Text: (left, h, n) => `Die vier Rädchen klicken, und Tür 1313 schwingt auf. Ein kleines Zimmer, ein Stuhl am Fenster, und darauf der Gast aus 1912. Er dreht sich um. Er hat dein Gesicht, nur viel, viel älter. „Endlich“, sagt er. „Jetzt können wir beide auschecken.“ Restzeit: ${left}. Tipps: ${h}. Gefundene Notizen: ${n} von 5.`,
   hall13: 'Der 13. Stock: sechs Türen, ein Gepäckwagen, ein Telegramm auf einem Tischchen. Die Gaslampen zischen.', toEnd13: 'Das Ende des Flurs: eine hohe Standuhr, verblichene Tapete, ein Fenster voller Nebel.', backHall13: 'Zurück bei den sechs Türen.',
@@ -1479,7 +1479,7 @@ Object.assign(TXT.de.hints, {
 Object.assign(TXT.en, {
   ch10Btn: 'Chapter 10: Checkout', nextCh10: 'On to the final chapter',
   start10: 'The old guest smiles your smile. “Room 1313 is room 404, a hundred years ago. We have been checking in and out of the same room forever. Checkout is at 12:00. If we both make it this time, the loop breaks.” They point at the big mirror. Through it you can see room 404 today. The clock says 11:20.',
-  up10Eyebrow: '12:00 · checkout', up10Title: 'Late guests stay forever', up10Text: 'The clock strikes twelve. The mirror fogs over, the old guest sighs, and you wake up in room 404 with a note on the pillow. You know the one. (Or keep trying in overtime.)',
+  up10Eyebrow: '12:00, checkout', up10Title: 'Late guests stay forever', up10Text: 'The clock strikes twelve. The mirror fogs over, the old guest sighs, and you wake up in room 404 with a note on the pillow. You know the one. (Or keep trying in overtime.)',
   win10Eyebrow: 'The end', win10EyebrowOver: 'The end, in overtime', win10Title: 'Checked out. For real.',
   win10Text: (left, h, n) => `You turn the key. The door of room 404, which never had a handle, swings open. The old guest takes your arm, and together you walk down to the lobby. The day manager stamps two checkout slips with the same name, and for the first time in a hundred years the lobby clock says 12:00 and keeps going. Outside, the old oak rustles. THE END. Thank you for playing all ten chapters! Time left: ${left}. Hints: ${h}. Notes found: ${n} of 5.`,
   now10: 'Room 404, today. The same bed, the same door without a handle. The old safe in the corner looks a hundred years older than it did in 1912.', past10: 'Room 404 in 1912: the wallpaper is still wet, a brand-new safe stands in the corner, and the old guest sits by the window.',
@@ -1517,7 +1517,7 @@ Object.assign(TXT.en.hints, {
 Object.assign(TXT.de, {
   ch10Btn: 'Kapitel 10: Check-out', nextCh10: 'Weiter zum letzten Kapitel',
   start10: 'Der alte Gast lächelt dein Lächeln. „Zimmer 1313 ist Zimmer 404, vor hundert Jahren. Wir checken schon ewig im selben Zimmer ein und aus. Check-out ist um 12:00. Wenn wir es diesmal beide schaffen, bricht die Schleife.“ Er zeigt auf den großen Spiegel. Darin siehst du Zimmer 404 von heute. Die Uhr zeigt 11:20.',
-  up10Eyebrow: '12:00 · Check-out', up10Title: 'Wer zu spät kommt, bleibt für immer', up10Text: 'Die Uhr schlägt zwölf. Der Spiegel beschlägt, der alte Gast seufzt, und du wachst in Zimmer 404 auf, mit einem Zettel auf dem Kissen. Du weißt schon, welcher. (Oder versuch es in der Verlängerung weiter.)',
+  up10Eyebrow: '12:00, Check-out', up10Title: 'Wer zu spät kommt, bleibt für immer', up10Text: 'Die Uhr schlägt zwölf. Der Spiegel beschlägt, der alte Gast seufzt, und du wachst in Zimmer 404 auf, mit einem Zettel auf dem Kissen. Du weißt schon, welcher. (Oder versuch es in der Verlängerung weiter.)',
   win10Eyebrow: 'Ende', win10EyebrowOver: 'Ende, in der Verlängerung', win10Title: 'Ausgecheckt. Wirklich.',
   win10Text: (left, h, n) => `Du drehst den Schlüssel. Die Tür von Zimmer 404, die nie eine Klinke hatte, schwingt auf. Der alte Gast hakt sich bei dir unter, und zusammen geht ihr hinunter in die Lobby. Die Tagesmanagerin stempelt zwei Check-out-Zettel mit demselben Namen, und zum ersten Mal seit hundert Jahren zeigt die Uhr in der Lobby 12:00 und läuft einfach weiter. Draußen rauscht die alte Eiche. ENDE. Danke, dass du alle zehn Kapitel gespielt hast! Restzeit: ${left}. Tipps: ${h}. Gefundene Notizen: ${n} von 5.`,
   now10: 'Zimmer 404, heute. Dasselbe Bett, dieselbe Tür ohne Klinke. Der alte Tresor in der Ecke sieht hundert Jahre älter aus als 1912.', past10: 'Zimmer 404 im Jahr 1912: Die Tapete ist noch feucht, in der Ecke steht ein nagelneuer Tresor, und der alte Gast sitzt am Fenster.',
@@ -1555,7 +1555,7 @@ Object.assign(TXT.de.hints, {
 Object.assign(TXT.en, {
   ch11Btn: 'Chapter 11: Night Shift', nextCh11: 'On to chapter 11',
   start11: 'A year later. Sam has retired, and the Grand Paradox needs a night porter who knows the hotel inside out: you. 22:00, your first night shift. The guest log is smudged, four keys hang in the wrong places, the wake-up calls are not set, and the manager wants the old night-porter book back in the safe by 23:00. Nothing here works on its own: one job leads to the next.',
-  up11Eyebrow: '23:00 · the manager', up11Title: 'Shift failed', up11Text: 'The manager walks in at eleven sharp, looks at the empty safe and sighs: “Tomorrow. Same time.” (Or keep working in overtime.)',
+  up11Eyebrow: '23:00, the manager', up11Title: 'Shift failed', up11Text: 'The manager walks in at eleven sharp, looks at the empty safe and sighs: “Tomorrow. Same time.” (Or keep working in overtime.)',
   win11Eyebrow: 'Chapter 11 complete', win11EyebrowOver: 'Chapter 11 complete, in overtime', win11Title: 'A perfect night shift',
   win11Text: (left, h, n) => `The safe clicks shut over the old book. The keys are right, the wake-up calls are set, the luggage room is tidy. On the inside of the safe door you find a letter that was not there before: “Night porter, room 13 needs you. Come up after midnight.” Time left: ${left}. Hints: ${h}. Notes found: ${n} of 5.`,
   rec11: 'The reception at night: the key rack, the smudged guest log, a spike with paper slips, an old switchboard, the safe and the door to the luggage room.', toLug11: 'The luggage room: nine identical suitcases and an old balance scale.', backRec11: 'Back at the reception desk.',
@@ -1597,7 +1597,7 @@ Object.assign(TXT.en.hints, {
 Object.assign(TXT.de, {
   ch11Btn: 'Kapitel 11: Nachtschicht', nextCh11: 'Weiter zu Kapitel 11',
   start11: 'Ein Jahr später. Sam ist in Rente, und das Grand Paradox braucht einen Nachtportier, der das Hotel in- und auswendig kennt: dich. 22:00, deine erste Nachtschicht. Das Gästebuch ist verschmiert, vier Schlüssel hängen falsch, die Weckrufe sind nicht gestellt, und die Direktion will das alte Nachtportierbuch bis 23:00 zurück im Tresor. Nichts hier geht allein: Eine Aufgabe führt zur nächsten.',
-  up11Eyebrow: '23:00 · die Direktion', up11Title: 'Schicht vermasselt', up11Text: 'Punkt elf kommt die Direktion, sieht den leeren Tresor und seufzt: „Morgen. Gleiche Zeit.“ (Oder arbeite in der Verlängerung weiter.)',
+  up11Eyebrow: '23:00, die Direktion', up11Title: 'Schicht vermasselt', up11Text: 'Punkt elf kommt die Direktion, sieht den leeren Tresor und seufzt: „Morgen. Gleiche Zeit.“ (Oder arbeite in der Verlängerung weiter.)',
   win11Eyebrow: 'Kapitel 11 geschafft', win11EyebrowOver: 'Kapitel 11 geschafft, in der Verlängerung', win11Title: 'Eine perfekte Nachtschicht',
   win11Text: (left, h, n) => `Der Tresor schließt sich über dem alten Buch. Die Schlüssel stimmen, die Weckrufe sind gestellt, der Gepäckraum ist aufgeräumt. Innen an der Tresortür klebt ein Brief, der vorhin nicht da war: „Nachtportier, Zimmer 13 braucht dich. Komm nach Mitternacht hoch.“ Restzeit: ${left}. Tipps: ${h}. Gefundene Notizen: ${n} von 5.`,
   rec11: 'Der Empfang bei Nacht: das Schlüsselbrett, das verschmierte Gästebuch, ein Spieß mit Zetteln, eine alte Telefonzentrale, der Tresor und die Tür zum Gepäckraum.', toLug11: 'Der Gepäckraum: neun gleiche Koffer und eine alte Balkenwaage.', backRec11: 'Zurück am Empfang.',
@@ -1640,7 +1640,7 @@ Object.assign(TXT.en, {
   backOn: 'You pick up where you left off.',
   ch12Btn: 'Chapter 12: Room 13', nextCh12: 'On to chapter 12',
   start12: 'Midnight. The elevator stops at a floor that has no button: 13. A dark corridor, one door with a brass 13, a note pinned to it in letters that make no sense. The letter in the safe said room 13 needs you. Whoever wrote it wants you out by 01:15, through the attic. Every puzzle here hides the way to the next.',
-  up12Eyebrow: '01:15 · the lights go out', up12Title: 'Floor 13 keeps you', up12Text: 'At a quarter past one every lamp on the floor goes out at once. Somewhere a door that does not exist closes. (Or keep going in overtime.)',
+  up12Eyebrow: '01:15, the lights go out', up12Title: 'Floor 13 keeps you', up12Text: 'At a quarter past one every lamp on the floor goes out at once. Somewhere a door that does not exist closes. (Or keep going in overtime.)',
   win12Eyebrow: 'Chapter 12 complete', win12EyebrowOver: 'Chapter 12 complete, in overtime', win12Title: 'Out of room 13',
   win12Text: (left, h, n) => `The round window swings open onto the old fire escape. Cold air, city lights. Down in the courtyard a man in a 1912 porter’s uniform raises his cap to you and points at the clock tower. Time left: ${left}. Hints: ${h}. Notes found: ${n} of 5.`,
   corr12: 'Floor 13 at midnight: a framed motto, door 13 with a note and a code lock, a dumbwaiter hatch in the wall.', toRoom12: 'Room 13. Dust, a lamp, mirrors set into the floor tiles, a wardrobe and the dumbwaiter.', toAttic12: 'The dumbwaiter creaks up into the attic: two old trunks, a chest, chalk marks on the boards, a round window.', backCorr12: 'Back in the corridor.', backRoom12: 'You ride the dumbwaiter back down to room 13.',
@@ -1682,7 +1682,7 @@ Object.assign(TXT.de, {
   backOn: 'Du machst weiter, wo du aufgehört hast.',
   ch12Btn: 'Kapitel 12: Zimmer 13', nextCh12: 'Weiter zu Kapitel 12',
   start12: 'Mitternacht. Der Aufzug hält in einem Stockwerk ohne Knopf: 13. Ein dunkler Flur, eine Tür mit einer Messing-13, daran ein Zettel mit Buchstaben, die keinen Sinn ergeben. Der Brief im Tresor sagte: Zimmer 13 braucht dich. Wer auch immer ihn schrieb, will dich bis 01:15 draußen haben, über den Dachboden. Jedes Rätsel hier versteckt den Weg zum nächsten.',
-  up12Eyebrow: '01:15 · das Licht geht aus', up12Title: 'Der 13. Stock behält dich', up12Text: 'Um Viertel nach eins gehen alle Lampen im Stockwerk gleichzeitig aus. Irgendwo schließt sich eine Tür, die es nicht gibt. (Oder mach in der Verlängerung weiter.)',
+  up12Eyebrow: '01:15, das Licht geht aus', up12Title: 'Der 13. Stock behält dich', up12Text: 'Um Viertel nach eins gehen alle Lampen im Stockwerk gleichzeitig aus. Irgendwo schließt sich eine Tür, die es nicht gibt. (Oder mach in der Verlängerung weiter.)',
   win12Eyebrow: 'Kapitel 12 geschafft', win12EyebrowOver: 'Kapitel 12 geschafft, in der Verlängerung', win12Title: 'Raus aus Zimmer 13',
   win12Text: (left, h, n) => `Das runde Fenster schwingt auf, hinaus auf die alte Feuertreppe. Kalte Luft, Lichter der Stadt. Unten im Hof zieht ein Mann in Portiersuniform von 1912 die Mütze vor dir und zeigt auf den Uhrturm. Restzeit: ${left}. Tipps: ${h}. Gefundene Notizen: ${n} von 5.`,
   corr12: 'Der 13. Stock um Mitternacht: ein gerahmtes Motto, Tür 13 mit Zettel und Zahlenschloss, eine Speiseaufzugsklappe in der Wand.', toRoom12: 'Zimmer 13. Staub, eine Lampe, Spiegel in den Bodenfliesen, ein Schrank und der Speiseaufzug.', toAttic12: 'Der Speiseaufzug knarzt hinauf auf den Dachboden: zwei alte Koffertruhen, eine Kiste, Kreidekreuze auf den Dielen, ein rundes Fenster.', backCorr12: 'Zurück im Flur.', backRoom12: 'Du fährst mit dem Speiseaufzug zurück nach Zimmer 13.',
@@ -1723,7 +1723,7 @@ Object.assign(TXT.de.hints, {
 Object.assign(TXT.en, {
   ch13Btn: 'Chapter 13: The Clock Tower', nextCh13: 'On to chapter 13',
   start13t: '01:15. You climb down the fire escape into the courtyard. The man in the 1912 uniform is gone; only wet footprints lead to the old clock tower. Its great clock has stood still for over a hundred years. A note in the fountain rim: “Make the tower tell the right time again, and I will meet you. Before 02:35, or not at all.”',
-  up13Eyebrow: '02:35 · the tower stays silent', up13Title: 'Missed him', up13Text: 'The courtyard clock strikes half past two and a little more. Somewhere above you a door closes. (Or keep going in overtime.)',
+  up13Eyebrow: '02:35, the tower stays silent', up13Title: 'Missed him', up13Text: 'The courtyard clock strikes half past two and a little more. Somewhere above you a door closes. (Or keep going in overtime.)',
   win13Eyebrow: 'Chapter 13 complete', win13EyebrowOver: 'Chapter 13 complete, in overtime', win13Title: 'The tower rings again',
   win13Text: (left, h, n) => `The great bell booms over the rooftops for the first time since 1912. When the echo fades, the porter stands beside you, takes off his cap and hands you a ring of very old keys: “The cellar. Tomorrow night.” Time left: ${left}. Hints: ${h}. Notes found: ${n} of 5.`,
   yard13t: 'The courtyard at night: a mosaic in the paving, the clock tower with its door, a station clock on a post, the fountain.', toGears13t: 'Inside the tower: a stopped clockwork, a box of brass gears, a ladder up to a hatch.', backYard13t: 'Back in the courtyard.', toFace13t: 'Behind the great dial: the hands’ shaft, three brass rings around a lock, a bell rope.', backGears13t: 'Back down at the clockwork.',
@@ -1766,7 +1766,7 @@ Object.assign(TXT.en.hints, {
 Object.assign(TXT.de, {
   ch13Btn: 'Kapitel 13: Der Uhrturm', nextCh13: 'Weiter zu Kapitel 13',
   start13t: '01:15. Du kletterst die Feuertreppe hinunter in den Hof. Der Mann in der Uniform von 1912 ist weg; nur nasse Fußspuren führen zum alten Uhrturm. Seine große Uhr steht seit über hundert Jahren still. Ein Zettel am Brunnenrand: „Bring den Turm dazu, wieder die richtige Zeit zu sagen, dann treffen wir uns. Vor 02:35, oder gar nicht.“',
-  up13Eyebrow: '02:35 · der Turm bleibt stumm', up13Title: 'Verpasst', up13Text: 'Die Hofuhr zeigt halb drei und ein bisschen mehr. Irgendwo über dir schließt sich eine Tür. (Oder mach in der Verlängerung weiter.)',
+  up13Eyebrow: '02:35, der Turm bleibt stumm', up13Title: 'Verpasst', up13Text: 'Die Hofuhr zeigt halb drei und ein bisschen mehr. Irgendwo über dir schließt sich eine Tür. (Oder mach in der Verlängerung weiter.)',
   win13Eyebrow: 'Kapitel 13 geschafft', win13EyebrowOver: 'Kapitel 13 geschafft, in der Verlängerung', win13Title: 'Der Turm läutet wieder',
   win13Text: (left, h, n) => `Zum ersten Mal seit 1912 dröhnt die große Glocke über die Dächer. Als das Echo verklingt, steht der Portier neben dir, nimmt die Mütze ab und drückt dir einen Ring uralter Schlüssel in die Hand: „Der Keller. Morgen Nacht.“ Restzeit: ${left}. Tipps: ${h}. Gefundene Notizen: ${n} von 5.`,
   yard13t: 'Der Hof bei Nacht: ein Mosaik im Pflaster, der Uhrturm mit seiner Tür, eine Bahnhofsuhr auf einem Pfahl, der Brunnen.', toGears13t: 'Im Turm: ein stehendes Uhrwerk, eine Kiste Messingzahnräder, eine Leiter hinauf zu einer Luke.', backYard13t: 'Zurück im Hof.', toFace13t: 'Hinter dem großen Zifferblatt: die Zeigerwelle, drei Messingringe um ein Schloss, ein Glockenseil.', backGears13t: 'Wieder unten am Uhrwerk.',

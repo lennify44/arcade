@@ -90,7 +90,7 @@ body {
 .hud-rules { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
 .chip {
   display: inline-flex; align-items: center; gap: 5px; padding: 1px 6px 0; border-radius: 3px;
-  font-family: var(--font-mono); font-weight: 700; font-size: 11px; line-height: 18px; letter-spacing: 0.08em; white-space: nowrap;
+  font-family: var(--font-mono); font-weight: 700; font-size: 12px; line-height: 18px; letter-spacing: 0.08em; white-space: nowrap;
   color: var(--c, var(--paper)); background: rgba(11, 13, 17, 0.78); border: 1px solid var(--c, var(--paper)); text-shadow: none;
 }
 .chip b { color: var(--paper); font-weight: 700; }
@@ -113,7 +113,7 @@ body {
   color: #17120a; background: var(--brass) var(--grain); border: 1px solid #f0cf7a; box-shadow: 0 0 0 1px #4a3712, 0 6px 14px rgba(0, 0, 0, 0.45);
   font-family: var(--font-body); font-weight: 700; font-size: 17px; letter-spacing: 0.14em; text-transform: uppercase;
 }
-.bet small { font-family: var(--font-mono); font-weight: 700; font-size: 11px; letter-spacing: 0.06em; }
+.bet small { font-family: var(--font-mono); font-weight: 700; font-size: 12px; letter-spacing: 0.06em; }
 .bet .bet-timer { display: block; width: 100%; height: 3px; margin-top: 2px; background: rgba(23, 18, 10, 0.3); }
 .bet .bet-timer i { display: block; height: 100%; background: #17120a; transform-origin: left; }
 .bet:focus-visible { outline: 2px solid var(--paper); outline-offset: 3px; }
@@ -154,8 +154,8 @@ body {
 .menu > * { min-width: 0; }
 .menu > div:first-child { display: grid; gap: 14px; justify-items: start; }
 .eyebrow, .kicker {
-  margin: 0; font-family: var(--font-body); font-weight: 400; font-size: 13px; letter-spacing: 0.3em;
-  text-transform: uppercase; color: var(--sodium);
+  margin: 0; font-family: var(--font-body); font-weight: 600; font-size: 16px; letter-spacing: 0.01em;
+  text-transform: none; color: var(--sodium);
 }
 .label {
   margin: 8px 0 0; padding-bottom: 6px; border-bottom: 1px solid var(--line);
@@ -199,7 +199,7 @@ kbd { font: 500 12px var(--font-mono); color: var(--paper); border: 1px solid #4
 .side { display: grid; gap: 10px; }
 .pairs { margin: 0 0 4px; display: grid; gap: 0; }
 .pairs div { display: grid; grid-template-columns: 112px 1fr; gap: 12px; align-items: baseline; padding: 5px 0; border-bottom: 1px solid #1d2129; }
-.pairs dt { font-family: var(--font-mono); font-weight: 500; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--sodium); }
+.pairs dt { font-family: var(--font-mono); font-weight: 500; font-size: 12px; letter-spacing: 0.02em; text-transform: uppercase; color: var(--sodium); }
 .pairs dd { margin: 0; font-size: 14px; color: var(--dim); }
 .pairs dd b { font-weight: 600; color: var(--paper); }
 details { border-top: 1px solid var(--line); padding-top: 10px; }
@@ -232,7 +232,7 @@ summary { min-height: 44px; display: flex; align-items: center; cursor: pointer;
 .city { color: var(--paper); font-family: var(--font-mono); font-weight: 700; letter-spacing: 0.2em; }
 .sub-row { display: flex; flex-wrap: wrap; gap: 8px; }
 .lb-tabs { display: flex; gap: 0; }
-.lb-tabs button { min-height: 36px; padding: 0 12px; border: 1px solid #3a404c; background: transparent; color: var(--dim); cursor: pointer; font: 500 11px var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; }
+.lb-tabs button { min-height: 44px; padding: 0 12px; border: 1px solid #3a404c; background: transparent; color: var(--dim); cursor: pointer; font: 500 12px var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; }
 .lb-tabs button + button { border-left: 0; }
 .lb-tabs button:first-child { border-radius: 3px 0 0 3px; } .lb-tabs button:last-child { border-radius: 0 3px 3px 0; }
 .lb-tabs button[aria-pressed="true"] { background: var(--key); color: var(--paper); box-shadow: inset 0 -2px 0 var(--sodium); }
@@ -247,7 +247,7 @@ summary { min-height: 44px; display: flex; align-items: center; cursor: pointer;
 .toplist b { font-family: var(--font-display); font-weight: 400; font-size: 17px; color: var(--dim); }
 .toplist li:first-child b { color: var(--brass); }
 .toplist li span:nth-child(3) { font-family: var(--font-mono); font-size: 13px; color: var(--paper); }
-.toplist li span:last-child { font-family: var(--font-mono); font-size: 11px; color: var(--dim); text-align: right; }
+.toplist li span:last-child { font-family: var(--font-mono); font-size: 12px; color: var(--dim); text-align: right; }
 .toplist .none { display: block; color: var(--dim); border: 0; }
 .item.upgrade { justify-items: start; text-align: left; }
 .item.upgrade p { margin: 0; font-size: 13px; color: var(--dim); line-height: 1.35; }
@@ -281,7 +281,7 @@ summary { min-height: 44px; display: flex; align-items: center; cursor: pointer;
 }
 .item canvas { width: 72px; height: 72px; border-radius: 3px; background: #101217; box-shadow: inset 0 0 0 1px #22262f; }
 .item .nm { font-family: var(--font-body); font-weight: 700; font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; }
-.item .rar { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--rc); }
+.item .rar { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--rc); }
 .item button {
   margin-top: 4px; min-height: 44px; padding: 0 12px; border: 1px solid var(--sodium); border-radius: 3px; background: var(--sodium); color: #17120a; cursor: pointer;
   font: 700 12px var(--font-body); letter-spacing: 0.12em; text-transform: uppercase;
@@ -354,7 +354,7 @@ summary { min-height: 44px; display: flex; align-items: center; cursor: pointer;
   padding-block: 8px; padding-inline: 12px max(10px, env(safe-area-inset-right)); transition: opacity 0.4s; font-family: var(--font-body);
   background: rgba(11, 13, 17, 0.8); border-left: 1px solid var(--line); border-radius: 4px 0 0 4px;
 }
-.chat-head { display: flex; align-items: center; gap: 6px; padding-bottom: 4px; margin-bottom: 4px; border-bottom: 1px solid var(--line); font: 500 11px var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--dim); }
+.chat-head { display: flex; align-items: center; gap: 6px; padding-bottom: 4px; margin-bottom: 4px; border-bottom: 1px solid var(--line); font: 500 12px var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--dim); }
 .chat-head .rec { font-weight: 700; color: var(--danger); }
 .chat-head .rec::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 5px; border-radius: 50%; background: var(--danger); vertical-align: 1px; }
 .chat-log { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; justify-content: flex-end; gap: 2px; overflow: hidden; font-size: 13px; line-height: 1.3; color: #d8d4cc; }
@@ -688,7 +688,7 @@ summary { min-height: 44px; display: flex; align-items: center; cursor: pointer;
   <section class="screen" id="screenOver" aria-label="Run over" hidden>
     <div class="menu">
       <div>
-        <p class="kicker">Run over · City <span class="city" id="overCity">AAAA</span> · <span id="overTheme">Dusk</span></p>
+        <p class="kicker">City <span class="city" id="overCity">AAAA</span>, <span id="overTheme">Dusk</span></p>
         <h1 class="cause" id="overCause">Fell between the buildings</h1>
         <dl class="stats">
           <div><dt>Distance</dt><dd id="overDist">0 m</dd></div>
@@ -4735,7 +4735,7 @@ function gameOver() {
 function pause() {
   if (game.state !== 'play') return;
   game.state = 'paused';
-  $('pauseInfo').textContent = `${fmt(Math.max(0, P.x) / UNITS_PER_M)} m · $${fmt(game.score)}`;
+  $('pauseInfo').textContent = `${fmt(Math.max(0, P.x) / UNITS_PER_M)} m so far, $${fmt(game.score)}`;
   show('screenPause'); releaseWake(); Music.stop(); betBtn.hidden = true; tableBox.hidden = true;
 }
 function resume() {

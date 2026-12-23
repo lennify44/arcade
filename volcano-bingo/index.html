@@ -63,7 +63,7 @@ body {
 .ico { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
 .hud { position: absolute; top: 0; left: 0; display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; pointer-events: none; padding: 10px 12px; }
 .score { font-family: var(--font-mono); font-weight: 700; font-size: 30px; line-height: 1; font-variant-numeric: tabular-nums; text-shadow: 0 2px 0 #000; }
-.sub { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 12px; margin-top: 4px; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--haze); font-variant-numeric: tabular-nums; text-shadow: 0 1px 0 #000; }
+.sub { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 12px; margin-top: 4px; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--haze); font-variant-numeric: tabular-nums; text-shadow: 0 1px 0 #000; }
 .sub b { color: var(--chalk); font-weight: 700; }
 .sub .dot { display: none; }
 .hearts { display: inline-flex; gap: 3px; color: var(--lava); }
@@ -83,7 +83,7 @@ body {
 .menu { width: 100%; max-width: 980px; margin-inline: auto; display: grid; align-items: center; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 22px 48px; }
 .menu > * { min-width: 0; }
 .main-col { display: grid; gap: 18px; align-content: start; }
-.eyebrow { margin: 0; font-family: var(--font-body); font-weight: 400; font-size: 13px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--lava); }
+.eyebrow { margin: 0; font-family: var(--font-body); font-weight: 600; font-size: 16px; letter-spacing: 0.01em; text-transform: none; color: var(--lava); }
 .label { margin: 0; font-family: var(--font-body); font-weight: 600; font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--haze); }
 .logo { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(54px, min(15vw, 21vh), 118px); line-height: 0.86; letter-spacing: -0.01em; text-wrap: balance; }
 .logo span { color: var(--lava); }
@@ -108,6 +108,7 @@ kbd { font: 500 12px var(--font-mono); color: var(--chalk); border: 1px solid #5
 .rules i { width: 26px; height: 26px; border-radius: 3px; display: grid; place-items: center; font-style: normal; font-family: var(--font-display); font-size: 15px; color: #fff; border: 1px solid rgba(0, 0, 0, 0.6); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), inset 0 -2px 0 rgba(0, 0, 0, 0.3); }
 .rules i svg { width: 16px; height: 16px; }
 .picks { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+@media (max-width: 519px) { .pick:nth-child(3):last-child { grid-column: 1 / -1; } }
 .pick { display: grid; gap: 4px; align-content: start; min-height: 44px; padding: 12px 14px 14px; text-align: left; border: 1px solid var(--line); border-top: 3px solid var(--line); border-radius: 4px; background: #191517; color: var(--chalk); cursor: pointer; font-family: var(--font-body); }
 .pick:hover { border-color: var(--lava); }
 .pick b { font-family: var(--font-display); font-weight: 400; font-size: 30px; line-height: 1; }
@@ -126,7 +127,7 @@ kbd { font: 500 12px var(--font-mono); color: var(--chalk); border: 1px solid #5
 .toplist li { display: grid; grid-template-columns: 26px 1.2fr 1.2fr 0.9fr; gap: 8px; align-items: baseline; padding: 5px 0; border-bottom: 1px solid #241f22; font-size: 14px; }
 .toplist b { font-family: var(--font-display); font-weight: 400; font-size: 17px; color: var(--lava); }
 .toplist li span:nth-child(3) { font-family: var(--font-mono); font-size: 13px; }
-.toplist li span:last-child { font-family: var(--font-mono); font-size: 11px; color: var(--haze); text-align: right; }
+.toplist li span:last-child { font-family: var(--font-mono); font-size: 12px; color: var(--haze); text-align: right; }
 .toplist li.me span:nth-child(2) { color: var(--ember); font-weight: 700; }
 .toplist .none { display: block; color: var(--haze); border: 0; }
 .toplist a { color: var(--chalk); }
@@ -279,7 +280,7 @@ kbd { font: 500 12px var(--font-mono); color: var(--chalk); border: 1px solid #5
   <section class="screen" id="screenPick" aria-label="Pick your card" hidden>
     <div class="menu">
       <div class="main-col">
-        <p class="eyebrow" id="pickEyebrow">Pick your card</p>
+        <p class="eyebrow" id="pickEyebrow" hidden></p>
         <h1 class="logo" id="pickTitle" style="font-size: clamp(44px, min(12vw, 18vh), 88px)">Pick a<br><span>card</span></h1>
         <p class="lede" id="pickText">Hotter cards pay more for every BINGO, but the volcano gets angrier.</p>
       </div>
@@ -573,7 +574,7 @@ function startGame() {
 }
 function showPick(first) {
   game.betweenCards = true; game.rocks = [];
-  $('pickEyebrow').textContent = first ? 'Pick your first card' : `BINGO ${game.bingos} · level ${game.level + 1} next`;
+  $('pickEyebrow').hidden = first; $('pickEyebrow').textContent = `Bingo ${game.bingos} done, level ${game.level + 1} is next`;
   $('pickTitle').innerHTML = first ? 'Pick a<br><span>card</span>' : 'Next<br><span>card</span>';
   $('pickText').textContent = first ? 'Hotter cards pay more for every BINGO, but the volcano gets angrier.' : `Score ${fmt(game.score)} · hearts ${game.hearts} of 3. The next card is a fresh one.`;
   const box = $('picks'); box.innerHTML = '';

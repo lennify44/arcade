@@ -91,7 +91,7 @@ body {
 .menu { width: 100%; max-width: 940px; margin-inline: auto; display: grid; align-items: start; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 22px 48px; }
 .menu > * { min-width: 0; }
 .menu > div:first-child { display: grid; gap: 16px; align-content: start; }
-.eyebrow { margin: 0; font-size: 13px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--amber); }
+.eyebrow { margin: 0; font-size: 16px; letter-spacing: 0.01em; text-transform: none; color: var(--amber); }
 .label { margin: 0; font: 600 12px var(--font-body); letter-spacing: 0.24em; text-transform: uppercase; color: var(--dim); }
 .logo { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(56px, min(16vw, 20vh), 116px); line-height: 0.86; letter-spacing: -0.01em; text-wrap: balance; color: var(--paper); }
 .logo span { color: var(--amber); }
@@ -129,7 +129,7 @@ kbd { font: 500 12px var(--font-mono); color: var(--paper); border: 1px solid #4
 .stats dd { margin: 0; font: 700 30px var(--font-mono); line-height: 1.1; font-variant-numeric: tabular-nums; }
 .stats div:nth-child(2) dd { color: var(--coin); }
 .lb-tabs { display: flex; gap: 6px; }
-.lb-tabs button { min-height: 36px; padding: 0 12px; border: 1px solid #4a505c; border-radius: 3px; background: transparent; color: var(--dim); cursor: pointer; font: 600 12px var(--font-body); letter-spacing: 0.16em; text-transform: uppercase; }
+.lb-tabs button { min-height: 44px; padding: 0 12px; border: 1px solid #4a505c; border-radius: 3px; background: transparent; color: var(--dim); cursor: pointer; font: 600 12px var(--font-body); letter-spacing: 0.16em; text-transform: uppercase; }
 .lb-tabs button[aria-pressed="true"] { background: #1d2129; color: var(--paper); border-color: var(--amber); }
 .toplist { list-style: none; margin: 0; padding: 0; display: grid; font-variant-numeric: tabular-nums; }
 .toplist li { display: grid; grid-template-columns: 26px 1.2fr 1fr 1fr; gap: 8px; align-items: baseline; padding: 4px 0; border-bottom: 1px solid #1d2129; font-size: 14px; }
@@ -181,7 +181,7 @@ kbd { font: 500 12px var(--font-mono); color: var(--paper); border: 1px solid #4
   .scene-gap { display: none; }
   .start-first { justify-content: center; padding-block: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-bottom)); }
   .start-card { gap: 10px; }
-  .start-card .eyebrow { font-size: 12px; letter-spacing: 0.22em; }
+  .start-card .eyebrow { font-size: 15px; }
   .sec-row > .btn { letter-spacing: 0.08em; font-size: 12px; }
   .start-card::before, .start-more::before { display: none; }
   .start-card .logo { font-size: clamp(44px, min(13vh, 7vw), 92px); }
@@ -245,7 +245,7 @@ kbd { font: 500 12px var(--font-mono); color: var(--paper); border: 1px solid #4
           <p class="pitch">Leap wall to wall up the steel and stay above the rising dust. <strong>There is no net.</strong></p>
           <div class="play-block">
             <p class="best-chip" id="bestStart"></p>
-            <button class="btn play" id="btnPlay" type="button"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9-5.5z" fill="currentColor"/></svg><span>Climb</span></button>
+            <button class="btn play" id="btnPlay" type="button"><span>Climb</span></button>
             <div class="sec-row"><button class="btn out" id="btnShop" type="button">Gear <svg class="coin-ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><circle cx="8" cy="8" r="6"/><circle cx="8" cy="8" r="2.25"/></svg><span id="bankStart">0</span></button><button class="btn out" id="btnHowto" type="button">How to play</button></div>
           </div>
         </div>
@@ -279,7 +279,7 @@ kbd { font: 500 12px var(--font-mono); color: var(--paper); border: 1px solid #4
   <section class="screen" id="screenShop" aria-label="Gear" hidden>
     <div class="menu">
       <div>
-        <p class="eyebrow">Gear · paid in coins off the beams</p>
+        <p class="eyebrow">Paid with coins off the beams</p>
         <h1 class="logo sm">Climbing<br><span>gear</span></h1>
         <p class="lede">In the bank: <b><svg class="coin-ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><circle cx="8" cy="8" r="6"/><circle cx="8" cy="8" r="2.25"/></svg> <span id="shopBank">0</span></b> coins. Gear stays bought.</p>
         <div class="cta-row"><button class="btn ghost" id="btnShopBack" type="button"><span>Back</span></button></div>
@@ -310,7 +310,7 @@ kbd { font: 500 12px var(--font-mono); color: var(--paper); border: 1px solid #4
             <div><dt>Best</dt><dd id="overBest">0</dd></div>
           </dl>
         </div>
-        <button class="btn play" id="btnAgain" type="button"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9-5.5z" fill="currentColor"/></svg><span>Climb again</span></button>
+        <button class="btn play" id="btnAgain" type="button"><span>Climb again</span></button>
         <div class="over-sec"><button class="btn out" id="btnMenu" type="button">Menu</button><button class="btn out" id="btnShop3" type="button">Gear</button></div>
         <p class="lede" id="overText"></p>
         <div class="sub-row"><button class="link-btn" type="button" data-feedback data-feedback-btn>Feedback</button></div>
@@ -437,7 +437,7 @@ function endRun(why) {
   game.ended = true; game.running = false; game.paused = false; Sound.over();
   const isBest = game.maxFloor > profile.best, stageNo = STAGES.indexOf(stageAt(game.maxFloor)) + 1;
   profile.best = Math.max(profile.best, game.maxFloor); profile.bestStage = Math.max(profile.bestStage, stageNo); profile.bank += game.coins; saveProfile();
-  $('overEyebrow').textContent = `${stageAt(game.maxFloor).name} · ${why === 'storm' ? 'the dust storm caught you' : 'climbed down'}`;
+  $('overEyebrow').textContent = `${stageAt(game.maxFloor).name}: ${why === 'storm' ? 'the dust storm caught you' : 'you climbed down'}`;
   $('overTitle').textContent = isBest && game.maxFloor > 0 ? 'New record' : why === 'storm' ? 'Swallowed by dust' : 'Climb over';
   $('overText').textContent = `You reached floor ${game.maxFloor} in ${game.t.toFixed(0)} seconds and picked up ${game.coins} coins.`;
   $('overFloor').textContent = game.maxFloor; $('overCoins').textContent = game.coins; $('overBest').textContent = profile.best;
