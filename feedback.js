@@ -4,17 +4,44 @@
   'use strict';
   const LB = 'https://rooftop-leaderboard.rooftop-b71afd.workers.dev', KEY = 'lb-ticket:' + location.pathname, plain = window.fetch.bind(window);
   if (location.hostname !== 'lennify44.github.io') return;
+  // the games lived under /rooftop-roulette/ until 2026-12-18: a ticket from there is still good
+  const OLD = 'lb-ticket:' + location.pathname.replace('/arcade/rooftop-roulette/', '/rooftop-roulette/').replace('/arcade/', '/rooftop-roulette/');
+  const stored = () => { try { return localStorage.getItem(KEY) || localStorage.getItem(OLD) || ''; } catch (e) { return ''; } };
   const load = async () => {
-    try { const t = localStorage.getItem(KEY); if (t) return t; } catch (e) { /* storage blocked */ }
-    try { const r = await plain(LB + '/ticket', { method: 'POST' }); const d = await r.json(); if (d.ticket) { try { localStorage.setItem(KEY, d.ticket); } catch (e) { /* storage blocked */ } return d.ticket; } } catch (e) { /* offline */ }
+    const t = stored(); if (t) return t;
+    try {
+      const d = await (await plain(LB + '/ticket', { method: 'POST' })).json();
+      if (d.ticket) { const other = stored(); if (other) return other; try { localStorage.setItem(KEY, d.ticket); } catch (e) { /* storage blocked */ } return d.ticket; }
+    } catch (e) { /* offline */ }
     return '';
   };
-  const ready = load();
+  let ready = load();
+  const ticket = async () => { const t = await ready; return t || (ready = load()); };   // the page was opened offline: ask again
+  // The public board shows a hash instead of the device id. This puts the real id back into the player's own rows, so every
+  // game keeps marking "my row" with r.id === profile.deviceId. The id itself never leaves the device for this.
+  const ids = new Set();
+  const myIds = () => {
+    try { for (const k of Object.keys(localStorage)) for (const m of (localStorage.getItem(k) || '').matchAll(/"deviceId":"([a-z0-9]{8,32})"/g)) ids.add(m[1]); } catch (e) { /* storage blocked */ }
+    return [...ids];
+  };
+  const tagOf = async (game, id) => 'p_' + [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(`lb-tag|${game}|${id}`)))].map((x) => x.toString(16).padStart(2, '0')).join('').slice(0, 16);
+  async function mark(url, res) {
+    if (!res.ok) return res;
+    try {
+      const d = await res.clone().json(), game = new URL(url).searchParams.get('game') || 'rooftop', mine = new Map();
+      for (const id of myIds()) mine.set(await tagOf(game, id), id);
+      for (const r of [...(d.alltime || []), ...(d.daily || [])]) if (mine.has(r.id)) r.id = mine.get(r.id);
+      return new Response(JSON.stringify(d), { status: res.status, headers: { 'Content-Type': 'application/json' } });
+    } catch (e) { return res; }
+  }
   window.fetch = async (url, opt) => {
-    if (typeof url === 'string' && url.startsWith(LB + '/scores') && opt && opt.method === 'POST' && typeof opt.body === 'string') {
-      try { const b = JSON.parse(opt.body); b.ticket = await ready; opt = Object.assign({}, opt, { body: JSON.stringify(b) }); } catch (e) { /* not JSON: send as is */ }
-    }
-    return plain(url, opt);
+    if (typeof url !== 'string' || !url.startsWith(LB + '/scores')) return plain(url, opt);
+    if (!opt || !opt.method || opt.method === 'GET') return mark(url, await plain(url, opt));
+    if (opt.method !== 'POST' || typeof opt.body !== 'string') return plain(url, opt);
+    try { const b = JSON.parse(opt.body); if (b.id) ids.add(b.id); b.ticket = await ticket(); opt = Object.assign({}, opt, { body: JSON.stringify(b) }); } catch (e) { /* not JSON: send as is */ }
+    const res = await plain(url, opt);
+    if (res.status === 403 && /ticket/.test(await res.clone().text().catch(() => ''))) { try { localStorage.removeItem(KEY); localStorage.removeItem(OLD); } catch (e) { /* storage blocked */ } ready = load(); }   // ticket refused: get a new one for the next run
+    return res;
   };
 })();
 // Feedback for every Lennify game: adds a "Feedback" button next to the "All games" link and on the end screen
