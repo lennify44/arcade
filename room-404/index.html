@@ -3029,7 +3029,7 @@ const noteCount4 = () => noteIds4.filter((n) => S.f['note_' + n]).length;
 Object.assign(TXT.en.aria, { wm1: 'Washing machine 1', wm2: 'Washing machine 2', wm3: 'Washing machine 3', wm4: 'Washing machine 4', blog: 'Logbook on the boiler' });
 Object.assign(TXT.de.aria, { wm1: 'Waschmaschine 1', wm2: 'Waschmaschine 2', wm3: 'Waschmaschine 3', wm4: 'Waschmaschine 4', blog: 'Logbuch am Kessel' });
 const FABCOL = { white: '#f4f1ea', colour: '#e8453c', dark: '#26262e', silk: '#c79bff' };
-function sceneLaundry() {
+function sceneLaundry4() {
   const f = S.f;
   const machines = S.fab.map((fb, i) => { const x = 250 + i * 130;
     return hot('wm' + (i + 1), `<rect x="${x}" y="250" width="116" height="190" rx="10" fill="#e9eef2" stroke="#10181c" stroke-width="5"/><rect x="${x + 10}" y="262" width="96" height="22" rx="4" fill="#c9d3da"/><circle cx="${x + 86}" cy="273" r="7" fill="#8a949a"/>
@@ -3078,7 +3078,7 @@ function sceneRecords() {
   ${hot('r4back', `<rect x="300" y="520" width="400" height="56" rx="12" fill="#0b0910" opacity="0.72"/><text x="500" y="557" text-anchor="middle" font-family="Saira Semi Condensed, sans-serif" font-weight="600" font-size="24" fill="#fff">${W('backBoiler')}</text>`)}
   </svg>`;
 }
-Object.assign(SCENES, { laundry4: sceneLaundry, boiler: sceneBoiler, records: sceneRecords });
+Object.assign(SCENES, { laundry4: sceneLaundry4, boiler: sceneBoiler, records: sceneRecords });
 // ----- chapter 4 close-ups and actions
 function openBin() {
   openCodePad(t('binTitle'), t('binBody'), S.bcode, (msg) => {
