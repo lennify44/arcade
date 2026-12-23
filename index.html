@@ -107,7 +107,7 @@ footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: s
 <div id="arcade" class="wrap">
   <header>
     <h1 id="sign">Lennify Arcade</h1>
-    <p class="lede">18 games for your phone, made by Lennify. No ads, nothing to buy, and none of the money is real.</p>
+    <p class="lede">19 games for your phone, made by Lennify. No ads, nothing to buy, and none of the money is real.</p>
   </header>
   <nav class="recent" id="recent" aria-labelledby="recentH" hidden><h2 id="recentH">Keep playing</h2><ul id="recentList"></ul></nav>
   <main>
@@ -147,7 +147,11 @@ footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: s
   <section aria-labelledby="s-hands">
     <h2 id="s-hands">Quick hands</h2>
     <div class="shelf">
-      <article class="tile wide" id="g-pigeon" data-game="pigeon" style="--accent:#f2a33a">
+      <article class="tile wide" id="g-demo" data-game="demo" style="--accent:#c6dc3c">
+        <div class="art"><img src="cards/demolition-day.webp" width="960" height="640" alt="" loading="lazy" decoding="async" style="object-position:50% 82%"></div>
+        <div class="cap"><h3><a class="go" href="demolition-day/">Demolition Day</a></h3><p>Swing the ball, let gravity do the rest.</p><p class="score" hidden></p></div>
+      </article>
+      <article class="tile" id="g-pigeon" data-game="pigeon" style="--accent:#f2a33a">
         <div class="art"><img src="cards/pigeon-revenge.webp" width="960" height="640" alt="" loading="lazy" decoding="async" style="object-position:50% 88%"></div>
         <div class="cap"><h3><a class="go" href="pigeon-revenge/">Pigeon Revenge</a></h3><p>Be the pigeon. Steal the fries.</p><p class="score" hidden></p></div>
       </article>
@@ -167,7 +171,7 @@ footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: s
         <div class="art"><img src="cards/volcano-bingo.webp" width="960" height="640" alt="" loading="lazy" decoding="async"></div>
         <div class="cap"><h3><a class="go" href="volcano-bingo/">Volcano Bingo</a></h3><p>Tap the lava rocks that are on your card.</p><p class="score" hidden></p></div>
       </article>
-      <article class="tile wide" id="g-weather" data-game="weather" style="--accent:#f2c230">
+      <article class="tile" id="g-weather" data-game="weather" style="--accent:#f2c230">
         <div class="art"><img src="cards/weather-machine.webp" width="960" height="640" alt="" loading="lazy" decoding="async" style="object-position:50% 35%"></div>
         <div class="cap"><h3><a class="go" href="weather-machine/">Weather Machine</a></h3><p>Rain for the gardens, sun for the laundry.</p><p class="score" hidden></p></div>
       </article>
@@ -254,6 +258,7 @@ const GAMES = {
   fire: { board: null, best: () => { const p = read('fire-escape-progress-v1'); if (!p) return null; const hats = p.hats ? p.hats.filter(Boolean).length : 0; return [`floor ${(p.reached | 0) + 1} of 24`, `${hats} hard hat${hats === 1 ? '' : 's'}`]; }, world: () => null },
   plane: { board: 'plane', best: () => { const p = read('paper-plane-profile'); return p && p.best ? [fmt(p.best), `${p.bestLetters} letters`] : null; }, world: (e) => [fmt(e.score), `${e.dist} letters`] },
   magnet: { board: 'magnet', best: () => { const p = read('magnet-core-profile'); return p && p.best ? [fmt(p.best), `wave ${p.bestWave}`] : null; }, world: (e) => [fmt(e.score), `wave ${e.dist}`] },
+  demo: { board: 'demo', best: () => { const p = read('demolition-profile'); return p && p.best ? [fmt(p.best), `${p.bestSite} site${p.bestSite === 1 ? '' : 's'}`] : null; }, world: (e) => [fmt(e.score), `${e.dist} site${e.dist === 1 ? '' : 's'}`] },
   deflect: { board: 'deflect', best: () => { const p = read('deflector-profile'); return p && p.best ? [fmt(p.best), `wave ${p.bestWave}`] : null; }, world: (e) => [fmt(e.score), `wave ${e.dist}`] },
   sky: { board: 'sky', best: () => { const p = read('skybreaker-profile'); return p && p.best ? [fmt(p.best), `${fmt(p.bestHeight)} m`] : null; }, world: (e) => [fmt(e.score), `${fmt(e.dist)} m`] },
   shutter: { board: 'shutter', best: () => { const p = read('shutter-run-profile'); const n = p && p.album ? Object.keys(p.album).length : 0; return p && p.best ? [`${fmt(p.best)} pts`, `${n} of 10 in the album`] : null; }, world: (e) => [`${fmt(e.score)} pts`, ['', 'Market', 'Harbour', 'Park', 'Old Town', 'Fireworks'][e.dist] || ''] },
@@ -267,7 +272,7 @@ const GAMES = {
   pigeon: { board: 'pigeon', best: () => { const b = read('pigeon-revenge-best'); return b ? [`$${fmt(b)}`, 'best flight'] : null; }, world: (e) => [`$${fmt(e.score)}`, `${fmt(e.dist)} m`] },
 };
 // "New" for ten days after a game is added
-const DATES = { plane: ['2026-11-25', '2026-11-25'], magnet: ['2026-11-23', '2026-11-23'], rooftop: ['2026-09-01', '2026-09-20'], layer: ['2026-11-08', '2026-11-22'], fire: ['2026-11-08', '2026-11-08'], deflect: ['2026-11-06', '2026-11-06'], empire: ['2026-11-02', '2026-11-08'], air: ['2026-11-02', '2026-11-03'], sky: ['2026-11-01', '2026-11-08'], shutter: ['2026-10-31', '2026-11-06'], echo: ['2026-10-31', '2026-11-06'], ghost: ['2026-10-31', '2026-11-06'], crane: ['2026-10-31', '2026-11-07'], bakery: ['2026-10-30', '2026-10-30'], weather: ['2026-10-30', '2026-11-02'], rogue: ['2026-10-28', '2026-11-08'], volcano: ['2026-10-28', '2026-11-02'], room404: ['2026-10-28', '2026-11-23'], elevator: ['2026-10-27', '2026-11-05'], pigeon: ['2026-10-20', '2026-11-02'] };
+const DATES = { demo: ['2026-12-23', '2026-12-23'], plane: ['2026-11-25', '2026-11-25'], magnet: ['2026-11-23', '2026-11-23'], rooftop: ['2026-09-01', '2026-09-20'], layer: ['2026-11-08', '2026-11-22'], fire: ['2026-11-08', '2026-11-08'], deflect: ['2026-11-06', '2026-11-06'], empire: ['2026-11-02', '2026-11-08'], air: ['2026-11-02', '2026-11-03'], sky: ['2026-11-01', '2026-11-08'], shutter: ['2026-10-31', '2026-11-06'], echo: ['2026-10-31', '2026-11-06'], ghost: ['2026-10-31', '2026-11-06'], crane: ['2026-10-31', '2026-11-07'], bakery: ['2026-10-30', '2026-10-30'], weather: ['2026-10-30', '2026-11-02'], rogue: ['2026-10-28', '2026-11-08'], volcano: ['2026-10-28', '2026-11-02'], room404: ['2026-10-28', '2026-11-23'], elevator: ['2026-10-27', '2026-11-05'], pigeon: ['2026-10-20', '2026-11-02'] };
 const tile = (id) => $('g-' + id), nameOf = (id) => tile(id).querySelector('.go').textContent;
 function setScore(id, kind, html) {
   const p = tile(id).querySelector('.score'); let s = p.querySelector('.' + kind);
