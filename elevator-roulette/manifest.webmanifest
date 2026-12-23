@@ -5,16 +5,16 @@
   "scope": "./",
   "display": "fullscreen",
   "orientation": "any",
-  "background_color": "#110e22",
-  "theme_color": "#110e22",
+  "background_color": "#101217",
+  "theme_color": "#101217",
   "icons": [
     {
-      "src": "../icon-192.png",
-      "sizes": "192x192",
+      "src": "../cards/elevator-roulette-180.png",
+      "sizes": "180x180",
       "type": "image/png"
     },
     {
-      "src": "../icon-512.png",
+      "src": "../cards/elevator-roulette-512.png",
       "sizes": "512x512",
       "type": "image/png"
     }

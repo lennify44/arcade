@@ -4,13 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="description" content="Ride up a tower, win a mini-game on every floor and cash out before the cable snaps.">
-<meta name="theme-color" content="#110e22">
+<meta name="theme-color" content="#101217">
+<link rel="canonical" href="https://lennify44.github.io/arcade/elevator-roulette/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lennify Arcade">
+<meta property="og:title" content="Elevator Roulette">
+<meta property="og:description" content="Ride up a tower, win a mini-game on every floor and cash out before the cable snaps.">
+<meta property="og:url" content="https://lennify44.github.io/arcade/elevator-roulette/">
+<meta property="og:image" content="https://lennify44.github.io/arcade/cards/elevator-roulette-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Elevator">
-<link rel="apple-touch-icon" href="../icon-180.png">
-<link rel="icon" type="image/png" href="../icon-192.png">
+<link rel="apple-touch-icon" href="../cards/elevator-roulette-180.png">
+<link rel="icon" type="image/png" href="../cards/elevator-roulette-64.png">
 <link rel="manifest" href="manifest.webmanifest">
 <style>
 :root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
@@ -367,7 +377,7 @@ body:has(.screen:not([hidden])) .bo { display: none; } /* menus scroll; Bo would
 }
 .title-body::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 70px; pointer-events: none; background: linear-gradient(rgba(13, 10, 8, 0), var(--sheet)); }
 .title-main, .title-body > .side { position: relative; width: 100%; max-width: 520px; margin-inline: auto; }
-.title-main { display: grid; gap: 12px; justify-items: start; margin-top: -26px; }
+.title-main { display: grid; gap: 12px; justify-items: start; margin-top: -6px; }
 .title-screen .logo { font-size: clamp(60px, min(19vw, 10.5vh), 118px); text-shadow: 0 3px 0 rgba(0, 0, 0, 0.6); }
 .title-screen .eyebrow { text-shadow: 0 1px 0 #000; }
 .play-block { display: grid; gap: 8px; width: 100%; max-width: 360px; margin-top: 4px; }
@@ -477,7 +487,6 @@ body:has(.screen:not([hidden])) .bo { display: none; } /* menus scroll; Bo would
     </div>
     <div class="title-body">
       <div class="title-main">
-        <p class="eyebrow">$100 pot · 1 old cable</p>
         <h1 class="logo">Elevator<br><span>Roulette</span></h1>
         <p class="lede">Every floor opens on a mini-game. Win and the pot grows, lose once and it is gone. <strong>Get out before the cable does.</strong></p>
         <div class="play-block">

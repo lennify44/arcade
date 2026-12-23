@@ -4,13 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="description" content="An incremental where every new currency is a new game: machines, a mine, a capacitor, and more layers to come.">
-<meta name="theme-color" content="#110e22">
+<meta name="theme-color" content="#101217">
+<link rel="canonical" href="https://lennify44.github.io/arcade/layer-up/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lennify Arcade">
+<meta property="og:title" content="Layer Up">
+<meta property="og:description" content="An incremental where every new currency is a new game: machines, a mine, a capacitor, and more layers to come.">
+<meta property="og:url" content="https://lennify44.github.io/arcade/layer-up/">
+<meta property="og:image" content="https://lennify44.github.io/arcade/cards/layer-up-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Layer Up">
-<link rel="apple-touch-icon" href="../icon-180.png">
-<link rel="icon" type="image/png" href="../icon-192.png">
+<link rel="apple-touch-icon" href="../cards/layer-up-180.png">
+<link rel="icon" type="image/png" href="../cards/layer-up-64.png">
 <link rel="manifest" href="manifest.webmanifest">
 <style>
 :root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
@@ -1976,7 +1986,7 @@ function intro(first) {
   const o = document.createElement('div'); o.className = 'ttl'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true'); o.setAttribute('aria-label', 'Layer Up');
   const back = !first, chips = [];
   if (back) { chips.push(`<span class="tchip" style="--tc:${LAYERS[S.top].c}">Layer <b>${S.top + 1}/7</b></span>`, `<span class="tchip" style="--tc:${COL.coin}">${I('coin')} earned <b>${fmt(S.life)}</b></span>`); if (awayNote) chips.push(`<span class="tchip" style="--tc:${COL.grow}">Away <b>${awayNote.mins} min</b></span>`); }
-  o.innerHTML = `<div class="tscene"><div class="fl"></div><div class="fl"></div><canvas aria-hidden="true"></canvas></div><div class="tcol"><p class="kicker">7 layers · 1 world tree</p><h1>Layer<br><span>Up</span></h1>
+  o.innerHTML = `<div class="tscene"><div class="fl"></div><div class="fl"></div><canvas aria-hidden="true"></canvas></div><div class="tcol"><h1>Layer<br><span>Up</span></h1>
     <p class="tpitch">A market stall, a hidden upgrade web and six layers above it. <strong>The numbers only go up.</strong></p>
     <div class="tchips">${chips.join('')}</div>
     <button type="button" class="tplay" id="iGo">${back ? `Back to the ${LAYERS[S.tab].name}` : 'Open the stall'}</button>

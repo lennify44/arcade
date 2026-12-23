@@ -4,13 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="description" content="You are the roulette ball: drop into the called pocket, but win quietly or security throws you out.">
-<meta name="theme-color" content="#110e22">
+<meta name="theme-color" content="#101217">
+<link rel="canonical" href="https://lennify44.github.io/arcade/rogue-ball/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lennify Arcade">
+<meta property="og:title" content="Rogue Ball">
+<meta property="og:description" content="You are the roulette ball: drop into the called pocket, but win quietly or security throws you out.">
+<meta property="og:url" content="https://lennify44.github.io/arcade/rogue-ball/">
+<meta property="og:image" content="https://lennify44.github.io/arcade/cards/rogue-ball-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Rogue Ball">
-<link rel="apple-touch-icon" href="../icon-180.png">
-<link rel="icon" type="image/png" href="../icon-192.png">
+<link rel="apple-touch-icon" href="../cards/rogue-ball-180.png">
+<link rel="icon" type="image/png" href="../cards/rogue-ball-64.png">
 <link rel="manifest" href="manifest.webmanifest">
 <style>
 :root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
@@ -57,7 +67,7 @@ body {
 #game { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
 /* the CRT glass: static scanlines and a dark edge, never animated */
 #stage::after { content: ""; position: absolute; inset: 0; z-index: 9; pointer-events: none;
-  background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.12) 0 1px, rgba(0, 0, 0, 0) 1px 3px), radial-gradient(ellipse at center, rgba(0, 0, 0, 0) 62%, rgba(0, 0, 0, 0.42) 100%); }
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0) 62%, rgba(0, 0, 0, 0.42) 100%); }
 .chip-ico { display: inline-block; width: 22px; height: 22px; vertical-align: -3px; background: var(--px-chip, none) center / contain no-repeat; }
 
 /* ---------- HUD */
@@ -200,7 +210,7 @@ kbd { display: inline-grid; place-items: center; min-width: 26px; height: 24px; 
   background: linear-gradient(to bottom, rgba(9, 14, 12, 0) 0, rgba(9, 14, 12, 0) calc(42svh - 130px), rgba(9, 14, 12, 0.86) calc(42svh - 10px), var(--sheet) calc(42svh + 60px)) local; }
 .start .menu { align-items: start; }
 .start .main { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: start; }
-.start .logo { margin: 4px 0 10px; text-transform: none; font-size: clamp(64px, 20vw, 120px); text-shadow: 0 3px 0 #050807; }
+.start .logo { margin: 4px 0 10px; text-transform: none; font-size: clamp(64px, 20vw, 120px); line-height: 0.98; text-shadow: 0 3px 0 #050807; }
 .start .pitch { margin: 0 0 16px; font-size: 16px; line-height: 1.4; max-width: 34ch; }
 .play { display: grid; gap: 10px; width: 100%; max-width: 360px; justify-items: stretch; }
 .btn.big { width: 100%; min-height: 58px; font-size: 19px; letter-spacing: 0.18em; }
@@ -280,7 +290,6 @@ kbd { display: inline-grid; place-items: center; min-width: 26px; height: 24px; 
   <section class="screen start" id="screenStart" aria-label="Start">
     <div class="menu">
       <div class="main">
-        <p class="kicker">5 casinos · 1 ball · 0 friends</p>
         <h1 class="logo">Rogue<br><span>Ball</span></h1>
         <p class="lede pitch">You are the roulette ball. Drop at the right moment and break the bank in five casinos. <b>The house has rules. You have momentum.</b></p>
         <div class="play"><button class="btn big" id="btnStart" type="button"><span>Roll in</span></button></div>
@@ -288,7 +297,7 @@ kbd { display: inline-grid; place-items: center; min-width: 26px; height: 24px; 
       </div>
       <div class="side">
         <details class="card how" id="howFold">
-          <summary><span class="label">How it works</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+          <summary><span class="label">How to play</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
           <p class="keys"><span>Tap or</span><kbd>Space</kbd><span>to drop</span></p>
           <dl class="pairs">
             <div><dt>Drop</dt><dd>The ball circles one way, the wheel spins the other. Tap to drop. The faint dot shows where you would land on the ring, but the called pocket keeps moving while you fall.</dd></div>

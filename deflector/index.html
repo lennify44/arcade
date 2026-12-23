@@ -4,13 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="description" content="Swing the shield around your core, bounce the bots' shots back and blow them up. Perfect parries hit twice as hard.">
-<meta name="theme-color" content="#110e22">
+<meta name="theme-color" content="#101217">
+<link rel="canonical" href="https://lennify44.github.io/arcade/deflector/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lennify Arcade">
+<meta property="og:title" content="Deflector">
+<meta property="og:description" content="Swing the shield around your core, bounce the bots' shots back and blow them up. Perfect parries hit twice as hard.">
+<meta property="og:url" content="https://lennify44.github.io/arcade/deflector/">
+<meta property="og:image" content="https://lennify44.github.io/arcade/cards/deflector-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Deflector">
-<link rel="apple-touch-icon" href="../icon-180.png">
-<link rel="icon" type="image/png" href="../icon-192.png">
+<link rel="apple-touch-icon" href="../cards/deflector-180.png">
+<link rel="icon" type="image/png" href="../cards/deflector-64.png">
 <link rel="manifest" href="manifest.webmanifest">
 <style>
 :root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
@@ -228,6 +238,7 @@ kbd { font: 500 12px var(--mono); color: var(--paper); border: 1px solid #484e5b
 .sec-row .sec-btn:only-child { flex: 0 1 auto; }
 .start .logo.logo-one { font-size: clamp(44px, 19vw, 96px); white-space: nowrap; }
 @media (min-aspect-ratio: 5/4) { .start .logo.logo-one { font-size: clamp(42px, min(14vh, 6.6vw), 100px); } }
+@media (max-aspect-ratio: 5/4) { .start-head { margin-top: -72px; } }   /* a one-line title is shorter than the usual two */
 </style>
 <!-- /source:head -->
 </head>
@@ -254,7 +265,6 @@ kbd { font: 500 12px var(--mono); color: var(--paper); border: 1px solid #484e5b
       <div class="start-scene" aria-hidden="true"></div>
       <div class="start-body"><div class="start-col">
         <div class="start-head">
-          <p class="kicker">1 core · 1 shield · 360°</p>
           <h1 class="logo logo-one">De<span>flector</span></h1>
         </div>
         <p class="pitch">A ring of gun bots, one reactor, one shield. Hit a shot with the middle and it goes back to whoever fired it. <strong>The bots never run out of ammo.</strong></p>

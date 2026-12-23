@@ -4,13 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="description" content="Roll sushi, open storefronts from a market stall to a space station, hire managers and build an empire.">
-<meta name="theme-color" content="#110e22">
+<meta name="theme-color" content="#101217">
+<link rel="canonical" href="https://lennify44.github.io/arcade/sushi-empire/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lennify Arcade">
+<meta property="og:title" content="Sushi Empire">
+<meta property="og:description" content="Roll sushi, open storefronts from a market stall to a space station, hire managers and build an empire.">
+<meta property="og:url" content="https://lennify44.github.io/arcade/sushi-empire/">
+<meta property="og:image" content="https://lennify44.github.io/arcade/cards/sushi-empire-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Sushi Empire">
-<link rel="apple-touch-icon" href="../icon-180.png">
-<link rel="icon" type="image/png" href="../icon-192.png">
+<link rel="apple-touch-icon" href="../cards/sushi-empire-180.png">
+<link rel="icon" type="image/png" href="../cards/sushi-empire-64.png">
 <link rel="manifest" href="manifest.webmanifest">
 <style>
 :root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
@@ -237,7 +247,6 @@ button:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid 
 <div id="app">
   <div class="head">
     <div class="brand">
-      <div class="kicker">8 counters · 1 knife · no days off</div>
       <h1 class="title">Sushi <span>Empire</span></h1>
     </div>
     <button class="icon-btn" id="btnMute" type="button" aria-label="Sound on" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path id="muteWave" d="M17 9a4 4 0 0 1 0 6"/><path id="muteX" d="M17 9l5 6M22 9l-5 6" hidden/></svg></button>
@@ -276,7 +285,6 @@ button:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid 
 <div class="t-scr" id="tScr" role="dialog" aria-modal="true" aria-labelledby="tTitle">
   <div class="t-scene"><canvas id="tScene" aria-hidden="true"></canvas></div>
   <div class="t-col">
-    <div class="kicker">8 counters · 1 knife · no days off</div>
     <h1 class="t-title" id="tTitle">Sushi<br><span>Empire</span></h1>
     <p class="t-pitch">From a market stall to a space station. The stores cook by themselves. <strong>You just sign the cheques.</strong></p>
     <div class="t-chips" id="tChips"></div>

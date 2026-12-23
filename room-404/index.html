@@ -4,13 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="description" content="An escape room: get out of the hotel room that does not exist before checkout at noon.">
-<meta name="theme-color" content="#110e22">
+<meta name="theme-color" content="#101217">
+<link rel="canonical" href="https://lennify44.github.io/arcade/room-404/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lennify Arcade">
+<meta property="og:title" content="Room 404">
+<meta property="og:description" content="An escape room: get out of the hotel room that does not exist before checkout at noon.">
+<meta property="og:url" content="https://lennify44.github.io/arcade/room-404/">
+<meta property="og:image" content="https://lennify44.github.io/arcade/cards/room-404-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Room 404">
-<link rel="apple-touch-icon" href="../icon-180.png">
-<link rel="icon" type="image/png" href="../icon-192.png">
+<link rel="apple-touch-icon" href="../cards/room-404-180.png">
+<link rel="icon" type="image/png" href="../cards/room-404-64.png">
 <link rel="manifest" href="manifest.webmanifest">
 <style>
 :root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
@@ -355,7 +365,6 @@ svg.ic { display: inline-block; vertical-align: -0.15em; overflow: visible; }
     <div class="attract" id="attract" aria-hidden="true"><div class="att-pan" id="attPan"></div><div class="att-lamp"></div><div class="att-motes"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
     <div class="menu">
       <div class="main">
-        <p class="eyebrow" data-i18n="eyebrow">13 chapters · checkout at noon</p>
         <h1 class="logo" data-i18n="logo">Room <span>404</span></h1>
         <p class="lede pitch" data-i18n="pitch"></p>
         <div class="play">
@@ -445,7 +454,7 @@ function mk(tag, cls, html) { const e = document.createElement(tag); if (cls) e.
 // ---------- texts: English and German. A function entry takes arguments, an array entry is a random pick.
 const TXT = {
   en: {
-    docTitle: 'Room 404', eyebrow: '13 chapters · checkout at noon', logo: 'Room <span>404</span>',
+    docTitle: 'Room 404', logo: 'Room <span>404</span>',
     lede: 'You wake up in room 404 of the Grand Paradox Hotel. The hotel swears this room does not exist. The door has no handle, and a note on the pillow says: <b>“Checkout is at 12:00. Late guests stay forever.”</b>',
     continue: 'Continue', checkIn: 'Check in', newGame: 'New game', confirmNew: 'Tap again to start over', allGames: 'All games', otherLang: 'Deutsch',
     howTitle: 'How to play',
@@ -555,7 +564,7 @@ const TXT = {
     lbRejected: 'The leaderboard did not take this time.', lbRank: (a, d) => (a ? `Rank #${a}` : 'Not in the top 50 yet') + (d ? ` · today #${d}` : '') + '.',
   },
   de: {
-    docTitle: 'Zimmer 404', eyebrow: '13 Kapitel · Check-out um 12:00', logo: 'Zimmer <span>404</span>',
+    docTitle: 'Zimmer 404', logo: 'Zimmer <span>404</span>',
     lede: 'Du wachst in Zimmer 404 des Grand Paradox Hotels auf. Das Hotel schwört, dass es dieses Zimmer gar nicht gibt. Die Tür hat keine Klinke, und auf dem Kissen liegt ein Zettel: <b>„Check-out ist um 12:00. Wer zu spät kommt, bleibt für immer.“</b>',
     continue: 'Weiterspielen', checkIn: 'Einchecken', newGame: 'Neues Spiel', confirmNew: 'Nochmal tippen zum Neustart', allGames: 'Alle Spiele', otherLang: 'English',
     howTitle: 'So geht’s',
