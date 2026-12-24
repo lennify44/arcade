@@ -1328,16 +1328,17 @@ function lbAfterGame(score, h) { const box = $('lbPost'), out = $('lbResult'); o
 async function lbSend() {
   const name = $('lbName').value.trim().replace(/[^\p{L}\p{N} _.\-]/gu, '').slice(0, 16), out = $('lbResult');
   if (!name) { out.textContent = 'Type a name (letters, numbers, spaces) to post your score.'; $('lbName').focus(); return; }
-  if (!lbLast || LB.posting) return;
+  if (!lbLast || LB.posting) return; const sent = lbLast;
   if (name !== profile.name) { profile.name = name; saveProfile(); }
   LB.posting = true; out.textContent = 'Posting…';
   try {
-    const r = await fetch(`${LEADERBOARD_URL}/scores`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: deviceId(), name, ...lbLast }) });
+    const r = await fetch(`${LEADERBOARD_URL}/scores`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: deviceId(), name, ...sent }) });
     const res = await r.json().catch(() => ({}));
     if (!r.ok) out.textContent = r.status === 429 ? 'Too fast, try again in a few seconds.' : 'The leaderboard did not take this score.';
-    else { const rk = res.rank || {}; out.textContent = (rk.alltime ? `World rank #${rk.alltime}` : 'Not in the world top 50 yet') + (rk.daily ? ` · today #${rk.daily}` : '') + '.'; lbLast = null; LB.at = 0; }
+    else { const rk = res.rank || {}; out.textContent = (rk.alltime ? `World rank #${rk.alltime}` : 'Not in the world top 50 yet') + (rk.daily ? ` · today #${rk.daily}` : '') + '.'; if (lbLast === sent) lbLast = null; LB.at = 0; }
   } catch (e) { out.textContent = 'Could not reach the leaderboard right now.'; }
   LB.posting = false;
+  if (lbLast && lbLast !== sent) setTimeout(lbSend, 5200); // a newer run ended while this one was on its way; the server wants 5 s between two posts
 }
 $('lbSend').addEventListener('click', lbSend);
 $('lbName').addEventListener('keydown', (e) => { e.stopPropagation(); if (e.key === 'Enter') { e.preventDefault(); lbSend(); } });
