@@ -49,7 +49,7 @@ body { margin: 0; min-height: 100vh; color: var(--paper); font: 400 16px/1.4 var
 .wrap { max-width: 1240px; margin-inline: auto; padding: max(26px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(28px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)); }
 h1, h2, h3, p { margin: 0; }
 header { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 10px 40px; }
-h1 { font: 400 clamp(36px, 12.4vw, 108px)/.92 var(--font-display); color: var(--hivis); text-wrap: balance; }
+h1 { font: 400 clamp(36px, 12.4vw, 108px)/.92 var(--font-display); color: var(--hivis); white-space: nowrap; }  /* one line in every font: a wrapped fallback pushed the page down 50 px */
 h1.sprayed { background-size: 256px 256px; -webkit-background-clip: text; background-clip: text; color: transparent; }
 .lede { max-width: 34ch; padding-bottom: 6px; color: var(--soft); font-size: 18px; line-height: 1.35; text-wrap: balance; }
 .recent { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 22px; }
