@@ -86,7 +86,7 @@ body {
 .zone { display: flex; align-items: flex-end; justify-content: center; gap: 8px; padding-block: 16px; font: 700 13px var(--font-body); letter-spacing: 0.2em; text-transform: uppercase; color: rgba(235, 231, 223, 0.85); text-shadow: 0 1px 0 #000; background: rgba(11, 13, 17, 0.28); }
 .zone svg { width: 16px; height: 16px; margin-bottom: 2px; }
 .zone-l { border-right: 1px solid rgba(235, 231, 223, 0.16); }
-.toast { position: absolute; left: 50%; top: 26%; width: max-content; transform: translateX(-50%); max-width: 90%; padding: 0.35em 1em; background: rgba(8, 9, 12, 0.78); border-radius: 3px; font: 600 15px var(--font-body); color: var(--paper); text-align: center; pointer-events: none; }
+.toast { position: absolute; left: 50%; top: 20%; width: max-content; transform: translateX(-50%); max-width: 90%; padding: 0.35em 1em; background: rgba(8, 9, 12, 0.78); border-radius: 3px; font: 600 15px var(--font-body); color: var(--paper); text-align: center; pointer-events: none; }
 .toast span { display: block; font-weight: 400; font-size: 13px; color: var(--dim); }
 .screen {
   position: absolute; inset: 0; display: grid; align-items: center; overflow-y: auto; touch-action: pan-y; z-index: 3;
@@ -194,6 +194,16 @@ kbd { font: 500 12px var(--font-mono); color: var(--paper); border: 1px solid #4
   .play-block { gap: 8px; margin-top: 2px; }
   .btn.play { min-height: 56px; }
 }
+/* the night band: a roof ledge with everyone who plays, the others still in the dark */
+.band { display: grid; gap: 6px; max-width: 360px; margin: 0; }
+.band[hidden] { display: none; }
+.band canvas { display: block; width: 100%; aspect-ratio: 360 / 74; }
+.band-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 14px; line-height: 1.3; color: var(--dim); }
+@media (max-height: 520px) { .toast { top: 12px; } .band { grid-template-columns: 170px 1fr; align-items: center; gap: 12px; max-width: 400px; } .band-row { gap: 8px; font-size: 13px; } }
+@media (max-height: 700px) { .start.back .pitch { display: none; } } /* small phones: whoever has played before needs the buttons, not the story */
+.band-row b { color: var(--coin); font-weight: 600; }
+.band-row .link-btn { flex: none; color: var(--paper); }
+.band-row .link-btn svg { width: 14px; height: 14px; color: var(--coin); }
 /* screen transitions and pressed states */
 .screen:not([hidden]) { animation: scr-in 0.2s ease-out; }
 .hud:not([hidden]) { animation: hud-in 0.25s ease-out; }
@@ -230,7 +240,7 @@ kbd { font: 500 12px var(--font-mono); color: var(--paper); border: 1px solid #4
   <div class="hud" id="hud" hidden>
     <div>
       <div class="dist"><span id="dist">0</span><small>m</small><span class="dst" id="district">Old Town</span></div>
-      <div class="sub"><span class="hearts" id="hearts"></span><span class="lt"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3.5" width="12" height="9" rx="0.5"/><path d="M2.5 4l5.5 4.5L13.5 4"/></svg><b id="letters">0</b></span></div>
+      <div class="sub"><span class="hearts" id="hearts"></span><span class="lt"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3.5" width="12" height="9" rx="0.5"/><path d="M2.5 4l5.5 4.5L13.5 4"/></svg><b id="letters">0</b></span><span class="lt"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 12.5V3.5l7-1.5v9"/><circle cx="4.2" cy="12.5" r="1.8"/><circle cx="11.2" cy="11" r="1.8"/></svg><b id="bandHud">0/15</b></span></div>
       <div class="breath" id="breath"></div>
     </div>
     <div class="hud-btns">
@@ -250,6 +260,7 @@ kbd { font: 500 12px var(--font-mono); color: var(--paper); border: 1px solid #4
           <p class="pitch">The city lost power and the letters still go out. Every clap shows the roofs for a second. <strong>Clap before every edge.</strong></p>
           <div class="play-block">
             <p class="best-chip" id="bestStart"></p>
+            <div class="band" id="bandStart" hidden><canvas aria-hidden="true"></canvas><div class="band-row"><span></span><button class="link-btn" type="button"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 12.5V3.5l7-1.5v9"/><circle cx="4.2" cy="12.5" r="1.8"/><circle cx="11.2" cy="11" r="1.8"/></svg><i style="font-style:normal">Listen</i></button></div></div>
             <button class="btn play" id="btnPlay" type="button"><span>Run</span></button>
             <div class="sec-row"><button class="btn out" id="btnShop" type="button">Shop <svg class="coin-ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3.5" width="12" height="9" rx="0.5"/><path d="M2.5 4l5.5 4.5L13.5 4"/></svg><span id="bankStart">0</span></button><button class="btn out" id="btnHowto" type="button">How to play</button></div>
           </div>
@@ -269,6 +280,7 @@ kbd { font: 500 12px var(--font-mono); color: var(--paper); border: 1px solid #4
               <dt class="r">Red</dt><dd>Chimneys, water towers and cats. Jump them.</dd>
               <dt class="c">Wire</dt><dd>Hangs at head height. Run under it, do not jump.</dd>
               <dt>Glass</dt><dd>A skylight. Jump over it or go through it.</dd>
+              <dt class="c">Doors</dt><dd>Clap near a roof door and somebody knocks back. Clap as often as they knocked while you run past, and a musician comes out. They play in every run from then on.</dd>
               <dt>Light</dt><dd>Fireflies and streetlamps glow on their own. Each new district gives a heart back.</dd>
             </dl>
           </div>
@@ -315,6 +327,7 @@ kbd { font: 500 12px var(--font-mono); color: var(--paper); border: 1px solid #4
             <div><dt>Best</dt><dd id="overBest">0</dd></div>
           </dl>
         </div>
+        <div class="band" id="bandOver" hidden><canvas aria-hidden="true"></canvas><div class="band-row"><span></span><button class="link-btn" type="button"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 12.5V3.5l7-1.5v9"/><circle cx="4.2" cy="12.5" r="1.8"/><circle cx="11.2" cy="11" r="1.8"/></svg><i style="font-style:normal">Listen</i></button></div></div>
         <button class="btn play" id="btnAgain" type="button"><span>Run again</span></button>
         <div class="over-sec"><button class="btn out" id="btnMenu" type="button">Menu</button><button class="btn out" id="btnShop3" type="button">Shop</button></div>
         <p class="lede" id="overText"></p>
@@ -347,6 +360,7 @@ const store = {
 const PROFILE_KEY = 'echo-run-profile';
 const profile = Object.assign({ bank: 0, best: 0, bestDistrict: 0, up: {}, name: '', deviceId: '', muted: false }, store.get(PROFILE_KEY, {}));
 if (!profile.name) profile.name = (store.get('rooftop-roulette-profile', {}) || {}).name || '';
+if (!Array.isArray(profile.band)) profile.band = [];
 const saveProfile = () => store.set(PROFILE_KEY, profile);
 const LETTER_SVG = '<svg class="coin-ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3.5" width="12" height="9" rx="0.5"/><path d="M2.5 4l5.5 4.5L13.5 4"/></svg>';
 function mk(tag, cls, html) { const e = document.createElement(tag); if (cls) e.className = cls; if (html !== undefined) e.innerHTML = html; if (tag === 'button') e.type = 'button'; return e; }
@@ -369,6 +383,48 @@ const UPGRADES = [
 ];
 const has = (id) => !!profile.up[id];
 
+// ---------- the night band: 15 closed roof doors at fixed places. An echo makes them knock; clap the same number while you pass and
+// that musician comes out and stays out. Nothing here touches hazards, light, breath or speed: distances stay comparable.
+// at = metres, k = knocks
+const BAND = [
+  { id: 'pots', name: 'Pots', at: 45, k: 1 }, { id: 'broom', name: 'Broom', at: 250, k: 1 }, { id: 'guitar', name: 'Guitar', at: 460, k: 2 },
+  { id: 'tuba', name: 'Tuba', at: 720, k: 2 }, { id: 'bottles', name: 'Bottles', at: 900, k: 2 }, { id: 'accordion', name: 'Accordion', at: 1080, k: 2 },
+  { id: 'barrel', name: 'Rain barrel', at: 1320, k: 2 }, { id: 'triangle', name: 'Triangle', at: 1500, k: 3 }, { id: 'violin', name: 'Violin', at: 1680, k: 3 },
+  { id: 'bells', name: 'Handbells', at: 1920, k: 3 }, { id: 'clarinet', name: 'Clarinet', at: 2100, k: 3 }, { id: 'trumpet', name: 'Trumpet', at: 2280, k: 3 },
+  { id: 'cymbals', name: 'Cymbals', at: 2520, k: 3 }, { id: 'drum', name: 'Big drum', at: 2700, k: 4 }, { id: 'singer', name: 'Singer', at: 2880, k: 4 },
+];
+const plays = (id) => profile.band.includes(id), bandSize = () => BAND.filter((b) => plays(b.id)).length;
+const TIMES = ['', 'once', 'twice', 'three times', 'four times'];
+const doorZone = (d) => Math.max(330, game.run.vx) * (0.3 + 0.12 * (d.b.k - 1)); // half the stretch in which claps count
+// the door that belongs to this roof goes where the most free space is, so it never hides a hazard
+function placeDoor(r, from) {
+  const b = BAND.find((q) => q.at * PX_PER_M > from && q.at * PX_PER_M <= r.x1); if (!b) return;
+  const want = b.at * PX_PER_M, things = game.items.filter((it) => it.roof === r && it.kind !== 'letter' && it.kind !== 'firefly');
+  let best = null, score = -1e9;
+  for (let x = Math.max(r.x0, 0) + 170; x <= r.x1 - 130; x += 20) {
+    let free = 240; for (const it of things) free = Math.min(free, x < it.x ? it.x - x : x > it.x + it.w ? x - it.x - it.w : 0);
+    const v = free * 4 - Math.abs(x - want) * 0.2; if (v > score) { score = v; best = x; }
+  }
+  if (best !== null) game.doors.push({ b, x: best, y: r.y, lit: 0, knockT: 0, heard: false, claps: 0, open: plays(b.id) ? 1 : 0, fresh: false });
+}
+function clapAtDoor() {
+  const r = game.run, d = game.doors.find((q) => !q.open && Math.abs(q.x - r.x) <= doorZone(q)); if (!d) return;
+  d.claps++; d.heard = true; d.lit = 1;
+  if (d.claps < d.b.k) { floatText(`${d.claps} of ${d.b.k}`, d.x, d.y - 128, '#e8b64a', true); return; }
+  d.open = 1; d.fresh = true; if (!plays(d.b.id)) profile.band.push(d.b.id);
+  const pay = d.b.k * 5; game.letters += pay; game.joined.push(d.b.id); saveProfile();
+  Sound.join(); letterFx(pay, r.x, r.y - 70, d.x, d.y - 40); game.flash = Math.max(game.flash, 0.3);
+  game.call = { text: d.b.name.toUpperCase(), t: 0, sub: `JOINS THE NIGHT BAND  ·  ${bandSize()} OF ${BAND.length}` }; updateHud();
+}
+function stepDoors(dt) {
+  const r = game.run;
+  for (const d of game.doors) {
+    d.lit = Math.max(0, d.lit - dt / (has('ears') ? 2.6 : 1.6)); d.knockT = Math.max(0, d.knockT - dt);
+    if (d.open || d.knockT > 0 || d.claps || d.x < r.x - 40) continue;
+    if (game.rings.some((g) => Math.abs(d.x - g.x) < g.r && Math.abs(d.x - g.x) > g.r - 60)) { d.heard = true; d.knockT = 1; Sound.knock(d.b.k); }
+  }
+}
+
 // ---------- physics
 const GRAV = 2100, JUMP = 820, HOLD = 0.22, HW = 11, BH = 40, STEP = 1 / 120, RING_V = 1400;
 const speedAt = (m) => 330 + 290 * Math.min(1, m / 2400);
@@ -383,7 +439,7 @@ const L = { W: 0, H: 0, dpr: 1, s: 1 };
 // visual-only state (never read by the simulation): attract scene on the title screen, squash, pops, flashes
 const RM = (() => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } })();
 const attract = { on: false, clapT: 0.4, held: 0 };
-const vis = { land: 0, hit: 0, fade: 0, dying: 0, pops: [], homers: [], streakShown: 0, pulse: 0 };
+const vis = { land: 0, hit: 0, fade: 0, dying: 0, pops: [], homers: [], streakShown: 0, pulse: 0, dt: 1 / 60 };
 function layout() {
   const W = cv.clientWidth || innerWidth, H = cv.clientHeight || innerHeight, dpr = Math.min(2, window.devicePixelRatio || 1);
   cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
@@ -396,7 +452,7 @@ addEventListener('resize', layout);
 // ---------- sound
 const Sound = {
   ctx: null, master: null,
-  init() { if (this.ctx) { if (this.ctx.state === 'suspended') this.ctx.resume(); return; } try { const AC = window.AudioContext || window.webkitAudioContext; this.ctx = new AC(); this.master = this.ctx.createGain(); this.master.gain.value = profile.muted ? 0 : 0.5; this.master.connect(this.ctx.destination); } catch (e) { this.ctx = null; } },
+  init() { if (this.ctx) { if (this.ctx.state !== 'running') this.ctx.resume(); return; } try { const AC = window.AudioContext || window.webkitAudioContext; this.ctx = new AC(); this.master = this.ctx.createGain(); this.master.gain.value = profile.muted ? 0 : 0.5; this.master.connect(this.ctx.destination); } catch (e) { this.ctx = null; } },
   setMuted(m) { if (this.master) this.master.gain.value = m ? 0 : 0.5; },
   tone(f, dur, type = 'sine', vol = 0.1, slide = 0, delay = 0) {
     if (!this.ctx) return; const t0 = this.ctx.currentTime + delay, o = this.ctx.createOscillator(), g = this.ctx.createGain();
@@ -416,6 +472,8 @@ const Sound = {
   thunder() { this.noise(1.4, 0.35, 160); },
   fall() { this.tone(520, 0.8, 'sine', 0.08, -440); },
   district() { [392, 523, 659].forEach((f, i) => this.tone(f, 0.3, 'triangle', 0.07, 0, i * 0.12)); },
+  knock(k) { for (let i = 0; i < k; i++) { this.noise(0.05, 0.5, 420, i * 0.14); this.tone(190, 0.08, 'sine', 0.2, -80, i * 0.14); } },
+  join() { this.noise(0.12, 0.2, 300); [523, 659, 784, 1047].forEach((f, i) => this.tone(f, 0.35, 'triangle', 0.08, 0, 0.05 + i * 0.08)); },
   close() { this.tone(900, 0.08, 'triangle', 0.06, 500); },
 };
 function renderMute() {
@@ -424,10 +482,80 @@ function renderMute() {
 }
 $('btnMute').addEventListener('click', () => { profile.muted = !profile.muted; saveProfile(); Sound.init(); Sound.setMuted(profile.muted); renderMute(); });
 
+// ---------- the band's music: four bars (Am F C G) in 16 steps, one part per musician, scheduled on the audio clock
+const BP = { next: 0, step: 0, listen: false, bus: null, buf: null };
+const STEP_S = 0.145, CHORDS = [[57, 60, 64], [53, 57, 60], [55, 60, 64], [55, 59, 62]], BASS = [45, 41, 48, 43];
+function voice(m, t, dur, type, vol, attack = 0.005, to = 0) {
+  const c = Sound.ctx, o = c.createOscillator(), g = c.createGain(), f = 440 * Math.pow(2, (m - 69) / 12);
+  o.type = type; o.frequency.setValueAtTime(f, t); if (to) o.frequency.exponentialRampToValueAtTime(to, t + dur);
+  g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(vol, t + attack); g.gain.exponentialRampToValueAtTime(0.0005, t + dur);
+  o.connect(g); g.connect(BP.bus); o.start(t); o.stop(t + dur + 0.02);
+}
+function brush(t, dur, vol, freq) {
+  const c = Sound.ctx; if (!BP.buf) { BP.buf = c.createBuffer(1, c.sampleRate, c.sampleRate); const d = BP.buf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; }
+  const n = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain(); n.buffer = BP.buf; f.type = 'bandpass'; f.frequency.value = freq;
+  g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0005, t + dur); n.connect(f); f.connect(g); g.connect(BP.bus); n.start(t, Math.random() * 0.3, dur + 0.02);
+}
+const at = (o, s) => (s in o ? o[s] : null);
+const PARTS = {
+  pots: (s, b, t, v) => { if (s === 0 || s === 6 || s === 8) { voice(48, t, 0.12, 'sine', 0.16 * v, 0.003, 60); brush(t, 0.05, 0.16 * v, 950); } },
+  broom: (s, b, t, v) => { if (s % 2 === 0) brush(t, 0.07, (s % 8 === 4 ? 0.13 : 0.05) * v, 5200); },
+  guitar: (s, b, t, v) => { const i = at({ 0: 0, 3: 1, 6: 2, 8: 1, 11: 2, 14: 1 }, s); if (i !== null) voice(CHORDS[b][i], t, 0.5, 'triangle', 0.08 * v); },
+  tuba: (s, b, t, v) => { if (s === 0 || s === 6 || s === 8) { voice(BASS[b], t, 0.28, 'triangle', 0.13 * v, 0.02); voice(BASS[b] + 12, t, 0.24, 'sawtooth', 0.025 * v, 0.02); } },
+  bottles: (s, b, t, v) => { const i = at({ 2: 2, 5: 1, 10: 2, 13: 0 }, s); if (i !== null) voice(CHORDS[b][i] + 24, t, 0.25, 'sine', 0.04 * v); },
+  accordion: (s, b, t, v) => { if (s === 4 || s === 12) for (const n of CHORDS[b]) voice(n, t, 0.3, 'sawtooth', 0.016 * v, 0.04); },
+  barrel: (s, b, t, v) => { const n = at({ 10: 50, 13: 47, 15: 45 }, s); if (n !== null) voice(n, t, 0.17, 'sine', 0.13 * v, 0.003, 70); },
+  triangle: (s, b, t, v) => { if (s === 8 || (s === 0 && b % 2 === 0)) { voice(96, t, 0.9, 'sine', 0.018 * v); voice(103, t, 0.6, 'sine', 0.01 * v); } },
+  violin: (s, b, t, v) => { if (s === 0 || s === 8) voice([[76, 72], [77, 72], [79, 76], [74, 71]][b][s / 8], t, 1.1, 'sawtooth', 0.022 * v, 0.1); },
+  bells: (s, b, t, v) => { if (s === 0) CHORDS[b].forEach((n, i) => voice(n + 24, t + i * 0.03, 1.5, 'sine', 0.025 * v)); if (s === 12 && b === 3) voice(86, t, 1, 'sine', 0.03 * v); },
+  clarinet: (s, b, t, v) => { const i = at({ 4: 0, 6: 1, 7: 2, 12: 1 }, s); if (i !== null) voice(CHORDS[b][i] + 12, t, 0.24, 'square', 0.014 * v, 0.02); },
+  trumpet: (s, b, t, v) => { const n = b === 1 ? at({ 8: 72, 10: 72, 12: 77 }, s) : b === 3 ? at({ 8: 74, 10: 74, 12: 79 }, s) : null; if (n !== null) voice(n, t, s === 12 ? 0.5 : 0.2, 'sawtooth', 0.028 * v, 0.015); },
+  cymbals: (s, b, t, v) => { if (s === 0 && b === 0) brush(t, 0.6, 0.1 * v, 7000); if (s === 14 && b === 3) brush(t, 0.3, 0.07 * v, 6000); },
+  drum: (s, b, t, v) => { if (s === 0 || (s === 10 && b % 2)) { voice(43, t, 0.35, 'sine', 0.2 * v, 0.003, 42); brush(t, 0.06, 0.12 * v, 260); } },
+  singer: (s, b, t, v) => { const n = at([{ 0: 69, 8: 72 }, { 0: 72, 8: 69 }, { 0: 76, 12: 74 }, { 0: 74, 8: 71 }][b], s); if (n !== null) { voice(n, t, 1.1, 'triangle', 0.045 * v, 0.07); voice(n + 12, t, 0.8, 'sine', 0.012 * v, 0.09); } },
+};
+function bandStep(step, t) {
+  const s = step % 16, b = step >> 4;
+  // whoever stands close by is louder
+  for (const m of BAND) if (plays(m.id)) PARTS[m.id](s, b, t, game.running && game.doors.some((d) => d.b === m && Math.abs(d.x - game.run.x) < 450) ? 1.7 : 1);
+}
+function bandPlay() {
+  if (!Sound.ctx || !Sound.master || profile.muted || !(BP.listen || (game.running && !game.paused))) return;
+  if (!BP.bus) { BP.bus = Sound.ctx.createGain(); BP.bus.gain.value = 1.6; BP.bus.connect(Sound.master); }
+  const now = Sound.ctx.currentTime; if (BP.next < now) BP.next = now + 0.04;
+  while (BP.next < now + 0.14) { bandStep(BP.step, BP.next); BP.step = (BP.step + 1) % 64; BP.next += STEP_S; }
+}
+function bandStop() { BP.listen = false; BP.step = 0; bandButtons(); }
+function bandButtons() { for (const id of ['bandStart', 'bandOver']) { const b = $(id).querySelector('button'); b.setAttribute('aria-pressed', String(BP.listen)); b.querySelector('i').textContent = BP.listen ? 'Stop' : 'Listen'; } }
+for (const id of ['bandStart', 'bandOver']) $(id).querySelector('button').addEventListener('click', () => {
+  if (BP.listen) { bandStop(); return; }
+  if (profile.muted) { profile.muted = false; saveProfile(); renderMute(); Sound.setMuted(false); }
+  Sound.init(); BP.listen = true; BP.step = 0; bandButtons();
+});
+// the line-up under the title and on the results: who plays stands in the light, the rest waits in the dark
+function renderBand() {
+  const n = bandSize(), next = BAND.find((b) => !plays(b.id));
+  for (const id of ['bandStart', 'bandOver']) {
+    const box = $(id); box.hidden = !profile.best; if (box.hidden) continue;
+    const t = box.querySelector('.band-row span'); t.textContent = '';
+    if (n) { const b = mk('b'); b.textContent = `Night band ${n} of ${BAND.length}. `; t.appendChild(b); }
+    t.appendChild(document.createTextNode(next ? `Next door: ${districtAt(next.at).name}, ${fmt(next.at)} m. Clap ${TIMES[next.k]}.` : 'Everybody plays. The city is awake.'));
+    box.querySelector('button').hidden = !n;
+    const c = box.querySelector('canvas'), W = 360, H = 74, k = Math.min(2, window.devicePixelRatio || 1); c.width = W * k; c.height = H * k;
+    const g = c.getContext('2d'); if (!g) continue; g.setTransform(k, 0, 0, k, 0, 0); g.imageSmoothingEnabled = false;
+    // two brick steps: seven at the back, eight in front
+    for (const [y, x0, w] of [[38, 22, 316], [70, 0, 360]]) {
+      g.fillStyle = '#2a2f3b'; g.fillRect(x0, y, w, y === 38 ? 32 : 4); g.fillStyle = '#5a6274'; g.fillRect(x0, y, w, 1);
+      if (y === 38) { g.fillStyle = '#1b1f28'; for (let r = 0; r < 4; r++) for (let x = x0 + (r % 2 ? 9 : 0); x < x0 + w; x += 18) { g.fillRect(x, y + 4 + r * 7, 1, 7); g.fillRect(x0, y + 4 + r * 7, w, 1); } }
+    }
+    BAND.forEach((b, i) => { const back = i % 2, sp = bandSprite(b.id, 0, 3), x = 22 + i * 22.5, y = back ? 38 : 70; g.drawImage(plays(b.id) ? sp.c : bandShade(sp, back).c, x - 24 + 1, y - 35, 40, 36); });
+  }
+}
+
 // ---------- world: roofs are blocks [x0, x1] with top y (y grows downward); items stand on them
 // every roof is split into 40 px segments that light up separately when an echo passes
 const SEG = 40;
-const game = { id: 0, running: false, paused: false, ended: false, t: 0, run: null, roofs: [], items: [], rings: [], genX: 0, hearts: 3, letters: 0, breath: 4, breathT: 0, glow: 0, district: 0, flash: 0, bellT: 9, boltT: 5, rainT: 0, parts: [], floats: [], camX: 0, stumble: 0, inv: 0 };
+const game = { id: 0, running: false, paused: false, ended: false, t: 0, run: null, roofs: [], items: [], rings: [], genX: 0, hearts: 3, letters: 0, breath: 4, breathT: 0, glow: 0, district: 0, flash: 0, bellT: 9, boltT: 5, rainT: 0, parts: [], floats: [], camX: 0, stumble: 0, inv: 0, doors: [], joined: [] };
 function addRoof(x0, x1, y) {
   const r = { x0, x1, y, segs: new Float32Array(Math.ceil((x1 - x0) / SEG)) };
   game.roofs.push(r); return r;
@@ -435,7 +563,7 @@ function addRoof(x0, x1, y) {
 function gen(upTo) {
   while (game.genX < upTo) {
     const prev = game.roofs[game.roofs.length - 1], m = game.genX / PX_PER_M, sp = speedAt(m), d = DISTRICTS.indexOf(districtAt(m));
-    if (!prev) { const r = addRoof(-400, 1400, 400); game.genX = r.x1; continue; }
+    if (!prev) { const r = addRoof(-400, 1400, 400); game.genX = r.x1; placeDoor(r, 0); continue; }
     let y = clamp(prev.y + rnd(-90, 110), 250, 520); if (prev.y - y > 95) y = prev.y - 95;
     // the gap is sized from a real held jump at this speed, with room to spare
     const maxGap = Math.max(110, reach(y - prev.y, sp) * (0.55 + d * 0.04) - 40);
@@ -461,7 +589,7 @@ function gen(upTo) {
     }
     if (Math.random() < 0.12) game.items.push({ kind: 'firefly', x: r.x0 + len * 0.5, w: 20, h: 0, y: r.y - 70, roof: r, lit: 1 });
     if (Math.random() < 0.18) game.items.push({ kind: 'lamp', x: r.x1 - 30, w: 10, h: 110, y: r.y, roof: r, lit: 1 });
-    game.genX = r.x1;
+    placeDoor(r, game.genX); game.genX = r.x1;
   }
 }
 const roofAt = (x) => game.roofs.find((r) => x >= r.x0 && x <= r.x1) || null;
@@ -471,8 +599,8 @@ function newRunner() { return { x: 0, y: 400, vx: 320, vy: 0, ground: true, jump
 function startRun() {
   Sound.init(); attract.on = false; clearTimeout(overTimer);
   Object.assign(vis, { land: 0, hit: 0, fade: RM ? 0 : 0.22, dying: 0, pops: [], homers: [], streakShown: 0, pulse: 0 });
-  Object.assign(game, { id: game.id + 1, running: true, paused: false, ended: false, t: 0, run: newRunner(), roofs: [], items: [], rings: [], genX: 0, hearts: has('heart') ? 4 : 3, letters: 0, breath: maxBreath(), breathT: 0, glow: has('jar') ? 6 : 0, district: 0, flash: 0, bellT: 9, boltT: 5, rainT: 0, parts: [], floats: [], camX: -200, stumble: 0, inv: 0, streak: 0, call: null, shake: 0 });
-  gen(4000);
+  Object.assign(game, { id: game.id + 1, running: true, paused: false, ended: false, t: 0, run: newRunner(), roofs: [], items: [], rings: [], genX: 0, hearts: has('heart') ? 4 : 3, letters: 0, breath: maxBreath(), breathT: 0, glow: has('jar') ? 6 : 0, district: 0, flash: 0, bellT: 9, boltT: 5, rainT: 0, parts: [], floats: [], camX: -200, stumble: 0, inv: 0, streak: 0, call: null, shake: 0, doors: [], joined: [] });
+  gen(4000); bandStop();
   ['screenStart', 'screenOver', 'screenPause', 'screenShop'].forEach((id) => { $(id).hidden = true; });
   $('hud').hidden = false; $('zones').hidden = false; $('zones').classList.remove('fade'); clearTimeout(zoneTimer); zoneTimer = setTimeout(() => $('zones').classList.add('fade'), 5000);
   pointers.clear(); keys.jump = false; layout(); updateHud(); toast('Old Town', DISTRICTS[0].hint);
@@ -488,12 +616,14 @@ function endRun(why) {
   const WHY = { fall: ['Into the dark', 'missed a roof'], glass: ['Through the glass', 'crashed through a skylight'], hearts: ['Out cold', 'ran into one thing too many'], quit: ['Run over', 'gave up the run'] };
   $('overEyebrow').textContent = `${districtAt(m).name}: you ${WHY[why][1]}`;
   $('overTitle').textContent = isBest && m > 0 ? 'New best' : WHY[why][0];
-  $('overText').textContent = `You ran ${fmt(m)} m through the blackout and delivered ${game.letters} letter${game.letters === 1 ? '' : 's'}.`;
+  $('overText').textContent = `You ran ${fmt(m)} m through the blackout and delivered ${game.letters} letter${game.letters === 1 ? '' : 's'}.` + (game.joined.length ? ` ${BAND.filter((b) => game.joined.includes(b.id)).map((b) => b.name).join(', ')} joined the night band.` : '');
   $('overDist').textContent = `${fmt(m)} m`; $('overLetters').textContent = game.letters; $('overBest').textContent = `${fmt(profile.best)} m`;
   // a short freeze on the last frame (visual only), then the results sheet
   const runId = game.id, best = isBest && m > 0, showOver = () => {
     if (game.id !== runId || game.running) return;
-    $('hud').hidden = true; $('zones').hidden = true; $('screenOver').hidden = false;
+    $('hud').hidden = true; $('zones').hidden = true; $('screenOver').hidden = false; renderBand();
+    // a thumb still hammering jump must not press a button that just appeared under it
+    $('screenOver').style.pointerEvents = 'none'; setTimeout(() => { $('screenOver').style.pointerEvents = ''; }, 350);
     countUp($('overDist'), m, (v) => `${fmt(v)} m`); countUp($('overLetters'), game.letters, (v) => String(v));
     const st = $('overStats'); st.classList.remove('show'); void st.offsetWidth; st.classList.add('show');
     const stp = $('overStamp'); stp.hidden = !best; stp.classList.remove('show'); void stp.offsetWidth; stp.classList.add('show');
@@ -516,7 +646,8 @@ let toastTimer = 0;
 function toast(title, text) { const el = $('toast'); el.textContent = title; if (text) { const s = mk('span'); s.textContent = text; el.appendChild(s); } el.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => { el.hidden = true; }, 2200); }
 let heartsKey = '';
 function updateHud() {
-  $('dist').textContent = fmt(metres()); $('letters').textContent = game.letters; $('district').textContent = DISTRICTS[game.district].name;
+  const put = (id, v) => { const el = $(id); if (el.textContent !== v) el.textContent = v; };
+  put('dist', fmt(metres())); put('letters', String(game.letters)); put('district', DISTRICTS[game.district].name); put('bandHud', `${bandSize()}/${BAND.length}`);
   const hk = game.hearts + '/' + (has('heart') ? 4 : 3);
   if (hk !== heartsKey) { heartsKey = hk; let h = ''; for (let i = 0; i < (has('heart') ? 4 : 3); i++) h += `<svg viewBox="0 0 16 16" fill="${i < game.hearts ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M8 13.5L2.6 8.2a3.1 3.1 0 0 1 4.4-4.4L8 4.8l1-1a3.1 3.1 0 0 1 4.4 4.4z"/></svg>`; $('hearts').innerHTML = h; }
   const box = $('breath'), mb = maxBreath();
@@ -548,14 +679,15 @@ function clap() {
   if (game.breath <= 0) { Sound.empty(); floatText('out of breath', game.run.x, game.run.y - 60, '#8f939c'); return; }
   game.breath--; if (game.breath === maxBreath() - 1) game.breathT = 0;
   const R = DISTRICTS[game.district].radius;
-  game.rings.push({ x: game.run.x, y: game.run.y - 20, r: 0, R }); Sound.clap(R); updateHud();
+  game.rings.push({ x: game.run.x, y: game.run.y - 20, r: 0, R }); Sound.clap(R); clapAtDoor(); updateHud();
   const pip = $('breath').children[game.breath]; if (pip && !RM) { pip.classList.remove('bump'); void pip.offsetWidth; pip.classList.add('bump'); }
 }
 function lightAround(x, y, r, v) {
   for (const rf of game.roofs) { if (rf.x1 < x - r || rf.x0 > x + r) continue; for (let i = 0; i < rf.segs.length; i++) { const sx = rf.x0 + (i + 0.5) * SEG; if (Math.hypot(sx - x, rf.y - y) <= r) rf.segs[i] = Math.max(rf.segs[i], v); } }
   for (const it of game.items) if (Math.abs(it.x - x) < r + it.w && Math.hypot(it.x + it.w / 2 - x, it.y - it.h / 2 - y) <= r) it.lit = Math.max(it.lit, v);
+  for (const d of game.doors) if (Math.abs(d.x - x) <= r) d.lit = Math.max(d.lit, v);
 }
-function lightAll(v) { const x0 = game.camX - 100, x1 = game.camX + L.W / L.s + 300; for (const rf of game.roofs) if (rf.x1 > x0 && rf.x0 < x1) rf.segs.fill(v); for (const it of game.items) if (it.x > x0 && it.x < x1) it.lit = Math.max(it.lit, v); }
+function lightAll(v) { const x0 = game.camX - 100, x1 = game.camX + L.W / L.s + 300; for (const rf of game.roofs) if (rf.x1 > x0 && rf.x0 < x1) rf.segs.fill(v); for (const it of game.items) if (it.x > x0 && it.x < x1) it.lit = Math.max(it.lit, v); for (const d of game.doors) d.lit = Math.max(d.lit, v); }
 
 // ---------- update
 function update(dt) {
@@ -584,12 +716,13 @@ function update(dt) {
   game.flash = Math.max(0, game.flash - dt); game.shake = Math.max(0, (game.shake || 0) - dt * 30);
   // cats patrol toward the runner and stop at roof edges
   for (const it of game.items) if (it.kind === 'cat' && !it.hit) { it.x += it.v * dt; if (it.x < it.roof.x0 + 10) { it.x = it.roof.x0 + 10; it.v = Math.abs(it.v); } }
+  stepDoors(dt);
   stepRunner(dt);
   if (!game.running) return;
   for (let i = game.parts.length - 1; i >= 0; i--) { const p = game.parts[i]; p.life -= dt; p.x += p.vx * dt; p.y += p.vy * dt; p.vy += (p.g === undefined ? 900 : p.g) * dt; if (p.life <= 0) game.parts.splice(i, 1); }
   for (let i = game.floats.length - 1; i >= 0; i--) { const f = game.floats[i]; f.life -= dt; f.y -= 40 * dt; if (f.life <= 0) game.floats.splice(i, 1); }
   // forget what is far behind
-  if (game.roofs.length > 40) { const cut = r.x - 1500; game.roofs = game.roofs.filter((rf) => rf.x1 > cut); game.items = game.items.filter((it) => it.x + it.w > cut); }
+  if (game.roofs.length > 40) { const cut = r.x - 1500; game.roofs = game.roofs.filter((rf) => rf.x1 > cut); game.items = game.items.filter((it) => it.x + it.w > cut); game.doors = game.doors.filter((d) => d.x > cut); }
   updateHud();
 }
 function stepRunner(dt) {
@@ -653,7 +786,7 @@ const ART = { key: '', sky: [] };
 function bakeArt() {
   const key = [L.W, L.H, L.dpr, L.s].join('x');
   if (ART.key === key) return;
-  ART.key = key; ART.sky = [];
+  ART.key = key; ART.sky = []; ART.stars = null;
   const ws = L.dpr * L.s;
   ART.roof = [0, 1, 2, 3].map((v) => bakeRoofTile(v, ws));
   ART.wallEdge = bakeRoofEdge(ws);
@@ -661,6 +794,7 @@ function bakeArt() {
   ART.lamp = bakeLamp(ws); ART.pool = bakePool(ws, 170, '255,214,140', 0.12); ART.glow = bakePool(ws, 220, '127,220,154', 0.16); ART.halo = bakePool(ws, 34, SONAR, 0.26);
   ART.tile = bakeLooseTile(ws); ART.fly = bakePool(ws, 7, '127,220,154', 0.9);
   ART.city = [bakeCity(1), bakeCity(2)];
+  ART.hut = [bakeHut(ws, false), bakeHut(ws, true)]; ART.band = {};
   ART.courier = {}; for (const f of ['run0', 'run1', 'run2', 'run3', 'air']) ART.courier[f] = rimmed(bakeCourier(f, ws), 'rgba(170,240,246,0.92)', 1.5);
 }
 function skyFor(i) {
@@ -831,6 +965,90 @@ function drawCourier(r, k) {
   ctx.imageSmoothingEnabled = false; ctx.drawImage(sp.c, r.x - (20 + sp.pad) * k2, r.y - (sp.h - sp.pad - foot) * k2, sp.w * k2, sp.h * k2); ctx.imageSmoothingEnabled = true; ctx.restore();
 }
 
+// ---------- the night band: 15 pixel musicians, 28 x 25 cells, facing the runner; one shared body, own clothes, own instrument
+const MUSO = ['....oooo......', '...ohhhho.....', '..ohhhhhho....', '..ossshhho....', '..oesshhho....', '..osssSho.....', '...oSSSo......', '..occccddo....', '.occcccddoo...', '.occcccdddo...', '.occcccdddo...', '.ossccccddo...', '..occccddo....', '..ocppppdo....', '..oppooppo....', '..oppo.oppo...', '..oppo.oppo...', '.owwwo.owwwo..', '.ooooo.ooooo..'];
+// hair, coat, coat shade, trousers, extra: things on the head
+const LOOKS = {
+  pots: ['#8a3b2c', '#b8584a', '#7c3730', '#39435a'], broom: ['#c9c2b4', '#4f7a5b', '#33523c', '#3a3a44'], guitar: ['#2b1d18', '#c98a3a', '#8a5c22', '#33466b'],
+  tuba: ['#3f3a36', '#3f5f94', '#2a4068', '#22283a'], bottles: ['#d8a24a', '#7a4f8f', '#523460', '#2f3446'], accordion: ['#5d5a57', '#7d8794', '#565e69', '#2d3038'],
+  barrel: ['#1f1a1c', '#d8b13a', '#a07e1e', '#43536e'], triangle: ['#b06a34', '#5aa0a8', '#397078', '#4a3f38'], violin: ['#1d1a20', '#2c2f3a', '#1b1d25', '#23252e'],
+  bells: ['#ded6c8', '#8f3040', '#601f2b', '#3b3038'], clarinet: ['#6b4228', '#53698a', '#374861', '#2b3040'], trumpet: ['#181418', '#a8412f', '#74291d', '#262a36'],
+  cymbals: ['#97a0ac', '#5e6b4a', '#404a32', '#33372c'], drum: ['#a4532f', '#d6d0c2', '#99937f', '#3a4a70'], singer: ['#7a2f1e', '#c23c4a', '#822530', '#822530'],
+};
+function bakeMusician(id, f, px) {
+  const s = surface(28 * px, 25 * px, 1), g = s.g, [h, c, d, p] = LOOKS[id], pal = { o: '#07090d', h, c, d, p, s: '#dcb48c', S: '#a97e5a', e: '#1a1416', w: '#aab2bd' };
+  const q = (col, x, y, w = 1, hh = 1) => { g.fillStyle = col; g.fillRect((x + 11) * px, (y + 5) * px, w * px, hh * px); };
+  const I = (col, x, y, w, hh, lite) => { q('#07090d', x - 1, y - 1, w + 2, hh + 2); q(col, x, y, w, hh); if (lite) q(lite, x, y, w, 1); };
+  // the body bobs by one cell on the beat, the feet stay
+  MUSO.forEach((row, y) => { for (let x = 0; x < row.length; x++) if (row[x] !== '.') q(pal[row[x]], x, y + (f && y < 13 ? 1 : 0)); });
+  const b = f ? 1 : 0, gold = '#d9a53a', lite = '#ffe08a', wood = '#8a5630';
+  const hat = { pots: () => { I('#9aa3b0', 2, -1, 7, 2, '#d5dbe3'); }, broom: () => { q('#6d8f78', 3, 1 + b, 6, 1); q('#6d8f78', 8, 2 + b, 2, 4); }, tuba: () => I('#22283a', 2, 0 + b, 7, 1), bottles: () => q(h, 8, 3 + b, 2, 5), accordion: () => { I('#3b3f49', 2, 0 + b, 7, 1); q('#3b3f49', 0, 1 + b, 3, 1); },
+    barrel: () => { I('#d8b13a', 3, -1 + b, 5, 2); q('#d8b13a', 1, 1 + b, 9, 1); }, triangle: () => { q('#e6ded0', 4, -1 + b, 2, 1); q(h, 7, 2 + b, 3, 2); }, violin: () => q(h, 7, 2 + b, 3, 6), bells: () => q('#8f3040', 3, 1 + b, 6, 1), trumpet: () => { I('#262a36', 3, -2 + b, 5, 3); q('#a8412f', 3, 0 + b, 5, 1); q('#262a36', 1, 1 + b, 9, 1); },
+    cymbals: () => { I('#404a32', 2, 0 + b, 7, 1); }, drum: () => { q(h, 2, 5 + b, 4, 2); }, singer: () => { q(h, 7, 2 + b, 3, 8); q('#3a0d12', 2, 5 + b, 1, 1); } }[id]; if (hat) hat();
+  ({
+    pots: () => { I('#7d8796', -5, 10, 6, 5, '#cfd6df'); q('#5a6270', -5, 13, 6, 2); q(wood, 0, 7 + b * 2, 1, 3); q(wood, -1, 8 + b * 2, 1, 2); },
+    broom: () => { q('#07090d', -3, 2, 3, 14); q('#b98a4e', -2 + b, 2, 1, 14); I('#d2b15c', -4 + b, 15, 5, 3, '#eed48a'); },
+    guitar: () => { I('#a9662c', 1, 9 + b, 6, 5, '#d08c48'); I('#5a3318', -6, 10 + b, 6, 1); q('#2a1608', 3, 11 + b, 2, 1); q(pal.s, -3, 11 + b, 2, 1); },
+    tuba: () => { I(gold, -1, 3 + b, 2, 9); I(gold, 0, 10 + b, 6, 3, lite); I(gold, -5, 0 + b, 8, 2, lite); q('#7a5618', -4, 1 + b, 6, 1); },
+    bottles: () => { I(wood, -9, 14, 9, 4, '#b57a48'); [['#4f9a6a', 11], ['#5f8fc0', 10], ['#b4793a', 12]].forEach(([cc, y], i) => { I(cc, -9 + i * 3, y, 2, 14 - y); q('#e8f4f0', -9 + i * 3, y, 1, 1); }); q('#e0d6c0', -3, 8 + b, 4, 1); },
+    accordion: () => { const w = f ? 5 : 3; I('#b03434', -4 - (f ? 1 : 0), 8, 2, 6, '#e06a5a'); for (let i = 0; i < w; i++) q(i % 2 ? '#8c8474' : '#e8dfca', -2 - (f ? 1 : 0) + i, 8, 1, 6); I('#b03434', w - 2, 8, 2, 6, '#e06a5a'); },
+    barrel: () => { I('#7a4c2a', -9, 11, 8, 7, '#a8b8c8'); q('#5a3519', -7, 12, 1, 6); q('#5a3519', -4, 12, 1, 6); q('#4b515c', -9, 13, 8, 1); q('#4b515c', -9, 16, 8, 1); q(pal.s, -3, 8 + b * 2, 2, 2); },
+    triangle: () => { const t = '#dfe6ee'; q('#07090d', -7, 7, 8, 7); for (let i = 0; i < 5; i++) { q(t, -4 - Math.floor(i / 2), 8 + i, 1, 1); q(t, -3 + Math.floor(i / 2), 8 + i, 1, 1); } q(t, -6, 12, 6, 1); q('#9aa3b0', 0, 10 + b, 2, 1); },
+    violin: () => { I('#b85c22', -2, 6 + b, 5, 3, '#e08a44'); I('#2a1608', -6, 7 + b, 4, 1); q('#e8dfca', -3 + b, 3, 1, 3); q('#e8dfca', -2 + b, 6, 1, 3); q('#e8dfca', -1 + b, 9, 1, 3); },
+    bells: () => { I(gold, -5, 5 + b * 2, 3, 3, lite); q(wood, -4, 3 + b * 2, 1, 2); I(gold, -4, 12 - b * 2, 3, 3, lite); q(wood, -3, 10 - b * 2, 1, 2); },
+    clarinet: () => { for (let i = 0; i < 7; i++) { q('#07090d', -i, 5 + i + b, 3, 1); q('#2b2f3a', 1 - i, 5 + i + b, 1, 1); if (i % 2) q('#dfe6ee', 1 - i, 5 + i + b, 1, 1); } I('#2b2f3a', -7, 12 + b, 2, 1); q(pal.s, -2, 9 + b, 2, 1); },
+    trumpet: () => { const y = 5 - b; I(gold, -5, y, 7, 1, lite); I(gold, -8, y - 2, 2, 5, lite); q('#7a5618', -8, y, 1, 1); q(gold, -3, y + 1, 3, 1); q(pal.s, -2, y + 2, 2, 1); },
+    cymbals: () => { const o = f ? 0 : 2; I(gold, -3 - o, 6, 1, 8, lite); I(gold, -1 + (f ? 0 : 1), 6, 1, 8, lite); q(wood, -2 + (f ? 2 : 3), 9, 1, 2); },
+    drum: () => { I('#b03434', -7, 8, 8, 8); I('#e8dfca', -6, 9, 6, 6); q('#c9bd9e', -5, 13, 5, 1); q(gold, -7, 8, 1, 1); q(gold, 0, 8, 1, 1); q(gold, -7, 15, 1, 1); q(gold, 0, 15, 1, 1); q(wood, 1, 9 + b * 2, 2, 1); q('#e8dfca', -1, 8 + b * 2, 2, 3); },
+    singer: () => { I('#c23c4a', -2, 8 - b * 2, 3, 2); q(pal.s, -3, 7 - b * 2, 1, 2); I('#c23c4a', 1, 13, 9, 4); q('#822530', 6, 13, 4, 4); I('#e8dfca', -4, 11, 3, 4); q('#7a7264', -3, 12, 1, 1); q('#7a7264', -4, 13, 2, 1); },
+  })[id]();
+  return s;
+}
+const bandCache = {};
+const bandSprite = (id, f, px) => bandCache[id + f + px] || (bandCache[id + f + px] = bakeMusician(id, f, px));
+function bandShade(sp, back) { const k = back ? 'far' : 'near'; if (sp[k]) return sp[k]; const s = surface(sp.w, sp.h, 1); s.g.drawImage(sp.c, 0, 0); s.g.globalCompositeOperation = 'source-in'; s.g.fillStyle = back ? '#262c39' : '#0b0d12'; s.g.fillRect(0, 0, sp.w, sp.h); sp[k] = s; return s; }
+// the stair hut on a roof: brick, tin roof, a steel door that stands open once somebody came out
+function bakeHut(ws, open) {
+  const s = surface(84, 104, ws), g = s.g, rnd = mulberry(77); g.translate(8, 12);
+  for (let y = 0; y < 90; y += 8) for (let x = (y / 8) % 2 ? -10 : 0; x < 66; x += 20) { const t = 0.7 + rnd() * 0.3, x0 = Math.max(0, x), x1 = Math.min(66, x + 20); g.fillStyle = '#1d212b'; g.fillRect(x0, y, x1 - x0, 8); g.fillStyle = `rgb(${Math.round(66 * t)},${Math.round(74 * t)},${Math.round(98 * t)})`; g.fillRect(x0 + 1, y + 1, x1 - x0 - 2, 6); }
+  g.fillStyle = 'rgba(0,0,0,0.3)'; g.fillRect(50, 0, 16, 90); speckle(g, 0, 0, 66, 90, 110, rnd, 0.07, 0.3);
+  g.fillStyle = '#2b303c'; g.beginPath(); g.moveTo(-7, 0); g.lineTo(-7, -4); g.lineTo(73, -10); g.lineTo(73, 0); g.closePath(); g.fill(); g.strokeStyle = '#8891a5'; g.lineWidth = 1; g.beginPath(); g.moveTo(-7, -4); g.lineTo(73, -10); g.stroke();
+  g.fillStyle = '#0a0c11'; g.fillRect(15, 24, 36, 66); g.fillStyle = '#6f788b'; g.fillRect(16, 25, 34, 1); g.fillRect(16, 25, 1, 65);
+  if (open) {
+    const gr = g.createLinearGradient(0, 26, 0, 90); gr.addColorStop(0, '#3a2718'); gr.addColorStop(1, '#8a5a2a'); g.fillStyle = gr; g.fillRect(18, 27, 30, 63);
+    g.fillStyle = 'rgba(0,0,0,0.35)'; for (let k = 0; k < 4; k++) g.fillRect(18, 58 + k * 8, 30 - k * 5, 2);
+    g.fillStyle = '#39455a'; g.beginPath(); g.moveTo(48, 27); g.lineTo(60, 31); g.lineTo(60, 90); g.lineTo(48, 90); g.closePath(); g.fill(); g.fillStyle = '#7785a0'; g.fillRect(48, 27, 1, 63);
+  } else {
+    g.fillStyle = '#39455a'; g.fillRect(18, 27, 30, 62); g.fillStyle = '#4a5973'; g.fillRect(18, 27, 30, 1); g.fillRect(18, 27, 1, 62);
+    g.fillStyle = '#2b3547'; g.fillRect(22, 32, 22, 20); g.fillRect(22, 57, 22, 26); g.fillStyle = '#c9ced8'; g.fillRect(22, 54, 5, 2);
+    speckle(g, 18, 27, 30, 62, 40, rnd, 0.08, 0.3);
+  }
+  return s;
+}
+function drawDoor(d, v) {
+  const r = game.run, live = game.running && !d.open, zone = live ? doorZone(d) : 0, gone = d.x + zone < r.x, inZone = live && Math.abs(d.x - r.x) <= zone;
+  const a = d.open ? Math.max(0.5, v) : v;
+  if (a > 0.01) { ctx.globalAlpha = Math.min(1, a); const h = ART.hut[d.open ? 1 : 0]; ctx.drawImage(h.c, d.x - 41, d.y - 102, 84, 104); ctx.globalAlpha = 1; }
+  if (!d.open) { // somebody is in there: a line of light under the door
+    ctx.fillStyle = 'rgba(240,190,110,0.85)'; ctx.fillRect(d.x - 14, d.y - 2, 28, 2);
+    if (!live) return;
+    const known = d.heard || !bandSize(); if (!known) return;
+    ctx.globalAlpha = gone ? 0.25 : 1;
+    // the stretch of roof where claps count, and one ring per knock
+    ctx.fillStyle = inZone ? '#ffd873' : 'rgba(232,182,74,0.55)'; ctx.fillRect(d.x - zone, d.y - 1, zone * 2, 3); ctx.fillRect(d.x - zone, d.y - 7, 2, 7); ctx.fillRect(d.x + zone - 2, d.y - 7, 2, 7);
+    const k = d.b.k, shake = !RM && d.knockT > 0.4 ? Math.sin(d.knockT * 60) * 1.5 : 0;
+    for (let i = 0; i < k; i++) { const x = d.x + (i - (k - 1) / 2) * 20 + shake; ctx.fillStyle = 'rgba(5,7,11,0.8)'; ctx.fillRect(x - 8, d.y - 125, 16, 16); ctx.strokeStyle = '#e8b64a'; ctx.lineWidth = 2; ctx.strokeRect(x - 5, d.y - 122, 10, 10); if (i < d.claps) { ctx.fillStyle = '#ffd873'; ctx.fillRect(x - 5, d.y - 122, 10, 10); } }
+    ctx.font = '700 17px "Saira Semi Condensed", sans-serif'; ctx.textAlign = 'center'; ctx.lineWidth = 4; ctx.lineJoin = 'round'; ctx.strokeStyle = 'rgba(5,7,11,0.85)'; ctx.fillStyle = inZone ? '#ffd873' : '#ebe7df';
+    if (!d.claps) { const t = gone ? 'missed' : k > 1 ? `Clap ×${k}` : bandSize() ? 'Clap' : 'Clap at this door'; ctx.strokeText(t, d.x, d.y - 134); ctx.fillText(t, d.x, d.y - 134); }
+    ctx.globalAlpha = 1; return;
+  }
+  // the musician plays: bob on the beat, small sound waves
+  const beat = game.t / (STEP_S * 4), f = RM ? 0 : Math.floor(beat * 2) % 2, sp = bandSprite(d.b.id, f, 3), mx = d.x - 46;
+  ctx.drawImage(ART.pool.c, mx - 85, d.y - 120, 190, 190);
+  ctx.imageSmoothingEnabled = false; ctx.drawImage(sp.c, mx - 48, d.y - 71, 84, 75); ctx.imageSmoothingEnabled = true;
+  for (let i = 0; i < 2; i++) { const q = RM ? 0.35 + i * 0.35 : (beat + i) % 2 / 2; ctx.strokeStyle = `rgba(232,182,74,${0.5 * (1 - q)})`; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(mx - 16, d.y - 40, 22 + q * 46, Math.PI * 0.72, Math.PI * 1.28); ctx.stroke(); }
+}
+
 // ---------- drawing
 function drawFrame() {
   const { W, H, s } = L, D = DISTRICTS[game.district];
@@ -840,7 +1058,7 @@ function drawFrame() {
   if (!game.run) return;
   const r = game.run, viewW = W / s;
   const lead = attract.on ? (L.portrait ? 0.24 : 0.6) : L.portrait ? 0.2 : 0.28;
-  game.camX += (r.x - viewW * lead - game.camX) * 0.2;
+  game.camX += (r.x - viewW * lead - game.camX) * (1 - Math.pow(0.8, vis.dt * 60)); // the same follow speed on 60 and 120 Hz screens
   const oy = H * (attract.on && L.portrait ? 0.32 : L.portrait ? 0.56 : 0.5) - 380 * s;
   // stars and a dead skyline far away
   const st = starStrip(); for (let x = -((game.camX * 0.05) % st.w + st.w) % st.w; x < W; x += st.w) ctx.drawImage(st.c, x, 0, st.w, st.h);
@@ -849,7 +1067,7 @@ function drawFrame() {
     for (let x = x0; x < W; x += cl.w) ctx.drawImage(cl.c, x, y, cl.w, cl.h);
     if (y + cl.h < H) { ctx.fillStyle = cl === ART.city[1] ? 'rgba(30,37,54,0.26)' : 'rgba(40,50,72,0.16)'; ctx.fillRect(0, y + cl.h, W, H - y - cl.h); }
   }
-  const shk = game.shake || 0;
+  const shk = RM ? 0 : game.shake || 0;
   ctx.save(); ctx.translate(-game.camX * s + (shk ? rnd(-shk, shk) : 0), oy + (shk ? rnd(-shk, shk) : 0)); ctx.scale(s, s);
   const amb = D.moon + game.flash * 0.6;
   // roofs: each segment shows its brickwork only while an echo (or a light) is on it, with the sonar line on the edge
@@ -869,6 +1087,7 @@ function drawFrame() {
     if (e0 > 0.01) { ctx.globalAlpha = Math.min(1, e0 * 0.8); ctx.drawImage(ART.wallEdge.c, rf.x0 - 1, rf.y, 8, 160); ctx.globalAlpha = 1; ctx.fillStyle = `rgba(${SONAR},${e0})`; ctx.fillRect(rf.x0 - 1, rf.y, 2, 160); }
     if (e1 > 0.01) { ctx.globalAlpha = Math.min(1, e1 * 0.8); ctx.drawImage(ART.wallEdge.c, rf.x1 - 7, rf.y, 8, 160); ctx.globalAlpha = 1; ctx.fillStyle = `rgba(${SONAR},${e1})`; ctx.fillRect(rf.x1 - 1, rf.y, 2, 160); }
   }
+  for (const d of game.doors) if (d.x > game.camX - 90 && d.x < game.camX + viewW + 90) drawDoor(d, clamp(Math.max(d.lit, amb * 2), 0, 1));
   // items
   for (const it of game.items) {
     if (it.x > game.camX + viewW + 50 || it.x + it.w < game.camX - 50) continue;
@@ -934,12 +1153,12 @@ function drawFrame() {
     ctx.fillStyle = game.streak >= 10 ? '#e8b64a' : '#63dfe9'; ctx.fillText(t, 0, 1); ctx.restore();
   }
   if (game.call) {
-    game.call.t += 1 / 60; const c = game.call, a = Math.max(0, Math.min(1, 1.5 - c.t)), sc = 1 + Math.max(0, 0.2 - c.t) * 1.5, sz = Math.round(Math.min(c.big ? 64 : 50, W / (c.big ? 7 : 8)));
-    ctx.save(); ctx.translate(W / 2, H * 0.36); ctx.scale(sc, sc); ctx.globalAlpha = a;
+    const c = game.call, a = Math.max(0, Math.min(1, 1.5 - c.t)), sc = 1 + Math.max(0, 0.2 - c.t) * 1.5, sz = Math.round(Math.min(c.big ? 64 : 50, W / (c.big ? 7 : 8)));
+    ctx.save(); ctx.translate(W / 2, H * (H < 520 ? 0.42 : 0.36)); ctx.scale(sc, sc); ctx.globalAlpha = a;
     ctx.font = `${sz}px "Saira Stencil One", Impact, sans-serif`;
     ctx.fillStyle = 'rgba(0,0,0,0.6)'; ctx.fillText(c.text, 0, 4); ctx.fillStyle = c.big ? '#63dfe9' : '#ebe7df'; ctx.fillText(c.text, 0, 0);
     ctx.font = '600 12px "Saira Semi Condensed", sans-serif'; ctx.fillStyle = '#b9bfc8';
-    ctx.fillText(c.big ? `DISTRICT ${game.district + 1} OF 5` : `${game.streak} CLEAN LANDINGS`, 0, sz * 0.62);
+    ctx.fillText(c.sub || (c.big ? `DISTRICT ${game.district + 1} OF 5` : `${game.streak} CLEAN LANDINGS`), 0, sz * 0.62);
     ctx.restore(); ctx.globalAlpha = 1; if (c.t > 1.5) game.call = null;
   }
 }
@@ -950,11 +1169,12 @@ function frame(now) {
   requestAnimationFrame(frame);
   const dt = Math.min(0.1, (now - (last || now)) / 1000); last = now;
   acc += dt; while (acc >= STEP) { update(STEP); acc -= STEP; }
-  stepVis(dt);
+  stepVis(dt); bandPlay();
   if (attract.on && !document.hidden) stepAttract(dt);
   drawFrame();
 }
 function stepVis(dt) {
+  vis.dt = dt; if (game.call && !game.paused) game.call.t += dt;
   vis.land = Math.max(0, vis.land - dt); vis.hit = Math.max(0, vis.hit - dt); vis.fade = Math.max(0, vis.fade - dt); vis.pulse = Math.max(0, vis.pulse - dt * 3);
   if (vis.dying > 0) {
     vis.dying = Math.max(0, vis.dying - dt * 1.5); game.shake = Math.max(0, (game.shake || 0) - dt * 20);
@@ -966,7 +1186,7 @@ function stepVis(dt) {
 // ---------- attract scene: a demo courier runs the dark roofs behind the title and claps (no sim, no sound, no score)
 function startAttract() {
   attract.on = true; attract.clapT = 0.3; attract.held = 0;
-  Object.assign(game, { run: newRunner(), roofs: [], items: [], rings: [], genX: 0, district: 0, flash: 0, glow: 0, parts: [], floats: [], camX: -200, inv: 0, streak: 0, call: null, shake: 0, t: 0 });
+  Object.assign(game, { run: newRunner(), roofs: [], items: [], rings: [], genX: 0, district: 0, flash: 0, glow: 0, parts: [], floats: [], camX: -200, inv: 0, streak: 0, call: null, shake: 0, t: 0, doors: [] });
   game.run.vx = 330; gen(3000);
   Object.assign(vis, { land: 0, hit: 0, fade: 0, dying: 0, pops: [], homers: [] });
   layout();
@@ -983,6 +1203,7 @@ function stepAttract(dt) {
   for (const it of game.items) if (it.kind === 'cat' && !it.hit) { it.x += it.v * dt; if (it.x < it.roof.x0 + 10) { it.x = it.roof.x0 + 10; it.v = Math.abs(it.v); } }
   for (let i = game.parts.length - 1; i >= 0; i--) { const p = game.parts[i]; p.life -= dt; p.x += p.vx * dt; p.y += p.vy * dt; p.vy += (p.g === undefined ? 900 : p.g) * dt; if (p.life <= 0) game.parts.splice(i, 1); }
   for (let i = game.floats.length - 1; i >= 0; i--) { const f = game.floats[i]; f.life -= dt; f.y -= 40 * dt; if (f.life <= 0) game.floats.splice(i, 1); }
+  for (const d of game.doors) d.lit = Math.max(0, d.lit - fade);
   // clap on a beat, and always right before a jump
   const ring = () => { game.rings.push({ x: r.x, y: r.y - 20, r: 0, R: DISTRICTS[0].radius }); attract.clapT = rnd(0.9, 1.4); };
   if ((attract.clapT -= dt) <= 0) ring();
@@ -999,7 +1220,7 @@ function stepAttract(dt) {
   if (!landed) { r.y = ny; r.ground = false; }
   for (const it of game.items) if (it.kind === 'letter' && !it.hit && Math.abs(it.x - r.x) < HW + 8 && Math.abs(r.y - 20 - it.y) < 34) { it.hit = true; letterFx(1, r.x, r.y - 70, it.x + 8, it.y); }
   if (r.y > 900) startAttract();
-  if (game.roofs.length > 40) { const cut = r.x - 1500; game.roofs = game.roofs.filter((rf) => rf.x1 > cut); game.items = game.items.filter((it) => it.x + it.w > cut); }
+  if (game.roofs.length > 40) { const cut = r.x - 1500; game.roofs = game.roofs.filter((rf) => rf.x1 > cut); game.items = game.items.filter((it) => it.x + it.w > cut); game.doors = game.doors.filter((d) => d.x > cut); }
 }
 const pointers = new Map(), keys = { jump: false };
 function pressJump() { if (game.running && !game.paused) game.run.buffer = 0.1; }
@@ -1013,18 +1234,20 @@ const release = (e) => { pointers.delete(e.pointerId); syncHold(); };
 cv.addEventListener('pointerup', release); cv.addEventListener('pointercancel', release); cv.addEventListener('pointerleave', release);
 addEventListener('keydown', (e) => {
   if (e.target.tagName === 'INPUT' || e.repeat) return;
-  if (e.key === 'ArrowLeft' || e.key === 'a') clap();
-  if (e.key === ' ' || e.key === 'ArrowUp' || e.key === 'ArrowRight' || e.key === 'w') { keys.jump = true; pressJump(); syncHold(); e.preventDefault(); }
+  if (!game.running || game.paused) return; // in the menus the keys belong to the page (Space presses a button)
+  const k = e.key.toLowerCase();
+  if (k === 'arrowleft' || k === 'a') clap();
+  if (k === ' ' || k === 'arrowup' || k === 'arrowright' || k === 'w') { keys.jump = true; pressJump(); syncHold(); e.preventDefault(); }
 });
-addEventListener('keyup', (e) => { if (e.key === ' ' || e.key === 'ArrowUp' || e.key === 'ArrowRight' || e.key === 'w') { keys.jump = false; syncHold(); } });
+addEventListener('keyup', (e) => { if ([' ', 'arrowup', 'arrowright', 'w'].includes(e.key.toLowerCase())) { keys.jump = false; syncHold(); } });
 $('btnPause').addEventListener('click', () => pause(true));
 $('btnResume').addEventListener('click', () => { pause(false); last = 0; });
 $('btnQuit').addEventListener('click', () => { $('screenPause').hidden = true; game.paused = false; endRun('quit'); });
-document.addEventListener('visibilitychange', () => { if (document.hidden) pause(true); else last = 0; });
+document.addEventListener('visibilitychange', () => { if (document.hidden) { pause(true); bandStop(); } else last = 0; });
 document.addEventListener('gesturestart', (e) => e.preventDefault());
 
 // ---------- menus
-function showStart() { ['screenOver', 'screenShop', 'screenPause'].forEach((id) => { $(id).hidden = true; }); clearTimeout(overTimer); $('bankStart').textContent = fmt(profile.bank); $('bestStart').textContent = profile.best ? `Best: ${fmt(profile.best)} m · ${DISTRICTS[Math.max(0, profile.bestDistrict - 1)].name}` : ''; $('screenStart').hidden = false; renderLeaderboard(); if (!attract.on) startAttract(); layout(); }
+function showStart() { bandStop(); ['screenOver', 'screenShop', 'screenPause'].forEach((id) => { $(id).hidden = true; }); clearTimeout(overTimer); $('bankStart').textContent = fmt(profile.bank); $('bestStart').textContent = profile.best ? `Best: ${fmt(profile.best)} m · ${DISTRICTS[Math.max(0, profile.bestDistrict - 1)].name}` : ''; $('screenStart').hidden = false; $('screenStart').firstElementChild.classList.toggle('back', profile.best > 0); renderBand(); renderLeaderboard(); if (!attract.on) startAttract(); layout(); }
 // "How to play": open on the very first visit, then it remembers whether you closed it
 const HOWTO_KEY = 'echo-run-howto', howto = $('howto');
 howto.open = (() => { try { const v = localStorage.getItem(HOWTO_KEY); return v === null ? !profile.best : v === '1'; } catch (e) { return false; } })();
@@ -1033,6 +1256,7 @@ howto.querySelector('summary').addEventListener('click', () => setTimeout(saveHo
 $('btnHowto').addEventListener('click', () => { howto.open = true; saveHowto(); howto.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'start' }); });
 let shopFrom = 'screenStart';
 function showShop(from) {
+  bandStop();
   shopFrom = from; ['screenStart', 'screenOver'].forEach((id) => { $(id).hidden = true; });
   $('shopBank').textContent = fmt(profile.bank);
   const box = $('shopItems'); box.innerHTML = '';
