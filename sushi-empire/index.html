@@ -71,7 +71,8 @@ body { margin: 0; min-height: 100%; background: var(--bg) var(--tex-wall, none) 
 .coach { position: absolute; left: max(14px, env(safe-area-inset-left)); top: calc(max(8px, env(safe-area-inset-top)) + 62px); max-width: 300px; margin: 0; padding: 5px 10px; border-radius: 3px; background: var(--paper); color: var(--ink); font-weight: 600; font-size: 15px; line-height: 1.25; pointer-events: none; }
 .coach::after { content: ""; position: absolute; left: 46px; bottom: -7px; border: solid transparent; border-width: 8px 7px 0; border-top-color: var(--paper); }
 .coach[hidden] { display: none; }
-@media (max-height: 700px) and (max-width: 699px) { .coach { top: 12px; left: 136px; max-width: 168px; font-size: 14px; } .coach::after { left: 12px; } }
+@media (max-height: 700px) and (max-width: 699px) { .coach { top: 12px; left: 136px; max-width: 168px; font-size: 14px; } .coach::after { left: 12px; } .coach.low { top: 84px; left: 14px; max-width: 300px; } }
+@media (max-width: 360px), (max-height: 500px) and (max-width: 699px) { .coach:not(.low) { max-width: 120px; } }
 .buy.hint { animation: hint 1s ease-in-out infinite alternate; }
 @keyframes hint { from { box-shadow: 0 0 0 0 rgba(235, 231, 223, 0.9); } to { box-shadow: 0 0 0 5px rgba(235, 231, 223, 0); } }
 .store { scroll-margin-top: 230px; } .up { scroll-margin-top: 230px; }
@@ -1248,7 +1249,7 @@ $('goal').addEventListener('click', () => { const g = goalNow; if (!g) return; c
 function coach() {
   const el = $('coach'), a = S.stores.stall.lvl, b = S.stores.cart.lvl; let txt = '';
   if (!S.stars && !S.stores.bar.lvl && S.lifetime < 1e5) txt = a < 2 ? 'Buy a level: the stall earns more.' : !b ? (S.money >= costOf(STORES[1], 1) ? 'Open the street cart.' : a < 25 ? 'Buy more levels, then the street cart.' : 'Save up for the street cart.') : a < 25 && b < 25 ? 'Level 25 pays double and cooks faster.' : '';
-  if (el.textContent !== txt) { el.textContent = txt; el.hidden = !txt; }
+  if (el.textContent !== txt) { el.textContent = txt; el.hidden = !txt; el.classList.toggle('low', txt.startsWith('Level')); }
   const h = document.querySelector('[data-store=stall] [data-k=buy]'); if (h) h.classList.toggle('hint', a < 2 && !S.stars && S.lifetime < 100);
 }
 
