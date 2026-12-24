@@ -90,6 +90,8 @@ body {
 .tool[data-tool="snow"] span { color: #cfe0ee; } .tool[data-tool="gust"] span { color: var(--paper); } .tool[data-tool="rainbow"] span { color: var(--gold); }
 .tool[aria-pressed="true"] { border-color: var(--sun); background: #262414; }
 .tool[aria-pressed="true"] small { color: var(--paper); }
+@keyframes want { 50% { border-color: var(--sun); background: #262414; } }
+.tool.want { animation: want 0.9s ease-in-out infinite; }
 .tool:disabled { opacity: 0.45; }
 .tool.rainbow { border-color: var(--gold); }
 .icon-btn:focus-visible, .btn:focus-visible, .link-btn:focus-visible, .tool:focus-visible, .season:focus-visible, .item button:focus-visible, .lb-tabs button:focus-visible, .lb-row input:focus-visible { outline: 2px solid var(--paper); outline-offset: 3px; }
@@ -122,7 +124,7 @@ kbd { font: 500 12px var(--font-mono); color: var(--paper); border: 1px solid #4
 .rules { margin: 0 0 12px; padding: 0; list-style: none; display: grid; font-size: 14px; color: var(--dim); border-top: 1px solid var(--line); }
 .rules li { display: grid; grid-template-columns: 22px 1fr; gap: 10px; align-items: start; padding: 6px 0; border-bottom: 1px solid #1d2129; }
 .rules .ic { width: 18px; height: 18px; margin-top: 2px; color: var(--sun); }
-.rules li:nth-child(1) .ic { color: var(--rain); } .rules li:nth-child(2) .ic { color: var(--rust); } .rules li:nth-child(3) .ic { color: var(--gold); } .rules li:nth-child(4) .ic { color: var(--good); }
+.rules li:nth-child(1) .ic { color: var(--rain); } .rules li:nth-child(2) .ic { color: var(--rust); } .rules li:nth-child(3) .ic { color: var(--gold); } .rules li:nth-child(4) .ic { color: #cfe0ee; } .rules li:nth-child(5) .ic { color: var(--good); }
 .seasons { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 8px; }
 .season { display: grid; gap: 4px; align-content: start; padding: 12px 14px; text-align: left; border: 1px solid var(--line); border-radius: 4px; background: #171a20; color: var(--paper); cursor: pointer; font-family: var(--font-body); }
 .season:not(:disabled):hover { border-color: var(--sun); }
@@ -208,6 +210,18 @@ kbd { font: 500 12px var(--font-mono); color: var(--paper); border: 1px solid #4
 @keyframes stamp { from { opacity: 0; transform: rotate(-7deg) scale(2.2); } }
 #screenOver .main { display: grid; grid-template-columns: minmax(0, 1fr); }
 #screenOver .play { margin-bottom: 4px; }
+/* the cellar: one card per jar */
+.jars { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 8px; }
+.jarc { display: grid; grid-template-columns: 52px 1fr; gap: 12px; align-items: center; padding: 10px 12px; border: 1px solid var(--line); border-radius: 4px; background: #171a20; }
+.jarc canvas, .over-jars canvas { width: 52px; height: 64px; display: block; }
+.jarc b { display: block; font-family: var(--font-display); font-weight: 400; font-size: 20px; line-height: 1.05; }
+.jarc.empty b { color: var(--dim); }
+.jarc span { display: block; font-size: 14px; line-height: 1.35; color: var(--dim); }
+.jarc small { display: block; margin-top: 3px; font: 500 12px var(--font-mono); color: var(--sun); }
+.over-jars { display: grid; gap: 8px; margin: 0 0 12px; }
+.over-jars > div { display: grid; grid-template-columns: 52px 1fr; gap: 12px; align-items: center; max-width: 360px; }
+.over-jars b { display: block; font-family: var(--font-display); font-weight: 400; font-size: 20px; line-height: 1.05; color: var(--sun); }
+.over-jars span { font-size: 14px; line-height: 1.35; color: var(--dim); }
 /* HUD score ticks and pulses when sunshine arrives */
 .score.bump { animation: bump 0.3s ease-out; }
 @keyframes bump { 35% { transform: scale(1.18); color: var(--sun); } }
@@ -219,8 +233,10 @@ kbd { font: 500 12px var(--font-mono); color: var(--paper); border: 1px solid #4
   .start .pitch { font-size: 14px; margin-bottom: 12px; }
   .start .side { margin-top: 18px; padding: 12px 14px; background: rgba(11, 13, 17, 0.9); border: 1px solid var(--line); border-radius: 4px; }
 }
+@media (max-height: 520px) { #screenSeasons .menu, #screenShop .menu, .menu.cellar { align-items: start; } #screenOver .over-jars { order: 2; margin-top: 12px; } }
 @media (prefers-reduced-motion: reduce) {
   .screen:not([hidden]) { animation-duration: 0.08s; }
+  .tool.want { animation: none; border-color: var(--sun); }
   .stamp, .bigstars .st, .over-stats .stats > div, .score.bump, .streak.grow { animation: none; }
 }
 </style>
@@ -230,6 +246,7 @@ kbd { font: 500 12px var(--font-mono); color: var(--paper); border: 1px solid #4
   <symbol id="i-cross" viewBox="0 0 24 24"><path d="M12 3 2.5 20h19z"/><path d="M12 9.5v5M12 17.4v.1"/></symbol>
   <symbol id="i-rainbow" viewBox="0 0 24 24"><path d="M2.5 18a9.5 9.5 0 0 1 19 0M6 18a6 6 0 0 1 12 0M9.5 18a2.5 2.5 0 0 1 5 0"/></symbol>
   <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M3.5 17.5a8.5 8.5 0 1 1 17 0"/><path d="M12 17.5l4.2-5.3"/><path d="M6.4 12.2l1.2.8M12 8.5v1.4M17.6 12.2l-1.2.8"/></symbol>
+  <symbol id="i-jar" viewBox="0 0 24 24"><path d="M7 3.5h10v3H7zM8 6.5c0 2-2 2.4-2 5V19a1.5 1.5 0 0 0 1.5 1.5h9A1.5 1.5 0 0 0 18 19v-7.5c0-2.6-2-3-2-5"/></symbol>
   <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.8l2.75 5.95 6.5.7-4.85 4.4 1.35 6.4L12 17l-5.75 3.25 1.35-6.4-4.85-4.4 6.5-.7z"/></symbol>
 </svg>
 <!-- /source:head -->
@@ -260,7 +277,7 @@ kbd { font: 500 12px var(--font-mono); color: var(--paper); border: 1px solid #4
         <p class="lede pitch">You run the sky over a very small town, and everybody wants something different, now. <strong>Nobody ever thanks the weather.</strong></p>
         <div class="play"><button class="btn big" id="btnPlay" type="button"><span>Make weather</span></button></div>
         <p class="best-chip" id="bestChip" hidden></p>
-        <div class="sec-row"><button class="btn ghost sm" id="btnShop" type="button">Workshop · <span id="bankStart">0</span> <svg class="ic sunc" aria-label="sunshine"><use href="#i-sun"/></svg></button></div>
+        <div class="sec-row"><button class="btn ghost sm" id="btnShop" type="button">Workshop · <span id="bankStart">0</span> <svg class="ic sunc" aria-label="sunshine"><use href="#i-sun"/></svg></button><button class="btn ghost sm" id="btnCellar" type="button"><span>Cellar · <span id="jarStart">0</span>/10</span> <svg class="ic" aria-label="jars"><use href="#i-jar"/></svg></button></div>
       </div>
       <div class="side">
         <details class="how" id="howFold">
@@ -275,6 +292,7 @@ kbd { font: 500 12px var(--font-mono); color: var(--paper); border: 1px solid #4
           <li><svg class="ic" aria-hidden="true"><use href="#i-cloud"/></svg><span>Rain and snow clouds drift with the wind. Drop them a little upwind.</span></li>
           <li><svg class="ic" aria-hidden="true"><use href="#i-cross"/></svg><span>Weather a neighbour hates (rain on laundry, sun on the sledge hill) makes the town grumpy. Lightning sets roofs on fire.</span></li>
           <li><svg class="ic" aria-hidden="true"><use href="#i-rainbow"/></svg><span>Six happy requests in a row earn a rainbow that fixes everything at once.</span></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-jar"/></svg><span>Two weathers over the same spot make a third, stranger one. The empty jars under the town show which two.</span></li>
           <li><svg class="ic" aria-hidden="true"><use href="#i-gauge"/></svg><span>Keep the town’s mood up until the season ends.</span></li>
         </ul>
         </details>
@@ -291,7 +309,7 @@ kbd { font: 500 12px var(--font-mono); color: var(--paper); border: 1px solid #4
       <div>
         <h1 class="logo small">Which<br><span>season?</span></h1>
         <p class="lede">A star in a season opens the next one. Climate Chaos opens with a Winter star.</p>
-        <div class="cta-row"><button class="btn ghost" id="btnSeasonsBack" type="button">Back</button><button class="link-btn" id="btnShop2" type="button">Workshop</button></div>
+        <div class="cta-row"><button class="btn ghost" id="btnSeasonsBack" type="button">Back</button><button class="link-btn" id="btnShop2" type="button">Workshop</button><button class="link-btn" id="btnCellar2" type="button">Cellar</button></div>
       </div>
       <div class="seasons" id="seasons"></div>
     </div>
@@ -306,6 +324,18 @@ kbd { font: 500 12px var(--font-mono); color: var(--paper); border: 1px solid #4
         <button class="btn ghost" id="btnShopBack" type="button"><span>Back</span></button>
       </div>
       <div class="items" id="shopItems"></div>
+    </div>
+  </section>
+
+  <section class="screen" id="screenCellar" aria-label="Cellar" hidden>
+    <div class="menu cellar">
+      <div>
+        <p class="eyebrow">Strange weather, bottled</p>
+        <h1 class="logo small">The<br><span>cellar</span></h1>
+        <p class="lede">Put two weathers over the same spot, quickly. They make a third one, and it ends up in a jar under the town. Pick a spot where nobody minds. A first catch pays <b>100</b> <svg class="ic sunc" aria-label="sunshine"><use href="#i-sun"/></svg>.</p>
+        <button class="btn ghost" id="btnCellarBack" type="button"><span>Back</span></button>
+      </div>
+      <div class="jars" id="jarList"></div>
     </div>
   </section>
 
@@ -328,8 +358,9 @@ kbd { font: 500 12px var(--font-mono); color: var(--paper); border: 1px solid #4
           <div><dt>Requests</dt><dd id="overDone">0</dd></div>
           <div><dt>Best streak</dt><dd id="overStreak">0</dd></div>
         </dl><span class="stamp" id="overStamp" hidden>New best</span></div>
+        <div class="over-jars" id="overJars" hidden></div>
         <p class="lede" id="overText"></p>
-        <div class="play"><button class="btn big" id="btnAgain" type="button"><span>Again</span></button></div>
+        <div class="play"><button class="btn big" id="btnAgain" type="button"><span>Again</span></button><button class="btn ghost" id="btnOnward" type="button" hidden></button></div>
         <div class="cta-row"><button class="link-btn" id="btnNext" type="button">Seasons</button><button class="link-btn" id="btnShop3" type="button">Workshop</button><button class="link-btn" type="button" data-feedback data-feedback-btn>Feedback</button></div>
       </div>
       <div class="side">
@@ -357,7 +388,7 @@ const store = {
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* blocked */ } },
 };
 const PROFILE_KEY = 'weather-machine-profile';
-const profile = Object.assign({ bank: 0, stars: {}, best: {}, up: {}, name: '', deviceId: '', muted: false, tutorial: false }, store.get(PROFILE_KEY, {}));
+const profile = Object.assign({ bank: 0, stars: {}, best: {}, up: {}, name: '', deviceId: '', muted: false, tutorial: false, jars: {} }, store.get(PROFILE_KEY, {}));
 if (!profile.name) profile.name = (store.get('rooftop-roulette-profile', {}) || {}).name || '';
 const saveProfile = () => store.set(PROFILE_KEY, profile);
 const starsHTML = (n) => [0, 1, 2].map((i) => `<svg class="st${i < n ? '' : ' off'}" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.75 5.95 6.5.7-4.85 4.4 1.35 6.4L12 17l-5.75 3.25 1.35-6.4-4.85-4.4 6.5-.7z"/></svg>`).join('') + `<span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">${n} of 3 stars</span>`;
@@ -395,12 +426,30 @@ const SEASONS = [
 ];
 const UPGRADES = [
   { id: 'fast', name: 'Quick charge', price: 1200, desc: 'Every tool recharges 25% faster.' },
-  { id: 'big', name: 'Big clouds', price: 900, desc: 'Clouds and sunbeams cover 30% more ground.' },
+  { id: 'big', name: 'Big clouds', price: 900, desc: 'Clouds and sunbeams reach 25% further. Only half of that extra edge can annoy anybody.' },
   { id: 'long', name: 'Long weather', price: 1000, desc: 'Clouds and sunbeams last 40% longer.' },
   { id: 'steady', name: 'Wind vane', price: 700, desc: 'Clouds drift half as much with the wind.' },
   { id: 'rainbow', name: 'Rainbow in a jar', price: 1500, desc: 'Start every season with a rainbow ready.' },
 ];
 const has = (id) => !!profile.up[id];
+// strange weather: two weathers over the same spot make a third one, which goes into a jar in the cellar under the town.
+// It never touches score, mood or requests (the leaderboard stays comparable); a first catch pays into the workshop jar.
+const ODD = [
+  { id: 'foxes', a: 'rain', b: 'sun', name: 'Fox wedding', text: 'Rain and sunshine at once. Somewhere two foxes are getting married.' },
+  { id: 'squall', a: 'rain', b: 'gust', name: 'Sideways rain', text: 'Every umbrella in town left at the same time.' },
+  { id: 'balloon', a: 'sun', b: 'gust', name: 'Thermal', text: 'Warm air and a push. The basket is gone. So is the baker.' },
+  { id: 'thunder', a: 'rain', b: 'bolt', name: 'Thunderstorm', text: 'The sky cleared its throat.' },
+  { id: 'blue', a: 'sun', b: 'bolt', name: 'Bolt from the blue', text: 'One pigeon, well done.' },
+  { id: 'ball', a: 'storm', b: 'bolt', name: 'Ball lightning', text: 'It rolled along the roofs, looked into a kitchen and left.' },
+  { id: 'dogs', a: 'snow', b: 'sun', name: 'Sun dogs', text: 'Three suns. The calendar does not mention this.' },
+  { id: 'white', a: 'snow', b: 'gust', name: 'Whiteout', text: 'The town is still there. Probably.' },
+  { id: 'tsnow', a: 'snow', b: 'bolt', name: 'Thundersnow', text: 'The snowman saw it coming. He could not run.' },
+  { id: 'hail', a: 'rain', b: 'snow', name: 'Hail', text: 'As big as eggs. The greenhouse was not asked.' },
+];
+const SKY_NAME = (k) => (k === 'storm' ? 'Storm front' : TOOLS[k].name);
+const oddIn = (o, S) => S.tools.includes(o.b) && (o.a === 'storm' ? !!S.storms : S.tools.includes(o.a));
+const jarred = (id) => (profile.jars && profile.jars[id]) || 0;
+const jarCount = () => ODD.filter((o) => jarred(o.id)).length;
 
 // ---------- sound
 const Sound = {
@@ -427,6 +476,7 @@ const Sound = {
   grumpy() { this.tone(190, 0.3, 'sawtooth', 0.07, -50); },
   fire() { this.noise(0.9, 0.12, 900); this.tone(300, 0.4, 'square', 0.05, 200); },
   rainbow() { [523, 587, 659, 784, 880, 1047, 1319].forEach((f, i) => this.tone(f, 0.25, 'sine', 0.08, 0, i * 0.07)); },
+  jar() { [392, 587, 740, 1175].forEach((f, i) => { this.tone(f, 0.5, 'sine', 0.08, 0, i * 0.11); this.tone(f * 2.76, 0.25, 'sine', 0.02, 0, i * 0.11); }); this.tone(140, 0.12, 'square', 0.06, -60, 1.2); },
   nope() { this.tone(160, 0.12, 'square', 0.05); },
   over() { [523, 440, 349].forEach((f, i) => this.tone(f, 0.3, 'triangle', 0.08, 0, i * 0.15)); },
 };
@@ -439,6 +489,7 @@ $('btnMute').addEventListener('click', () => { profile.muted = !profile.muted; s
 // ---------- layout: sky on top, the town on a hill, the tool bar at the bottom
 const L = { W: 0, H: 0, dpr: 1, ground: 0, cloudY: 0, R: 50, spacing: 100, icon: 40, cloudR: 40 };
 function layout() {
+  const oldW = L.W;
   const W = cv.clientWidth || innerWidth, H = cv.clientHeight || innerHeight, dpr = Math.min(2, window.devicePixelRatio || 1);
   cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
   const bar = $('tools').hidden || $('tools').style.display !== 'flex' ? 0 : ($('tools').getBoundingClientRect().height || 78);
@@ -447,18 +498,20 @@ function layout() {
   // start screen on a portrait screen: the town stands at the bottom of the top third, the menu sits below it
   if (!$('screenStart').hidden && !(W > H && H <= 600)) { L.ground = Math.round(clamp(H * 0.36, 200, 380)); $('screenStart').style.setProperty('--att', `${L.ground}px`); }
   const n = game.town.length || 7;
-  L.spacing = W / n; L.R = L.spacing * 0.8 * (has('big') ? 1.25 : 1);
+  L.spacing = W / n; L.R0 = L.spacing * 0.8; L.R = L.R0 * (has('big') ? 1.25 : 1);
   // houses, their request bubbles and the cloud layer scale to the sky height, so clouds never cover a bubble
   L.icon = clamp(Math.min(L.spacing * 0.5, (L.ground - 70) * 0.22), 26, 64);
   const bubbleTop = L.ground - L.icon * 1.55 - clamp(L.icon * 0.42, 16, 26) - 14;
   L.cloudR = Math.min(L.R * 0.75, Math.max(24, (bubbleTop - 56) * 0.5));
   L.cloudY = clamp(L.ground - clamp(L.ground * 0.45, 90, 240), 56 + L.cloudR * 0.7, bubbleTop - L.cloudR * 0.75);
   game.town.forEach((b, i) => { b.x = L.spacing * (i + 0.5); });
+  // turning the phone: the weather stays over the houses it was over
+  if (oldW && oldW !== W) for (const o of [...game.weather, ...game.parts, ...game.floats, ...(game.odd || [])]) o.x *= W / oldW;
 }
 addEventListener('resize', layout);
 
 // ---------- game state
-const game = { id: 0, running: false, paused: false, season: SEASONS[0], t: 0, timeLeft: 150, score: 0, mood: 70, streak: 0, bestStreak: 0, done: 0, failed: 0, town: [], weather: [], parts: [], floats: [], cooldown: {}, selected: null, wind: 0, windTarget: 0, nextWind: 0, nextReq: 1, nextEvent: 20, rainbow: 0, flash: 0, ended: false, hint: 0 };
+const game = { id: 0, running: false, paused: false, season: SEASONS[0], t: 0, timeLeft: 150, score: 0, mood: 70, streak: 0, bestStreak: 0, done: 0, failed: 0, town: [], weather: [], parts: [], floats: [], cooldown: {}, selected: null, wind: 0, windTarget: 0, nextWind: 0, nextReq: 1, nextEvent: 20, rainbow: 0, flash: 0, ended: false, hint: 0, odd: [], oddCD: {}, newJars: [] };
 const mood = (d) => { game.mood = clamp(game.mood + d, 0, 100); };
 function makeTown(season) {
   return season.town.map((type, i) => ({ type, B: BUILDINGS[type], x: 0, req: null, burnT: 0, hateCD: 0, happyT: 0, angryT: 0, wet: 0, snow: type === 'sledge' ? 0.5 : 0, spin: 0 }));
@@ -553,9 +606,9 @@ function startSeason(season) {
   Sound.init();
   game.season = season;
   Object.assign(game, { id: game.id + 1, hates: 0, running: true, paused: false, t: 0, timeLeft: season.endless ? Infinity : 150, score: 0, mood: 70, streak: 0, bestStreak: 0, done: 0, failed: 0, weather: [], parts: [], floats: [], cooldown: {}, selected: null, wind: 0, windTarget: 0, nextWind: 0, nextReq: 1.2, nextEvent: rnd(18, 28), rainbow: has('rainbow') ? 1 : 0, flash: 0, ended: false, festival: 0, call: null, shake: 0, streakBump: 0 });
-  game.town = makeTown(season); SC.shown = null; homers.length = 0;
+  game.town = makeTown(season); game.weddingDone = false; game.odd = []; game.oddCD = {}; game.newJars = []; SC.shown = null; homers.length = 0;
   game.hint = profile.tutorial ? 0 : 1;
-  ['screenStart', 'screenSeasons', 'screenOver', 'screenPause', 'screenShop'].forEach((id) => { $(id).hidden = true; });
+  ['screenStart', 'screenSeasons', 'screenOver', 'screenPause', 'screenShop', 'screenCellar'].forEach((id) => { $(id).hidden = true; });
   $('hud').hidden = false; $('tools').style.display = 'flex';
   renderTools(); layout(); updateHud();
   toast(`${season.name}${season.endless ? ' · endless' : ' · 2½ minutes'}`);
@@ -577,15 +630,17 @@ function endSeason(why) {
   $('overText').textContent = `${game.done} requests made happy${wasBest && score > 0 ? ', a new best here' : ''}. ${score} sunshine goes to the workshop.${!S.endless ? ` Stars at ${S.stars.join(' / ')}${why === 'mood' ? ' (at most one star if the town votes you out)' : ''}.` : ''}${next && stars > 0 ? ` ${next.name} is open.` : ''}`;
   $('overScore').textContent = fmt(score); $('overDone').textContent = game.done; $('overStreak').textContent = game.bestStreak;
   $('overStamp').hidden = !(wasBest && score > 0); countUp($('overScore'), score);
-  $('hud').hidden = true; $('tools').style.display = 'none'; $('screenOver').hidden = false;
+  $('hud').hidden = true; $('tools').style.display = 'none'; $('screenOver').hidden = false; $('screenOver').scrollTop = 0; overAt = performance.now();
+  $('btnOnward').hidden = !(next && stars > 0 && !profile.best[next.id]); $('btnOnward').textContent = next ? `On to ${next.name}` : '';
+  renderOverJars();
   lbAfterGame(score, SEASONS.indexOf(S) + 1);
 }
 function pause(on) { if (!game.running) return; game.paused = on; $('screenPause').hidden = !on; }
 let toastTimer = 0;
-function toast(text) { const el = $('toast'); el.textContent = text; el.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => { el.hidden = true; }, 1800); }
+function toast(text, ms = 1800) { const el = $('toast'); el.textContent = text; el.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => { el.hidden = true; }, ms); }
 function updateHud() {
   tweenScore(game.score);
-  $('clock').textContent = game.season.endless ? `${Math.floor(game.t / 60)}:${String(Math.floor(game.t % 60)).padStart(2, '0')}` : `${Math.floor(Math.max(0, game.timeLeft) / 60)}:${String(Math.ceil(Math.max(0, game.timeLeft)) % 60).padStart(2, '0')}`;
+  $('clock').textContent = game.season.endless ? `${Math.floor(game.t / 60)}:${String(Math.floor(game.t % 60)).padStart(2, '0')}` : `${Math.floor(Math.ceil(Math.max(0, game.timeLeft)) / 60)}:${String(Math.ceil(Math.max(0, game.timeLeft)) % 60).padStart(2, '0')}`;
   $('seasonName').textContent = game.season.name;
   $('moodBar').style.width = `${game.mood}%`;
   $('moodFace').textContent = game.mood > 70 ? 'Happy' : game.mood > 45 ? 'Fine' : game.mood > 25 ? 'Grumpy' : 'Furious';
@@ -608,16 +663,18 @@ function renderTools() {
   for (const b of box.children) {
     const k = b.getAttribute('data-tool'), cd = game.cooldown[k] || 0;
     b.setAttribute('aria-pressed', String(game.selected === k));
+    b.classList.toggle('want', game.hint === 1 && !game.selected && game.town.some((h) => h.req) && game.town.find((h) => h.req).req.need === k);
     b.style.setProperty('--cd', `${k === 'rainbow' ? 0 : Math.round((cd / cooldownOf(k)) * 100)}%`);
   }
 }
 function select(k) { game.selected = game.selected === k ? null : k; renderTools(); }
 // dragging: press a tool and release over the sky; a quick tap just selects it for the next sky tap
 let drag = null;
-function startDrag(k, e) { drag = { k, x: e.clientX, y: e.clientY, moved: false, t: performance.now() }; }
-addEventListener('pointermove', (e) => { if (!drag) return; drag.x = e.clientX; drag.y = e.clientY; if (Math.abs(e.clientY - (L.H - 40)) > 50) drag.moved = true; });
+function startDrag(k, e) { drag = { id: e.pointerId, k, x: e.clientX, y: e.clientY, moved: false, t: performance.now() }; }
+addEventListener('pointermove', (e) => { if (!drag || e.pointerId !== drag.id) return; drag.x = e.clientX; drag.y = e.clientY; if (Math.abs(e.clientY - (L.H - 40)) > 50) drag.moved = true; });
+addEventListener('pointercancel', (e) => { if (drag && e.pointerId === drag.id) drag = null; });
 addEventListener('pointerup', (e) => {
-  if (!drag) return;
+  if (!drag || e.pointerId !== drag.id) return;
   const d = drag; drag = null;
   const r = cv.getBoundingClientRect(), y = e.clientY - r.top;
   if (d.moved && y < L.ground) { if (drop(d.k, clamp(e.clientX - r.left, 0, L.W))) game.selected = null; renderTools(); }
@@ -651,7 +708,7 @@ function update(dt) {
     if (S.wedding && !game.weddingDone) opts.push('wedding');
     const ev = opts.length ? pick(opts) : null;
     if (ev === 'fire') { const c = game.town.filter((b) => b.B.fire && !b.req && b.burnT <= 0); if (c.length) { setFire(pick(c)); toast('Dry grass caught fire'); } }
-    else if (ev === 'storm') { const from = Math.random() < 0.5 ? -1 : 1; game.weather.push({ kind: 'rain', x: from < 0 ? -L.R : L.W + L.R, vx: -from * L.W * 0.07, t: 0, life: 14, wild: true }); toast('Storm front. Blow it away with a gust'); }
+    else if (ev === 'storm') { const from = Math.random() < 0.5 ? -1 : 1; if (from * (game.wind || game.windTarget) < 0) { /* against the wind it never reached the town: no false alarm */ game.weather.push({ kind: 'rain', x: from < 0 ? -L.R : L.W + L.R, vx: -from * L.W * 0.07, t: 0, life: 14, wild: true }); toast('Storm front. Blow it away with a gust'); } }
     else if (ev === 'wedding') { const ch = game.town.find((b) => b.type === 'chapel'); if (ch && ch.burnT <= 0) { ch.req = null; newRequest(ch, 'sun', { amount: 5, timer: 22, wedding: true }); game.weddingDone = true; toast('A wedding. Sunshine on the chapel, no rain nearby'); } }
   }
   // weather objects act on the buildings below them
@@ -663,8 +720,8 @@ function update(dt) {
       for (const b of game.town) {
         if (Math.abs(b.x - w.x) > R) continue;
         if (b.burnT > 0) continue;
-        if (b.req && b.req.need === w.kind) { b.req.progress += dt; if (b.req.progress >= b.req.amount) fulfill(b); }
-        else if (b.B.hates.includes(w.kind)) hated(b, w.kind);
+        if (b.req && b.req.need === w.kind) { b.req.progress += dt; if (b.req.progress >= b.req.amount) { if (b.req.fire) b.hateCD = 4.5; /* the rain that saved the laundry is forgiven */ fulfill(b); } }
+        else if (b.B.hates.includes(w.kind) && Math.abs(b.x - w.x) <= L.R0 * (has('big') ? 1.12 : 1)) hated(b, w.kind);
         if (w.kind === 'rain') b.wet = Math.min(1, b.wet + dt);
         if (w.kind === 'snow' && b.type === 'sledge') b.snow = Math.min(1, b.snow + dt * 0.3);
         if (w.kind === 'sun' && b.type === 'sledge') b.snow = Math.max(0, b.snow - dt * 0.3);
@@ -672,6 +729,7 @@ function update(dt) {
       if (w.kind !== 'sun' && Math.random() < dt * 30) game.parts.push({ x: w.x + rnd(-R * 0.7, R * 0.7), y: L.cloudY + 20, vx: game.wind * 0.3, vy: w.kind === 'rain' ? 520 : 90, life: 2, max: 2, c: w.kind === 'rain' ? '#3d6d94' : '#f7f9fb', s: w.kind === 'rain' ? 2 : 3.5, g: 0, rain: w.kind === 'rain', floor: L.ground });
     }
   }
+  meetings(dt);
   game.weather = game.weather.filter((w) => w.t < w.life && w.x > -L.R * 2 && w.x < L.W + L.R * 2);
   // requests tick down
   for (const b of game.town) {
@@ -685,6 +743,30 @@ function update(dt) {
   for (let i = game.floats.length - 1; i >= 0; i--) { const f = game.floats[i]; f.life -= dt; f.y -= 28 * dt; if (f.life <= 0) game.floats.splice(i, 1); }
   updateHud();
   if (Math.floor(game.t * 10) !== Math.floor((game.t - dt) * 10)) renderTools();
+}
+
+// ---------- strange weather: which two weathers are over the same spot right now
+const ODD_T = 3.6, skyKind = (w) => (w.wild ? 'storm' : w.kind === 'gustfx' ? 'gust' : w.kind === 'boltfx' ? 'bolt' : w.kind);
+function meetings(dt) {
+  for (const k in game.oddCD) game.oddCD[k] = Math.max(0, game.oddCD[k] - dt);
+  for (const o of game.odd) o.t += dt;
+  game.odd = game.odd.filter((o) => o.t < ODD_T);
+  const ws = game.weather;
+  for (let i = 0; i < ws.length; i++) for (let j = i + 1; j < ws.length; j++) {
+    if (Math.abs(ws[i].x - ws[j].x) > L.R0 * 0.85) continue;
+    const a = skyKind(ws[i]), b = skyKind(ws[j]);
+    if (a === b) continue;
+    const o = ODD.find((q) => (q.a === a && q.b === b) || (q.a === b && q.b === a));
+    if (o && !(game.oddCD[o.id] > 0)) sighting(o, clamp((ws[i].x + ws[j].x) / 2, 30, L.W - 30));
+  }
+}
+function sighting(o, x) {
+  const first = !jarred(o.id);
+  game.oddCD[o.id] = 7; if (game.odd.length < 3 || first) game.odd.push({ id: o.id, x, t: 0, first });
+  if (!profile.jars) profile.jars = {};
+  profile.jars[o.id] = jarred(o.id) + 1;
+  if (first) { game.newJars.push(o.id); profile.bank += 100; Sound.jar(); game.call = { text: o.name.toUpperCase(), t: -0.5 }; toast(o.text, 3400); }
+  saveProfile();
 }
 
 // ---------- drawing
@@ -883,13 +965,15 @@ function rimmed(src, col, r) {
   og.drawImage(src, 0, 0); return out;
 }
 // small vector icons for requests, the drag ghost and the tutorial
-function drawIcon(kind, x, y, r) {
+function drawIcon(kind, x, y, r, g = ctx) {
+  const ctx = g;
   ctx.save(); ctx.translate(x, y); ctx.scale(r / 12, r / 12); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
   if (kind === 'rain') { ctx.beginPath(); ctx.moveTo(0, -10); ctx.bezierCurveTo(5, -3, 7.5, 1, 7.5, 3.5); ctx.arc(0, 3.5, 7.5, 0, Math.PI); ctx.bezierCurveTo(-7.5, 1, -5, -3, 0, -10); ctx.closePath(); ctx.fillStyle = '#6fb3d6'; ctx.fill(); ctx.lineWidth = 1.6; ctx.strokeStyle = OUT; ctx.stroke(); ctx.fillStyle = 'rgba(255,255,255,0.55)'; ctx.beginPath(); ctx.ellipse(-3, 3, 1.4, 2.6, 0.3, 0, Math.PI * 2); ctx.fill(); }
   else if (kind === 'sun') { ctx.strokeStyle = '#f2c230'; ctx.lineWidth = 2.2; ctx.beginPath(); for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; ctx.moveTo(Math.cos(a) * 7.5, Math.sin(a) * 7.5); ctx.lineTo(Math.cos(a) * 10.5, Math.sin(a) * 10.5); } ctx.stroke(); ctx.beginPath(); ctx.arc(0, 0, 5.2, 0, Math.PI * 2); ctx.fillStyle = '#f2c230'; ctx.fill(); ctx.lineWidth = 1.3; ctx.strokeStyle = OUT; ctx.stroke(); ctx.fillStyle = 'rgba(255,255,255,0.4)'; ctx.fillRect(-2.5, -2.8, 2, 1.4); }
   else if (kind === 'gust') { ctx.strokeStyle = '#ebe7df'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(-9, -4); ctx.lineTo(3, -4); ctx.arc(3, -7, 3, Math.PI / 2, -Math.PI * 0.9, true); ctx.moveTo(-9, 1); ctx.lineTo(6, 1); ctx.arc(6, 4.5, 3.5, -Math.PI / 2, Math.PI * 0.8); ctx.moveTo(-9, 6); ctx.lineTo(-1, 6); ctx.stroke(); }
   else if (kind === 'bolt') { ctx.beginPath(); ctx.moveTo(2, -11); ctx.lineTo(-6, 2); ctx.lineTo(-0.5, 2); ctx.lineTo(-2, 11); ctx.lineTo(6.5, -2); ctx.lineTo(1, -2); ctx.closePath(); ctx.fillStyle = '#f2c230'; ctx.fill(); ctx.lineWidth = 1.4; ctx.strokeStyle = OUT; ctx.stroke(); }
   else if (kind === 'snow') { ctx.strokeStyle = '#cfe0ee'; ctx.lineWidth = 1.8; ctx.beginPath(); for (let i = 0; i < 6; i++) { const a = i * Math.PI / 3, c = Math.cos(a), s = Math.sin(a); ctx.moveTo(0, 0); ctx.lineTo(c * 10, s * 10); for (const o of [-0.75, 0.75]) { ctx.moveTo(c * 5.5, s * 5.5); ctx.lineTo(c * 5.5 + Math.cos(a + o) * 3.6, s * 5.5 + Math.sin(a + o) * 3.6); } } ctx.stroke(); }
+  else if (kind === 'storm') { ctx.beginPath(); ctx.moveTo(-6.5, 6); ctx.arc(-6, 1.5, 4.5, Math.PI * 0.55, Math.PI * 1.5); ctx.arc(0.5, -2.5, 6, Math.PI * 1.1, Math.PI * 1.9); ctx.arc(7, 1.5, 4.5, Math.PI * 1.4, Math.PI * 0.5); ctx.closePath(); ctx.fillStyle = '#4a505e'; ctx.fill(); ctx.lineWidth = 1.5; ctx.strokeStyle = '#f2c230'; ctx.stroke(); }
   else if (kind === 'fire') { ctx.beginPath(); ctx.moveTo(0, -11); ctx.bezierCurveTo(6, -4, 8, 1, 7, 5); ctx.arc(0, 4, 7, 0.15, Math.PI - 0.15); ctx.bezierCurveTo(-8, 0, -4, -3, -2, -7); ctx.bezierCurveTo(-1, -4, 1, -3, 0, -11); ctx.closePath(); ctx.fillStyle = '#e0592c'; ctx.fill(); ctx.lineWidth = 1.4; ctx.strokeStyle = OUT; ctx.stroke(); ctx.beginPath(); ctx.moveTo(0, -2); ctx.bezierCurveTo(3.5, 2, 4, 5, 3, 7); ctx.arc(0, 6.5, 3.2, 0, Math.PI); ctx.bezierCurveTo(-3.5, 4, -2, 1, 0, -2); ctx.fillStyle = '#f2c230'; ctx.fill(); }
   else if (kind === 'rainbow') { ctx.lineWidth = 2.4; for (const [r2, c] of [[10, '#c8553a'], [7.5, '#e8a317'], [5, '#4fc27a'], [2.5, '#6fb3d6']]) { ctx.strokeStyle = c; ctx.beginPath(); ctx.arc(0, 5, r2, Math.PI, 0); ctx.stroke(); } }
   ctx.restore();
@@ -1027,6 +1111,140 @@ function drawWeather() {
     ctx.globalAlpha = 1;
   }
 }
+// ---------- strange weather: the figures (24-unit box, middle at 0,0), used in the sky, in the jars and on the cards
+const poly = (g, p) => { g.beginPath(); p.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.closePath(); };
+const disc = (g, x, y, r) => { g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); };
+function boltShape(g, x, y, k, col) { poly(g, [[2, -9], [-5, 2], [-0.5, 2], [-2, 9], [5.5, -2], [1, -2]].map(([a, b]) => [x + a * k, y + b * k])); ol(g, col, 1); }
+function foxFig(g, t, hat) {
+  const st = Math.sin(t * 12) * 1.6;
+  g.strokeStyle = OUT; g.lineWidth = 2.6; g.lineCap = 'round'; g.beginPath(); for (const [x, d] of [[-4, st], [-2, -st], [4, -st], [6, st]]) { g.moveTo(x, 4); g.lineTo(x + d, 10); } g.stroke(); g.strokeStyle = '#5a2c1c'; g.lineWidth = 1.4; g.stroke();
+  g.beginPath(); g.moveTo(-5, 1); g.quadraticCurveTo(-13, 4, -12, -6); g.quadraticCurveTo(-8, -7, -4, -2); g.closePath(); ol(g, '#c8622e', 1.1);
+  g.beginPath(); g.moveTo(-12, -6); g.quadraticCurveTo(-13, -2, -11, -1); g.quadraticCurveTo(-8, -3, -8.5, -6); g.closePath(); g.fillStyle = '#ebe7df'; g.fill();
+  g.beginPath(); g.ellipse(1, 1.5, 7.5, 4, 0, 0, Math.PI * 2); ol(g, '#c8622e', 1.1); g.fillStyle = 'rgba(0,0,0,0.2)'; g.fillRect(-4, 3.4, 10, 1.6);
+  poly(g, [[4, -4], [5, -10], [8, -7], [10, -10], [11, -4], [15, 0], [9, 2], [5, 0]]); ol(g, '#d9743a', 1.1);
+  poly(g, [[15, 0], [9, 2], [7, 0.5], [11, -1]]); g.fillStyle = '#ebe7df'; g.fill(); g.fillStyle = OUT; g.fillRect(9.6, -4, 1.3, 1.5); g.fillRect(14, -0.7, 1.4, 1.4);
+  if (hat === 'veil') { g.beginPath(); g.moveTo(9, -9.5); g.quadraticCurveTo(-1, -9, -3, 2); g.lineTo(3, 1); g.quadraticCurveTo(4, -5, 9, -7); g.closePath(); g.fillStyle = 'rgba(245,245,240,0.85)'; g.fill(); g.strokeStyle = 'rgba(11,12,16,0.5)'; g.lineWidth = 0.7; g.stroke(); }
+  if (hat === 'top') { boxp(g, 5.5, -14.5, 5, 5.5); ol(g, '#23262d', 1); g.fillStyle = OUT; g.fillRect(4, -9.6, 8, 1.3); g.fillStyle = '#b8443a'; g.fillRect(5.5, -11.2, 5, 1); }
+}
+function umbrella(g, col) {
+  g.strokeStyle = OUT; g.lineWidth = 2; g.lineCap = 'round'; g.beginPath(); g.moveTo(0, -4); g.lineTo(0, 8); g.arc(-1.8, 8, 1.8, 0, Math.PI); g.stroke();
+  g.beginPath(); g.moveTo(-11, -1); g.arc(0, -1, 11, Math.PI, 0); for (let i = 2; i >= -1; i--) g.quadraticCurveTo(i * 5.5 - 2.75, -4, i * 5.5 - 5.5 < -11 ? -11 : i * 5.5 - 5.5, -1); g.closePath(); ol(g, col, 1.2);
+  g.strokeStyle = 'rgba(0,0,0,0.35)'; g.lineWidth = 0.9; g.beginPath(); for (const x of [-5.5, 0, 5.5]) { g.moveTo(0, -12); g.quadraticCurveTo(x * 1.2, -8, x, -1.6); } g.stroke();
+}
+function flakes(g, n, w, h, t) { g.fillStyle = '#f7f9fb'; for (let i = 0; i < n; i++) { const x = ((i * 37.7 + t * 14) % w) - w / 2, y = ((i * 23.3 + t * 9) % h) - h / 2; g.fillRect(x, y, 1.7, 1.7); } }
+const FIG = {
+  foxes(g, t) { g.save(); g.scale(0.82, 0.82); g.translate(-1, 1); foxFig(g, t, 'veil'); g.restore(); },
+  squall(g, t) { g.save(); g.rotate(0.55); g.scale(0.85, 0.85); umbrella(g, '#b8443a'); g.restore(); g.strokeStyle = '#6fb3d6'; g.lineWidth = 1.3; g.beginPath(); for (const [x, y] of [[-11, 5], [-9, 9], [-4, 10], [6, 9]]) { g.moveTo(x, y); g.lineTo(x + 5, y + 1.5); } g.stroke(); },
+  balloon(g, t) {
+    g.strokeStyle = OUT; g.lineWidth = 0.9; g.beginPath(); g.moveTo(-5, 1); g.lineTo(-2, 7); g.moveTo(5, 1); g.lineTo(2, 7); g.stroke(); boxp(g, -2.6, 7, 5.2, 4); ol(g, '#8a5a34', 1.1);
+    const env = () => { g.beginPath(); g.moveTo(-2.4, 4); g.quadraticCurveTo(-8.5, -0.5, -8.5, -4.5); g.arc(0, -4, 8.5, Math.PI, 0); g.quadraticCurveTo(8.5, -0.5, 2.4, 4); g.closePath(); };
+    env(); g.fillStyle = '#e8dcc0'; g.fill(); g.save(); g.clip(); g.fillStyle = '#c8553a'; for (const x of [-8.5, -2, 4.5]) g.fillRect(x, -13, 3.6, 18); g.fillStyle = 'rgba(0,0,0,0.2)'; g.fillRect(3.5, -13, 6, 18); g.restore(); env(); g.lineWidth = 1.3; g.strokeStyle = OUT; g.stroke();
+  },
+  thunder(g, t) { boltShape(g, 0, 6, 0.62, '#f2c230'); boltShape(g, 6, 4, 0.42, '#f2c230'); for (const [x, y, r] of [[-5, -3, 5], [1, -6, 6], [7, -3, 4.5]]) { disc(g, x, y, r + 1); g.fillStyle = OUT; g.fill(); } for (const [x, y, r] of [[-5, -3, 5], [1, -6, 6], [7, -3, 4.5], [0, -2, 4]]) { disc(g, x, y, r); g.fillStyle = '#5b6678'; g.fill(); } g.fillStyle = '#7c879a'; disc(g, 0, -7.5, 4); g.fill(); disc(g, -6, -4.5, 3); g.fill(); },
+  blue(g, t) { // the pigeon, well done
+    g.strokeStyle = '#3a3c42'; g.lineWidth = 1.2; g.lineCap = 'round'; g.beginPath(); for (const x of [-4, 1, 5]) { g.moveTo(x, -4); g.bezierCurveTo(x - 3, -7, x + 3, -8, x + Math.sin(t * 3 + x), -12); } g.stroke();
+    g.strokeStyle = OUT; g.lineWidth = 3; g.beginPath(); g.moveTo(5, 2); g.lineTo(10, -3); g.moveTo(3, 1); g.lineTo(7, -5); g.stroke(); g.strokeStyle = '#d8cdb8'; g.lineWidth = 1.5; g.stroke();
+    g.beginPath(); g.ellipse(0, 4, 8, 5, -0.1, 0, Math.PI * 2); ol(g, '#8a4a26', 1.3); g.beginPath(); g.ellipse(-1.5, 2.6, 4.5, 2, -0.1, 0, Math.PI * 2); g.fillStyle = 'rgba(240,180,110,0.45)'; g.fill();
+    disc(g, -8, 0.5, 2.8); ol(g, '#3a3c42', 1.1); poly(g, [[-10.5, 0], [-13, 1.5], [-10, 2]]); ol(g, '#d9a73a', 0.8); g.strokeStyle = '#ebe7df'; g.lineWidth = 0.7; g.beginPath(); g.moveTo(-9, -0.6); g.lineTo(-7.4, 1); g.moveTo(-7.4, -0.6); g.lineTo(-9, 1); g.stroke();
+  },
+  ball(g, t) { disc(g, 0, 0, 10); g.fillStyle = 'rgba(111,179,214,0.28)'; g.fill(); g.strokeStyle = '#cfe9f7'; g.lineWidth = 1.2; g.beginPath(); for (let i = 0; i < 5; i++) { const a = t * 4 + i * 1.257; g.moveTo(Math.cos(a) * 4, Math.sin(a) * 4); g.lineTo(Math.cos(a + 0.35) * 8, Math.sin(a + 0.35) * 8); g.lineTo(Math.cos(a + 0.1) * 11, Math.sin(a + 0.1) * 11); } g.stroke(); disc(g, 0, 0, 5.5); ol(g, '#f4e7a8', 1.2); disc(g, -1.4, -1.4, 2); g.fillStyle = '#fffdf0'; g.fill(); },
+  dogs(g, t) { g.strokeStyle = 'rgba(247,240,215,0.9)'; g.lineWidth = 1.2; disc(g, 0, 0, 9.5); g.stroke(); for (const [x, r] of [[-9.5, 2.3], [9.5, 2.3], [0, 4.2]]) { disc(g, x, 0, r); ol(g, x ? '#f7d9a0' : '#f2c230', 1.1); } g.strokeStyle = '#c8553a'; g.lineWidth = 0.9; g.beginPath(); g.arc(-9.5, 0, 3.4, -1, 1); g.moveTo(9.5 - 1.84, -2.86); g.arc(9.5, 0, 3.4, Math.PI + 1, Math.PI - 1, true); g.stroke(); },
+  white(g, t) { g.strokeStyle = '#e8eef4'; g.lineCap = 'round'; for (const [y, w, l] of [[-8, 9, 2.2], [-3, 7, 2], [2, 5, 1.8], [6.5, 3, 1.6], [10, 1.4, 1.4]]) { g.lineWidth = l; g.beginPath(); g.ellipse(Math.sin(t * 3 + y) * 1.5, y, w, 1.8, 0, 0.3, Math.PI * 1.75); g.stroke(); } flakes(g, 9, 22, 22, t); },
+  tsnow(g, t) { // the snowman after the bolt
+    disc(g, 0, 6.5, 5.5); ol(g, '#e8edf2', 1.2); disc(g, 0, -1.5, 4); ol(g, '#e8edf2', 1.2); g.fillStyle = 'rgba(90,110,140,0.25)'; g.beginPath(); g.arc(0, 6.5, 5.5, -0.8, 1.6); g.fill();
+    g.fillStyle = '#23262d'; for (const [x, y] of [[-1.8, -2.5], [1, -2.5], [-0.5, 4.5], [-0.5, 7.5]]) g.fillRect(x, y, 1.2, 1.2); poly(g, [[0, -1.2], [5, 0], [0, 0.4]]); ol(g, '#d9772e', 0.7);
+    g.save(); g.translate(0, -5); g.rotate(-0.25); g.fillStyle = OUT; g.fillRect(-5, -0.5, 10, 1.6); boxp(g, -3, -5, 6, 4.8); ol(g, '#3a3c42', 1); g.fillStyle = '#e0592c'; g.fillRect(-1.5, -5.4, 1.4, 1); g.fillRect(1, -5.4, 1, 1); g.restore();
+    g.strokeStyle = OUT; g.lineWidth = 1.2; g.beginPath(); g.moveTo(-5, 4); g.lineTo(-10, 0); g.moveTo(5, 4); g.lineTo(10, -1); g.stroke();
+  },
+  hail(g, t) { for (const [x, y, r] of [[-6, 7, 3.6], [1.5, 7.5, 3.2], [7.5, 7, 3], [-2, 2, 3.4], [4.5, 2, 3], [0, -6, 2.6], [-8, -3, 2]]) { disc(g, x, y, r); ol(g, '#dfe8f0', 1); disc(g, x - r * 0.3, y - r * 0.3, r * 0.35); g.fillStyle = '#fff'; g.fill(); } },
+};
+// one jar: glass, lid, and inside either the caught weather or the two tools it needs
+function drawJar(g, o, x, y, h, open) { // x middle, y bottom
+  const w = h * 0.76, r = w * 0.16, n = jarred(o.id), t = 1.3, glass = () => { g.beginPath(); g.moveTo(x - w * 0.34, y - h * 0.84); g.quadraticCurveTo(x - w * 0.34, y - h * 0.76, x - w / 2, y - h * 0.68); g.lineTo(x - w / 2, y - r); g.quadraticCurveTo(x - w / 2, y, x - w / 2 + r, y); g.lineTo(x + w / 2 - r, y); g.quadraticCurveTo(x + w / 2, y, x + w / 2, y - r); g.lineTo(x + w / 2, y - h * 0.68); g.quadraticCurveTo(x + w * 0.34, y - h * 0.76, x + w * 0.34, y - h * 0.84); g.closePath(); };
+  g.save(); g.lineJoin = 'round';
+  glass(); g.fillStyle = n ? '#8b9ba6' : open ? '#272a30' : '#1b1a1c'; g.fill();
+  if (n) { g.save(); g.clip(); g.fillStyle = 'rgba(30,40,52,0.35)'; g.fillRect(x - w / 2, y - h * 0.24, w, h * 0.24); g.translate(x, y - h * 0.36); g.scale(h * 0.62 / 24, h * 0.62 / 24); FIG[o.id](g, t); g.restore(); }
+  else if (open) { drawIcon(o.a, x - w * 0.2, y - h * 0.5, h * 0.155, g); drawIcon(o.b, x + w * 0.2, y - h * 0.22, h * 0.155, g); }
+  glass(); g.lineWidth = Math.max(1, h * 0.035); g.strokeStyle = n ? OUT : open ? '#6a7078' : '#3a3836'; g.stroke();
+  g.fillStyle = `rgba(255,255,255,${n ? 0.35 : 0.1})`; g.fillRect(x - w * 0.4, y - h * 0.62, Math.max(1, w * 0.06), h * 0.42);
+  const lid = n ? (jarCount() === ODD.length ? '#d9a73a' : '#8a5a34') : open ? '#4a3a30' : '#2c2622';
+  g.beginPath(); g.rect(x - w * 0.4, y - h, w * 0.8, h * 0.17); g.fillStyle = lid; g.fill(); g.lineWidth = 1; g.strokeStyle = OUT; g.stroke(); g.fillStyle = 'rgba(255,255,255,0.2)'; g.fillRect(x - w * 0.4, y - h, w * 0.8, 1);
+  g.restore();
+}
+// the cellar under the town: a shelf dug into the soil, baked again only when a jar changes
+const CEL = { key: '', c: null, x: 0, y: 0, w: 0, h: 0, cols: 10, jh: 40, cw: 40, ch: 50 };
+function jarSpot(i) { return { x: CEL.x + CEL.cw * (i % CEL.cols + 0.5) + CEL.pad, y: CEL.y + CEL.ch * (Math.floor(i / CEL.cols) + 1) - 6 }; }
+function drawCellar() {
+  if ($('hud').hidden) return;
+  const bar = L.H - L.ground - L.groundH, top = L.ground + 32, hgt = L.H - bar - top - 5;
+  if (hgt < 34) return;
+  const hold = game.odd.filter((o) => o.first && o.t < 2).map((o) => o.id), key = `${game.season.id}:${L.W}:${L.H}:${L.dpr}:${Math.round(top)}:${ODD.map((o) => (jarred(o.id) && !hold.includes(o.id) ? 1 : 0)).join('')}`;
+  if (key !== CEL.key) {
+    const rows = hgt >= 100 && L.W < 620 ? 2 : 1, cols = ODD.length / rows, w = Math.min(L.W - 12, cols * 92 + 16), h = Math.min(hgt, rows * 84);
+    Object.assign(CEL, { key, cols, pad: 8, w, h, x: (L.W - w) / 2, y: top + (hgt - h) / 2, cw: (w - 16) / cols, ch: h / rows });
+    CEL.jh = Math.min(CEL.ch - 13, 62, (CEL.cw - 6) / 0.8);
+    const d = L.dpr, c = mkCanvas(w * d, h * d), g = c.getContext('2d'), rnd = mulberry(71); g.scale(d, d);
+    g.fillStyle = '#120f0e'; g.fillRect(0, 0, w, h);
+    for (let y = 0, row = 0; y < h; y += 7, row++) for (let x = row % 2 ? -8 : 0; x < w; x += 16) { g.fillStyle = shade('#2b211c', rnd() * 0.07 - 0.12); g.fillRect(x + 0.5, y + 0.5, 15, 6); }
+    for (let k = 0; k < w * h / 40; k++) { g.fillStyle = rnd() < 0.5 ? 'rgba(255,255,255,0.03)' : 'rgba(0,0,0,0.25)'; g.fillRect(rnd() * w, rnd() * h, 1, 1); }
+    g.fillStyle = 'rgba(0,0,0,0.4)'; g.fillRect(0, 0, w, 5);
+    for (let r = 0; r < rows; r++) { const y = CEL.ch * (r + 1) - 6; g.fillStyle = '#5a4130'; g.fillRect(0, y, w, 4); g.fillStyle = 'rgba(255,230,190,0.2)'; g.fillRect(0, y, w, 1); g.fillStyle = 'rgba(0,0,0,0.5)'; g.fillRect(0, y + 4, w, 2); for (let x = rnd() * 40; x < w; x += 30 + rnd() * 50) { g.fillStyle = 'rgba(0,0,0,0.3)'; g.fillRect(x, y + 1.5, 9, 0.8); } }
+    g.strokeStyle = OUT; g.lineWidth = 2; g.strokeRect(1, 1, w - 2, h - 2);
+    const saved = profile.jars; profile.jars = Object.assign({}, saved); for (const id of hold) delete profile.jars[id]; // a jar fills when the weather arrives in it
+    ODD.forEach((o, i) => { const s = jarSpot(i); drawJar(g, o, s.x - CEL.x, s.y - CEL.y, CEL.jh, oddIn(o, game.season)); });
+    profile.jars = saved; CEL.c = c;
+  }
+  ctx.drawImage(CEL.c, CEL.x, CEL.y, CEL.w, CEL.h);
+}
+// a first catch is sucked down into its jar
+function drawCatch() {
+  for (const o of game.odd) {
+    if (!o.first || $('hud').hidden || !CEL.c) continue;
+    const i = ODD.findIndex((q) => q.id === o.id), s = jarSpot(i), ty = s.y - CEL.jh * 0.45;
+    if (o.t > 1.2 && o.t < 2 && !REDUCED) for (let n = 0; n < 14; n++) {
+      const k = clamp((o.t - 1.2) / 0.55 - n * 0.03, 0, 1), e = k * k, x = o.x + (s.x - o.x) * e + Math.sin(k * 9 + n) * 26 * (1 - k), y = L.cloudY + (ty - L.cloudY) * e;
+      if (k > 0 && k < 1) { ctx.fillStyle = OUT; ctx.fillRect(x - 3, y - 3, 6, 6); ctx.fillStyle = n % 3 ? '#cfe0ee' : '#f2c230'; ctx.fillRect(x - 2, y - 2, 4, 4); }
+    }
+    if (o.t >= 2) { const k = clamp((o.t - 2) / 0.5, 0, 1); ctx.strokeStyle = `rgba(242,194,48,${(clamp((ODD_T - o.t) * 1.5, 0, 1)).toFixed(2)})`; ctx.lineWidth = 2; const p = REDUCED ? 3 : 3 + (1 - k) * 12; ctx.strokeRect(s.x - CEL.jh * 0.38 - p, s.y - CEL.jh - p, CEL.jh * 0.76 + p * 2, CEL.jh + p * 2); }
+  }
+}
+// what the town sees of it, for a few seconds
+function drawOdds() {
+  for (const o of game.odd) {
+    const t = o.t, f = clamp(Math.min(t * 4, (ODD_T - t) * 2), 0, 1), k = clamp(L.icon / 32, 0.95, 1.8), dir = o.x < L.W / 2 ? 1 : -1, G = L.ground, m = REDUCED ? 0.6 : t; // m: reduced motion shows one still picture
+    const fig = (id, x, y, s, rot = 0, flip = 1) => { ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s * flip, s); FIG[id](ctx, m); ctx.restore(); };
+    ctx.save(); ctx.globalAlpha = f;
+    if (o.id === 'foxes') {
+      const x = o.x + dir * m * L.W * 0.09, y = G + 13 - 8 * k;
+      ctx.strokeStyle = 'rgba(247,212,96,0.8)'; ctx.lineWidth = 1.5; ctx.beginPath(); for (let i = 0; i < 26; i++) { const rx = o.x + ((i * 53) % 100 / 50 - 1) * L.R, ry = L.cloudY + 20 + ((i * 71 + m * 420) % Math.max(60, G - L.cloudY - 30)); ctx.moveTo(rx, ry); ctx.lineTo(rx, ry + 9); } ctx.stroke();
+      for (const [dx, hat] of [[-13, 'veil'], [13, 'top']]) { ctx.save(); ctx.translate(x + dir * dx * k, y); ctx.scale(k * dir, k); foxFig(ctx, m + dx, hat); ctx.restore(); }
+      ctx.save(); ctx.translate(x, y - 17 * k); ctx.scale(k * 1.5, k * 1.1); umbrella(ctx, '#3f6a8f'); ctx.restore();
+    } else if (o.id === 'squall') {
+      ctx.strokeStyle = 'rgba(61,109,148,0.7)'; ctx.lineWidth = 1.5; ctx.beginPath(); for (let i = 0; i < 40; i++) { const rx = ((i * 97 + m * 600) % (L.W + 60)), ry = L.cloudY + ((i * 61) % Math.max(60, G - L.cloudY)); ctx.moveTo(dir > 0 ? rx : L.W - rx, ry); ctx.lineTo((dir > 0 ? rx : L.W - rx) - dir * 20, ry - 5); } ctx.stroke();
+      ['#b8443a', '#3f7f8c', '#d9a73a', '#6b5a8e'].forEach((c, i) => { ctx.save(); ctx.translate(o.x + dir * (m * (110 + i * 38) - i * 34), G - 60 - i * 34 - Math.sin(m * 3 + i) * 26); ctx.rotate(dir * (m * (2 + i * 0.7) + i)); ctx.scale(k, k); umbrella(ctx, c); ctx.restore(); });
+    } else if (o.id === 'balloon') fig('balloon', o.x + dir * m * 16, G - 30 - (G - 60) * Math.pow(m / ODD_T, 1.4) * 0.9, k * 1.7, Math.sin(m * 2) * 0.06);
+    else if (o.id === 'thunder' || o.id === 'tsnow') {
+      const snow = o.id === 'tsnow', rnd2 = mulberry(Math.floor(o.x) + 5);
+      [0.05, 0.75, 1.5].forEach((t0, i) => { const a = REDUCED ? 0.7 : clamp(1 - (t - t0) * 2.4, 0, 1); let x = o.x + (i - 1) * L.R * 0.9, y = L.cloudY + 10; ctx.beginPath(); ctx.moveTo(x, y); while (y < G - 40) { x += (rnd2() - 0.5) * 40; y += 16 + rnd2() * 16; ctx.lineTo(x, y); } if (t < t0 && !REDUCED) return; ctx.globalAlpha = f * a; ctx.strokeStyle = OUT; ctx.lineWidth = 6; ctx.stroke(); ctx.strokeStyle = snow ? '#cfe0ee' : '#f7d460'; ctx.lineWidth = 3; ctx.stroke(); });
+      ctx.globalAlpha = f; if (snow) { fig('tsnow', o.x, G + 4 - 8 * k, k * 1.25); ctx.fillStyle = 'rgba(60,62,70,0.6)'; for (let i = 0; i < 4; i++) { const p = (m * 0.7 + i / 4) % 1; disc(ctx, o.x + Math.sin(p * 6 + i) * 4, G - 18 * k - p * 34, 2 + p * 5); ctx.fill(); } }
+    } else if (o.id === 'blue') {
+      const h0 = G - L.cloudY - 10, fall = Math.min(1, m / 0.9), after = Math.max(0, m - 0.9), y = G + 6 - (fall < 1 ? h0 * (1 - fall * fall) : Math.abs(Math.sin(after * 6)) * 26 * Math.max(0, 1 - after));
+      ctx.fillStyle = 'rgba(40,42,48,0.5)'; if (fall < 1) for (let i = 1; i < 7; i++) { disc(ctx, o.x + Math.sin(i * 2) * 3, y - i * 13, 2 + i * 0.7); ctx.fill(); }
+      fig('blue', o.x, y - 6, k * 1.2, fall < 1 ? m * 7 : 0); ctx.fillStyle = '#c9ced6'; for (let i = 0; i < 6; i++) { const fy = L.cloudY + 20 + m * (24 + i * 7); ctx.fillRect(o.x + Math.sin(m * 2 + i * 1.7) * 16 + (i - 3) * 9, fy, 5, 2); }
+    } else if (o.id === 'ball') { const p = m / ODD_T; fig('ball', o.x + dir * p * L.W * 0.6, G - L.icon * 1.15 - Math.abs(Math.sin(p * 14)) * 14, k * 1.25); }
+    else if (o.id === 'dogs') {
+      const R = Math.min(L.W * 0.2, 92), y = Math.max(L.cloudY, R + 12); ctx.lineWidth = 7; ctx.strokeStyle = 'rgba(247,240,215,0.45)'; disc(ctx, o.x, y, R); ctx.stroke(); ctx.lineWidth = 2; ctx.strokeStyle = 'rgba(200,85,58,0.6)'; disc(ctx, o.x, y, R - 4); ctx.stroke();
+      for (const s of [-1, 1]) { const x = o.x + s * R; ctx.fillStyle = 'rgba(247,217,160,0.35)'; poly(ctx, [[x, y - 9], [x + s * 60, y], [x, y + 9]]); ctx.fill(); disc(ctx, x, y, 12); ol(ctx, '#f7d9a0', 1.4); disc(ctx, x - 2, y - 2, 6); ctx.fillStyle = '#fff6dc'; ctx.fill(); }
+    } else if (o.id === 'white') {
+      ctx.fillStyle = 'rgba(226,233,240,0.3)'; ctx.fillRect(0, 0, L.W, G + 6); ctx.strokeStyle = 'rgba(250,252,254,0.85)'; ctx.lineWidth = 2; ctx.beginPath();
+      for (let i = 0; i < 90; i++) { const x = (i * 83 + m * (380 + i % 5 * 60)) % (L.W + 60), y = (i * 47) % G; ctx.moveTo(dir > 0 ? x : L.W - x, y); ctx.lineTo((dir > 0 ? x : L.W - x) - dir * (7 + i % 4 * 4), y - 2); } ctx.stroke();
+    } else if (o.id === 'hail') {
+      for (let i = 0; i < 26; i++) { const t0 = (i * 0.083) % 1.9, q = m - t0; if (q < 0) continue; const x = o.x + ((i * 61) % 100 / 50 - 1) * L.R * 1.2, fl = 0.45, y0 = L.cloudY + 14, y = q < fl ? y0 + (G - 4 - y0) * (q / fl) * (q / fl) : G - 4 - Math.abs(Math.sin((q - fl) * 7)) * 34 * Math.max(0, 1 - (q - fl) * 1.2), r = 3 + i % 3; disc(ctx, x + (q > fl ? (i % 2 ? 1 : -1) * (q - fl) * 14 : 0), y, r); ol(ctx, '#dfe8f0', 1); ctx.fillStyle = '#fff'; ctx.fillRect(x - 1, y - r * 0.5, 1.5, 1.5); }
+    }
+    ctx.restore();
+  }
+}
+
 function drawGhost() {
   // where the selected tool would land (shown while dragging)
   const k = drag && drag.moved ? drag.k : null;
@@ -1038,7 +1256,7 @@ function drawGhost() {
   ctx.globalAlpha = 1;
 }
 function drawHint() {
-  if (!game.hint || !game.running) return;
+  if (!game.hint || !game.running || game.call) return;
   const b = game.town.find((x) => x.req);
   const text = game.hint === 1 ? (b ? `Pick ${TOOLS[b.req.need].name} below, then tap the sky above the ${b.B.name.toLowerCase()}` : 'Wait for someone to ask for weather…') : 'Keep it there until the green ring is full';
   ctx.font = `600 ${Math.round(Math.min(15, L.W * 0.036))}px ${BODY}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
@@ -1048,11 +1266,12 @@ function drawHint() {
   ctx.fillStyle = '#ebe7df'; ctx.fillText(text, L.W / 2 + 2, y + 1, L.W - 34);
 }
 function drawFrame() {
-  const shk = game.shake > 0 ? game.shake : 0;
+  const shk = game.shake > 0 && !REDUCED ? game.shake : 0;
   ctx.setTransform(L.dpr, 0, 0, L.dpr, shk ? (Math.random() - 0.5) * shk * L.dpr : 0, shk ? (Math.random() - 0.5) * shk * L.dpr : 0);
   drawSky(); drawGround();
+  drawCellar();
   for (const b of game.town) drawBuilding(b);
-  drawWeather();
+  drawWeather(); drawOdds();
   for (const p of game.parts) { ctx.globalAlpha = clamp(p.life / p.max, 0, 1); ctx.fillStyle = p.c; if (p.rain) ctx.fillRect(p.x, p.y, 1.5, 9); else ctx.fillRect(p.x - p.s / 2, p.y - p.s / 2, p.s, p.s); }
   ctx.globalAlpha = 1;
   for (const f of game.floats) {
@@ -1062,7 +1281,7 @@ function drawFrame() {
     const x = clamp(f.x, 70, L.W - 70); ctx.fillStyle = 'rgba(8,9,12,0.85)'; ctx.fillText(f.t, x + 1, f.y + 1.5); ctx.fillStyle = f.c; ctx.fillText(f.t, x, f.y);
   }
   ctx.globalAlpha = 1;
-  drawHoming();
+  drawHoming(); drawCatch();
   drawGhost(); drawHint();
   ctx.setTransform(L.dpr, 0, 0, L.dpr, 0, 0);
   // streak meter, calls and festival plate
@@ -1080,13 +1299,13 @@ function drawFrame() {
     game.call.t += 1 / 60; const c = game.call, a = clamp(1.4 - c.t, 0, 1), sc = 1 + Math.max(0, 0.18 - c.t) * 2;
     ctx.save(); ctx.translate(L.W / 2, L.H * 0.36); ctx.scale(sc, sc); ctx.rotate(-0.04); ctx.globalAlpha = a;
     const fs = Math.round(Math.min(48, L.W / 10)); ctx.font = `${fs}px ${DISPLAY}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    const tw = ctx.measureText(c.text).width + fs * 0.9;
+    let tw = ctx.measureText(c.text).width + fs * 0.9; if (tw > L.W - 24) { ctx.scale((L.W - 24) / tw, (L.W - 24) / tw); }
     ctx.fillStyle = 'rgba(11,13,17,0.78)'; ctx.fillRect(-tw / 2, -fs * 0.72, tw, fs * 1.44);
     ctx.strokeStyle = '#f2c230'; ctx.lineWidth = 2; ctx.strokeRect(-tw / 2 + 4, -fs * 0.72 + 4, tw - 8, fs * 1.44 - 8);
     ctx.fillStyle = '#f2c230'; ctx.fillText(c.text, 0, fs * 0.04);
     ctx.restore(); ctx.globalAlpha = 1; if (c.t > 1.4) game.call = null;
   }
-  if (game.flash > 0) { ctx.fillStyle = `rgba(255,248,225,${game.flash * 1.1})`; ctx.fillRect(0, 0, L.W, L.H); }
+  if (game.flash > 0 && !REDUCED) { ctx.fillStyle = `rgba(255,248,225,${game.flash * 1.1})`; ctx.fillRect(0, 0, L.W, L.H); }
 }
 
 // ---------- start screen attract + game feel (2026-12-23). Visual only: the demo runs only while no season is running
@@ -1133,7 +1352,7 @@ function drawHoming() {
 // the attract loop: a neighbour asks, the sky answers with the right weather, the house hops and a score pops up
 const D = { t: 1, b: null, stage: 'wait' };
 function resetAttract() {
-  Object.assign(game, { weather: [], parts: [], floats: [], wind: 0, windTarget: 0, flash: 0, shake: 0, call: null, festival: 0, streak: 0 });
+  Object.assign(game, { weather: [], parts: [], floats: [], wind: 0, windTarget: 0, flash: 0, shake: 0, call: null, festival: 0, streak: 0, odd: [] });
   for (const b of game.town) { b.req = null; b.burnT = 0; b.happyT = 0; b.angryT = 0; b.wet = 0; b.spin = 0; }
   D.t = 1; D.b = null; D.stage = 'wait'; homers.length = 0;
 }
@@ -1189,6 +1408,7 @@ cv.addEventListener('pointerdown', (e) => {
     // tapped the sky without a tool: if exactly one tool fits the request below, use it
     const b = game.town.filter((t) => t.req).sort((a, c) => Math.abs(a.x - x) - Math.abs(c.x - x))[0];
     if (b && Math.abs(b.x - x) < L.spacing * 0.5 && game.season.tools.includes(b.req.need) && !(game.cooldown[b.req.need] > 0)) { drop(b.req.need, x); return; }
+    if (b && Math.abs(b.x - x) < L.spacing * 0.5 && game.cooldown[b.req.need] > 0) { Sound.nope(); toast(`${TOOLS[b.req.need].name} is still recharging`); return; }
     toast('Pick a tool at the bottom first'); return;
   }
   if (drop(game.selected, x) && game.selected === 'rainbow') game.selected = null;
@@ -1202,21 +1422,21 @@ document.addEventListener('gesturestart', (e) => e.preventDefault());
 
 // ---------- menus
 function showStart() {
-  ['screenSeasons', 'screenOver', 'screenShop', 'screenPause'].forEach((id) => { $(id).hidden = true; });
-  $('bankStart').textContent = fmt(profile.bank); $('screenStart').hidden = false; renderLeaderboard();
+  ['screenSeasons', 'screenOver', 'screenShop', 'screenPause', 'screenCellar'].forEach((id) => { $(id).hidden = true; });
+  $('bankStart').textContent = fmt(profile.bank); $('jarStart').textContent = jarCount(); $('screenStart').hidden = false; renderLeaderboard();
   if (!game.town.length) { game.season = SEASONS[0]; game.town = makeTown(SEASONS[0]); }
   resetAttract(); layout();
-  const best = Math.max(0, ...Object.values(profile.best || {})), stars = Object.values(profile.stars || {}).reduce((a, b) => a + b, 0);
+  const best = Math.max(0, ...Object.values(profile.best || {})), stars = SEASONS.reduce((a, s) => a + (s.endless ? 0 : profile.stars[s.id] || 0), 0);
   $('bestChip').innerHTML = best ? `Best <b>${fmt(best)}</b> · <b>${stars}</b>/12 stars` : ''; $('bestChip').hidden = !best;
   { const pref = store.get(HOW_KEY, null); $('howFold').open = pref ? pref === 'open' : !profile.tutorial; }
 }
 const unlocked = (i) => i === 0 || (profile.stars[SEASONS[i - 1].id] || 0) >= 1;
 function showSeasons() {
-  ['screenStart', 'screenOver', 'screenShop'].forEach((id) => { $(id).hidden = true; });
+  ['screenStart', 'screenOver', 'screenShop', 'screenCellar'].forEach((id) => { $(id).hidden = true; });
   const box = $('seasons'); box.innerHTML = '';
   SEASONS.forEach((s, i) => {
     const st = profile.stars[s.id] || 0, open = unlocked(i);
-    const b = mk('button', 'season', `<b>${s.name}</b><span class="stars">${s.endless ? (profile.best[s.id] ? `BEST ${fmt(profile.best[s.id])}` : 'ENDLESS') : starsHTML(st)}</span><span>${open ? s.text : `Locked: earn a star in ${SEASONS[i - 1].name}.`}</span>`);
+    const b = mk('button', 'season', `<b>${s.name}</b><span class="stars">${s.endless ? (profile.best[s.id] ? `BEST ${fmt(profile.best[s.id])}` : 'ENDLESS') : starsHTML(st)}</span><span>${open ? s.text : `Locked: earn a star in ${SEASONS[i - 1].name}.`}</span>${open ? `<span class="stars">JARS ${ODD.filter((o) => oddIn(o, s) && jarred(o.id)).length}/${ODD.filter((o) => oddIn(o, s)).length}</span>` : ''}`);
     b.disabled = !open; b.setAttribute('data-season', s.id);
     b.addEventListener('click', () => startSeason(s));
     box.appendChild(b);
@@ -1237,13 +1457,40 @@ function showShop(from) {
   }
   $('screenShop').hidden = false;
 }
+// ---------- the cellar screen and the jars on the season-over screen
+function jarCanvas(o, open) { const c = mkCanvas(104, 128), g = c.getContext('2d'); g.scale(2, 2); drawJar(g, o, 26, 62, 58, open); c.setAttribute('aria-hidden', 'true'); return c; }
+let cellarFrom = 'screenStart';
+function showCellar(from) {
+  cellarFrom = from; ['screenStart', 'screenSeasons', 'screenOver'].forEach((id) => { $(id).hidden = true; });
+  const box = $('jarList'); box.innerHTML = '';
+  for (const o of ODD) {
+    const n = jarred(o.id), el = mk('div', n ? 'jarc' : 'jarc empty'), names = SEASONS.filter((s) => oddIn(o, s)).map((s) => (s.endless ? 'Chaos' : s.name));
+    el.appendChild(jarCanvas(o, true));
+    el.appendChild(mk('div', '', `<b>${n ? o.name : 'Empty jar'}</b><span>${n ? o.text : `Possible in ${names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}` : names[0]}.`}</span><small>${SKY_NAME(o.a)} + ${SKY_NAME(o.b)}${n ? ` · seen ${n}×` : ''}</small>`));
+    box.appendChild(el);
+  }
+  $('screenCellar').hidden = false; $('screenCellar').scrollTop = 0;
+}
+function renderOverJars() {
+  const box = $('overJars'), fresh = ODD.filter((o) => game.newJars.includes(o.id)), next = ODD.find((o) => !jarred(o.id) && oddIn(o, game.season)); box.innerHTML = '';
+  const row = (o, title, text) => { const el = mk('div'); el.appendChild(jarCanvas(o, true)); el.appendChild(mk('div', '', `<b>${title}</b><span>${text}</span>`)); box.appendChild(el); };
+  for (const o of fresh) row(o, o.name, 'In the cellar now. 100 sunshine on top.');
+  if (next) row(next, 'Still an empty jar', next.a === 'storm' ? 'Send a bolt into a storm front.' : `${SKY_NAME(next.a)} and ${SKY_NAME(next.b).toLowerCase()} over the same spot.`);
+  box.hidden = !box.children.length;
+}
+$('btnCellar').addEventListener('click', () => showCellar('screenStart'));
+$('btnCellar2').addEventListener('click', () => showCellar('screenSeasons'));
+$('btnCellarBack').addEventListener('click', () => { $('screenCellar').hidden = true; if (cellarFrom === 'screenSeasons') showSeasons(); else showStart(); });
+
 $('btnPlay').addEventListener('click', () => { Sound.init(); profile.tutorial ? showSeasons() : startSeason(SEASONS[0]); });
 $('btnShop').addEventListener('click', () => showShop('screenStart'));
 $('btnShop2').addEventListener('click', () => showShop('screenSeasons'));
 $('btnShop3').addEventListener('click', () => showShop('screenOver'));
 $('btnShopBack').addEventListener('click', () => { $('screenShop').hidden = true; if (shopFrom === 'screenSeasons') showSeasons(); else if (shopFrom === 'screenOver') $('screenOver').hidden = false; else showStart(); });
 $('btnSeasonsBack').addEventListener('click', showStart);
-$('btnAgain').addEventListener('click', () => startSeason(game.season));
+let overAt = 0; // a tap meant for the sky must not land on a button of the screen that just opened
+$('btnAgain').addEventListener('click', () => { if (performance.now() - overAt > 500) startSeason(game.season); });
+$('btnOnward').addEventListener('click', () => { const n = SEASONS[SEASONS.indexOf(game.season) + 1]; if (n && performance.now() - overAt > 500) startSeason(n); });
 $('btnNext').addEventListener('click', showSeasons);
 
 // ---------- world leaderboard (the shared Cloudflare Worker; only the public GitHub version can reach it)

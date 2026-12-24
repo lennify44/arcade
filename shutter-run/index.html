@@ -86,7 +86,7 @@ body {
 .toast { position: absolute; left: 50%; top: 24%; transform: translateX(-50%); width: max-content; max-width: 90%; padding: 0.45em 1.1em; background: rgba(8, 9, 12, 0.8); border-radius: 3px; font: 700 14px var(--font-body); letter-spacing: 0.16em; text-transform: uppercase; color: var(--film); text-align: center; pointer-events: none; }
 .toast span { display: block; font-weight: 600; font-size: 14px; letter-spacing: 0.02em; text-transform: none; color: var(--paper); }
 .polaroid { position: absolute; right: max(12px, env(safe-area-inset-right)); top: calc(max(8px, env(safe-area-inset-top)) + 54px); width: 132px; padding: 7px 7px 7px; background: #e6e0d4; border-radius: 2px; box-shadow: 0 1px 0 rgba(0, 0, 0, 0.4), 0 8px 16px rgba(0, 0, 0, 0.35); transform: rotate(3deg); pointer-events: none; text-align: center; color: #16121a; transition: opacity 0.4s; }
-.polaroid .pic { height: 66px; overflow: hidden; background: #2c3850; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.35); }
+.polaroid .pic { height: 83px; overflow: hidden; background: #2c3850; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.35); }
 .polaroid b { display: block; margin-top: 5px; font-family: var(--font-display); font-weight: 400; font-size: 22px; line-height: 1; }
 .polaroid span { display: block; font-size: 12px; line-height: 1.3; color: #5c5660; }
 .polaroid .stars { display: flex; justify-content: center; gap: 2px; min-height: 0; margin-top: 3px; color: #c0701e; }
@@ -133,9 +133,21 @@ kbd { font: 500 12px var(--font-mono); color: var(--paper); border: 1px solid #4
 .item button { justify-self: start; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 16px; border: 1px solid var(--film); border-radius: 3px; cursor: pointer; background: var(--film); color: #1a0f06; font: 700 13px var(--font-body); letter-spacing: 0.14em; text-transform: uppercase; }
 .item button .coin-ic { color: #1a0f06; }
 .item button:disabled { opacity: 0.35; cursor: default; }
-.album { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; }
+.album { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
 .card { padding: 6px 6px 8px; background: #171a20; border: 1px solid var(--line); border-radius: 4px; text-align: center; }
-.card .pic { height: 58px; overflow: hidden; border-radius: 2px; background: #2c3850; }
+.card .pic { aspect-ratio: 10 / 7; overflow: hidden; border-radius: 2px; background: #2c3850; }
+/* results: the best picture of the run next to the title, and the ten boards as a strip */
+.over-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 14px; }
+.over-head > div { display: grid; gap: 8px; }
+.shot { width: 148px; margin: 0 6px 0 0; padding: 7px; background: #e6e0d4; border-radius: 2px; box-shadow: 0 1px 0 rgba(0, 0, 0, 0.4), 0 8px 16px rgba(0, 0, 0, 0.35); transform: rotate(2.5deg); color: #16121a; font-size: 13px; line-height: 1.2; text-align: center; }
+.shot .pic { height: 94px; margin-bottom: 5px; overflow: hidden; background: #2c3850; }
+.boards { display: grid; gap: 7px; }
+.boards ol { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 4px; max-width: 360px; margin: 0; padding: 0; list-style: none; }
+.boards li { aspect-ratio: 10 / 8; overflow: hidden; border: 1px solid #4a505c; border-radius: 2px; background: #171a20; }
+.boards li.up { border-color: #8a7a68; }
+.boards li.fresh { outline: 2px solid var(--film); outline-offset: 1px; }
+.boards p { margin: 0; font-size: 15px; line-height: 1.35; color: var(--dim); }
+.boards b { color: var(--paper); font-weight: 600; }
 .card.locked .pic { filter: grayscale(1) brightness(0.3); }
 .card b { display: block; margin-top: 6px; font-size: 13px; font-weight: 600; line-height: 1.15; color: var(--paper); }
 .card.locked b { color: var(--dim); }
@@ -163,7 +175,7 @@ kbd { font: 500 12px var(--font-mono); color: var(--paper); border: 1px solid #4
 .lb-row input { width: 12em; max-width: 100%; min-height: 44px; padding: 6px 10px; border: 1px solid #4a505c; border-radius: 3px; background: #171a20; color: var(--paper); font: 600 16px var(--font-body); }
 .tip { margin: 0; font-size: 14px; color: var(--dim); }
 .icon-btn:focus-visible, .btn:focus-visible, .link-btn:focus-visible, .item button:focus-visible, .lb-tabs button:focus-visible, .lb-row input:focus-visible { outline: 2px solid var(--paper); outline-offset: 3px; }
-@media (max-height: 520px) { .logo { font-size: clamp(44px, 7vw, 60px); } .logo.sm { font-size: clamp(36px, 6vw, 54px); } .lede { font-size: 15px; max-width: 64ch; } .menu > div:first-child { gap: 11px; } .screen { padding-block: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-bottom)); } .polaroid { width: 118px; top: calc(max(8px, env(safe-area-inset-top)) + 50px); } .polaroid .pic { height: 54px; } }
+@media (max-height: 520px) { .logo { font-size: clamp(44px, 7vw, 60px); } .logo.sm { font-size: clamp(36px, 6vw, 54px); } .lede { font-size: 15px; max-width: 64ch; } .menu > div:first-child { gap: 11px; } .screen { padding-block: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-bottom)); } .polaroid { width: 118px; top: calc(max(8px, env(safe-area-inset-top)) + 50px); } .polaroid .pic { height: 73px; } }
 /* ---------- start screen (design pass 2): live attract scene on top, title over its lower edge, PLAY in the thumb zone */
 .screen.start-screen { display: block; padding: 0; overflow-x: hidden; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
 .start { position: relative; max-width: 460px; margin: 0 auto; padding-inline: max(20px, env(safe-area-inset-left)) max(20px, env(safe-area-inset-right)); }
@@ -238,6 +250,14 @@ kbd { font: 500 12px var(--font-mono); color: var(--paper); border: 1px solid #4
 .polaroid.snap { animation: pol-in 0.32s cubic-bezier(0.2, 1.5, 0.4, 1); }
 @keyframes pol-in { from { transform: rotate(-4deg) translateY(-14px) scale(1.15); } }
 @media (prefers-reduced-motion: reduce) { .polaroid.snap { animation: none; } }
+@media (max-height: 520px) and (min-width: 600px) { /* phone on its side: picture and boards move to the right, Run again stays in view */
+  #screenOver .menu { grid-template-columns: minmax(0, 1fr); }
+  .over-main { grid-template-columns: minmax(0, 1fr) minmax(0, 300px); column-gap: 36px; }
+  .over-head { display: contents; }
+  .over-head > div { grid-area: 1 / 1; align-content: start; } .over-main .shot { grid-area: 1 / 2 / span 2; justify-self: center; align-self: start; width: 186px; margin: 0; } .over-main .shot .pic { height: 120px; }
+  .stats-wrap { grid-area: 2 / 1; display: flex; flex-direction: row-reverse; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 6px 14px; } .stats-wrap .stats { gap: 6px 20px; } .stats-wrap .stamp { font-size: 17px; margin: 0; } .over-main .boards { grid-area: 3 / 2 / span 3; align-self: start; padding-top: 4px; }
+  .over-main > .play { grid-area: 3 / 1; } .over-main > .over-sec { grid-area: 4 / 1; } .over-main > .lede { grid-area: 5 / 1; } .over-main > .sub-row { grid-area: 6 / 1; }
+}
 </style>
 <!-- /source:head -->
 </head>
@@ -288,6 +308,7 @@ kbd { font: 500 12px var(--font-mono); color: var(--paper); border: 1px solid #4
               <dt class="f">Frame</dt><dd>Centre the subject at its best moment: wings spread, a firework at its peak. Jumping lifts the viewfinder.</dd>
               <dt>Deadline</dt><dd>Good photos buy seconds. An empty frame costs two.</dd>
               <dt class="r">Bump</dt><dd>Chimneys and washing lines knock two frames out of the camera. Skylights break.</dd>
+              <dt class="g">Billboards</dt><dd>Your best picture of each subject hangs on the roofs. Lamps show its stars, empty boards show what is missing.</dd>
               <dt>Film out</dt><dd>Run to the newsroom roof with the red flag.</dd>
             </dl>
           </div>
@@ -335,8 +356,11 @@ kbd { font: 500 12px var(--font-mono); color: var(--paper); border: 1px solid #4
   <section class="screen" id="screenOver" aria-label="Run over" hidden>
     <div class="menu">
       <div class="over-main">
-        <p class="eyebrow" id="overEyebrow">Run over</p>
-        <h1 class="logo sm" id="overTitle">Front page</h1>
+        <div class="over-head">
+          <div><p class="eyebrow" id="overEyebrow">Run over</p>
+          <h1 class="logo sm" id="overTitle">Front page</h1></div>
+          <figure class="shot" id="overPic" hidden><div class="pic" id="overPicBox"></div><figcaption id="overPicCap"></figcaption></figure>
+        </div>
         <div class="stats-wrap">
           <span class="stamp" id="overStamp" hidden>New best</span>
           <dl class="stats" id="overStats">
@@ -345,6 +369,7 @@ kbd { font: 500 12px var(--font-mono); color: var(--paper); border: 1px solid #4
             <div><dt>Fee</dt><dd id="overFee">0</dd></div>
           </dl>
         </div>
+        <div class="boards"><ol id="overBoards" aria-hidden="true"></ol><p id="overNext"></p></div>
         <button class="btn play" id="btnAgain" type="button"><span>Run again</span></button>
         <div class="over-sec"><button class="btn out" id="btnMenu" type="button">Menu</button><button class="btn out" id="btnAlbum3" type="button">Album</button><button class="btn out" id="btnShop3" type="button">Shop</button></div>
         <p class="lede" id="overText"></p>
@@ -365,7 +390,8 @@ kbd { font: 500 12px var(--font-mono); color: var(--paper); border: 1px solid #4
 (() => {
 'use strict';
 const $ = (id) => document.getElementById(id);
-const cv = $('game'), ctx = cv.getContext('2d');
+const cv = $('game'), mainCtx = cv.getContext('2d');
+let ctx = mainCtx; // takePicture() points it at a print for a moment
 const rnd = (a, b) => a + Math.random() * (b - a);
 const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
 const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
@@ -378,6 +404,14 @@ const PROFILE_KEY = 'shutter-run-profile';
 const profile = Object.assign({ bank: 0, best: 0, bestDistrict: 0, album: {}, up: {}, name: '', deviceId: '', muted: false }, store.get(PROFILE_KEY, {}));
 if (!profile.name) profile.name = (store.get('rooftop-roulette-profile', {}) || {}).name || '';
 const saveProfile = () => store.set(PROFILE_KEY, profile);
+// your best picture of every subject: the real frame you shot. It hangs on the billboards along the run and in the album.
+const PHOTO_KEY = 'shutter-run-photos', PW = 300, PH = 210;
+const photos = (() => { const p = store.get(PHOTO_KEY, null); return p && typeof p === 'object' && !Array.isArray(p) ? p : {}; })(), prints = {};
+function keepPicture(kind, q, pic) {
+  if (!pic || (photos[kind] && photos[kind].q >= q)) return false;
+  try { photos[kind] = { q, d: pic.toDataURL('image/jpeg', 0.82) }; } catch (e) { return false; }
+  prints[kind] = pic; store.set(PHOTO_KEY, photos); return true;
+}
 function mk(tag, cls, html) { const e = document.createElement(tag); if (cls) e.className = cls; if (html !== undefined) e.innerHTML = html; if (tag === 'button') e.type = 'button'; return e; }
 
 // ---------- subjects: base points, size, how they move, and when they look their best (pose 0..1)
@@ -394,6 +428,7 @@ const SUBJECTS = {
   moon: { name: 'Moon over the clock', base: 130, r: 28, rare: true },
 };
 const SUBJECT_IDS = Object.keys(SUBJECTS);
+for (const k of SUBJECT_IDS) if (photos[k] && /^data:image\//.test(photos[k].d)) { const im = new Image(); im.onload = () => { prints[k] = im; }; im.src = photos[k].d; } else delete photos[k];
 const PX_PER_M = 20, DISTRICT_M = 500;
 const DISTRICTS = [
   { name: 'Market', sky: ['#7fb8e8', '#ffe2b0'], roof: '#a0634a', pool: ['pigeon', 'pigeon', 'gull', 'cat'], every: [1.8, 3.0], hint: 'Pigeons and gulls. Hold to slow time, let go to shoot.' },
@@ -402,6 +437,7 @@ const DISTRICTS = [
   { name: 'Old Town', sky: ['#e8805a', '#ffd08a'], roof: '#8a4a4a', pool: ['swift', 'heron', 'balloon', 'cat', 'heron'], rare: ['raven', 'moon'], every: [1.6, 2.6], gusts: true, hint: 'Sunset. Something white was seen up here…' },
   { name: 'Fireworks', sky: ['#1a1838', '#4a2a5a'], roof: '#3a3048', pool: ['firework', 'firework', 'firework', 'swift'], rare: ['raven', 'moon'], every: [1.2, 2.0], hint: 'Catch each firework at its burst.' },
 ];
+const homeOf = (kind) => Math.max(0, DISTRICTS.findIndex((D) => D.pool.includes(kind) || (D.rare || []).includes(kind))); // the first district it lives in
 const districtAt = (m) => DISTRICTS[Math.min(DISTRICTS.length - 1, Math.floor(m / DISTRICT_M))];
 const UPGRADES = [
   { id: 'wide', name: 'Wide lens', price: 200, desc: 'A viewfinder a quarter bigger.' },
@@ -464,12 +500,12 @@ function renderMute() {
 $('btnMute').addEventListener('click', () => { profile.muted = !profile.muted; saveProfile(); Sound.init(); Sound.setMuted(profile.muted); renderMute(); });
 
 // ---------- world
-const game = { id: 0, running: false, paused: false, ended: false, t: 0, run: null, roofs: [], items: [], subs: [], genX: 0, film: 12, pts: 0, shots: [], focus: 1, aiming: false, slow: false, district: 0, nextSub: 1, gust: 0, gustT: 8, deliver: null, flash: 0, parts: [], floats: [], camX: 0, stumble: 0, inv: 0 };
+const game = { id: 0, running: false, paused: false, ended: false, t: 0, run: null, roofs: [], items: [], subs: [], genX: 0, film: 12, pts: 0, shots: [], focus: 1, aiming: false, slow: false, district: 0, nextSub: 1, gust: 0, gustT: 8, deliver: null, flash: 0, parts: [], floats: [], camX: 0, camTop: 60, camRoof: 420, stumble: 0, inv: 0, boardN: 0, boardQ: [], bestPic: null, fresh: [] };
 function addRoof(x0, x1, y) { const r = { x0, x1, y }; game.roofs.push(r); return r; }
 function gen(upTo) {
   while (game.genX < upTo) {
     const prev = game.roofs[game.roofs.length - 1], m = game.genX / PX_PER_M, sp = speedAt(m), di = DISTRICTS.indexOf(districtAt(m)), D = DISTRICTS[di];
-    if (!prev) { const r = addRoof(-400, 1500, 420); game.genX = r.x1; continue; }
+    if (!prev) { const r = addRoof(-400, 1500, 420); game.genX = r.x1; addBoard(r, attract.on ? 60 : 520, di); if (attract.on) { addBoard(r, 480, di); addBoard(r, 900, di); } continue; }
     let y = clamp(prev.y + rnd(-80, 100), 300, 520); if (prev.y - y > 90) y = prev.y - 90;
     const maxGap = Math.max(110, reach(y - prev.y, sp) * (0.5 + di * 0.03) - 40);
     const gap = rnd(Math.min(100, maxGap), maxGap), len = rnd(700, 1300);
@@ -487,9 +523,28 @@ function gen(upTo) {
     // a cat on a water tower (decoration behind the roof) and, rarely, the clock tower with the moon above it
     if (D.pool.includes('cat') && Math.random() < 0.3) { const tx = r.x0 + len * rnd(0.35, 0.7); game.items.push({ kind: 'tower', x: tx, w: 60, h: 0, y: r.y, roof: r, deco: true }); game.subs.push(makeSub('cat', tx + 30, r.y - 132)); }
     if (D.rare && Math.random() < 0.1) { const tx = r.x0 + len * 0.5; game.items.push({ kind: 'clock', x: tx, w: 70, h: 0, y: r.y, roof: r, deco: true }); game.subs.push(makeSub('moon', tx + 35, r.y - 330)); }
+    // a billboard where nothing else stands on this roof
+    const own = game.items.filter((it) => it.roof === r), spots = [];
+    for (let bx = r.x0 + 70; bx < r.x1 - BW - 40; bx += 30) if (own.every((it) => it.x > bx + BW + 45 || it.x + it.w < bx - 35)) spots.push(bx);
+    if (spots.length && Math.random() < 0.8) addBoard(r, pick(spots), di);
     if (game.deliver === 'pending' && r.x0 > game.run.x + 600) { game.deliver = r; r.newsroom = true; }
     game.genX = r.x1;
   }
+}
+// billboards: a print of your best picture, or an empty board that shows what is still missing in this district
+const BW = 130, BH2 = 91;
+function addBoard(r, x, di) {
+  const D = DISTRICTS[di]; let sub = game.boardQ.shift();
+  if (!sub) {
+    let pool = [...new Set(D.pool.concat(D.rare || []))]; if (attract.on && SUBJECT_IDS.some((k) => photos[k])) pool = SUBJECT_IDS.filter((k) => photos[k]);
+    sub = pool[game.boardN++ % pool.length];
+  }
+  game.items.push({ kind: 'board', sub, x, w: BW, h: 0, y: r.y, roof: r, deco: true });
+}
+// a new best picture goes up on the next board that is still out of sight, so you run past it seconds later
+function hangNext(kind) {
+  const from = game.run.x + L.W / L.s, it = game.items.find((b) => b.kind === 'board' && b.x > from);
+  if (it) it.sub = kind; else game.boardQ.push(kind);
 }
 const roofAt = (x) => game.roofs.find((r) => x >= r.x0 && x <= r.x1) || null;
 function makeSub(kind, x, y) {
@@ -536,7 +591,7 @@ const maxFilm = () => (has('film') ? 30 : 24);
 function startRun() {
   Sound.init(); attract.on = false; clearTimeout(overTimer);
   Object.assign(vis, { land: 0, hit: 0, fade: RM ? 0 : 0.22, dying: 0, pops: [], homers: [], ground: true });
-  Object.assign(game, { id: game.id + 1, running: true, paused: false, ended: false, t: 0, run: newRunner(), roofs: [], items: [], subs: [], genX: 0, film: maxFilm(), pts: 0, shots: [], deadline: 40, streak: 0, call: null, shake: 0, focus: 1, aiming: false, slow: false, district: 0, nextSub: 1.2, gust: 0, gustT: 8, deliver: null, flash: 0, parts: [], floats: [], camX: -200, stumble: 0, inv: 0 });
+  Object.assign(game, { id: game.id + 1, running: true, paused: false, ended: false, t: 0, run: newRunner(), roofs: [], items: [], subs: [], genX: 0, film: maxFilm(), pts: 0, shots: [], deadline: 40, streak: 0, call: null, shake: 0, focus: 1, aiming: false, slow: false, district: 0, nextSub: 1.2, gust: 0, gustT: 8, deliver: null, flash: 0, parts: [], floats: [], camX: -200, camTop: 60, camRoof: 420, stumble: 0, inv: 0, boardN: 0, boardQ: [], bestPic: null, fresh: [] });
   gen(4000);
   ['screenStart', 'screenOver', 'screenPause', 'screenShop', 'screenAlbum'].forEach((id) => { $(id).hidden = true; });
   $('hud').hidden = false; $('zones').hidden = false; $('zones').classList.remove('fade'); clearTimeout(zoneTimer); zoneTimer = setTimeout(() => $('zones').classList.add('fade'), 5000);
@@ -551,12 +606,13 @@ function endRun(why) {
   const total = Math.round(game.pts * (why === 'delivered' ? 1.2 : 1)), fee = Math.round(total / 10);
   const isBest = total > profile.best;
   profile.best = Math.max(profile.best, total); profile.bestDistrict = Math.max(profile.bestDistrict, dNo); profile.bank += fee; saveProfile();
-  const WHY = { deadline: ['Deadline missed', 'the paper went to print without you'], delivered: ['Front page', 'photos delivered (+20 %)'], fall: ['Missed the roof', 'fell between the roofs'], glass: ['Through the glass', 'crashed through a skylight'], quit: ['Run over', 'ended the run'] };
+  const WHY = { deadline: ['Deadline missed', 'the paper went to print without you'], delivered: ['Front page', 'photos delivered (+20\u00a0%)'], fall: ['Missed the roof', 'fell between the roofs'], glass: ['Through the glass', 'crashed through a skylight'], quit: ['Run over', 'ended the run'] };
   if (why === 'delivered') Sound.win();
   const best = game.shots.slice().sort((a, b) => b.pts - a.pts)[0];
   $('overEyebrow').textContent = `${districtAt(m).name}: ${WHY[why][1]}`;
   $('overTitle').textContent = isBest && total > 0 ? 'New record' : WHY[why][0];
-  $('overText').textContent = game.shots.length ? `${game.shots.length} photo${game.shots.length === 1 ? '' : 's'} in ${fmt(m)} m. Best: ${SUBJECTS[best.kind].name}, ${best.pts} points.` : `No photos this time. Hold the left half, then let go when a bird is in the frame.`;
+  $('overText').textContent = game.shots.length ? `${game.shots.length} photo${game.shots.length === 1 ? '' : 's'} in ${fmt(m)} m.` : `No photos this time. Hold the left half, then let go when a bird is in the frame.`;
+  renderOverBoards();
   $('overPts').textContent = fmt(total); $('overShot').textContent = best ? best.pts : 0; $('overFee').innerHTML = `${COIN_SVG} ${fee}`;
   // falls, glass and the deadline get a short freeze on the last frame (visual only), then the results sheet
   const runId = game.id, rec = isBest && total > 0, showOver = () => {
@@ -570,6 +626,18 @@ function endRun(why) {
   clearTimeout(overTimer);
   if (why === 'fall' || why === 'glass' || why === 'deadline') { vis.dying = 1; game.shake = RM ? 0 : 7; overTimer = setTimeout(showOver, RM ? 150 : 650); } else showOver();
   lbAfterGame(total, dNo);
+}
+function boardCell(k) { const c = document.createElement('canvas'); c.width = 80; c.height = 64; c.style.cssText = 'width:100%;height:100%;display:block'; const g = c.getContext('2d'); if (prints[k]) g.drawImage(prints[k], 25, 0, 250, 200, 0, 0, 80, 64); return c; }
+function renderOverBoards() {
+  const bp = game.bestPic, box = $('overPicBox'); $('overPic').hidden = !bp; box.textContent = '';
+  if (bp) { box.appendChild(bp.pic); $('overPicCap').textContent = `${SUBJECTS[bp.kind].name}, ${bp.pts} points`; }
+  const ol = $('overBoards'); ol.textContent = '';
+  for (const k of SUBJECT_IDS) { const li = mk('li', (photos[k] ? 'up' : '') + (game.fresh.includes(k) ? ' fresh' : '')); if (photos[k]) li.appendChild(boardCell(k)); ol.appendChild(li); }
+  // the next thing to go for: a missing subject from the nearest district, then the weakest picture
+  const byHome = SUBJECT_IDS.slice().sort((a, b) => homeOf(a) - homeOf(b)), miss = byHome.find((k) => !photos[k]), p = $('overNext');
+  const weak = SUBJECT_IDS.map((k) => ({ k, st: starsFor(k, profile.album[k] || 0) })).filter((o) => o.st < 3).sort((a, b) => a.st - b.st)[0];
+  p.innerHTML = miss ? `${SUBJECT_IDS.filter((k) => photos[k]).length} of 10 billboards have your picture. Next empty one: <b>${SUBJECTS[miss].name}</b>, ${DISTRICTS[homeOf(miss)].name}${homeOf(miss) ? ` (${homeOf(miss) * DISTRICT_M} m)` : ''}.`
+    : weak ? `All ten billboards are yours. Still short of three stars: <b>${SUBJECTS[weak.k].name}</b>.` : 'All ten billboards are yours, three stars on each.';
 }
 let overTimer = 0;
 // results numbers count up with an ease-out (the final value is written first)
@@ -610,7 +678,7 @@ function snap() {
   if (!game.running || game.paused) return;
   game.aiming = false;
   if (game.film <= 0) { floatText('no film', game.run.x, game.run.y - 60, '#e0592c'); return; }
-  game.film--; game.flash = 0.18; Sound.shutter();
+  game.film--; game.flash = RM ? 0 : 0.18; Sound.shutter();
   const F = frameRect(), r = game.run, roof = roofAt(r.x);
   const height = r.ground || !roof ? 0 : clamp((roof.y - r.y) / 160, 0, 1);
   const air = r.ground ? 0 : 0.15 + 0.25 * height;
@@ -627,8 +695,9 @@ function snap() {
     hits.push({ s, p, why: { kind: s.kind, centre: +centre.toFixed(2), pose: +pose(s).toFixed(2), air: +air.toFixed(2), steady, crop, again: s.shot } });
   }
   if (!game.film) outOfFilm();
-  if (!hits.length) { game.deadline -= 2; game.streak = 0; showPolaroid('', 0, 'Nothing in the frame · −2 s'); updateHud(); return; }
   hits.sort((a, b) => b.p - a.p);
+  const pic = takePicture(F, hits.length ? hits[0].s : null, steady < 0.7);
+  if (!hits.length) { game.deadline -= 2; game.streak = 0; showPolaroid('', 0, 'Nothing in the frame · −2 s', 0, pic); updateHud(); return; }
   game.lastShot = hits[0].why;
   const main = hits[0], raw = main.p + hits.slice(1).reduce((a, h) => a + h.p * 0.3, 0);
   // pressure and reward (player feedback): good shots buy time and build a streak multiplier
@@ -643,19 +712,39 @@ function snap() {
   game.pts += total; game.shots.push({ kind: main.s.kind, pts: total });
   const S = SUBJECTS[main.s.kind], prev = profile.album[main.s.kind] || 0;
   if (total > prev) { profile.album[main.s.kind] = total; saveProfile(); }
-  const st = starsFor(main.s.kind, total);
-  showPolaroid(main.s.kind, total, `${S.name}${hits.length > 1 ? ` +${hits.length - 1}` : ''}${game.streak >= 2 ? ` · ×${smult}` : ''}${total > prev ? ' · new best' : ''}`, st);
-  game.shake = Math.max(game.shake, 4 + st * 3);
+  const st = starsFor(main.s.kind, total), up = keepPicture(main.s.kind, Math.round(main.p), pic);
+  if (up) { hangNext(main.s.kind); if (!game.fresh.includes(main.s.kind)) game.fresh.push(main.s.kind); }
+  if (!game.bestPic || total > game.bestPic.pts) game.bestPic = { pts: total, kind: main.s.kind, pic };
+  showPolaroid(main.s.kind, total, `${S.name}${hits.length > 1 ? ` +${hits.length - 1}` : ''}${game.streak >= 2 ? ` · ×${smult}` : ''}${up ? '. Going up on a billboard' : total > prev ? ' · new best' : ''}`, st, pic);
+  if (!RM) game.shake = Math.max(game.shake, 4 + st * 3);
   photoFx(main.s, total, st);
   if (st === 3) Sound.great();
   updateHud();
+}
+// the print: the scene as the viewfinder saw it, enlarged by the lab. The subject sits in the print where it sat in the frame,
+// so an off-centre, badly timed or shaky shot looks like one.
+function takePicture(F, s, shaky) {
+  const w = s ? clamp(s.r * (s.kind === 'kite' ? 10 : 8.5), 130, 250) : F.w, h = w * PH / PW, u = s ? (s.x - F.cx) / (F.w / 2) : 0, v = s ? (s.y - F.cy) / (F.h / 2) : 0;
+  const x0 = (s ? s.x - u * w / 2 : F.cx) - w / 2, y0 = (s ? s.y - v * h / 2 : F.cy) - h / 2, p = w2s(x0, y0), k = PW / (w * L.s);
+  const c = document.createElement('canvas'); c.width = PW; c.height = PH; c.style.cssText = 'width:100%;height:100%;display:block';
+  try {
+    ctx = c.getContext('2d'); ctx.fillStyle = SKY[game.district].top; ctx.fillRect(0, 0, PW, PH);
+    ctx.setTransform(k, 0, 0, k, -p.x * k, -p.y * k); drawBackdrop();
+    if (game.district === 4) { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = 'rgba(122,104,168,0.3)'; ctx.fillRect(0, 0, PW, PH); ctx.setTransform(k, 0, 0, k, -p.x * k, -p.y * k); } // a longer exposure at night
+    ctx.translate(-game.camX * L.s, L.oy); ctx.scale(L.s, L.s); drawWorld(L.W / L.s);
+    if (shaky) { // shot without slowing time: the picture smears
+      const cp = document.createElement('canvas'); cp.width = PW; cp.height = PH; cp.getContext('2d').drawImage(c, 0, 0); ctx.setTransform(1, 0, 0, 1, 0, 0);
+      for (let i = 1; i < 6; i++) { ctx.globalAlpha = 1 / (i + 1); ctx.drawImage(cp, (i - 2.5) * 6, (i - 2.5) * 2.2); } ctx.globalAlpha = 1;
+    }
+  } finally { ctx = mainCtx; }
+  return c;
 }
 function starsFor(kind, p) { const top = SUBJECTS[kind].base * 1.4; return p >= top * 0.65 ? 3 : p >= top * 0.45 ? 2 : p >= top * 0.25 ? 1 : 0; }
 let polTimer = 0;
 const STAR = (on) => `<svg class="star" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1l1.5 3.2 3.5.4-2.6 2.4.7 3.5L6 8.8 2.9 10.5l.7-3.5L1 4.6l3.5-.4z" fill="${on ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/></svg>`;
 const THUMBS = {};
 function thumb(kind, w, h) { const key = `${kind}:${w}x${h}`; if (!THUMBS[key]) THUMBS[key] = subjectThumb(kind, w, h); return THUMBS[key]; }
-function showPolaroid(kind, pts, name, st = 0) { const el = $('polaroid'), pic = $('polPic'); pic.textContent = ''; pic.appendChild(thumb(kind, 118, 66)); $('polPts').textContent = pts ? `${pts} pts` : '—'; $('polName').textContent = name; $('polStars').innerHTML = STAR(1).repeat(st); el.classList.remove('fade'); el.classList.remove('snap'); void el.offsetWidth; el.classList.add('snap'); clearTimeout(polTimer); polTimer = setTimeout(() => el.classList.add('fade'), 1800); }
+function showPolaroid(kind, pts, name, st, shot) { const el = $('polaroid'), pic = $('polPic'); pic.textContent = ''; pic.appendChild(shot || thumb(kind, 118, 83)); $('polPts').textContent = pts ? `${pts} pts` : '—'; $('polName').textContent = name; $('polStars').innerHTML = STAR(1).repeat(st); el.classList.remove('fade'); el.classList.remove('snap'); void el.offsetWidth; el.classList.add('snap'); clearTimeout(polTimer); polTimer = setTimeout(() => el.classList.add('fade'), 1800); }
 
 // ---------- update
 function update(dtReal) {
@@ -762,8 +851,8 @@ function bakeArt() {
   const key = [L.W, L.H, L.dpr, L.s].join('x');
   if (ART.key === key) return;
   const ws = L.dpr * L.s;
-  Object.assign(ART, { key, ws, sky: [], face: [], city: [] });
-  ART.chimney = rimmed(bakeChimney(ws), '#e0592c', 2); ART.tower = bakeTower(ws); ART.clock = bakeClock(ws);
+  Object.assign(ART, { key, ws, sky: [], face: [], city: [], ghost: {} });
+  ART.chimney = rimmed(bakeChimney(ws), '#e0592c', 2); ART.tower = bakeTower(ws); ART.clock = bakeClock(ws); ART.board = bakeBoard(ws);
   ART.cloth = [0, 1, 2, 3].map((k) => rimmed(bakeCloth(k, ws), '#e0592c', 1.5));
   ART.moon = bakeMoon(ws); ART.balloon = bakeBalloon(ws);
   ART.vignette = bakeVignette();
@@ -901,6 +990,46 @@ function bakeBalloon(ws) {
   g.fillStyle = INK; g.fillRect(-9, 31, 18, 12); g.fillStyle = '#8a5a32'; g.fillRect(-8, 32, 16, 10); g.fillStyle = '#6a4224'; for (let y = 34; y < 42; y += 3) g.fillRect(-8, y, 16, 1);
   return s;
 }
+// a billboard on the roof: iron legs, a timber frame with bolts, weathered paper inside; three lamps on top, one lit per star
+function bakeBoard(ws) {
+  const s = surface(BW + 16, BH2 + 70, ws), g = s.g, rnd = mulberry(77); g.translate(8, 14);
+  const top = BH2 + 20;
+  g.fillStyle = INK; for (const x of [18, BW - 24]) g.fillRect(x, top - 6, 6, 42); g.fillStyle = '#5a4c4a'; for (const x of [19, BW - 23]) g.fillRect(x, top - 6, 2, 42);
+  g.strokeStyle = INK; g.lineWidth = 2.5; g.beginPath(); g.moveTo(22, top + 4); g.lineTo(BW - 21, top + 34); g.moveTo(BW - 21, top + 4); g.lineTo(22, top + 34); g.stroke();
+  g.fillStyle = INK; g.fillRect(-6, -5, BW + 12, top + 6);
+  for (let y = -4; y < top; y += 8) { g.fillStyle = rnd() < 0.5 ? '#5e4636' : '#54402f'; g.fillRect(-5, y, BW + 10, Math.min(7, top - y)); }
+  g.fillStyle = 'rgba(255,220,170,0.3)'; g.fillRect(-5, -4, BW + 10, 1); g.fillStyle = 'rgba(0,0,0,0.35)'; g.fillRect(BW + 1, -4, 4, top + 4);
+  speckle(g, -5, -4, BW + 10, top + 4, 160, rnd, 0.07, 0.25);
+  g.fillStyle = '#b8ae9e'; g.fillRect(0, 0, BW, BH2);
+  for (let k = 0; k < 9; k++) { g.fillStyle = `rgba(90,74,60,${0.08 + rnd() * 0.12})`; g.fillRect(rnd() * BW * 0.9, rnd() * BH2 * 0.85, 8 + rnd() * 26, 5 + rnd() * 16); }
+  speckle(g, 0, 0, BW, BH2, 220, rnd, 0.12, 0.16);
+  g.fillStyle = '#54402f'; g.beginPath(); g.moveTo(BW, 0); g.lineTo(BW - 15, 0); g.lineTo(BW, 12); g.fill(); g.fillStyle = '#d8cfc0'; g.beginPath(); g.moveTo(BW - 15, 0); g.lineTo(BW - 13, 10); g.lineTo(BW, 12); g.fill();
+  g.fillStyle = '#241f22'; g.fillRect(0, BH2 + 2, BW, 15);
+  for (const x of [-3, BW + 1]) for (const y of [-2, top - 4]) { g.fillStyle = '#c8b8a0'; g.fillRect(x, y, 2, 2); }
+  return s;
+}
+// the missing subject as a flat shape pasted on the empty paper
+function ghostFor(kind) {
+  if (ART.ghost[kind]) return ART.ghost[kind];
+  const s = surface(BW, BH2, ART.ws), g = s.g, S = SUBJECTS[kind], sub = makeSub(kind, 0, 0), k = Math.min(1.5, 30 / S.r);
+  sub.t = 0.3; if (kind === 'firework') { sub.phase = 'burst'; sub.bt = 0.3; sub.y = 0; }
+  g.save(); g.translate(BW / 2, BH2 / 2 + (kind === 'kite' || kind === 'balloon' ? -8 : 2)); g.scale(k, k); drawSub(sub, g); g.restore();
+  g.globalCompositeOperation = 'source-in'; g.fillStyle = 'rgba(58,46,44,0.62)'; g.fillRect(0, 0, BW, BH2);
+  ART.ghost[kind] = s; return s;
+}
+function drawBoard(it) {
+  const x = it.x, y = it.y - BH2 - 56, kind = it.sub, own = prints[kind], night = game.district === 4;
+  ctx.drawImage(ART.board.c, x - 8, y - 14, ART.board.w, ART.board.h);
+  if (own) ctx.drawImage(own, x + 2, y + 2, BW - 4, BH2 - 4); else ctx.drawImage(ghostFor(kind).c, x, y, BW, BH2);
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = '600 14px "Saira Semi Condensed", sans-serif'; ctx.fillStyle = own ? '#ebe7df' : '#a89c90';
+  ctx.fillText(SUBJECTS[kind].name, x + BW / 2, y + BH2 + 10, BW - 8);
+  const lit = own && profile.album[kind] ? starsFor(kind, profile.album[kind]) : 0;
+  for (let i = 0; i < 3; i++) {
+    const lx = x + BW * (0.22 + i * 0.28); ctx.fillStyle = INK; ctx.fillRect(lx - 1, y - 11, 3, 8); ctx.fillRect(lx - 5, y - 13, 11, 5);
+    if (i < lit) { ctx.fillStyle = night ? 'rgba(255,216,140,0.22)' : 'rgba(255,226,160,0.14)'; ctx.beginPath(); ctx.moveTo(lx - 4, y - 8); ctx.lineTo(lx - 20, y + 34); ctx.lineTo(lx + 21, y + 34); ctx.lineTo(lx + 5, y - 8); ctx.fill(); }
+    ctx.fillStyle = i < lit ? '#ffd88a' : '#4e4650'; ctx.fillRect(lx - 4, y - 9, 9, 3);
+  }
+}
 function bakeVignette() {
   const { W, H } = L, s = surface(W, H, 1), g = s.g;
   const v = g.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.3, W / 2, H / 2, Math.max(W, H) * 0.7); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(22,18,26,0.5)');
@@ -966,7 +1095,7 @@ function drawSub(s, g = ctx) {
   const f = pose(s);
   switch (s.kind) {
     case 'pigeon': for (const [dx, dy] of s.flock) drawBird(s.x + dx, s.y + dy, 12, (Math.sin(s.t * 6 + dx) + 1) / 2, '#aaa6b6', g); break;
-    case 'swift': drawBird(s.x, s.y, 12, f, '#2e2a36', g, 'rgba(10,8,14,0.9)'); break;
+    case 'swift': drawBird(s.x, s.y, 12, f, '#2e2a36', g, game.district === 4 ? 'rgba(200,190,225,0.95)' : 'rgba(10,8,14,0.9)'); break; // a dark bird needs a light edge at night
     case 'raven': drawBird(s.x, s.y, 16, f, '#f4f0e6', g); break;
     case 'heron': drawBird(s.x, s.y, 30, f, '#9a96a6', g); g.strokeStyle = '#4a4656'; g.lineWidth = 3; g.lineCap = 'round'; g.beginPath(); g.moveTo(s.x, s.y); g.quadraticCurveTo(s.x + 14, s.y - 4, s.x + 20, s.y + 4); g.moveTo(s.x, s.y); g.lineTo(s.x - 24, s.y + 4); g.stroke(); g.fillStyle = '#e0a04a'; g.fillRect(s.x + 19, s.y + 3, 6, 2); break;
     case 'gull': drawBird(s.x, s.y, 18, (Math.sin(s.t * 5) + 1) / 2, '#eeeae2', g); g.fillStyle = '#2e2a36'; g.fillRect(s.x - 18, s.y - (((Math.sin(s.t * 5) + 1) / 2) - 0.5) * 16 - 2, 4, 3); g.fillStyle = INK; g.fillRect(s.x + 3, s.y + 1, 10, 5); g.fillStyle = '#e8b24a'; g.fillRect(s.x + 4, s.y + 2, 8, 3); g.fillStyle = '#f4d878'; g.fillRect(s.x + 5, s.y + 2, 2, 1); break;
@@ -986,7 +1115,7 @@ function drawSub(s, g = ctx) {
     case 'moon': g.drawImage(ART.moon.c, s.x - 32, s.y - 32, 64, 64); break;
     case 'firework':
       if (s.phase === 'rise') { g.fillStyle = 'rgba(240,192,96,0.35)'; g.fillRect(s.x - 1, s.y + 8, 2, 20); g.fillStyle = '#f0c060'; g.fillRect(s.x - 2, s.y, 4, 10); }
-      else { const k = Math.min(1, s.bt / 0.3), a = clamp(1.4 - s.bt, 0, 1), c0 = ((Math.floor(s.x) % 4) + 4) % 4; for (let i = 0; i < 16; i++) { const ang = (i / 16) * Math.PI * 2, px = s.x + Math.cos(ang) * 46 * k, py = s.y + Math.sin(ang) * 46 * k + s.bt * 20; g.globalAlpha = a * 0.4; g.fillStyle = FW_COLS[(c0 + (i % 2)) % 4]; g.fillRect(px - Math.cos(ang) * 10 - 1, py - Math.sin(ang) * 10 - 1, 2, 2); g.globalAlpha = a; g.fillRect(Math.round(px - 2), Math.round(py - 2), 4, 4); } g.globalAlpha = 1; }
+      else { const k = Math.min(1, s.bt / 0.3), a = clamp(1.4 - s.bt, 0, 1), c0 = ((Math.floor(s.x) % 4) + 4) % 4; g.lineWidth = 2; g.lineCap = 'butt'; for (let i = 0; i < 16; i++) { const ang = (i / 16) * Math.PI * 2, px = s.x + Math.cos(ang) * 46 * k, py = s.y + Math.sin(ang) * 46 * k + s.bt * 20; const r0 = Math.max(0, Math.min(1, s.bt * 1.6)) * 0.75; g.globalAlpha = a * 0.55; g.strokeStyle = g.fillStyle = FW_COLS[(c0 + (i % 2)) % 4]; g.beginPath(); g.moveTo(s.x + (px - s.x) * r0, s.y + (py - s.y) * r0); g.lineTo(px, py); g.stroke(); g.globalAlpha = a; g.fillRect(Math.round(px - 2), Math.round(py - 2), 4, 4); } g.globalAlpha = 1; }
       break;
   }
 }
@@ -1018,27 +1147,20 @@ function drawPhotographer(r, k) {
 }
 
 // ---------- drawing
-function drawFrame() {
-  const { W, H, s } = L, D = DISTRICTS[game.district];
-  ctx.setTransform(L.dpr, 0, 0, L.dpr, 0, 0);
-  bakeArt();
-  ctx.drawImage(skyFor(game.district).c, 0, 0, W, H);
-  if (!game.run) return;
-  const r = game.run, viewW = W / s;
-  const lead = attract.on ? (L.portrait ? 0.08 : 0.5) : L.portrait ? 0.1 : 0.22;
-  game.camX += (r.x - viewW * lead - game.camX) * 0.2;
-  const oy = H * (attract.on && L.portrait ? 0.36 : L.portrait ? 0.6 : 0.5) - 360 * s; L.oy = oy;
+function drawBackdrop() {
+  const { W, H } = L; ctx.drawImage(skyFor(game.district).c, 0, 0, W, H);
   for (const [layer, par, base] of [[0, 0.06, 0.72], [1, 0.15, 0.8]]) {
     const cl = cityFor(game.district, layer), y = H * base - cl.h * 0.75; let x0 = -((game.camX * par) % cl.w + cl.w) % cl.w;
     for (let x = x0; x < W; x += cl.w) ctx.drawImage(cl.c, x, y, cl.w, cl.h);
     if (y + cl.h < H) { ctx.fillStyle = layer ? SKY[game.district].near : SKY[game.district].far; ctx.fillRect(0, y + cl.h, W, H - y - cl.h); }
   }
   ctx.drawImage(ART.alley.c, 0, 0, W, H);
-  const shk = game.shake || 0;
-  ctx.save(); ctx.translate(-game.camX * s + (shk ? (Math.random() - 0.5) * shk : 0), oy + (shk ? (Math.random() - 0.5) * shk : 0)); ctx.scale(s, s);
+}
+function drawWorld(viewW) {
   // decorations behind the roofs
   for (const it of game.items) {
     if (!it.deco || it.x > game.camX + viewW + 100 || it.x + it.w < game.camX - 100) continue;
+    if (it.kind === 'board') drawBoard(it);
     if (it.kind === 'tower') ctx.drawImage(ART.tower.c, it.x - 8, it.y - 150, 76, 150);
     if (it.kind === 'clock') ctx.drawImage(ART.clock.c, it.x - 10, it.y - 300, 90, 300);
   }
@@ -1082,6 +1204,25 @@ function drawFrame() {
       }
     }
   }
+}
+function drawFrame() {
+  const { W, H, s } = L, D = DISTRICTS[game.district];
+  ctx.setTransform(L.dpr, 0, 0, L.dpr, 0, 0);
+  bakeArt();
+  if (!game.run) { ctx.drawImage(skyFor(game.district).c, 0, 0, W, H); return; }
+  const r = game.run, viewW = W / s;
+  const lead = attract.on ? (L.portrait ? 0.08 : 0.5) : L.portrait ? 0.1 : 0.22;
+  game.camX += (r.x - viewW * lead - game.camX) * 0.2;
+  let oy = H * (attract.on && L.portrait ? 0.36 : L.portrait ? 0.6 : 0.5) - 360 * s;
+  if (!L.portrait) { // a wide screen is only 600 units high: follow the roof and the jump, or the viewfinder leaves the picture in mid-air
+    const rf = roofAt(r.x); if (rf) game.camRoof = rf.y;
+    const lim = frameRect().y0 - 12; game.camTop += (Math.min(game.camRoof - 360, lim) - game.camTop) * (1 - Math.exp(-frameDt * 7)); game.camTop = Math.min(game.camTop, lim); oy = -game.camTop * s;
+  }
+  L.oy = oy;
+  drawBackdrop();
+  const shk = game.shake || 0;
+  ctx.save(); ctx.translate(-game.camX * s + (shk ? (Math.random() - 0.5) * shk : 0), oy + (shk ? (Math.random() - 0.5) * shk : 0)); ctx.scale(s, s);
+  drawWorld(viewW);
   // the runner with the camera
   if (r.alive) {
     const k = r.ground ? Math.sin(game.t * 20) : 0, blink = game.inv > 0 && Math.floor(game.t * 16) % 2;
@@ -1106,7 +1247,7 @@ function drawFrame() {
   ctx.restore();
   if (game.running && game.deadline < 8) { ctx.fillStyle = `rgba(208,68,58,${0.12 + 0.08 * Math.sin(game.t * 12)})`; ctx.fillRect(0, 0, W, H); }
   if (game.call) {
-    game.call.t += 1 / 60; const c = game.call, a = clamp(1.4 - c.t, 0, 1), sc = 1 + Math.max(0, 0.2 - c.t) * 1.5, sz = Math.round(Math.min(54, W / 8));
+    const c = game.call, a = clamp(1.4 - c.t, 0, 1), sc = 1 + Math.max(0, 0.2 - c.t) * 1.5, sz = Math.round(Math.min(54, W / 8));
     ctx.save(); ctx.translate(W / 2, H * 0.34); ctx.scale(sc, sc); ctx.globalAlpha = a; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.font = `${sz}px "Saira Stencil One", Impact, sans-serif`; ctx.fillStyle = 'rgba(0,0,0,0.5)'; ctx.fillText(c.text, 0, 4); ctx.fillStyle = '#ebe7df'; ctx.fillText(c.text, 0, 0);
     ctx.font = '600 12px "Saira Semi Condensed", sans-serif'; ctx.fillStyle = '#e8813a'; ctx.fillText(`${game.streak} GOOD SHOTS IN A ROW`, 0, sz * 0.62);
@@ -1121,16 +1262,17 @@ function drawFrame() {
 }
 
 // ---------- loop and input
-let last = 0, acc = 0;
+let last = 0, acc = 0, frameDt = 0;
 function frame(now) {
   requestAnimationFrame(frame);
-  const dt = Math.min(0.1, (now - (last || now)) / 1000); last = now;
+  const dt = Math.min(0.1, (now - (last || now)) / 1000); last = now; frameDt = dt;
   acc += dt; while (acc >= STEP) { update(STEP); acc -= STEP; }
   stepVis(dt);
   if (attract.on && !document.hidden) stepAttract(dt);
   drawFrame();
 }
 function stepVis(dt) {
+  if (game.call && !game.paused) game.call.t += dt;
   vis.land = Math.max(0, vis.land - dt); vis.hit = Math.max(0, vis.hit - dt); vis.fade = Math.max(0, vis.fade - dt);
   if (vis.dying > 0) {
     vis.dying = Math.max(0, vis.dying - dt * 1.5); game.shake = Math.max(0, (game.shake || 0) - dt * 20);
@@ -1142,7 +1284,7 @@ function stepVis(dt) {
 // ---------- attract scene: a demo photographer runs the golden-hour roofs and snaps birds (no sim, no sound, no score)
 function startAttract() {
   Object.assign(attract, { on: true, aimT: 0, cool: 1.2, held: 0 });
-  Object.assign(game, { run: newRunner(), roofs: [], items: [], subs: [], genX: 0, district: 0, flash: 0, gust: 0, parts: [], floats: [], camX: -200, inv: 0, aiming: false, slow: false, call: null, shake: 0, t: 0, deliver: null, nextSub: 0.2 });
+  Object.assign(game, { run: newRunner(), roofs: [], items: [], subs: [], genX: 0, district: 0, flash: 0, gust: 0, parts: [], floats: [], camX: -200, inv: 0, aiming: false, slow: false, call: null, shake: 0, t: 0, deliver: null, nextSub: 0.2, boardN: 0, boardQ: [] });
   gen(3000);
   Object.assign(vis, { land: 0, hit: 0, fade: 0, dying: 0, pops: [], homers: [], ground: true });
   layout();
@@ -1189,6 +1331,7 @@ function camHeld() { return keys.cam || [...pointers.values()].includes('cam'); 
 cv.addEventListener('pointerdown', (e) => {
   e.preventDefault(); Sound.init(); if (!game.running || game.paused) return;
   const rc = cv.getBoundingClientRect(), side = e.clientX - rc.left < rc.width / 2 ? 'cam' : 'jump';
+  try { cv.setPointerCapture(e.pointerId); } catch (err) { /* a mouse let go over a button must still end the hold */ }
   pointers.set(e.pointerId, side); if (side === 'cam') raiseCam(); else pressJump(); syncHold();
 });
 const release = (e) => { const side = pointers.get(e.pointerId); pointers.delete(e.pointerId); syncHold(); if (side === 'cam' && game.aiming && !camHeld()) snap(); };
@@ -1196,7 +1339,7 @@ cv.addEventListener('pointerup', release); cv.addEventListener('pointercancel', 
 addEventListener('keydown', (e) => {
   if (e.target.tagName === 'INPUT' || e.repeat) return;
   if (e.key === 'ArrowLeft' || e.key === 'a') { keys.cam = true; raiseCam(); }
-  if (e.key === ' ' || e.key === 'ArrowUp' || e.key === 'ArrowRight' || e.key === 'w') { keys.jump = true; pressJump(); syncHold(); e.preventDefault(); }
+  if (e.key === ' ' || e.key === 'ArrowUp' || e.key === 'ArrowRight' || e.key === 'w') { keys.jump = true; pressJump(); syncHold(); if (game.running && !game.paused) e.preventDefault(); } // in the menus Space presses the focused button
 });
 addEventListener('keyup', (e) => {
   if (e.key === 'ArrowLeft' || e.key === 'a') { keys.cam = false; if (game.aiming && !camHeld()) snap(); }
@@ -1223,10 +1366,10 @@ function showAlbum(from) {
   const box = $('album'); box.textContent = ''; let stars = 0;
   for (const k of SUBJECT_IDS) {
     const S = SUBJECTS[k], best = profile.album[k] || 0, st = best ? starsFor(k, best) : 0; stars += st;
-    const c = mk('div', 'card' + (best ? '' : ' locked')); const pic = mk('div', 'pic'); pic.appendChild(thumb(k, 104, 58)); c.appendChild(pic);
+    const c = mk('div', 'card' + (best ? '' : ' locked')); const pic = mk('div', 'pic'); if (prints[k]) { const im = mk('canvas'); im.width = PW; im.height = PH; im.style.cssText = 'width:100%;height:100%;display:block'; im.getContext('2d').drawImage(prints[k], 0, 0, PW, PH); pic.appendChild(im); } else pic.appendChild(thumb(k, 140, 98)); c.appendChild(pic);
     const b = mk('b'); b.textContent = best ? S.name : '???'; c.appendChild(b);
     const sp = mk('span', '', STAR(1).repeat(st) + STAR(0).repeat(3 - st)); sp.setAttribute('aria-label', `${st} of 3 stars`); c.appendChild(sp);
-    const sm = mk('small'); sm.textContent = best ? `best ${best} pts${S.rare ? ' · rare' : ''}` : (S.rare ? 'rare' : 'not shot yet'); c.appendChild(sm);
+    const sm = mk('small'); sm.textContent = best ? `best ${best} pts${S.rare ? ' · rare' : ''}` : `${S.rare ? 'rare, ' : ''}lives in: ${DISTRICTS[homeOf(k)].name}`; c.appendChild(sm);
     box.appendChild(c);
   }
   $('albumText').textContent = `${albumDone()} of 10 subjects, ${stars} of 30 stars. Three stars need a centred shot at the best moment, in mid-air.`;
@@ -1291,14 +1434,15 @@ async function lbSend() {
   if (!name) { out.textContent = 'Type a name (letters, numbers, spaces) to post your points.'; $('lbName').focus(); return; }
   if (!lbLast || LB.posting) return;
   if (name !== profile.name) { profile.name = name; saveProfile(); }
-  LB.posting = true; out.textContent = 'Posting…';
+  const sent = lbLast; LB.posting = true; out.textContent = 'Posting…';
   try {
     const r = await fetch(`${LEADERBOARD_URL}/scores`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: deviceId(), name, ...lbLast }) });
     const res = await r.json().catch(() => ({}));
     if (!r.ok) out.textContent = r.status === 429 ? 'Too fast, try again in a few seconds.' : 'The leaderboard did not take these points.';
-    else { const rk = res.rank || {}; out.textContent = (rk.alltime ? `World rank #${rk.alltime}` : 'Not in the world top 50 yet') + (rk.daily ? ` · today #${rk.daily}` : '') + '.'; lbLast = null; LB.at = 0; }
+    else { const rk = res.rank || {}; out.textContent = (rk.alltime ? `World rank #${rk.alltime}` : 'Not in the world top 50 yet') + (rk.daily ? ` · today #${rk.daily}` : '') + '.'; LB.at = 0; if (lbLast === sent) lbLast = null; }
   } catch (e) { out.textContent = 'Could not reach the leaderboard right now.'; }
   LB.posting = false;
+  if (lbLast && lbLast !== sent) setTimeout(lbSend, 5200); // a newer run ended while this one was on its way; the server wants 5 s between two posts
 }
 $('lbSend').addEventListener('click', lbSend);
 $('lbName').addEventListener('keydown', (e) => { e.stopPropagation(); if (e.key === 'Enter') { e.preventDefault(); lbSend(); } });
