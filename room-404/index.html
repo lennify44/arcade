@@ -1141,7 +1141,7 @@ Object.assign(TXT.de, {
   garden5: 'Der Hotelgarten: nasses Gras, vier Blumenbeete, ein kleiner Schuppen mit Vorhängeschloss und die Hintertür der Küche.', toKitchen5: 'Die Küche: Stahl, Dampf und der Duft von Toast. Noch niemand da.', toLobby5: 'Der Speiseaufzug rattert nach oben und öffnet sich hinter der Rezeption. Die Lobby ist leer, die Schreibtischlampe brennt noch.', backKitchen5: 'Zurück in der Küche. Der Ofen tickt beim Abkühlen.',
   signTitle5: 'Gartenschild', signBody5: (order) => `<div class="note">DIE ORDNUNG DES GÄRTNERS<br>${order}<br>(Sam macht den Schuppencode genauso: zählen, dann in dieser Reihenfolge aufschreiben.)</div>`,
   bedTitle5: (c) => `Beet mit ${c} Blumen`, bedBody5: (n, c) => `<p>Du zählst genau: <b>${n}</b> ${c} Blumen.</p>`,
-  colours5: { red: 'roten', yellow: 'gelben', blue: 'blauen', white: 'weißen' },
+  colours5: { red: 'roten', yellow: 'gelben', blue: 'blauen', white: 'weißen' }, signCol5: { red: 'Rot', yellow: 'Gelb', blue: 'Blau', white: 'Weiß' },
   shedTitle5: 'Gartenschuppen', shedBody5: '<p>Ein Holzschuppen mit einem vierstelligen Vorhängeschloss. Auf jedes Rädchen hat jemand eine winzige Blume gemalt.</p>', shedOpened5: 'Das Schloss springt auf. Drinnen: Rechen, eine Schubkarre und ein Küchenschlüssel an einem Haken, mit einem Zettel.', shedEmpty5: 'Rechen und eine Schubkarre. Sonst nichts, was du brauchst.',
   doorLocked5: 'Die Hintertür der Küche ist abgeschlossen. Ein Aufkleber: „Nur mit Personalschlüssel.“',
   bookTitle5: 'Kochbuch', bookBody5: (tm, mins) => `<div class="note">SAMS NOTFALL-FRÜHSTÜCK<br>Ofen: ${tm} °C<br>Backen: ${mins} Minuten<br>Danach das Blech NICHT vergessen.</div>`,
@@ -1212,7 +1212,7 @@ Object.assign(TXT.en.notes, {
   mirror6n: ['Lipstick on the mirror', 'Written backwards, so it reads right in the mirror: “LEFT IS RIGHT. EARLY IS LATE.”'],
 });
 Object.assign(TXT.en.hints, {
-  c6_safe: ['The safe wants the time on the wall clock. You can only see that clock in the mirror.', 'A mirror flips left and right: read the clock hands backwards. A hand that points to 2 in the mirror really points to 10.', (c) => `The safe code is ${c}.`],
+  c6_safe: ['The safe wants the time on the wall clock. You can only see that clock in the mirror.', 'A mirror flips the whole clock, the numbers too. The number a hand points to is the right one, it is only printed backwards. The short hand shows the hour.', (c) => `The safe code is ${c}.`],
   c6_power: ['The light panel by the door has no power.', 'The safe had a battery.', 'Select the battery and tap the light panel.'],
   c6_lights: ['Get all nine lights on. Each switch flips itself and its neighbours.', 'Try pressing a switch twice: it undoes itself. Work row by row.', (p) => `Press these switches once each (counted 1-9, left to right, top to bottom): ${p}.`],
   c6_weigh: ['Something heavy was hiding under the bed. It wants to be weighed.', 'The bathroom has a scale. Select the suitcase and tap the scale.', 'Select the suitcase and tap the bathroom scale.'],
@@ -1255,7 +1255,7 @@ Object.assign(TXT.de.notes, {
   mirror6n: ['Lippenstift auf dem Spiegel', 'Spiegelverkehrt geschrieben, damit man es im Spiegel lesen kann: „LINKS IST RECHTS. FRÜH IST SPÄT.“'],
 });
 Object.assign(TXT.de.hints, {
-  c6_safe: ['Der Tresor will die Zeit der Wanduhr. Die Uhr siehst du nur im Spiegel.', 'Ein Spiegel vertauscht links und rechts: Lies die Zeiger andersherum. Ein Zeiger, der im Spiegel auf 2 zeigt, zeigt in Wirklichkeit auf 10.', (c) => `Der Tresorcode ist ${c}.`],
+  c6_safe: ['Der Tresor will die Zeit der Wanduhr. Die Uhr siehst du nur im Spiegel.', 'Ein Spiegel dreht die ganze Uhr um, auch die Zahlen. Die Zahl, auf die ein Zeiger zeigt, stimmt, sie steht nur verkehrt herum da. Der kurze Zeiger zeigt die Stunde.', (c) => `Der Tresorcode ist ${c}.`],
   c6_power: ['Das Lichtpanel neben der Tür hat keinen Strom.', 'Im Tresor war eine Batterie.', 'Wähl die Batterie und tippe auf das Lichtpanel.'],
   c6_lights: ['Bring alle neun Lichter zum Leuchten. Jeder Schalter schaltet sich selbst und seine Nachbarn um.', 'Drück einen Schalter zweimal: Dann ist alles wie vorher. Geh Reihe für Reihe vor.', (p) => `Drück diese Schalter je einmal (gezählt 1-9, von links nach rechts, von oben nach unten): ${p}.`],
   c6_weigh: ['Unter dem Bett war etwas Schweres versteckt. Es will gewogen werden.', 'Im Bad steht eine Waage. Wähl den Koffer und tippe auf die Waage.', 'Wähl den Koffer und tippe auf die Personenwaage.'],
@@ -1413,7 +1413,7 @@ Object.assign(TXT.en, {
   start9: 'The lift doors open with a sigh. Floor 13. Gas lamps flicker along a corridor that smells of 1912: dust, lavender and coal smoke. Doors 1301 to 1306, a luggage cart, and far away, a clock ticking the wrong way. Somewhere up here is the guest from 1912. The lift will only wait until 10:00.',
   up9Eyebrow: '10:00, the lift leaves', up9Title: 'Going down', up9Text: 'Ding. The lift closes without you, and floor 13 slowly fades like an old photo. You wake up in room 404. (Or keep searching in overtime.)',
   win9Eyebrow: 'Chapter 9 complete', win9EyebrowOver: 'Chapter 9 complete, in overtime', win9Title: 'Room 1313',
-  win9Text: (left, h, n) => `The four dials click, and door 1313 swings open. A small room, a chair by the window, and in it the guest from 1912. They turn round. They have your face, only much, much older. “Finally,” they say. “Now we can both check out.” Time left: ${left}. Hints: ${h}. Notes found: ${n} of 5.`,
+  win9Text: (left, h, n) => `The dials click, and door 1313 swings open. A small room, a chair by the window, and in it the guest from 1912. They turn round. They have your face, only much, much older. “Finally,” they say. “Now we can both check out.” Time left: ${left}. Hints: ${h}. Notes found: ${n} of 5.`,
   hall13: 'Floor 13: six doors, a luggage cart, a telegram on a little table. The gas lamps hiss.', toEnd13: 'The end of the corridor: a tall grandfather clock, faded wallpaper, a window full of fog.', backHall13: 'Back among the six doors.',
   doorLocked13: (n) => `Door ${n}. Locked. Behind it, someone snores in 1912.`, doorWrong13: 'The key doesn’t fit this door.', closetOpen13: (n) => `Door ${n} is not a room, it is a linen closet. Towels, candles, and on a hook: a brass winding key with a note.`, closetEmpty13: 'Towels from 1912. Very fluffy.',
   cartTitle13: 'Luggage cart', cartBody13: 'Luggage tags hang face down. Flip two at a time and find all the pairs.', cartPairs13: (n, m) => `${n} of ${m} pairs`, cartDone13: (n) => `All pairs found! A key slides out of the last suitcase. Its wooden tag says ${n}.`, cartEmpty13: 'An empty luggage cart. The tags flutter.',
@@ -1434,20 +1434,20 @@ Object.assign(TXT.en.notes, {
   cart13n: ['Tag on the last suitcase', 'Property of the guest in 1313. Do not open. Do not lose. Do not, under any circumstances, let the clock run forwards.'],
   closet13n: ['Note on the winding key', 'Housekeeping 1912: the clock on 13 runs backwards so that nobody ever gets older here. Wind it only if you want to leave.'],
   clock13n: ['Engraving inside the clock', 'Made in 1912 for the Grand Paradox. “Time is a guest. Sooner or later it checks out.”'],
-  window13n: ['Note in the window frame', 'Four symbols open 1313. Sun, moon, star, heart, key: four of them, each once. I forgot the order a hundred years ago.'],
+  window13n: ['Note in the window frame', 'The symbols on the dials open 1313, none of them twice. I forgot which ones, and the order, a hundred years ago.'],
 });
 Object.assign(TXT.en.hints, {
-  c9_cart: ['The luggage cart has tags hanging face down.', 'Flip two tags at a time and remember what you saw. Matching pairs stay open.', (p) => `Pairs (counted 1-12, left to right, top to bottom): ${p}.`],
+  c9_cart: ['The luggage cart has tags hanging face down.', 'Flip two tags at a time and remember what you saw. Matching pairs stay open.', (p) => `Pairs (counted from 1, left to right, top to bottom): ${p}.`],
   c9_closet: ['The key from the cart fits one of the six doors.', 'Look at the wooden tag on the key.', (n) => `Select the room key and tap door ${n}.`],
   c9_clock: ['The grandfather clock at the end of the corridor runs backwards.', 'The linen closet had a winding key.', 'Select the winding key and tap the grandfather clock.'],
-  c9_lock: ['Door 1313 has four symbol dials. Each try tells you how close you are.', '● means a symbol is right and in the right place, ○ means right symbol, wrong place. Change one dial at a time.', (c) => `The code is ${c}.`],
+  c9_lock: ['Door 1313 has symbol dials. Each try tells you how close you are.', '● means a symbol is right and in the right place, ○ means right symbol, wrong place. Change one dial at a time.', (c) => `The code is ${c}.`],
 });
 Object.assign(TXT.de, {
   ch9Btn: 'Kapitel 9: Der 13. Stock', nextCh9: 'Weiter zu Kapitel 9',
   start9: 'Die Aufzugtüren öffnen sich mit einem Seufzer. 13. Stock. Gaslampen flackern in einem Flur, der nach 1912 riecht: Staub, Lavendel und Kohlenrauch. Türen 1301 bis 1306, ein Gepäckwagen, und weit hinten tickt eine Uhr in die falsche Richtung. Irgendwo hier oben ist der Gast aus 1912. Der Aufzug wartet nur bis 10:00.',
   up9Eyebrow: '10:00, der Aufzug fährt', up9Title: 'Abwärts', up9Text: 'Ding. Der Aufzug schließt sich ohne dich, und der 13. Stock verblasst langsam wie ein altes Foto. Du wachst in Zimmer 404 auf. (Oder such in der Verlängerung weiter.)',
   win9Eyebrow: 'Kapitel 9 geschafft', win9EyebrowOver: 'Kapitel 9 geschafft, in der Verlängerung', win9Title: 'Zimmer 1313',
-  win9Text: (left, h, n) => `Die vier Rädchen klicken, und Tür 1313 schwingt auf. Ein kleines Zimmer, ein Stuhl am Fenster, und darauf der Gast aus 1912. Er dreht sich um. Er hat dein Gesicht, nur viel, viel älter. „Endlich“, sagt er. „Jetzt können wir beide auschecken.“ Restzeit: ${left}. Tipps: ${h}. Gefundene Notizen: ${n} von 5.`,
+  win9Text: (left, h, n) => `Die Rädchen klicken, und Tür 1313 schwingt auf. Ein kleines Zimmer, ein Stuhl am Fenster, und darauf der Gast aus 1912. Er dreht sich um. Er hat dein Gesicht, nur viel, viel älter. „Endlich“, sagt er. „Jetzt können wir beide auschecken.“ Restzeit: ${left}. Tipps: ${h}. Gefundene Notizen: ${n} von 5.`,
   hall13: 'Der 13. Stock: sechs Türen, ein Gepäckwagen, ein Telegramm auf einem Tischchen. Die Gaslampen zischen.', toEnd13: 'Das Ende des Flurs: eine hohe Standuhr, verblichene Tapete, ein Fenster voller Nebel.', backHall13: 'Zurück bei den sechs Türen.',
   doorLocked13: (n) => `Tür ${n}. Abgeschlossen. Dahinter schnarcht jemand im Jahr 1912.`, doorWrong13: 'Der Schlüssel passt nicht in diese Tür.', closetOpen13: (n) => `Hinter Tür ${n} ist kein Zimmer, sondern eine Wäschekammer. Handtücher, Kerzen und an einem Haken: ein Aufziehschlüssel aus Messing mit einem Zettel.`, closetEmpty13: 'Handtücher von 1912. Sehr flauschig.',
   cartTitle13: 'Gepäckwagen', cartBody13: 'Kofferanhänger hängen verdeckt. Dreh immer zwei um und finde alle Paare.', cartPairs13: (n, m) => `${n} von ${m} Paaren`, cartDone13: (n) => `Alle Paare gefunden! Aus dem letzten Koffer rutscht ein Schlüssel. Auf dem Holzanhänger steht ${n}.`, cartEmpty13: 'Ein leerer Gepäckwagen. Die Anhänger flattern.',
@@ -1468,13 +1468,13 @@ Object.assign(TXT.de.notes, {
   cart13n: ['Anhänger am letzten Koffer', 'Eigentum des Gastes in 1313. Nicht öffnen. Nicht verlieren. Auf keinen Fall die Uhr vorwärts laufen lassen.'],
   closet13n: ['Zettel am Aufziehschlüssel', 'Housekeeping 1912: Die Uhr im 13. Stock läuft rückwärts, damit hier niemand älter wird. Nur aufziehen, wenn du gehen willst.'],
   clock13n: ['Gravur in der Uhr', 'Gefertigt 1912 für das Grand Paradox. „Die Zeit ist ein Gast. Früher oder später checkt sie aus.“'],
-  window13n: ['Zettel im Fensterrahmen', 'Vier Symbole öffnen 1313. Sonne, Mond, Stern, Herz, Schlüssel: vier davon, jedes einmal. Die Reihenfolge habe ich vor hundert Jahren vergessen.'],
+  window13n: ['Zettel im Fensterrahmen', 'Die Symbole auf den Rädchen öffnen 1313, keines doppelt. Welche es sind und in welcher Reihenfolge, habe ich vor hundert Jahren vergessen.'],
 });
 Object.assign(TXT.de.hints, {
-  c9_cart: ['Am Gepäckwagen hängen verdeckte Anhänger.', 'Dreh immer zwei um und merk dir, was du gesehen hast. Passende Paare bleiben offen.', (p) => `Paare (gezählt 1-12, von links nach rechts, von oben nach unten): ${p}.`],
+  c9_cart: ['Am Gepäckwagen hängen verdeckte Anhänger.', 'Dreh immer zwei um und merk dir, was du gesehen hast. Passende Paare bleiben offen.', (p) => `Paare (gezählt ab 1, von links nach rechts, von oben nach unten): ${p}.`],
   c9_closet: ['Der Schlüssel vom Gepäckwagen passt in eine der sechs Türen.', 'Sieh dir den Holzanhänger am Schlüssel an.', (n) => `Wähl den Zimmerschlüssel und tippe auf Tür ${n}.`],
   c9_clock: ['Die Standuhr am Ende des Flurs läuft rückwärts.', 'In der Wäschekammer war ein Aufziehschlüssel.', 'Wähl den Aufziehschlüssel und tippe auf die Standuhr.'],
-  c9_lock: ['Tür 1313 hat vier Symbol-Rädchen. Jeder Versuch sagt dir, wie nah du dran bist.', '● heißt: Symbol richtig und am richtigen Platz, ○ heißt: richtiges Symbol, falscher Platz. Ändere immer nur ein Rädchen.', (c) => `Der Code ist ${c}.`],
+  c9_lock: ['Tür 1313 hat Symbol-Rädchen. Jeder Versuch sagt dir, wie nah du dran bist.', '● heißt: Symbol richtig und am richtigen Platz, ○ heißt: richtiges Symbol, falscher Platz. Ändere immer nur ein Rädchen.', (c) => `Der Code ist ${c}.`],
 });
 Object.assign(TXT.en, {
   ch10Btn: 'Chapter 10: Checkout', nextCh10: 'On to chapter 10',
@@ -3241,7 +3241,7 @@ function openScale5() {
 }
 const bedHot5 = (i) => () => { const c = S.beds[i]; openModal(t('bedTitle5', T().colours5[c]), t('bedBody5', S.count[c], T().colours5[c])); };
 Object.assign(HOTS, {
-  sign5: () => openModal(t('signTitle5'), t('signBody5', S.order.map((c) => T().colours5[c]).join(' · '))),
+  sign5: () => openModal(t('signTitle5'), t('signBody5', S.order.map((c) => (T().signCol5 || T().colours5)[c]).join(' · '))),
   bed5a: bedHot5(0), bed5b: bedHot5(1), bed5c: bedHot5(2), bed5d: bedHot5(3),
   shed5: () => { if (S.f.shedOpen) { say(t('shedEmpty5')); return; } openCodePad(t('shedTitle5'), t('shedBody5'), S.scode, (msg) => { S.f.shedOpen = true; give('kkey5'); msg.textContent = t('shedOpened5'); say(t('shedOpened5')); renderScene(); setTimeout(() => { if (!$('modal').hidden) { closeModal(); openNote('shed5n'); } }, 1300); }); },
   kdoor5: () => { if (S.f.kdoor) { go('kitchen5'); say(t('toKitchen5')); } else { Sound.nope(); say(t('doorLocked5')); } },
@@ -3292,7 +3292,7 @@ const noteCount6 = () => noteIds6.filter((n) => S.f['note_' + n]).length;
 function clock6(cx, cy, r) {
   const ha = ((S.H % 12) * 30 + S.M * 0.5) * Math.PI / 180, ma = S.M * 6 * Math.PI / 180;
   const nums = Array.from({ length: 12 }, (_, i) => { const a = (i + 1) * 30 * Math.PI / 180; return `<text x="${(cx + Math.sin(a) * r * 0.78).toFixed(1)}" y="${(cy - Math.cos(a) * r * 0.78 + r * 0.09).toFixed(1)}" text-anchor="middle" font-family="Saira Stencil One, Saira Semi Condensed, sans-serif" font-weight="700" font-size="${(r * 0.24).toFixed(1)}" fill="#2a1a10">${i + 1}</text>`; }).join('');
-  return `<g transform="translate(${2 * cx} 0) scale(-1 1)"><circle cx="${cx}" cy="${cy}" r="${r}" fill="#f4f1ea" stroke="#2a1a10" stroke-width="${(r * 0.07).toFixed(1)}"/>${nums}
+  return `<g transform="translate(${2 * cx} 0) scale(-1 1)"><circle cx="${cx}" cy="${cy}" r="${r}" fill="#f4f1ea" stroke="#2a1a10" stroke-width="${(r * 0.07).toFixed(1)}"/>${S.expert ? Array.from({ length: 60 }, (_, i) => `<path transform="rotate(${i * 6} ${cx} ${cy})" d="M${cx} ${cy - r * 0.95} v${(r * (i % 5 ? 0.05 : 0.09)).toFixed(1)}" stroke="#2a1a10" stroke-width="${(r * (i % 5 ? 0.014 : 0.03)).toFixed(1)}"/>`).join('') : ''}${nums}
     <path d="M${cx} ${cy} L${(cx + Math.sin(ha) * r * 0.5).toFixed(1)} ${(cy - Math.cos(ha) * r * 0.5).toFixed(1)}" stroke="#2a1a10" stroke-width="${(r * 0.09).toFixed(1)}" stroke-linecap="round"/>
     <path d="M${cx} ${cy} L${(cx + Math.sin(ma) * r * 0.74).toFixed(1)} ${(cy - Math.cos(ma) * r * 0.74).toFixed(1)}" stroke="#2a1a10" stroke-width="${(r * 0.05).toFixed(1)}" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="${(r * 0.06).toFixed(1)}" fill="#e8453c"/></g>`;
 }
@@ -3323,6 +3323,8 @@ function sceneBath6() {
   </svg>`;
 }
 Object.assign(SCENES, { room405: sceneRoom6, bath405: sceneBath6 });
+// switches to press from the lights as they are now, for the last hint (every 3x3 board has exactly one answer)
+const lights6 = () => { for (let m = 0; m < 512; m++) { const l = S.lit.slice(), p = [0, 1, 2, 3, 4, 5, 6, 7, 8].filter((i) => m >> i & 1); for (const i of p) for (const j of NB6(i)) l[j] = !l[j]; if (l.every(Boolean)) return p.map((i) => i + 1).join(', '); } return S.sol; };
 function openPanel6() {
   openModal(t('panelTitle6'), `<p>${t('panelBody6')}</p><div id="lgGrid" style="display:grid;grid-template-columns:repeat(3,64px);gap:10px;justify-content:center"></div>`, (b) => {
     const grid = b.querySelector('#lgGrid');
@@ -3347,7 +3349,7 @@ Object.assign(HOTS, {
   goRoom6: () => { go('room405'); say(t('backRoom6')); },
   sink6: () => say(t('sink6')),
   towel6: () => { say(t('towel6')); openNote('towel6n'); renderScene(); },
-  scale6: () => openModal(t('scaleTitle6'), `<p>${S.f.caseOnScale ? t('scaleCase6', t('kg6', S.z + S.w)) : t('scaleEmpty6', t('kg6', S.z))}</p>`),
+  scale6: () => openModal(t('scaleTitle6'), `<p>${S.f.caseOnScale ? t('scaleCase6', t('kg6', S.z + S.w)) + ' ' : ''}${t('scaleEmpty6', t('kg6', S.z))}</p>`),
   case6: () => { if (S.f.caseOpen) { say(t('caseEmpty6')); return; } openCodePad(t('caseTitle6'), t('caseBody6'), String(S.w), (msg) => { S.f.caseOpen = true; give('pass6'); msg.textContent = t('caseOpened6'); say(t('caseOpened6')); renderScene(); setTimeout(() => { if (!$('modal').hidden) { closeModal(); openNote('case6n'); } }, 1300); }); },
 });
 function useItem6(id, h) {
@@ -3424,7 +3426,7 @@ function sceneRoof7() {
   ${hot('hatch7', `<rect x="230" y="440" width="120" height="60" fill="#4a4a54" stroke="#2a2a2a" stroke-width="5"/><path d="M240 450 h100" stroke="#8a8a94" stroke-width="4"/>`)}
   ${hot('box7', `<rect x="380" y="450" width="110" height="56" rx="6" fill="#c0392b" stroke="#2a1a10" stroke-width="4"/><rect x="415" y="438" width="40" height="14" rx="4" fill="none" stroke="#2a1a10" stroke-width="4"/><rect x="425" y="470" width="20" height="16" rx="3" fill="#d9a74a"/><text x="435" y="500" text-anchor="middle" font-family="Saira Semi Condensed, sans-serif" font-weight="800" font-size="12" fill="#fff">${W('box7')}</text>`)}
   ${hot('tank7', `<rect x="520" y="190" width="140" height="170" rx="16" fill="#8a6a4a" stroke="#2a1a10" stroke-width="5"/>${[230, 280, 330].map((y) => `<path d="M520 ${y} H660" stroke="#5a4a3a" stroke-width="4"/>`).join('')}<path d="M535 360 V430 M645 360 V430" stroke="#2a1a10" stroke-width="8"/><text x="590" y="262" text-anchor="middle" font-family="Saira Stencil One, Saira Semi Condensed, sans-serif" font-size="16" fill="#efe6d2">1912</text>`)}
-  ${hot('lamp7', `<path d="M720 430 V140 M690 430 L720 300 L750 430 M700 220 h40 M705 260 h30" stroke="#3a3a44" stroke-width="6" fill="none"/><circle cx="720" cy="130" r="16" fill="#e8453c" stroke="#2a2a2a" stroke-width="4"/><circle cx="720" cy="130" r="30" fill="#e8453c" opacity="0.25"/>`)}
+  ${hot('lamp7', `<rect x="672" y="96" width="96" height="338" fill="#000" opacity="0.001"/><path d="M720 430 V140 M690 430 L720 300 L750 430 M700 220 h40 M705 260 h30" stroke="#3a3a44" stroke-width="6" fill="none"/><circle cx="720" cy="130" r="16" fill="#e8453c" stroke="#2a2a2a" stroke-width="4"/><circle cx="720" cy="130" r="30" fill="#e8453c" opacity="0.25"/>`)}
   ${hot('coop7', `<path d="M780 300 l60 -40 l60 40 v130 h-120z" fill="#b9a27a" stroke="#2a1a10" stroke-width="5"/>${[0, 1, 2].map((k) => `<rect x="${795 + k * 36}" y="330" width="26" height="26" rx="13" fill="#2a1a10"/>`).join('')}${f.lit ? '' : pigeon7(840, 395)}`)}
   ${hot('chimney7', `<rect x="930" y="250" width="56" height="180" fill="#9a4a3a" stroke="#2a1a10" stroke-width="5"/><path d="M958 240 q-14 -30 6 -60 q18 -30 -2 -60" stroke="#e0e0e0" stroke-width="10" fill="none" opacity="0.6"/>`)}
   ${hot('goSign7', `<rect x="760" y="520" width="220" height="56" rx="12" fill="#0b0910" opacity="0.72"/><text x="870" y="557" text-anchor="middle" font-family="Saira Semi Condensed, sans-serif" font-weight="600" font-size="24" fill="#fff">${W('toSign7')}</text>`)}
@@ -3464,7 +3466,7 @@ function openWires7() {
         for (let c = 0; c < 3; c++) { const i = r * 3 + c, col = S.f.lit || live.has(i) ? '#5dff8f' : '#d9a74a';
           const lines = open7(S.wt[i], S.wr[i]).map((d) => `<path d="M30 30 L${30 + DC7[d] * 30} ${30 + DR7[d] * 30}" stroke="${col}" stroke-width="10" stroke-linecap="round"/>`).join('');
           const btn = mk('button', 'key', `<svg viewBox="0 0 60 60" width="52" height="52"><rect width="60" height="60" fill="#1a1a22"/>${lines}<circle cx="30" cy="30" r="6" fill="${col}"/></svg>`);
-          btn.setAttribute('data-act', 'tile' + i); btn.setAttribute('aria-label', `${i + 1}`); btn.style.padding = '4px';
+          btn.setAttribute('data-act', 'tile' + i); btn.setAttribute('aria-label', `${i + 1}`); btn.style.padding = '4px'; btn.style.height = '62px';
           btn.addEventListener('click', () => { if (S.f.lit) return; S.wr[i] = (S.wr[i] + 1) % 4; Sound.click();
             if (trace7(S).ok) { S.f.lit = true; S.f.keyDropped = true; Sound.unlock(); Sound.win(); say(t('wiresDone7')); } save(); draw(); renderScene(); });
           grid.appendChild(btn); }
@@ -3559,14 +3561,14 @@ function sceneLounge8() {
 Object.assign(SCENES, { lobby8: sceneLobby8, lounge8: sceneLounge8 });
 function openPiano8() {
   openModal(t('pianoTitle8'), `<p>${t('pianoBody8')}</p><div id="pKeys" style="display:flex;gap:8px;justify-content:center"></div><p class="tip" id="pMsg"></p><button class="btn ghost" id="pListen" type="button" data-act="listen">${t('listen8')}</button>`, (b) => {
-    const row = b.querySelector('#pKeys'), msg = b.querySelector('#pMsg'), keys = []; let got = 0, busy = 0;
+    const row = b.querySelector('#pKeys'), msg = b.querySelector('#pMsg'), keys = []; let got = 0, busy = 0, run = 0;
     const flash = (i, ms = 380) => { keys[i].style.background = KEYCOL8[i]; keys[i].style.color = '#10181c'; Sound.tone(FREQ8[i], 0.45, 'triangle', 0.16); setTimeout(() => { keys[i].style.background = ''; keys[i].style.color = ''; }, ms); };
-    const play = () => { got = 0; msg.textContent = ''; busy = Date.now() + 600 + S.melody.length * 560; S.melody.forEach((m, k) => setTimeout(() => { if (row.isConnected) flash(m); }, 600 + k * 560)); };
+    const play = () => { const me = ++run; got = 0; msg.textContent = ''; busy = Date.now() + 600 + S.melody.length * 560; S.melody.forEach((m, k) => setTimeout(() => { if (me === run && row.isConnected) flash(m); }, 600 + k * 560)); };
     NOTES8.forEach((n, i) => { const btn = mk('button', 'key', n); btn.setAttribute('data-act', 'pk' + i); btn.style.minHeight = '110px'; btn.style.width = '56px'; btn.style.fontSize = '22px'; btn.style.borderBottom = `8px solid ${KEYCOL8[i]}`;
       btn.addEventListener('click', () => { if (S.f.piano || Date.now() < busy) return; flash(i, 200);
         if (S.melody[got] === i) { got++; msg.textContent = t('pianoProgress8', got, S.melody.length);
           if (got === S.melody.length) { S.f.piano = true; give('ticket8'); Sound.win(); msg.textContent = t('pianoDone8'); say(t('pianoDone8')); save(); renderScene(); setTimeout(() => { if (!$('modal').hidden) { closeModal(); openNote('piano8n'); } }, 1600); } }
-        else { Sound.nope(); msg.textContent = t('pianoWrong8'); setTimeout(play, 700); } });
+        else { busy = Date.now() + 900; Sound.nope(); msg.textContent = t('pianoWrong8'); setTimeout(play, 700); } });
       keys.push(btn); row.appendChild(btn); });
     b.querySelector('#pListen').addEventListener('click', play);
     play();
@@ -3691,7 +3693,7 @@ function openLock9() {
 }
 const door9 = (n) => () => { if (S.f.closet && n === S.door) { say(t('closetEmpty13')); return; } Sound.nope(); say(t('doorLocked13', n)); };
 Object.assign(HOTS, Object.fromEntries(DOORS9.map((n) => ['d' + n, door9(n)])), {
-  cart13: () => { if (S.f.cart) { say(t('cartEmpty13')); return; } openCart9(); },
+  cart13: () => { if (S.f.cart) { say(S.f.closet ? t('cartEmpty13') : t('cartDone13', S.door)); return; } openCart9(); },
   tel13: () => { say(t('telegram13')); openNote('tel13n'); },
   goEnd13: () => { go('end13'); say(t('toEnd13')); },
   goHall13: () => { go('hall13'); say(t('backHall13')); },
@@ -4423,13 +4425,13 @@ const GOALS12 = [
 const GOALS11 = [
   ['c11_rack', () => S.f.rack], ['c11_board', () => S.f.board], ['c11_door', () => S.f.lugOpen], ['c11_case', () => S.f.case], ['c11_safe', () => S.done],
 ].map(([id, done]) => ({ id, done, get hints() { return T().hints[id]; } }));
-const HINT_ARG = { c13_mosaic: () => symName13(), c13_door: () => symName13(), c13_gears: () => (S.expert ? 'A 10, B 45, C 15, D 40' : 'A 8, B 24, C 10, D 40'), c13_rings: () => (ringSolve13(S.rp, S.rt) || []).slice(0, 6).map(([k, d]) => `${t('ringLbl13t', k + 1)} ${d > 0 ? '⟳' : '⟲'}`).join(', '), c13_clock: () => fmt13(S.ans), c12_door: () => [S.shift12, S.dcode12], c12_beam: () => Object.keys(S.beam.sol).map((k) => cellName12(k) + ' ' + (S.beam.sol[k] ? '╲' : '╱')).join(', '), c12_trunks: () => { const L = level12(S.lv); const p = skSolve12(L, S.sk) || []; return p.slice(0, 8).map((d) => ARROW12[d]).join(' ') + (p.length > 8 ? ' …' : ''); }, c12_window: () => S.seq.ans, c11_rack: () => S.names.map((n, g) => `${n} ${ROOMS11[S.sol[g]]}`).join(', '), c11_board: () => ROOMS11.map((R, r) => `${R} ${TIMES11[S.times[guestIn11(r)]]}`).join(', '), c11_case: () => S.heavy, c11_safe: () => S.code, c10_code: () => S.example, c10_safe: () => S.myCode || S.example, c9_cart: () => pairs9(), c9_closet: () => S.door, c9_lock: () => S.code.map((x) => SYM9[x]).join(' '), c8_piano: () => S.melody.map((m) => NOTES8[m]).join(' '), c8_plan: () => slide8(S.board).slice(0, 4).join(', '), c7_box: () => S.bcode, c7_wires: () => wireTaps7(), c6_safe: () => S.code, c6_lights: () => S.sol, c6_case: () => S.w, c5_shed: () => S.scode, c5_oven: () => S.ocode, c5_scale: () => S.grams, c4_bin: () => S.bcode, c4_valves: () => S.target, c4_year: () => S.year, c4_book: () => S.year, c2_post: () => S.word, c2_bin: () => String(S.val), c3_door: () => S.dcode, c3_pass: () => S.pw, c3_arch: () => S.acode };
+const HINT_ARG = { c13_mosaic: () => symName13(), c13_door: () => symName13(), c13_gears: () => (S.expert ? 'A 10, B 45, C 15, D 40' : 'A 8, B 24, C 10, D 40'), c13_rings: () => (ringSolve13(S.rp, S.rt) || []).slice(0, 6).map(([k, d]) => `${t('ringLbl13t', k + 1)} ${d > 0 ? '⟳' : '⟲'}`).join(', '), c13_clock: () => fmt13(S.ans), c12_door: () => [S.shift12, S.dcode12], c12_beam: () => Object.keys(S.beam.sol).map((k) => cellName12(k) + ' ' + (S.beam.sol[k] ? '╲' : '╱')).join(', '), c12_trunks: () => { const L = level12(S.lv); const p = skSolve12(L, S.sk) || []; return p.slice(0, 8).map((d) => ARROW12[d]).join(' ') + (p.length > 8 ? ' …' : ''); }, c12_window: () => S.seq.ans, c11_rack: () => S.names.map((n, g) => `${n} ${ROOMS11[S.sol[g]]}`).join(', '), c11_board: () => ROOMS11.map((R, r) => `${R} ${TIMES11[S.times[guestIn11(r)]]}`).join(', '), c11_case: () => S.heavy, c11_safe: () => S.code, c10_code: () => S.example, c10_safe: () => S.myCode || S.example, c9_cart: () => pairs9(), c9_closet: () => S.door, c9_lock: () => S.code.map((x) => SYM9[x]).join(' '), c8_piano: () => S.melody.map((m) => NOTES8[m]).join(' '), c8_plan: () => slide8(S.board).slice(0, 4).join(', '), c7_box: () => S.bcode, c7_wires: () => wireTaps7(), c6_safe: () => S.code, c6_lights: () => lights6(), c6_case: () => S.w, c5_shed: () => S.scode, c5_oven: () => S.ocode, c5_scale: () => S.grams, c4_bin: () => S.bcode, c4_valves: () => S.target, c4_year: () => S.year, c4_book: () => S.year, c2_post: () => S.word, c2_bin: () => String(S.val), c3_door: () => S.dcode, c3_pass: () => S.pw, c3_arch: () => S.acode };
 function openHints() {
   const g = (S.ch === 13 ? GOALS13 : S.ch === 12 ? GOALS12 : S.ch === 11 ? GOALS11 : S.ch === 10 ? GOALS10 : S.ch === 9 ? GOALS9 : S.ch === 8 ? GOALS8 : S.ch === 7 ? GOALS7 : S.ch === 6 ? GOALS6 : S.ch === 5 ? GOALS5 : S.ch === 4 ? GOALS4 : S.ch === 3 ? GOALS3 : S.ch === 2 ? GOALS2 : GOALS).find((x) => !x.done());
   if (!g) return;
   const seen = S.hintSeen[g.id] || 0;
   const text = (h) => (typeof h === 'function' ? h(HINT_ARG[g.id] ? HINT_ARG[g.id]() : code().join('')) : h);
-  openModal(t('hintsTitle'), `<p>${t('hintsIntro', S.expert ? 4 : 2)}</p><ol class="hints" id="hl">${g.hints.slice(0, seen).map((h) => `<li>${esc(text(h))}</li>`).join('')}</ol><div class="row" id="hr"></div>`, (b) => {
+  openModal(t('hintsTitle'), `<p>${t('hintsIntro', S.expert ? 4 : 2)}</p><ol class="hints" id="hl">${g.hints.slice(0, seen).map((h) => `<li>${text(h)}</li>`).join('')}</ol><div class="row" id="hr"></div>`, (b) => {
     const row = b.querySelector('#hr');
     if (seen < g.hints.length) act(row, 'hint', t(seen ? 'hintMore' : 'hintFirst', S.expert ? 4 : 2), () => { S.hintSeen[g.id] = seen + 1; S.hints++; { const cost = HINT_COST * (S.expert ? 2 : 1); if (S.overtime) S.ot = (S.ot || 0) + cost; else S.left -= cost; } save(); tickClock(); openHints(); }, 'btn');
     else row.appendChild(mk('span', 'tip', esc(t('hintLast'))));
@@ -4578,7 +4580,9 @@ function begin() {
   bestAtBegin = bestOf(S.ch || 1); sceneShown = '';
   renderScene(); renderInv(); tickClock();
   // the page was reloaded in the second between the last action and the end screen: finish the chapter now
-  const last = S.ch === 2 && S.f.btnPlaced ? escape2 : S.ch === 3 && S.f.lever ? escape3 : S.ch === 4 && S.f.bookTaken && !has('book') ? escape4 : null;
+  const last = S.ch === 2 && S.f.btnPlaced ? escape2 : S.ch === 3 && S.f.lever ? escape3 : S.ch === 4 && S.f.bookTaken && !has('book') ? escape4
+    : S.ch === 5 && S.f.bellTaken && !has('bell5') ? escape5 : S.ch === 6 && S.f.caseOpen && !has('pass6') ? escape6 : S.ch === 7 && S.f.keyTaken && !has('gkey7') ? escape7
+    : S.ch === 8 && S.f.liftDone ? escape8 : S.ch === 9 && S.tries.some((x) => x.hit === S.code.length) ? escape9 : null;
   if (last) setTimeout(last, 900);
 }
 function newGame() { S = freshState(); save(); begin(); say(t('start')); }
