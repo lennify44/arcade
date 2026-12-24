@@ -223,9 +223,40 @@ kbd { font: 500 12px var(--mono); color: var(--paper); border: 1px solid #484e5b
   .screen:not([hidden]), .screen:not([hidden]) .start-col, .screen:not([hidden]) .menu, .hud:not([hidden]), #screenOver:not([hidden]) .stats > div, .stamp:not([hidden]) { animation-duration: 0.01s; animation-delay: 0s; }
   .fader.go { animation: none; }
 }
+/* the pink letters: a paper plane folded open again, creases and postmark included */
+.mail-next { width: 100%; max-width: 360px; min-height: 52px; padding: 8px 12px; display: grid; grid-template-columns: 26px 1fr auto; align-items: center; gap: 2px 10px; text-align: left; border: 1px solid #6a3f4e; border-radius: 3px; background: rgba(58, 26, 40, 0.55); color: var(--paper); cursor: pointer; font: 600 15px/1.25 var(--body); transition: transform 0.08s ease-out, border-color 0.12s; }
+.mail-next svg { width: 26px; height: 20px; color: var(--rose); }
+.mail-next b { font: 500 12px var(--mono); color: var(--rose); font-variant-numeric: tabular-nums; }
+.mail-next i { grid-column: 1 / -1; height: 3px; margin-top: 4px; background: linear-gradient(90deg, var(--rose) var(--p, 0%), rgba(235, 231, 223, 0.14) 0); }
+.mail-next:active { transform: translateY(1px) scale(0.98); }
+.mail-next:focus-visible, .note-nav button:focus-visible { outline: 2px solid var(--paper); outline-offset: 3px; }
+@media (hover: hover) { .mail-next:hover { border-color: var(--rose); } }
+.note-box { display: grid; gap: 8px; max-width: 460px; }
+.note { position: relative; margin: 0; padding: 18px 20px 14px; overflow: hidden; border-radius: 2px; color: #2b2523; background-color: #e6dfcf; background-image: radial-gradient(rgba(90, 60, 30, 0.13) 0.6px, transparent 0.9px), radial-gradient(rgba(255, 255, 255, 0.4) 0.6px, transparent 0.9px); background-size: 7px 9px, 11px 7px; background-position: 0 0, 3px 4px; border-bottom: 2px solid #a89f8b; }
+.note .crease { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.note p { position: relative; margin: 0; font: 600 17px/1.42 var(--body); text-wrap: pretty; }
+.note .from { font: 500 12px/1.4 var(--mono); color: #6f6455; margin-bottom: 8px; }
+.note .sig { margin-top: 8px; text-align: right; }
+.note.ida .sig { color: #2c5a55; } .note.anton .sig { color: #7a4a22; }
+.note .pm { float: right; position: relative; margin: -9px -8px 4px 10px; width: 52px; height: 52px; transform: rotate(-11deg); color: #a8405e; opacity: 0.85; }
+.note .pm text { font: 700 15px var(--mono); fill: currentColor; text-anchor: middle; }
+.note-new { transform-origin: 50% 0; animation: unfold 0.5s cubic-bezier(0.2, 0.9, 0.3, 1) 0.55s both; }
+@keyframes unfold { from { opacity: 0; transform: perspective(600px) rotateX(-70deg); } }
+.note-gift { margin: 0; font-size: 14px; color: var(--rose); }
+.note-nav { display: flex; align-items: center; gap: 10px; font: 500 12px var(--mono); color: var(--dim); }
+.note-nav button { min-height: 44px; min-width: 88px; padding: 0 14px; border: 1px solid #4a505c; border-radius: 3px; background: transparent; color: var(--paper); cursor: pointer; font: 700 12px var(--body); letter-spacing: 0.14em; text-transform: uppercase; }
+.note-nav button:disabled { opacity: 0.35; cursor: default; }
+.note-nav span { flex: 1; text-align: center; }
+.note-wait { margin: 0; padding: 10px 12px; border: 1px dashed #6a3f4e; border-radius: 3px; font-size: 15px; line-height: 1.35; color: var(--paper); }
+.note-wait small { display: block; font-size: 14px; color: var(--dim); }
+#screenMail { z-index: 4; background: #171019; }
+#screenMail .main { width: 100%; max-width: 460px; margin-inline: auto; }
+#screenMail .logo { font-size: clamp(38px, min(11vw, 14vh), 64px); }
+@media (max-height: 520px) { #screenMail { padding-block: 12px; } #screenMail .main { gap: 8px; } #screenMail .logo, #screenMail .note-wait small { display: none; } }
+@media (prefers-reduced-motion: reduce) { .note-new { animation: none; } }
 #stage { --scrim: 24, 16, 30; }
 .start .logo { font-size: clamp(50px, min(14.5vw, 10vh), 96px); }
-@media (min-aspect-ratio: 5/4) { .start .logo { font-size: clamp(46px, min(14vh, 7.4vw), 104px); } }
+@media (min-aspect-ratio: 5/4) { .start .logo { font-size: clamp(46px, min(14vh, 7.4vw), 80px); } }
 </style>
 <!-- /source:head -->
 </head>
@@ -258,6 +289,7 @@ kbd { font: 500 12px var(--mono); color: var(--paper); border: 1px solid #484e5b
           <button class="btn btn-play" id="btnPlay" type="button"><span>Start shift</span></button>
           <p class="best chip" id="bestStart"></p>
         </div>
+        <button class="mail-next" id="btnMail" type="button" hidden><svg viewBox="0 0 26 20" aria-hidden="true"><rect x="1" y="1.5" width="24" height="17" rx="1" fill="currentColor"/><path d="M1.5 2.5L13 11.5 24.5 2.5" fill="none" stroke="#7a3048" stroke-width="1.6"/></svg><span id="mailLine"></span><b id="mailCount"></b><i id="mailBar"></i></button>
         <div class="sec-row">
           <button class="sec-btn" id="btnDaily" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="1.5"/><path d="M4 10h16M8.5 3v4M15.5 3v4"/><path d="M8 14h2M14 14h2M8 17h2"/></svg>Daily challenge</button>
           <button class="sec-btn" id="btnSkins" type="button" aria-expanded="false" aria-controls="panelSkins">Plane</button>
@@ -271,7 +303,7 @@ kbd { font: 500 12px var(--mono); color: var(--paper); border: 1px solid #484e5b
               <dt><kbd>Tap</kbd></dt><dd>Throw toward that height. Aim a little high, planes sink.</dd>
               <dt><kbd>Hold</kbd></dt><dd>Nose up: it climbs and slows. Let go and it dives.</dd>
               <dt><kbd>Centre</kbd></dt><dd>Dead centre of the window is a perfect, double points.</dd>
-              <dt><kbd>Gold</kbd> <kbd>Pink</kbd></dt><dd>Express pays ×3. A love letter into a heart window pays ×5 and a heart.</dd>
+              <dt><kbd>Gold</kbd> <kbd>Pink</kbd></dt><dd>Express pays ×3. A pink love letter into a heart window pays ×5 and a heart, and you get to read it.</dd>
             </dl>
           </div>
         </details>
@@ -308,6 +340,7 @@ kbd { font: 500 12px var(--mono); color: var(--paper); border: 1px solid #484e5b
         <div class="cta-row"><button class="btn" id="btnAgain" type="button"><span>Next shift</span></button><button class="link-btn ghost" id="btnMenu" type="button">Menu</button></div>
       </div>
       <div class="side">
+        <div class="note-box" id="overNote"></div>
         <p class="tip" id="overTip"></p>
         <div class="lb-post" id="lbPost" hidden>
           <label for="lbName">Your name on the world leaderboard</label>
@@ -316,6 +349,14 @@ kbd { font: 500 12px var(--mono); color: var(--paper); border: 1px solid #484e5b
         <p class="tip" id="lbResult"></p>
       </div>
     </div>
+  </section>
+
+  <section class="screen" id="screenMail" aria-label="The pink letters" hidden>
+    <div class="menu"><div class="main">
+      <h1 class="logo">Pink <span>letters</span></h1>
+      <div class="note-box" id="mailNote"></div>
+      <div class="cta-row"><button class="link-btn ghost" id="btnMailClose" type="button">Close</button></div>
+    </div></div>
   </section>
 </div>
 
@@ -349,9 +390,73 @@ const PLANES = [
   { id: 'sunset', name: 'Sunset', need: 20000, fill: '#e0885a', line: '#8a3a20' },
   { id: 'royal', name: 'Royal', need: 50000, fill: '#a890cc', line: '#4e3a80' },
   { id: 'night', name: 'Night', need: 120000, fill: '#2c3450', line: '#e8b84a' },
+  { id: 'letter', name: 'Their paper', mail: 24, fill: '#f1e6cf', line: '#b8405e' },
 ];
-const planeSkin = () => PLANES.find((x) => x.id === profile.plane && profile.best >= x.need) || PLANES[0];
+const planeOpen = (x) => (x.mail ? mailN() >= x.mail : profile.best >= x.need);
+const planeSkin = () => PLANES.find((x) => x.id === profile.plane && planeOpen(x)) || PLANES[0];
 function mk(tag, cls) { const e = document.createElement(tag); if (cls) e.className = cls; if (tag === 'button') e.type = 'button'; return e; }
+
+// ---------- the pink letters: Anton paints above the hole in the stairs, Ida waters plants below it, and the mail room is their only way.
+// Every love letter flown into a heart window delivers the next one (profile.mail counts them). No points, only the letter and what it changes.
+const LETTERS = [
+  ['A', 'To the person below the hole in the stairs. A paint brush fell out of my window on Tuesday. If it landed in your soup, I am sorry. Can I have it back?'],
+  ['I', 'It landed in my geranium. The geranium is half grey now and seems fine with it. You get the brush when there are stairs again. Who paints a house nobody can reach?'],
+  ['A', 'The landlord pays me by the wall, and up here I have walls for years. I sleep in a different flat every night, wherever the paint is dry. What do you do down there?'],
+  ['I', 'I water the plants of everyone who could not get back in. Six floors, 41 plants, one can. So I am never at the same window either. Look for the pink light. The ficus on four hates me.'],
+  ['A', 'I looked for the pink light for two hours. A pigeon looked back. Then it went on, two floors below the hole, and you were telling off a plant. What had it done?'],
+  ['I', 'It knows what it did. I put a flower box under the pink window, so you stop staring at the wrong ones. You sing while you paint. Always the same song, always the wrong ending.', 'New in the street: a flower box under the pink window.'],
+  ['A', 'That is the ending my grandmother sang. I did not know there was another one. Can you write it down for me? I have until Friday, then the landlord comes.'],
+  ['I', 'The right ending goes up, not down. That is all, you will hear it. What happens on Friday?'],
+  ['A', 'He wants to know why the stairs are still out. He has asked four companies. Two laughed. One sent a drone to look, and the pigeons took it personally.'],
+  ['I', 'So no stairs this year. I measured the hole from below, with the watering can on a string. Four metres. People have crossed worse for less. How far can you jump?'],
+  ['A', 'Not four metres. I tried it with a sack of plaster first. I think the sack is with you now. Something small and grey climbed out of the dust and meowed. Is it yours?'],
+  ['I', 'It is now. He is called Plaster and sleeps in the ficus, so the ficus hates us both. He sits by the window when a plane comes. He thinks the mail is birds.', 'New in the street: Plaster, next to the pink window.'],
+  ['A', 'Give him a fish from me. An odd question. When you read these, do you read them once, or more than once?'],
+  ['I', 'Once. Then I put them in the tin. Then I take them out of the tin. You have not said a word about Friday. What did the landlord want?'],
+  ['A', 'He is selling the house. The new owner wants it empty by the end of the month, plants and painters included. I did not know how to write that, so I painted a wall twice.'],
+  ['I', 'Then we have eleven days and a hole. I hung lights over the window so you can find me from the roof. Go up at nine and look down. Do not lean.', 'New in the street: lights over the pink window.'],
+  ['A', 'I saw you. You waved with the watering can. I had a whole sentence ready and shouted "good evening" like a bank clerk. What did you shout? There was a lorry.'],
+  ['I', 'I am not writing it down. You will have to come and hear it. Have you asked the window cleaner?'],
+  ['A', 'I asked. He says the platform carries one man, one bucket and no romance. He also says everything has a price. What do you have that a window cleaner could want?'],
+  ['I', 'He once looked at the ficus through the glass for a whole minute. Offer him the ficus. It hates everybody, they will get along.'],
+  ['A', 'He cried a little. Tomorrow at six, between the wind and the pigeons. If you never get another letter, I fell. If I am standing outside your window, please open it.'],
+  ['I', 'You have been stuck between two floors for three hours, so this one goes up by plane. The window is open. The soup is on. Shout if you want the bread as well.'],
+  ['A', 'To the mail room. I am down. I had the soup, and my brush back. The new owner came to throw us out, saw 41 plants and every wall painted, and asked who lives here. What would you have said?'],
+  ['B', 'To the mail room. We said we do. The stairs are fixed now and we hardly use them. Thank you for every plane. We know you read them. Keep this paper and fold something good.', 'New in the street: both of them at the pink window. And their paper is yours, look under Plane.'],
+];
+const WHO = { A: ['Anton, above the hole', 'Anton', 'anton'], I: ['Ida, below the hole', 'Ida', 'ida'], B: ['Ida and Anton', 'Ida, Anton and Plaster', 'ida'] };
+function mailN() { return clamp(Math.floor(Number(profile.mail)) || 0, 0, LETTERS.length); }
+function mailNext() { const n = mailN(); return n >= LETTERS.length ? 'All delivered. Read them again.' : n === 0 ? 'Somebody above the hole in the stairs lost a paint brush.' : n >= 23 ? 'One more letter for the mail room.' : `${LETTERS[n][0] === 'A' ? 'Anton' : 'Ida'} has not answered yet.`; }
+// one letter on unfolded paper; from..to (0-based) can be leafed through
+function showNote(host, from, to, at, isNew) {
+  host.textContent = '';
+  const [who, text, gift] = LETTERS[at], w = WHO[who], n = mk('div', `note ${w[2]}${isNew ? ' note-new' : ''}`);
+  n.innerHTML = `<svg class="crease" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M50 0L0 46V0z" fill="rgba(255,255,255,0.22)"/><path d="M50 0L100 46V0z" fill="rgba(70,45,20,0.06)"/><g fill="none" stroke="rgba(70,45,20,0.2)" vector-effect="non-scaling-stroke"><path d="M50 0V100M50 0L0 46M50 0L100 46M50 0L22 100M50 0L78 100" vector-effect="non-scaling-stroke"/></g></svg><svg class="pm" viewBox="0 0 52 52" aria-hidden="true"><g fill="none" stroke="currentColor"><circle cx="26" cy="26" r="24" stroke-width="2"/><circle cx="26" cy="26" r="19" stroke-width="1"/><path d="M9 34h34" stroke-width="1"/></g><text x="26" y="30">${at + 1}</text></svg>`;
+  for (const [cls, t] of [['from', w[0]], ['', text], ['sig', w[1]]]) { const p = mk('p', cls); p.textContent = t; n.appendChild(p); }
+  host.appendChild(n);
+  if (gift) { const g = mk('p', 'note-gift'); g.textContent = gift; host.appendChild(g); }
+  if (to > from) {
+    const nav = mk('div', 'note-nav'), a = mk('button'), c = mk('span'), b = mk('button'); a.textContent = 'Previous'; b.textContent = 'Next'; c.textContent = `${at + 1} of ${to + 1}`; a.disabled = at <= from; b.disabled = at >= to;
+    a.addEventListener('click', () => { showNote(host, from, to, at - 1); refocus(host, 0); }); b.addEventListener('click', () => { showNote(host, from, to, at + 1); refocus(host, 1); }); nav.append(a, c, b); host.appendChild(nav);
+  }
+}
+function refocus(host, i) { const bs = host.querySelectorAll('.note-nav button'), b = bs[i].disabled ? bs[1 - i] : bs[i]; b.focus({ preventScroll: true }); }
+// after a shift: the letters that got through, or who is still waiting
+function overNote(before) {
+  const host = $('overNote'), n = mailN(); host.textContent = '';
+  if (n > before) { showNote(host, before, n - 1, before, true); return; }
+  if (n >= LETTERS.length) return;
+  const p = mk('p', 'note-wait'), sm = mk('small'); p.textContent = mailNext(); sm.textContent = `Letter ${n + 1} of ${LETTERS.length}: fly a pink letter into a window with a heart.`; p.appendChild(sm); host.appendChild(p);
+}
+function renderMail() { const n = mailN(); $('btnMail').hidden = !n && !profile.runs; $('mailLine').textContent = mailNext(); $('mailCount').textContent = `${n}/${LETTERS.length}`; $('mailBar').style.setProperty('--p', `${n / LETTERS.length * 100}%`); }
+function openMail() {
+  const n = mailN(), host = $('mailNote'); host.textContent = '';
+  if (n) showNote(host, 0, n - 1, n - 1);
+  if (n < LETTERS.length) { const p = mk('p', 'note-wait'), sm = mk('small'); p.textContent = mailNext(); sm.textContent = 'Fly a pink letter into a window with a heart. You are not supposed to read them.'; p.appendChild(sm); host.appendChild(p); }
+  $('screenMail').hidden = false; $('screenMail').scrollTop = 0; $('btnMailClose').focus({ preventScroll: true });
+}
+function closeMail() { $('screenMail').hidden = true; $('btnMail').focus({ preventScroll: true }); }
+$('btnMail').addEventListener('click', openMail); $('btnMailClose').addEventListener('click', closeMail);
 
 // ---------- world: a street canyon 420 units wide; your mail room on the left, the facade with the windows on the right
 const AW = 420, FACADE = 318, STEP = 1 / 120, INBOX_MAX = 6;
@@ -362,7 +467,7 @@ function layout() {
   const top = 64, s = Math.min(W / AW, (H - top - 8) / 560), AH = clamp((H - top - 8) / s, 560, 1000);
   Object.assign(L, { W, H, dpr, s, AH, ox: (W - AW * s) / 2, oy: top + Math.max(0, (H - top - 8 - AH * s) / 2) });
 }
-addEventListener('resize', layout);
+addEventListener('resize', () => { layout(); if (game.running) hudTarget(); });
 const STREET = () => L.AH - 56, LAUNCH = () => ({ x: 74, y: L.AH * 0.58 });
 // floors of the building across the street: openings get smaller block by block
 function floors() {
@@ -373,7 +478,7 @@ function floors() {
 // ---------- sound
 const Sound = {
   ctx: null, master: null,
-  init() { if (this.ctx) { if (this.ctx.state === 'suspended') this.ctx.resume(); return; } try { const AC = window.AudioContext || window.webkitAudioContext; this.ctx = new AC(); this.master = this.ctx.createGain(); this.master.gain.value = profile.muted ? 0 : 0.55; this.master.connect(this.ctx.destination); } catch (e) { this.ctx = null; } },
+  init() { if (this.ctx) { if (this.ctx.state !== 'running') this.ctx.resume(); return; } try { const AC = window.AudioContext || window.webkitAudioContext; this.ctx = new AC(); this.master = this.ctx.createGain(); this.master.gain.value = profile.muted ? 0 : 0.55; this.master.connect(this.ctx.destination); } catch (e) { this.ctx = null; } },
   setMuted(m) { if (this.master) this.master.gain.value = m ? 0 : 0.55; },
   tone(f, dur, type = 'sine', vol = 0.1, slide = 0, delay = 0) {
     if (!this.ctx) return; const t0 = this.ctx.currentTime + delay, o = this.ctx.createOscillator(), g = this.ctx.createGain();
@@ -423,20 +528,24 @@ $('btnMute').addEventListener('click', () => { profile.muted = !profile.muted; s
 // ---------- state
 const fresh = () => ({ running: false, paused: false, ended: false, dying: 0, t: 0, wave: 1, block: 1, score: 0, hp: 3, letters: 0, streak: 0, bestStreak: 0, perfects: 0, lost: 0,
   inbox: [], inboxT: 1, lit: [], litT: 0.6, plane: null, pigeons: [], pigeonT: 4, drones: [], cleaner: null, wind: { x: 0, y: 0, ph: 0 },
-  why: {}, parts: [], pops: [], rings: [], shake: 0, freeze: 0, slow: 0, flash: 0, call: null, hurtT: 0, holding: false, coach: -1 });
+  pinks: 0, why: {}, parts: [], pops: [], rings: [], shake: 0, freeze: 0, slow: 0, flash: 0, call: null, hurtT: 0, holding: false, coach: -1 });
 const game = fresh();
 const mult = () => Math.min(8, 1 + Math.floor(game.streak / 3));
 // gold express letters (block 2+) score ×3; pink love letters score ×5 and give a heart back in a window with a heart
 const newLetter = () => { const r = srandL(); return { express: game.block >= 2 && r < 0.15, love: r >= 0.88 }; };
+let hintT = 0;
+function say(text, ms) { const h = $('hint'); clearTimeout(hintT); h.textContent = text; h.classList.remove('fade'); hintT = setTimeout(() => h.classList.add('fade'), ms); }
 function startRun(daily) {
   Sound.init(); layout();
   daily = daily === true; const day = todayKey();
   srandL = daily ? seeded(`plane-letters-${day}`) : Math.random; srandW = daily ? seeded(`plane-windows-${day}`) : Math.random; srandP = daily ? seeded(`plane-birds-${day}`) : Math.random;
-  Object.assign(game, fresh(), { running: true, daily });
+  Object.assign(game, fresh(), { running: true, daily, day, mail0: mailN() });
   game.inbox = [newLetter(), newLetter(), newLetter(), newLetter()];
-  ['screenStart', 'screenOver', 'screenPause'].forEach((id) => { $(id).hidden = true; });
+  // until the first pink letter got through once: one waits third in the tray, and its window lights up in time
+  game.first = !daily && !game.mail0; if (game.first) game.inbox[2] = { express: false, love: true };
+  ['screenStart', 'screenOver', 'screenPause', 'screenMail'].forEach((id) => { $(id).hidden = true; });
   $('hud').hidden = false; $('hint').hidden = false; $('hint').classList.remove('fade');
-  game.coach = profile.runs < 2 ? 0 : -1; $('hint').textContent = game.coach === 0 ? 'Tap level with a lit window to throw' : 'Tap at the height to throw · hold = nose up'; if (game.coach < 0) setTimeout(() => $('hint').classList.add('fade'), 4000);
+  game.coach = profile.runs < 2 ? 0 : -1; $('hint').textContent = game.coach === 0 ? 'Tap level with a lit window to throw' : 'Tap at the height to throw · hold = nose up'; clearTimeout(hintT); if (game.coach < 0) hintT = setTimeout(() => $('hint').classList.add('fade'), 4000);
   game.call = { text: daily ? 'DAILY · BLOCK 1' : 'BLOCK 1', t: 0, big: true }; Sound.startBeat(); updateHud();
   ATT.on = false; HUDFX.length = 0; fadeIn(); hudTarget();
 }
@@ -459,15 +568,15 @@ function endRun() {
   game.ended = true; game.running = false; Sound.stopBeat();
   const sc = Math.floor(game.score), isBest = sc > profile.best;
   profile.best = Math.max(profile.best, sc); profile.bestLetters = Math.max(profile.bestLetters, game.letters); profile.bestStreak = Math.max(profile.bestStreak, game.bestStreak); profile.runs++; saveProfile();
-  if (game.daily) { const k = todayKey(); profile.daily = profile.daily && profile.daily.day === k ? profile.daily : { day: k, best: 0 }; profile.daily.best = Math.max(profile.daily.best, sc); saveProfile(); }
+  if (game.daily) { const k = game.day; profile.daily = profile.daily && profile.daily.day === k ? profile.daily : { day: k, best: 0 }; profile.daily.best = Math.max(profile.daily.best, sc); saveProfile(); }
   $('overEyebrow').textContent = game.daily ? `Daily challenge, today's best ${fmt(profile.daily.best)}` : isBest && sc > 0 ? 'New best score' : 'The inbox won';
   $('overTitle').textContent = fmt(sc); countUp($('overTitle'), sc); $('overStamp').hidden = !(isBest && sc > 0);
   $('overLetters').textContent = game.letters; $('overStreak').textContent = game.bestStreak; $('overPerfect').textContent = game.perfects; $('overBest').textContent = fmt(profile.best);
   $('overTip').textContent = game.letters < 5 ? 'Tap level with a lit window to throw at it, then hold to climb and let go to dive. Aim a little high: planes sink.' : game.perfects < 3 ? 'Hit the middle of a window for PERFECT: double points.' : 'Keep the streak alive: every 3 deliveries in a row raise the multiplier, up to ×8.';
   $('hud').hidden = true; $('hint').hidden = true; $('screenOver').hidden = false;
-  lbAfterGame(sc, game.letters);
+  overNote(game.mail0); lbAfterGame(sc, game.letters);
 }
-function pause(on) { if (!game.running) return; game.paused = on; $('screenPause').hidden = !on; if (on) Sound.stopBeat(); else Sound.startBeat(); }
+function pause(on) { if (!game.running) return; game.paused = on; $('screenPause').hidden = !on; if (on) Sound.stopBeat(); else if (!game.dying) Sound.startBeat(); }
 function loseHeart(why) {
   if (game.hurtT > 0 || game.dying) return;
   game.hp--; game.hurtT = 1; game.shake = 16; game.flash = 0.3; Sound.hurt(); pop(why, AW * 0.3, L.AH * 0.35, '#e06a5a', 1.2, 1.2); updateHud(); shakeEl($('hp'));
@@ -493,23 +602,26 @@ function update(dtReal) {
   if (game.dying) { game.dying -= dtReal; tickFx(dt * 0.4); if (game.dying <= 0) endRun(); return; }
   game.t += dt; game.hurtT = Math.max(0, game.hurtT - dt);
   const b = game.block, FL = floors();
-  // the inbox fills up
-  game.inboxT -= dt;
+  // the inbox fills up; on a beginner's first shifts it waits until one letter got through
+  if (game.coach < 0 || game.letters) game.inboxT -= dt;
   if (game.inboxT <= 0) {
     game.inboxT = Math.max(1.2, 2.6 - game.letters * 0.03);
-    game.inbox.push(newLetter()); Sound.ding();
+    const nl = newLetter(); if (game.first && !game.pinks && !game.inbox.some((l) => l.love)) { nl.love = true; nl.express = false; }   // the first one ever may miss: another one comes
+    game.inbox.push(nl); Sound.ding();
     if (game.inbox.length > INBOX_MAX) { game.inbox.length = INBOX_MAX; loseHeart('INBOX OVERFLOW'); }
   }
   // lit windows
-  const maxLit = Math.min(3, 1 + Math.floor((b - 1) / 2) + (game.letters > 4 ? 1 : 0));
+  const daily = game.daily, maxLit = Math.min(3, 1 + Math.floor((b - 1) / 2) + (game.letters > 4 ? 1 : 0));
   game.litT -= dt;
   if (game.litT <= 0 && game.lit.length < maxLit) {
     const free = FL.filter((f) => !game.lit.some((l) => l.i === f.i) && !(game.cleaner && Math.abs(game.cleaner.y - (f.y + f.h / 2)) < 50));
-    if (free.length) { const f = free[Math.floor(srandW() * free.length)], dur = Math.max(3.8, sr(srandW, 7, 9.5) - b * 0.5); game.lit.push({ i: f.i, t: dur, max: dur, heart: !game.lit.some((l) => l.heart) && srandW() < 0.3 }); }
+    if (free.length) { const f = free[Math.floor(srandW() * free.length)], dur = Math.max(3.8, sr(srandW, 7, 9.5) - b * 0.5); game.lit.push({ i: f.i, t: dur, max: dur, heart: !game.lit.some((l) => l.heart) && (daily || game.pinks || !game.inbox.slice(0, 2).some((l) => l.love) ? srandW() < (daily ? 0.3 : 0.2) : true) }); }
     game.litT = sr(srandW, 0.8, 1.6);
   }
   for (const l of game.lit) { l.t -= dt; if (l.t <= 0) { l.dead = true; const f = FL[l.i]; if (f) pop('missed', FACADE + 20, f.y, '#e0907e', 0.8, 0.8); breakStreak(); } }
   game.lit = game.lit.filter((l) => !l.dead && FL[l.i]);
+  // a pink letter on top: say once a shift where it belongs, until they know
+  if (!game.toldPink && !game.plane && (game.coach < 0 || game.letters > 0) && mailN() < 3 && game.inbox[0] && game.inbox[0].love) { game.toldPink = true; say('Pink letter: it belongs in a window with a heart', 5000); }
   // wind from block 2: a slow gust cycle
   game.wind.ph += dt * 0.6;
   game.wind.x = b >= 2 ? -25 - b * 6 + Math.sin(game.wind.ph * 0.7) * 20 : 0;
@@ -530,7 +642,7 @@ function update(dtReal) {
     if (p.v <= 118 && p.a < 0) p.a += 3 * dt;   // a stall drops the nose
     p.x += Math.cos(p.a) * p.v * dt + game.wind.x * dt; p.y += Math.sin(p.a) * p.v * dt + (game.wind.y + 10) * dt;
     // the mail magnet: close to the facade, a plane near a lit window gets pulled into it
-    if (p.x > FACADE - 110) { for (const l of game.lit) { const f = FL[l.i]; if (!f) continue; const cy = f.y + f.h / 2, dy = cy - p.y; if (Math.abs(dy) < f.h * 0.5 + 28) { if (p.entry == null) p.entry = Math.abs(dy); p.y += dy * Math.min(1, dt * 7); break; } } }
+    if (p.x > FACADE - 110) { let near = null; for (const l of game.lit) { const f = FL[l.i]; if (!f) continue; const dy = f.y + f.h / 2 - p.y; if (Math.abs(dy) < f.h * 0.5 + 28 && (near == null || Math.abs(dy) < Math.abs(near))) near = dy; } if (near != null) { if (p.entry == null) p.entry = Math.abs(near); p.y += near * Math.min(1, dt * 7); } }
     p.trail.push([p.x, p.y]); if (p.trail.length > 26) p.trail.shift();
     if (game.coach === 1 && p.t > 0.4 && game.holding) { game.coach = 2; $('hint').textContent = 'Fly it into a lit window'; }
     let lost = '';
@@ -550,9 +662,11 @@ function update(dtReal) {
 function deliver(p, f, lit) {
   const centre = f.y + f.h / 2, perfect = (p.entry == null ? Math.abs(p.y - centre) : p.entry) < f.h / 3;
   game.streak++; game.bestStreak = Math.max(game.bestStreak, game.streak); game.letters++;
-  const love = p.love && lit.heart;
+  const love = p.love && lit.heart; if (love) game.pinks++;
   const pts = 100 * mult() * (perfect ? 2 : 1) * (p.express ? 3 : 1) * (love ? 5 : 1); game.score += pts; sparksToHud(FACADE, f.y + f.h / 2, p.express ? '#e8a317' : love ? ROSE : LAMP, perfect ? 5 : 3);
-  if (love) { pop('LOVE LETTER ×5', FACADE - 50, centre + 34, '#d8809a', 1.2, 1.1); if (game.hp < 3) { game.hp++; pop('+1 HEART', AW * 0.3, L.AH * 0.35, '#d8809a', 1.1, 1.3); } burst(FACADE, centre, '#d8809a', 24, 300); }
+  if (love) { pop('LOVE LETTER ×5', FACADE - 50, centre + 34, '#d8809a', 1.2, 1.1); if (game.hp < 3) { game.hp++; pop('+1 HEART', AW * 0.3, L.AH * 0.35, '#d8809a', 1.1, 1.3); } burst(FACADE, centre, '#d8809a', 24, 300);
+    const n = mailN(); if (n < LETTERS.length) { profile.mail = n + 1; saveProfile(); say(`Letter ${n + 1} of ${LETTERS.length} got through. Read it after the shift.`, 3200); } }
+  else if (p.love && mailN() < 6) pop('no heart on that one', FACADE - 62, centre + 34, '#d8809a', 1.1, 0.8);
   lit.dead = true; game.lit = game.lit.filter((l) => !l.dead); game.plane = null;
   if (perfect) { game.perfects++; game.slow = 0.25; game.flash = 0.18; }
   pop(`+${fmt(pts)}${perfect ? ' PERFECT' : ''}`, FACADE - 40, centre - 18, perfect ? '#f0b84a' : '#ebe7df', 1, perfect ? 1.4 : 1.1);
@@ -562,7 +676,7 @@ function deliver(p, f, lit) {
   game.shake = Math.min(14, game.shake + (perfect ? 8 : 4)); game.freeze = 0.04;
   Sound.deliver(game.streak); if (perfect) Sound.perfect();
   const CALLS = { 5: 'ON A ROLL', 10: 'POSTAL HERO', 15: 'AIR MAIL ACE', 25: 'MAIL LEGEND' }; if (CALLS[game.streak]) game.call = { text: CALLS[game.streak], t: 0 };
-  if (game.coach === 2 || game.coach === 1) { game.coach = 3; $('hint').textContent = 'Delivered. Keep the streak going.'; setTimeout(() => { $('hint').classList.add('fade'); $('hint').textContent = 'Tap at the height to throw · hold = nose up'; }, 3000); }
+  if (game.coach === 2 || game.coach === 1) { game.coach = 3; if (!love) say('Delivered. Keep the streak going.', 3000); }
   if (game.letters % 10 === 0) nextBlock();
 }
 function tickFx(dt) {
@@ -647,6 +761,25 @@ function streetArt(AH) {
   });
 }
 // distant blocks between the two buildings, with a few lit windows
+function flankArt(w, AH, left) {
+  const r = mulberry(left ? 11 : 12);
+  return bake(w, AH, (g) => {
+    g.fillStyle = left ? '#1a1517' : '#211f27'; g.fillRect(0, 0, w, AH);
+    if (left) for (let y = 0, row = 0; y < AH; y += 6, row++) for (let x = (row % 2 ? -6 : 0); x < w; x += 12) { const q = r(); g.fillStyle = q < 0.2 ? '#2c2224' : q < 0.5 ? '#292022' : '#261e21'; g.fillRect(x + 1, y + 1, 11, 5); }
+    else for (let y = 0; y < AH; y += 29) for (let x = 0; x < w; x += 34) { g.fillStyle = r() < 0.5 ? '#24222b' : '#201e26'; g.fillRect(x, y, 33, 28); g.fillStyle = '#2a2832'; g.fillRect(x, y, 33, 1); g.fillStyle = '#1a1820'; g.fillRect(x, y + 28, 34, 1); }
+    speckle(g, 0, 0, w, AH, w * AH / 24, r, 0.025, 0.12);
+    // closed shutters and dark glass, clearly nobody waiting there
+    for (let y = left ? 40 : 70; y < STREET() - 50; y += left ? 96 : 58) for (let x = left ? w - 60 : 40; left ? x > 0 : x < w - 30; x += left ? -62 : 62) { const sh = r() < 0.4; g.fillStyle = INK; g.fillRect(x - 2, y - 2, 26, 34); g.fillStyle = '#14151b'; g.fillRect(x, y, 22, 30); if (sh) { g.fillStyle = left ? '#2e2a2c' : '#2b2a33'; for (let k = 0; k < 30; k += 4) g.fillRect(x, y + k, 22, 3); } else { g.fillStyle = 'rgba(120,140,170,0.07)'; g.fillRect(x + 2, y + 2, 18, 12); } g.fillStyle = left ? '#4a4040' : '#3e3a46'; g.fillRect(x - 3, y + 31, 28, 3); }
+    g.fillStyle = 'rgba(11,12,16,0.42)'; g.fillRect(0, 0, w, AH);
+  });
+}
+function drawFlanks(AH) {
+  const w = Math.ceil(L.ox / L.s) + 8; if (L.ox < 2) return;
+  const key = w + '|' + AH; if (!ART.flank || ART.flank.key !== key) ART.flank = { key, l: flankArt(w, AH, true), r: flankArt(w, AH, false) };
+  ctx.drawImage(ART.flank.l, -w, 0); ctx.drawImage(ART.flank.r, AW, 0);
+  for (let x = AW; x < AW + w; x += AW) { ctx.drawImage(ART.street, x, STREET()); ctx.drawImage(ART.street, AW - x - AW, STREET()); }
+  ctx.fillStyle = 'rgba(11,12,16,0.42)'; ctx.fillRect(-w, STREET(), w, AH - STREET()); ctx.fillRect(AW, STREET(), w, AH - STREET());
+}
 function skylineArt() {
   const r = mulberry(31), w = 260, h = 300;
   return bake(w, h, (g) => {
@@ -691,7 +824,7 @@ function drawPlane(x, y, a, letter, scale = 1) {
   ctx.fillStyle = 'rgba(0,0,0,0.28)'; ctx.beginPath(); ctx.moveTo(14, 0); ctx.lineTo(-9, 0); ctx.lineTo(-14, 9); ctx.closePath(); ctx.fill();
   ctx.strokeStyle = line; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(14, 0); ctx.lineTo(-9, 0); ctx.stroke();
   ctx.fillStyle = 'rgba(255,255,255,0.35)'; ctx.beginPath(); ctx.moveTo(12, -0.8); ctx.lineTo(-12, -8.2); ctx.lineTo(-11, -6.5); ctx.closePath(); ctx.fill();
-  if (love) { ctx.fillStyle = '#9a4460'; heartPath(ctx, -3, -3.5, 2.6); ctx.fill(); }
+  if (love || (!express && sk.mail)) { ctx.fillStyle = love ? '#9a4460' : '#b8405e'; heartPath(ctx, -3, -3.5, 2.6); ctx.fill(); }
   ctx.restore();
 }
 function drawPigeon(pg) {
@@ -729,6 +862,24 @@ function drawCleaner(c) {
   ctx.fillStyle = '#7c8696'; ctx.fillRect(x, c.y - 4, 32, 18); ctx.fillStyle = '#c4ccd8'; ctx.fillRect(x, c.y - 4, 32, 1);
   ctx.fillStyle = '#4a525e'; for (let k = 2; k < 32; k += 6) ctx.fillRect(x + k, c.y - 2, 2, 14);
 }
+// what the pink letters changed at the pink window: flower box, cat, lights
+function drawPinkThings(f, t) {
+  const n = mailN(), by = f.y + f.h; if (n < 6) return;
+  ctx.fillStyle = INK; ctx.fillRect(FACADE - 4, by - 2, 38, 9); ctx.fillStyle = '#7a5038'; ctx.fillRect(FACADE - 3, by - 1, 36, 7); ctx.fillStyle = '#9a6a4a'; ctx.fillRect(FACADE - 3, by - 1, 36, 1);
+  for (let k = 0; k < 7; k++) { const x = FACADE - 2 + k * 5, h = k % 2 ? 3 : 5; ctx.fillStyle = '#4e7a4a'; ctx.fillRect(x, by - 1 - h + 2, 4, h - 1); ctx.fillStyle = k === 2 ? '#a8acb4' : k % 3 ? '#d8503a' : '#e88a9c'; ctx.fillRect(x, by - 2 - h, 3, 3); }   // one bloom is still painted grey
+  if (n >= 12) {   // Plaster, on his own ledge, tail over the edge
+    const x = FACADE + 37, y = by - 1, tail = RM ? 0 : Math.sin(t * 2.2) * 2;
+    ctx.fillStyle = INK; ctx.fillRect(x - 3, y, 15, 4); ctx.fillStyle = '#4e4a56'; ctx.fillRect(x - 2, y + 1, 13, 2);
+    ctx.strokeStyle = INK; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(x + 8, y - 2); ctx.quadraticCurveTo(x + 13, y + 4, x + 10 + tail, y + 10); ctx.stroke(); ctx.strokeStyle = '#a8a4a0'; ctx.lineWidth = 2; ctx.stroke();
+    ctx.fillStyle = INK; ctx.beginPath(); ctx.ellipse(x + 5, y - 5, 6, 6.5, 0, 0, TAU); ctx.fill(); ctx.fillRect(x - 2, y - 17, 10, 9); ctx.fillRect(x - 2, y - 20, 4, 4); ctx.fillRect(x + 4, y - 20, 4, 4);
+    ctx.fillStyle = '#b4b0aa'; ctx.beginPath(); ctx.ellipse(x + 5, y - 5, 5, 5.5, 0, 0, TAU); ctx.fill(); ctx.fillRect(x - 1, y - 16, 8, 7); ctx.fillRect(x - 1, y - 18, 2, 3); ctx.fillRect(x + 5, y - 18, 2, 3); ctx.fillStyle = '#e6e1d6'; ctx.fillRect(x + 1, y - 7, 4, 6);
+    ctx.fillStyle = INK; ctx.fillRect(x, y - 14, 2, 2); ctx.fillRect(x + 4, y - 14, 2, 2);
+  }
+  if (n >= 16) {
+    ctx.strokeStyle = INK; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(FACADE - 6, f.y - 9); ctx.quadraticCurveTo(FACADE + 15, f.y, FACADE + 36, f.y - 9); ctx.stroke();
+    for (let k = 0; k < 6; k++) { const u = (k + 0.5) / 6, x = FACADE - 6 + 42 * u, y = f.y - 9 + 18 * u * (1 - u) + 2, on = RM || Math.sin(t * 3 + k * 2.1) > -0.6; ctx.fillStyle = INK; ctx.fillRect(x - 2.5, y - 1, 5, 6); ctx.fillStyle = on ? ['#ffd98a', '#ff9ab0', '#a8dcc0'][k % 3] : '#6a5a52'; ctx.fillRect(x - 1.5, y, 3, 4); }
+  }
+}
 // a lit window across the street (someone waiting, waving, with the patience ring) and the inbox tray; shared by the game and the start screen
 function drawLitWin(f, lit, t) {
   const k = lit.t / lit.max, col = lit.heart ? ROSE : LAMP;
@@ -740,8 +891,9 @@ function drawLitWin(f, lit, t) {
   // whoever is waiting, waving
   ctx.fillStyle = INK; ctx.beginPath(); ctx.arc(FACADE + 18, f.y + f.h * 0.42, f.h * 0.16, 0, TAU); ctx.fill(); ctx.fillRect(FACADE + 13, f.y + f.h * 0.58, 10, f.h * 0.42);
   const wave = Math.sin(t * 10) * 0.5; ctx.strokeStyle = INK; ctx.lineWidth = 3; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(FACADE + 14, f.y + f.h * 0.62); ctx.lineTo(FACADE + 6, f.y + f.h * (0.32 + wave * 0.15)); ctx.stroke(); ctx.lineCap = 'butt';
+  if (lit.heart && mailN() >= LETTERS.length) { ctx.beginPath(); ctx.arc(FACADE + 7.5, f.y + f.h * 0.5, f.h * 0.14, 0, TAU); ctx.fill(); ctx.fillRect(FACADE + 3, f.y + f.h * 0.64, 10, f.h * 0.36); }
   ctx.strokeStyle = INK; ctx.lineWidth = 2; ctx.strokeRect(FACADE + 1, f.y + 1, 28, f.h - 2);
-  if (lit.heart) { const hs = Math.max(4, f.h * 0.2); heartPath(ctx, FACADE - 10, f.y + f.h * 0.5, hs + 1.5); ctx.fillStyle = INK; ctx.fill(); heartPath(ctx, FACADE - 10, f.y + f.h * 0.5, hs); ctx.fillStyle = ROSE; ctx.fill(); }
+  if (lit.heart) { const hs = Math.max(4, f.h * 0.2); heartPath(ctx, FACADE - 10, f.y + f.h * 0.5, hs + 1.5); ctx.fillStyle = INK; ctx.fill(); heartPath(ctx, FACADE - 10, f.y + f.h * 0.5, hs); ctx.fillStyle = ROSE; ctx.fill(); drawPinkThings(f, t); }
   // how long they will wait: a ring that empties
   ctx.strokeStyle = INK; ctx.lineWidth = 7; ctx.beginPath(); ctx.arc(FACADE + 60, f.y + f.h / 2, 12, 0, TAU); ctx.stroke();
   ctx.strokeStyle = k < 0.3 ? '#e0503c' : '#ebe7df'; ctx.lineWidth = 3.5; ctx.beginPath(); ctx.arc(FACADE + 60, f.y + f.h / 2, 12, -Math.PI / 2, -Math.PI / 2 + TAU * k); ctx.stroke();
@@ -795,12 +947,13 @@ function drawFrame() {
   ctx.imageSmoothingEnabled = false; ctx.drawImage(ART.street, 0, STREET()); ctx.imageSmoothingEnabled = true;
   ctx.save(); ctx.beginPath(); ctx.rect(0, STREET(), AW, AH - STREET()); ctx.clip();
   for (const car of CARS) {
-    car.x = ((car.x + car.v / 60) % (AW + 80) + AW + 80) % (AW + 80);
+    car.x = ((car.x + car.v * FXDT) % (AW + 80) + AW + 80) % (AW + 80);
     const spr = ART.cars[car.c] || (ART.cars[car.c] = carArt(car.c)), x = Math.round(car.x - 41), y = Math.round(STREET() + 16);
     ctx.save(); if (car.v < 0) { ctx.translate(x * 2 + 36, 0); ctx.scale(-1, 1); } ctx.drawImage(spr, x, y); ctx.restore();
     ctx.fillStyle = '#f2e2a8'; ctx.fillRect(car.v > 0 ? x + 34 : x, y + 6, 2, 3); ctx.fillStyle = '#c8402e'; ctx.fillRect(car.v > 0 ? x : x + 34, y + 6, 2, 3);
   }
   ctx.restore();
+  ctx.imageSmoothingEnabled = false; drawFlanks(AH); ctx.imageSmoothingEnabled = true;
   // wind flags
   if (game.wind.x || game.wind.y) { for (const fx of [90, 300]) { ctx.fillStyle = INK; ctx.fillRect(fx - 1.5, 38, 3, 34); ctx.fillStyle = '#8a929e'; ctx.fillRect(fx - 0.5, 38, 1, 34); const wl = Math.hypot(game.wind.x, game.wind.y), wa = Math.atan2(game.wind.y, game.wind.x); ctx.lineJoin = 'round'; ctx.beginPath(); ctx.moveTo(fx, 40); ctx.lineTo(fx + Math.cos(wa) * wl * 0.5, 44 + Math.sin(wa) * wl * 0.3 + Math.sin(game.t * 8) * 2); ctx.lineTo(fx, 50); ctx.closePath(); ctx.strokeStyle = INK; ctx.lineWidth = 3; ctx.stroke(); ctx.fillStyle = '#d8503a'; ctx.fill(); } }
   for (const pg of game.pigeons) drawPigeon(pg);
@@ -817,7 +970,7 @@ function drawFrame() {
   ctx.globalAlpha = 1;
   ctx.restore();
   ctx.fillStyle = ART.grainPat || 'rgba(0,0,0,0)'; ctx.fillRect(0, 0, W, H);
-  if (game.call) { game.call.t += 1 / 60; const cl = game.call, a = clamp(1.4 - cl.t, 0, 1), sc = 1 + Math.max(0, 0.25 - cl.t) * 2; ctx.save(); ctx.translate(W / 2, H * 0.24); ctx.scale(sc, sc); ctx.globalAlpha = a; ctx.font = `${Math.round(Math.min(cl.big ? 52 : 44, W / 9))}px "Saira Stencil One", Impact, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round'; ctx.lineWidth = 7; ctx.strokeStyle = 'rgba(11,13,17,0.9)'; ctx.strokeText(cl.text, 0, 0); ctx.fillStyle = cl.big ? '#ebe7df' : LAMP; ctx.fillText(cl.text, 0, 0); ctx.restore(); ctx.globalAlpha = 1; if (cl.t > 1.4) game.call = null; }
+  if (game.call) { if (!game.paused) game.call.t += FXDT; const cl = game.call, a = clamp(1.4 - cl.t, 0, 1), sc = 1 + Math.max(0, 0.25 - cl.t) * 2; ctx.save(); ctx.translate(W / 2, H * 0.24); ctx.scale(sc, sc); ctx.globalAlpha = a; ctx.font = `${Math.round(Math.min(cl.big ? 52 : 44, W / 9))}px "Saira Stencil One", Impact, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round'; ctx.lineWidth = 7; ctx.strokeStyle = 'rgba(11,13,17,0.9)'; ctx.strokeText(cl.text, 0, 0); ctx.fillStyle = cl.big ? '#ebe7df' : LAMP; ctx.fillText(cl.text, 0, 0); ctx.restore(); ctx.globalAlpha = 1; if (cl.t > 1.4) game.call = null; }
   if (game.slow > 0) { ctx.fillStyle = `rgba(240,184,74,${0.1 * Math.min(1, game.slow * 4)})`; ctx.fillRect(0, 0, W, H); }
   drawHudFx();
   if (game.flash > 0 && !RM) { ctx.fillStyle = game.hurtT > 0.6 ? `rgba(224,80,60,${game.flash})` : `rgba(235,231,223,${game.flash * 0.7})`; ctx.fillRect(0, 0, W, H); }
@@ -830,7 +983,7 @@ function fadeIn() { const f = $('fader'); if (!f || RM) return; f.classList.remo
 function countUp(el, to, ms = 800) {
   const tok = ++countTok, t0 = performance.now();
   if (RM || to <= 0) { el.textContent = fmt(to); return; }
-  const step = (now) => { if (tok !== countTok) return; const k = Math.min(1, (now - t0) / ms); el.textContent = fmt(to * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); };
+  const step = (now) => { if (tok !== countTok) return; const k = clamp((now - t0) / ms, 0, 1); el.textContent = fmt(to * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); };
   el.textContent = '0'; requestAnimationFrame(step);
 }
 function bestChip(el, best, extra) { el.textContent = ''; if (!best) return; const b = mk('b'); b.textContent = fmt(best); el.append('Best ', b, extra ? ` · ${extra}` : ''); }
@@ -925,7 +1078,7 @@ function drawAttract() {
   if (land) {
     ctx.save(); ctx.beginPath(); ctx.rect(0, STREET(), AW, AH - STREET()); ctx.clip();
     for (const car of CARS) {
-      car.x = ((car.x + car.v / 60) % (AW + 80) + AW + 80) % (AW + 80);
+      car.x = ((car.x + car.v * FXDT) % (AW + 80) + AW + 80) % (AW + 80);
       const spr = ART.cars[car.c] || (ART.cars[car.c] = carArt(car.c)), x = Math.round(car.x - 41), y = Math.round(STREET() + 16);
       ctx.save(); if (car.v < 0) { ctx.translate(x * 2 + 36, 0); ctx.scale(-1, 1); } ctx.drawImage(spr, x, y); ctx.restore();
     }
@@ -966,7 +1119,7 @@ function press(sy) { Sound.init(); game.holding = true; if (!game.plane) throwPl
 function release() { game.holding = false; }
 cv.addEventListener('pointerdown', (e) => { e.preventDefault(); const r = cv.getBoundingClientRect(); press(e.clientY - r.top); });
 addEventListener('pointerup', release); addEventListener('pointercancel', release);
-addEventListener('keydown', (e) => { if (e.target.tagName === 'INPUT') return; if (e.key === ' ' || e.key === 'ArrowUp') { e.preventDefault(); if (!e.repeat) press(); } if (e.key === 'p' || e.key === 'Escape') pause(!game.paused); });
+addEventListener('keydown', (e) => { if (e.target.tagName === 'INPUT') return; if (e.key === 'Escape' && !$('screenMail').hidden) { closeMail(); return; } if ((e.key === ' ' || e.key === 'ArrowUp') && game.running && !game.paused) { e.preventDefault(); if (!e.repeat) press(); } if (e.key === 'p' || e.key === 'Escape') pause(!game.paused); });
 addEventListener('keyup', (e) => { if (e.key === ' ' || e.key === 'ArrowUp') release(); });
 $('btnPause').addEventListener('click', () => pause(true));
 $('btnResume').addEventListener('click', () => { pause(false); last = 0; });
@@ -976,14 +1129,14 @@ document.addEventListener('gesturestart', (e) => e.preventDefault());
 function renderSkins() {
   const row = $('skinRow'); row.textContent = ''; $('skinLabel').textContent = `Plane · ${planeSkin().name}`; $('btnSkins').textContent = `Plane · ${planeSkin().name}`;
   for (const k of PLANES) {
-    const open = profile.best >= k.need, b = mk('button', 'skin'); b.setAttribute('aria-pressed', String(planeSkin().id === k.id)); b.setAttribute('aria-label', open ? k.name : `${k.name}: score ${fmt(k.need)} to unlock`); b.disabled = !open;
+    const open = planeOpen(k), b = mk('button', 'skin'); b.setAttribute('aria-pressed', String(planeSkin().id === k.id)); b.setAttribute('aria-label', open ? k.name : k.mail ? `${k.name}: deliver all ${k.mail} pink letters` : `${k.name}: score ${fmt(k.need)} to unlock`); b.disabled = !open;
     if (open) { b.innerHTML = `<svg viewBox="-17 -12 34 24" aria-hidden="true"><path d="M15 0L-14-10-9 0-14 10z" fill="#0b0d11" stroke="#0b0d11" stroke-width="3" stroke-linejoin="round"/><path d="M14 0L-14-9-9 0z" fill="${k.fill}"/><path d="M14 0L-9 0-14 9z" fill="${k.fill}"/><path d="M14 0L-9 0-14 9z" fill="rgba(0,0,0,0.28)"/><path d="M14 0H-9" stroke="${k.line}" stroke-width="1.2"/></svg>`; }
-    else { const t = mk('span'); t.textContent = k.need >= 1000 ? `${k.need / 1000}k` : String(k.need); b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true" style="width:14px;height:14px"><rect x="5" y="11" width="14" height="9" rx="1"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>'; b.appendChild(t); }
+    else { const t = mk('span'); t.textContent = k.mail ? 'letters' : k.need >= 1000 ? `${k.need / 1000}k` : String(k.need); b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true" style="width:14px;height:14px"><rect x="5" y="11" width="14" height="9" rx="1"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>'; b.appendChild(t); }
     b.addEventListener('click', () => { profile.plane = k.id; saveProfile(); Sound.init(); Sound.ding(); renderSkins(); });
     row.appendChild(b);
   }
 }
-function showStart() { renderSkins(); ['screenOver', 'screenPause'].forEach((id) => { $(id).hidden = true; }); bestChip($('bestStart'), profile.best, `${profile.bestLetters} letters`); $('screenStart').hidden = false; renderLeaderboard(); layout(); ATT.on = true; if (!ATT.wins) attractReset(); }
+function showStart() { renderSkins(); renderMail(); ['screenOver', 'screenPause', 'screenMail'].forEach((id) => { $(id).hidden = true; }); bestChip($('bestStart'), profile.best, `${profile.bestLetters} letters`); $('screenStart').hidden = false; renderLeaderboard(); layout(); ATT.on = true; if (!ATT.wins) attractReset(); }
 $('btnPlay').addEventListener('click', () => startRun(false));
 $('btnDaily').addEventListener('click', () => startRun(true));
 $('btnAgain').addEventListener('click', () => startRun(game.daily));
@@ -1019,20 +1172,21 @@ async function renderLeaderboard(force) {
 }
 $('lbTabs').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; LB.tab = b.getAttribute('data-lb'); renderLeaderboard(); });
 let lbLast = null;
-function lbAfterGame(score, wave) { const box = $('lbPost'), out = $('lbResult'); out.textContent = ''; box.hidden = true; if (!lbReachable() || score <= 0) return; lbLast = { game: game.daily ? DAILY_ID : GAME_ID, score, dist: wave, daily: true, date: todayKey() }; $('lbName').value = profile.name; box.hidden = false; if (profile.name) lbSend(); }
+function lbAfterGame(score, wave) { const box = $('lbPost'), out = $('lbResult'); out.textContent = ''; box.hidden = true; if (!lbReachable() || score <= 0) return; lbLast = { game: game.daily ? DAILY_ID : GAME_ID, score, dist: wave, daily: true, date: game.daily ? game.day : todayKey() }; $('lbName').value = profile.name; box.hidden = false; if (profile.name) lbSend(); }
 async function lbSend() {
   const name = $('lbName').value.trim().replace(/[^\p{L}\p{N} _.\-]/gu, '').slice(0, 16), out = $('lbResult');
   if (!name) { out.textContent = 'Type a name (letters, numbers, spaces) to post your score.'; $('lbName').focus(); return; }
-  if (!lbLast || LB.posting) return;
+  if (!lbLast || LB.posting) return; const sent = lbLast;
   if (name !== profile.name) { profile.name = name; saveProfile(); }
   LB.posting = true; out.textContent = 'Posting…';
   try {
-    const r = await fetch(`${LEADERBOARD_URL}/scores`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: deviceId(), name, ...lbLast }) });
+    const r = await fetch(`${LEADERBOARD_URL}/scores`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: deviceId(), name, ...sent }) });
     const res = await r.json().catch(() => ({}));
     if (!r.ok) out.textContent = r.status === 429 ? 'Too fast, try again in a few seconds.' : 'The leaderboard did not take this score.';
-    else { const rk = res.rank || {}; out.textContent = (rk.alltime ? `World rank #${rk.alltime}` : 'Not in the world top 50 yet') + (rk.daily ? ` · today #${rk.daily}` : '') + '.'; lbLast = null; for (const k in LBC) delete LBC[k]; }
+    else { const rk = res.rank || {}; out.textContent = (rk.alltime ? `World rank #${rk.alltime}` : 'Not in the world top 50 yet') + (rk.daily ? ` · today #${rk.daily}` : '') + '.'; if (lbLast === sent) lbLast = null; for (const k in LBC) delete LBC[k]; }
   } catch (e) { out.textContent = 'Could not reach the leaderboard right now.'; }
   LB.posting = false;
+  if (lbLast && lbLast !== sent) setTimeout(lbSend, 5200); // a newer run ended while this one was on its way; the server wants 5 s between two posts
 }
 $('lbSend').addEventListener('click', lbSend);
 $('lbName').addEventListener('keydown', (e) => { e.stopPropagation(); if (e.key === 'Enter') { e.preventDefault(); lbSend(); } });
