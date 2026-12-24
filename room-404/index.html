@@ -417,7 +417,7 @@ svg.ic { display: inline-block; vertical-align: -0.15em; overflow: visible; }
         <h1 class="logo" id="endTitle" style="font-size: clamp(44px, 9vw, 90px)"></h1>
         <div class="end-stats"><dl class="stats"><div><dt data-i18n="timeLeft">Time left</dt><dd id="endLeft">0:00</dd></div><div><dt data-i18n="hintsStat">Hints</dt><dd id="endHints">0</dd></div><div><dt data-i18n="bestStat">Best</dt><dd id="endBest">–</dd></div></dl><span class="stamp" id="endStamp" data-i18n="newBest" hidden>New best</span></div>
         <p class="lede" id="endText"></p>
-        <div class="cta-row end-cta"><button class="btn big" id="btnNextCh" type="button" data-i18n="nextCh" hidden>On to chapter 2</button><button class="btn big" id="btnEndNew" type="button" data-i18n="playAgain">Play again</button><button class="link-btn" id="btnOvertime" type="button" data-i18n="overtimeBtn" hidden>Keep searching (overtime)</button><button class="link-btn" type="button" data-feedback data-feedback-btn hidden>Feedback</button></div>
+        <div class="cta-row end-cta"><button class="btn big" id="btnNextCh" type="button" data-i18n="nextCh" hidden>On to chapter 2</button><button class="btn big" id="btnEndNew" type="button" data-i18n="playAgain">Play again</button><button class="link-btn" id="btnEndMenu" type="button" data-i18n="chaptersBtn">Chapters</button><button class="link-btn" id="btnOvertime" type="button" data-i18n="overtimeBtn" hidden>Keep searching (overtime)</button><button class="link-btn" type="button" data-feedback data-feedback-btn hidden>Feedback</button></div>
       </div>
       <div class="side">
         <div class="lb-post" id="lbPost" hidden>
@@ -462,7 +462,7 @@ const TXT = {
     lbTitle: 'Fastest escapes', allTime: 'All time', today: 'Today', hintBtn: 'Hint', close: 'Close', playAgain: 'Play again', overtimeBtn: 'Keep searching (overtime)',
     timeLeft: 'Time left', hintsStat: 'Hints', bestStat: 'Best', lbName: 'Your name on the leaderboard', lbSend: 'Post time',
     menu: 'Menu', turnL: 'Turn left', turnR: 'Turn right', inventory: 'Inventory', soundOn: 'Sound on', soundOff: 'Sound off',
-    empty: 'Your pockets are empty.', minLeft: (n) => `${n} min left`, overtime: 'OVERTIME', overtimeLeft: 'checkout was at 12:00',
+    empty: 'Your pockets are empty.', minLeft: (n) => `${n} min left`, overtime: 'OVERTIME', overtimeLeft: (h) => `time was up at ${h}`,
     views: { bed: 'Room 404 · bed', desk: 'Room 404 · desk', bath: 'Bathroom', hall: 'Hallway, 4th floor' },
     svg: { tv: 'TV', guide: 'guide', bathroom: 'Bathroom', breakfast: 'BREAKFAST', back: '⟵ back to the room', exit: 'EXIT', exit404: 'EXIT 404', notFound: 'NOT FOUND', panel: 'panel', room404: '⟵ room 404', ch: 'CH' },
     aria: { bedScene: 'Room 404, bed side', deskScene: 'Room 404, desk side', bathScene: 'The bathroom', hallScene: 'The hallway', door: 'Door', painting: 'Painting', bed: 'Bed', pillow: 'Pillow', pillow2: 'Second pillow', drawer: 'Nightstand drawer', clock: 'Clock radio', lamp: 'Lamp', tv: 'TV', guide: 'Channel guide', minibar: 'Minibar', desk: 'Desk drawers', wardrobe: 'Wardrobe', bathdoor: 'Bathroom door', shower: 'Shower', mirror: 'Mirror', sink: 'Sink', towels: 'Towels', toilet: 'Toilet', tub: 'Bathtub', duck: 'Rubber duck', back: 'Back to the room', end: 'End of the hallway', panel: 'Maintenance panel', d404: 'Back into room 404', doorN: (n) => `Door ${n}` },
@@ -533,8 +533,8 @@ const TXT = {
     panelTitle: 'Maintenance panel', panelBody: '<p>A dusty grey panel with old keyboard keys screwed onto it. A sticker: “STAFF ONLY. If guests get lost, the system needs a fresh start.”</p>',
     f5: 'The whole hallway flickers like a reloading web page… and at the end, an EXIT door appears.', f5Say: 'You pressed F5. The hallway refreshes, and the exit is found at last. Go!',
     fkeys: { F1: 'HELP: Help is not available on this floor.', F2: 'The lights flicker. Rename? Rename what?', F3: 'SEARCH: 1 result: “you, lost”.', F4: 'Nothing happens. Probably for the best.', F6: 'The hallway lights point at the ceiling. Very helpful.', F7: 'A faint carpet smell. Nothing else.', F8: 'The elevator music gets louder. There is no elevator.', F9: 'Something hums inside the wall, then stops.', F10: 'A menu appears in your mind. It is the soup menu again.', F11: 'Everything looks bigger for a second. Full screen hallway.', F12: 'Inspect element: the exit is set to display: none.' },
-    xpOn: 'Expert mode: ON', xpOff: 'Expert mode: off', xpHints: 'Expert mode: hints cost 4 minutes.', xpSay: 'Expert mode for chapters 5-10: 30 minutes, 4-minute hints, bigger and longer puzzles.',
-    hintsTitle: 'Hints', hintsIntro: 'Each new hint puts <b>2 minutes</b> on the clock. Hints you have already seen are free.', hintFirst: 'Show a hint (−2 min)', hintMore: 'Another hint (−2 min)', hintLast: 'That was the last hint for this step.',
+    xpOn: 'Expert mode: ON', xpOff: 'Expert mode: off', xpHints: 'Expert mode: hints cost 4 minutes.', xpSay: 'Expert mode for chapters 5-13: less time, 4-minute hints, bigger and longer puzzles.',
+    hintsTitle: 'Hints', hintsIntro: (m) => `Each new hint puts <b>${m} minutes</b> on the clock. Hints you have already seen are free.`, hintFirst: (m) => `Show a hint (−${m} min)`, hintMore: (m) => `Another hint (−${m} min)`, hintLast: 'That was the last hint for this step.',
     hints: {
       remote: ['Hotels hide things in beds.', 'Look under the pillows.', 'Tap the left pillow on the bed: there is a remote under it.'],
       batteries: ['The remote needs power. What in this room might run on batteries?', 'Something in the bathroom lights up… or used to.', 'Tap the rubber duck in the bathtub: the batteries are inside it.'],
@@ -572,7 +572,7 @@ const TXT = {
     lbTitle: 'Schnellste Fluchten', allTime: 'Gesamt', today: 'Heute', hintBtn: 'Tipp', close: 'Schließen', playAgain: 'Nochmal spielen', overtimeBtn: 'Weitersuchen (Nachspielzeit)',
     timeLeft: 'Restzeit', hintsStat: 'Tipps', bestStat: 'Bestzeit', lbName: 'Dein Name in der Bestenliste', lbSend: 'Zeit eintragen',
     menu: 'Menü', turnL: 'Nach links drehen', turnR: 'Nach rechts drehen', inventory: 'Inventar', soundOn: 'Ton an', soundOff: 'Ton aus',
-    empty: 'Deine Taschen sind leer.', minLeft: (n) => `noch ${n} Min.`, overtime: 'NACHSPIELZEIT', overtimeLeft: 'Check-out war um 12:00',
+    empty: 'Deine Taschen sind leer.', minLeft: (n) => `noch ${n} Min.`, overtime: 'NACHSPIELZEIT', overtimeLeft: (h) => `Ende war um ${h}`,
     views: { bed: 'Zimmer 404 · Bett', desk: 'Zimmer 404 · Schreibtisch', bath: 'Badezimmer', hall: 'Flur, 4. Stock' },
     svg: { tv: 'TV', guide: 'Programm', bathroom: 'Bad', breakfast: 'FRÜHSTÜCK', back: '⟵ zurück ins Zimmer', exit: 'AUSGANG', exit404: 'AUSGANG 404', notFound: 'NICHT GEFUNDEN', panel: 'Schalttafel', room404: '⟵ Zimmer 404', ch: 'KANAL' },
     aria: { bedScene: 'Zimmer 404, Bettseite', deskScene: 'Zimmer 404, Schreibtischseite', bathScene: 'Das Badezimmer', hallScene: 'Der Flur', door: 'Tür', painting: 'Gemälde', bed: 'Bett', pillow: 'Kissen', pillow2: 'Zweites Kissen', drawer: 'Nachttisch-Schublade', clock: 'Radiowecker', lamp: 'Lampe', tv: 'Fernseher', guide: 'TV-Programm', minibar: 'Minibar', desk: 'Schreibtischschubladen', wardrobe: 'Kleiderschrank', bathdoor: 'Badezimmertür', shower: 'Dusche', mirror: 'Spiegel', sink: 'Waschbecken', towels: 'Handtücher', toilet: 'Toilette', tub: 'Badewanne', duck: 'Gummiente', back: 'Zurück ins Zimmer', end: 'Ende des Flurs', panel: 'Wartungstafel', d404: 'Zurück in Zimmer 404', doorN: (n) => `Tür ${n}` },
@@ -643,8 +643,8 @@ const TXT = {
     panelTitle: 'Wartungstafel', panelBody: '<p>Eine staubige graue Tafel, auf die alte Tastaturtasten geschraubt sind. Ein Aufkleber: „NUR PERSONAL. Wenn Gäste sich verirren, braucht das System einen frischen Start.“</p>',
     f5: 'Der ganze Flur flackert wie eine Webseite, die neu lädt… und am Ende erscheint eine AUSGANG-Tür.', f5Say: 'Du hast F5 gedrückt. Der Flur lädt neu, und der Ausgang ist endlich gefunden. Los!',
     fkeys: { F1: 'HILFE: Auf dieser Etage ist keine Hilfe verfügbar.', F2: 'Das Licht flackert. Umbenennen? Was denn umbenennen?', F3: 'SUCHE: 1 Treffer: „du, verirrt“.', F4: 'Nichts passiert. Wahrscheinlich besser so.', F6: 'Die Flurlampen zeigen an die Decke. Sehr hilfreich.', F7: 'Ein leichter Teppichgeruch. Sonst nichts.', F8: 'Die Fahrstuhlmusik wird lauter. Es gibt keinen Fahrstuhl.', F9: 'Etwas brummt in der Wand und hört dann auf.', F10: 'Vor deinem inneren Auge erscheint ein Menü. Es ist wieder die Suppenkarte.', F11: 'Für eine Sekunde wirkt alles größer. Vollbild-Flur.', F12: 'Element untersuchen: Der Ausgang steht auf display: none.' },
-    xpOn: 'Profi-Modus: AN', xpOff: 'Profi-Modus: aus', xpHints: 'Profi-Modus: Tipps kosten 4 Minuten.', xpSay: 'Profi-Modus für Kapitel 5-10: 30 Minuten, Tipps für 4 Minuten, größere und längere Rätsel.',
-    hintsTitle: 'Tipps', hintsIntro: 'Jeder neue Tipp kostet <b>2 Minuten</b>. Schon gesehene Tipps sind gratis.', hintFirst: 'Tipp zeigen (−2 Min.)', hintMore: 'Noch ein Tipp (−2 Min.)', hintLast: 'Das war der letzte Tipp für diesen Schritt.',
+    xpOn: 'Profi-Modus: AN', xpOff: 'Profi-Modus: aus', xpHints: 'Profi-Modus: Tipps kosten 4 Minuten.', xpSay: 'Profi-Modus für Kapitel 5-13: weniger Zeit, Tipps für 4 Minuten, größere und längere Rätsel.',
+    hintsTitle: 'Tipps', hintsIntro: (m) => `Jeder neue Tipp kostet <b>${m} Minuten</b>. Schon gesehene Tipps sind gratis.`, hintFirst: (m) => `Tipp zeigen (−${m} Min.)`, hintMore: (m) => `Noch ein Tipp (−${m} Min.)`, hintLast: 'Das war der letzte Tipp für diesen Schritt.',
     hints: {
       remote: ['Hotels verstecken Dinge gern im Bett.', 'Schau unter die Kissen.', 'Tippe auf das linke Kissen im Bett: Darunter liegt eine Fernbedienung.'],
       batteries: ['Die Fernbedienung braucht Strom. Was in diesem Zimmer läuft mit Batterien?', 'Im Bad leuchtet etwas… oder hat mal geleuchtet.', 'Tippe auf die Gummiente in der Badewanne: Darin sind die Batterien.'],
@@ -726,7 +726,7 @@ Object.assign(TXT.en, {
 });
 Object.assign(TXT.en.hints, {
   c2_lf: ['Where does a hotel keep things that guests forgot?', 'The laundry room has a cabinet with four name tags and four items. Use the four clues.', 'Ash and Dune have the head or face items; Dune’s is not the sunglasses. Birch and Cedar have the umbrella and scarf; Cedar carries nothing. So: Ash sunglasses, Birch umbrella, Cedar scarf, Dune hat.'],
-  c2_door: ['You have a key with a tag.', 'The tag says RECEPTION 4.', 'Hold the reception key and tap the reception door in the corridor.'],
+  c2_door: ['The lost-and-found cabinet is open. In it: a key with a tag.', 'The tag says RECEPTION 4.', 'Hold the reception key and tap the reception door in the corridor.'],
   c2_post: ['Reception has post that was never delivered.', 'Open the pigeonholes. Put the letters in order of day, oldest first, and take the first letter of each sender’s name. Type the word in the cash drawer.', (w) => `The word is ${w}.`],
   c2_power: ['The corridor is dim and the lift is dead. Power comes from a box.', 'Tap the fuse box in the corridor. It is a 3×3 lights-out puzzle.', 'Pressing a fuse flips it and its neighbours. The order does not matter, and pressing a fuse twice cancels out. Aim for all nine lit.'],
   c2_coin: ['The snack machine wants a coin.', 'Washing machines swallow things.', 'Tap the washing machines in the laundry room and open the middle one.'],
@@ -787,7 +787,7 @@ Object.assign(TXT.de, {
 });
 Object.assign(TXT.de.hints, {
   c2_lf: ['Wo bewahrt ein Hotel Dinge auf, die Gäste vergessen haben?', 'In der Wäscherei steht ein Schrank mit vier Namensschildern und vier Gegenständen. Nutze die vier Hinweise.', 'Ash und Dune haben die Kopf- oder Gesichtsteile; Dunes ist nicht die Sonnenbrille. Birch und Cedar haben Schirm und Schal; Cedar trägt nichts in der Hand. Also: Ash Sonnenbrille, Birch Regenschirm, Cedar Schal, Dune Hut.'],
-  c2_door: ['Du hast einen Schlüssel mit Anhänger.', 'Auf dem Anhänger steht REZEPTION 4.', 'Halte den Rezeptionsschlüssel und tippe im Flur auf die Rezeptionstür.'],
+  c2_door: ['Der Fundbüro-Schrank ist offen. Darin: ein Schlüssel mit Anhänger.', 'Auf dem Anhänger steht REZEPTION 4.', 'Halte den Rezeptionsschlüssel und tippe im Flur auf die Rezeptionstür.'],
   c2_post: ['An der Rezeption liegt Post, die nie zugestellt wurde.', 'Öffne die Postfächer. Ordne die Briefe nach Tag, den ältesten zuerst, und nimm den ersten Buchstaben jedes Absendernamens. Tippe das Wort in die Kassenschublade.', (w) => `Das Wort lautet ${w}.`],
   c2_power: ['Der Flur ist düster, und der Aufzug ist tot. Strom kommt aus einem Kasten.', 'Tippe im Flur auf den Sicherungskasten. Es ist ein 3×3-Lichter-Rätsel.', 'Wenn du eine Sicherung drückst, schaltet sie sich und ihre Nachbarn um. Die Reihenfolge ist egal, und zweimal drücken hebt sich auf. Ziel: alle neun leuchten.'],
   c2_coin: ['Der Snackautomat will eine Münze.', 'Waschmaschinen verschlucken Dinge.', 'Tippe in der Wäscherei auf die Waschmaschinen und öffne die mittlere.'],
@@ -1477,11 +1477,11 @@ Object.assign(TXT.de.hints, {
   c9_lock: ['Tür 1313 hat vier Symbol-Rädchen. Jeder Versuch sagt dir, wie nah du dran bist.', '● heißt: Symbol richtig und am richtigen Platz, ○ heißt: richtiges Symbol, falscher Platz. Ändere immer nur ein Rädchen.', (c) => `Der Code ist ${c}.`],
 });
 Object.assign(TXT.en, {
-  ch10Btn: 'Chapter 10: Checkout', nextCh10: 'On to the final chapter',
+  ch10Btn: 'Chapter 10: Checkout', nextCh10: 'On to chapter 10',
   start10: 'The old guest smiles your smile. “Room 1313 is room 404, a hundred years ago. We have been checking in and out of the same room forever. Checkout is at 12:00. If we both make it this time, the loop breaks.” They point at the big mirror. Through it you can see room 404 today. The clock says 11:20.',
   up10Eyebrow: '12:00, checkout', up10Title: 'Late guests stay forever', up10Text: 'The clock strikes twelve. The mirror fogs over, the old guest sighs, and you wake up in room 404 with a note on the pillow. You know the one. (Or keep trying in overtime.)',
   win10Eyebrow: 'The end', win10EyebrowOver: 'The end, in overtime', win10Title: 'Checked out. For real.',
-  win10Text: (left, h, n) => `You turn the key. The door of room 404, which never had a handle, swings open. The old guest takes your arm, and together you walk down to the lobby. The day manager stamps two checkout slips with the same name, and for the first time in a hundred years the lobby clock says 12:00 and keeps going. Outside, the old oak rustles. THE END. Thank you for playing all ten chapters! Time left: ${left}. Hints: ${h}. Notes found: ${n} of 5.`,
+  win10Text: (left, h, n) => `You turn the key. The door of room 404, which never had a handle, swings open. The old guest takes your arm, and together you walk down to the lobby. The day manager stamps two checkout slips with the same name, and for the first time in a hundred years the lobby clock says 12:00 and keeps going. Outside, the old oak rustles. You are free. But the hotel still has three more nights to tell. Time left: ${left}. Hints: ${h}. Notes found: ${n} of 5.`,
   now10: 'Room 404, today. The same bed, the same door without a handle. The old safe in the corner looks a hundred years older than it did in 1912.', past10: 'Room 404 in 1912: the wallpaper is still wet, a brand-new safe stands in the corner, and the old guest sits by the window.',
   toPast10: 'You step through the mirror into 1912. It smells of fresh paint.', toNow10: 'You step back through the mirror into today.',
   safeNowTitle10: 'The old safe', safeNowBody10: '<p>The same safe, a hundred years older. The dial is rusty, but it still wants four digits.</p>', safeNowOpen10: 'The rusty safe creaks open, exactly with the code you chose a hundred years ago. Inside: an acorn and a note.', safeNowEmpty10: 'An empty, very old safe.',
@@ -1515,11 +1515,11 @@ Object.assign(TXT.en.hints, {
   c10_door: ['The door of 404 has a keyhole after all.', 'You have the original key.', 'Today: select the original key and tap the door.'],
 });
 Object.assign(TXT.de, {
-  ch10Btn: 'Kapitel 10: Check-out', nextCh10: 'Weiter zum letzten Kapitel',
+  ch10Btn: 'Kapitel 10: Check-out', nextCh10: 'Weiter zu Kapitel 10',
   start10: 'Der alte Gast lächelt dein Lächeln. „Zimmer 1313 ist Zimmer 404, vor hundert Jahren. Wir checken schon ewig im selben Zimmer ein und aus. Check-out ist um 12:00. Wenn wir es diesmal beide schaffen, bricht die Schleife.“ Er zeigt auf den großen Spiegel. Darin siehst du Zimmer 404 von heute. Die Uhr zeigt 11:20.',
   up10Eyebrow: '12:00, Check-out', up10Title: 'Wer zu spät kommt, bleibt für immer', up10Text: 'Die Uhr schlägt zwölf. Der Spiegel beschlägt, der alte Gast seufzt, und du wachst in Zimmer 404 auf, mit einem Zettel auf dem Kissen. Du weißt schon, welcher. (Oder versuch es in der Verlängerung weiter.)',
   win10Eyebrow: 'Ende', win10EyebrowOver: 'Ende, in der Verlängerung', win10Title: 'Ausgecheckt. Wirklich.',
-  win10Text: (left, h, n) => `Du drehst den Schlüssel. Die Tür von Zimmer 404, die nie eine Klinke hatte, schwingt auf. Der alte Gast hakt sich bei dir unter, und zusammen geht ihr hinunter in die Lobby. Die Tagesmanagerin stempelt zwei Check-out-Zettel mit demselben Namen, und zum ersten Mal seit hundert Jahren zeigt die Uhr in der Lobby 12:00 und läuft einfach weiter. Draußen rauscht die alte Eiche. ENDE. Danke, dass du alle zehn Kapitel gespielt hast! Restzeit: ${left}. Tipps: ${h}. Gefundene Notizen: ${n} von 5.`,
+  win10Text: (left, h, n) => `Du drehst den Schlüssel. Die Tür von Zimmer 404, die nie eine Klinke hatte, schwingt auf. Der alte Gast hakt sich bei dir unter, und zusammen geht ihr hinunter in die Lobby. Die Tagesmanagerin stempelt zwei Check-out-Zettel mit demselben Namen, und zum ersten Mal seit hundert Jahren zeigt die Uhr in der Lobby 12:00 und läuft einfach weiter. Draußen rauscht die alte Eiche. Du bist frei. Aber drei Nächte hat das Hotel noch zu erzählen. Restzeit: ${left}. Tipps: ${h}. Gefundene Notizen: ${n} von 5.`,
   now10: 'Zimmer 404, heute. Dasselbe Bett, dieselbe Tür ohne Klinke. Der alte Tresor in der Ecke sieht hundert Jahre älter aus als 1912.', past10: 'Zimmer 404 im Jahr 1912: Die Tapete ist noch feucht, in der Ecke steht ein nagelneuer Tresor, und der alte Gast sitzt am Fenster.',
   toPast10: 'Du steigst durch den Spiegel ins Jahr 1912. Es riecht nach frischer Farbe.', toNow10: 'Du steigst zurück durch den Spiegel ins Heute.',
   safeNowTitle10: 'Der alte Tresor', safeNowBody10: '<p>Derselbe Tresor, hundert Jahre älter. Das Rad ist rostig, aber er will immer noch vier Ziffern.</p>', safeNowOpen10: 'Der rostige Tresor knarrt auf, genau mit dem Code, den du vor hundert Jahren gewählt hast. Drinnen: eine Eichel und ein Zettel.', safeNowEmpty10: 'Ein leerer, sehr alter Tresor.',
@@ -1726,8 +1726,8 @@ Object.assign(TXT.en, {
   up13Eyebrow: '02:35, the tower stays silent', up13Title: 'Missed him', up13Text: 'The courtyard clock strikes half past two and a little more. Somewhere above you a door closes. (Or keep going in overtime.)',
   win13Eyebrow: 'Chapter 13 complete', win13EyebrowOver: 'Chapter 13 complete, in overtime', win13Title: 'The tower rings again',
   win13Text: (left, h, n) => `The great bell booms over the rooftops for the first time since 1912. When the echo fades, the porter stands beside you, takes off his cap and hands you a ring of very old keys: “The cellar. Tomorrow night.” Time left: ${left}. Hints: ${h}. Notes found: ${n} of 5.`,
-  yard13t: 'The courtyard at night: a mosaic in the paving, the clock tower with its door, a station clock on a post, the fountain.', toGears13t: 'Inside the tower: a stopped clockwork, a box of brass gears, a ladder up to a hatch.', backYard13t: 'Back in the courtyard.', toFace13t: 'Behind the great dial: the hands’ shaft, three brass rings around a lock, a bell rope.', backGears13t: 'Back down at the clockwork.',
-  mosaicTitle13t: 'Mosaic', mosaicBody13t: 'The numbers tell you how many tiles in a row (left) or column (top) are dark, in that order, with gaps between the groups. Tap a tile: dark → ✕ → empty.', mosaicDone13t: (s) => `The mosaic shows a ${s}. The same symbol is carved on the tower door.`, mosaicOk13t: (s) => `The mosaic shows a ${s}.`,
+  yard13t: 'The courtyard at night: a mosaic in the paving, the clock tower with its door, a station clock on a post, the fountain.', toGears13t: 'Inside the tower: a stopped clockwork, a box of brass gears, a ladder up to a hatch.', backYard13t: 'Back in the courtyard.', toFace13t: 'Behind the great dial: the hands’ shaft, brass rings around a lock, a bell rope.', backGears13t: 'Back down at the clockwork.',
+  mosaicTitle13t: 'Mosaic', mosaicBody13t: 'The numbers tell you how many tiles in a row (left) or column (top) are gold, in that order, with gaps between the groups. Tap a tile: gold → ✕ → empty.', mosaicDone13t: (s) => `The mosaic shows a ${s}. The same symbol is carved on the tower door.`, mosaicOk13t: (s) => `The mosaic shows a ${s}.`,
   doorTitle13t: 'Tower door', doorBody13t: 'Six carved symbols. Press one.', doorWrong13t: 'CLACK. Wrong symbol: the lock jams for a while (−3 min).', doorOpen13t: 'The door swings inward. Dust, oil and ticking silence.', doorFirst13t: 'Six carved symbols on the door. Which one? The mosaic on the ground might know.',
   clocksTitle13t: 'Clocks', clocksBody13t: 'The tower clock above the door and the station clock on the post.', towerLbl13t: 'Tower', railLbl13t: 'Station clock', towerStopped13t: 'The tower clock stands still at twelve.',
   fountain13t: 'Coins, leaves and a note in the fountain rim. You read it again: before 02:35.',
@@ -1735,7 +1735,7 @@ Object.assign(TXT.en, {
   gearRatio13t: (r) => `Now: the hour hand turns once every ${r} turns of the minute shaft.`, gearSpan13t: (a, b) => `Axle distance: A + B = ${a}, C + D = ${b}.`, gearStart13t: 'Start the clockwork', gearMissing13t: 'Four gears are needed.',
   gearWrong13t: 'The clockwork runs for a moment, then stops: the hour hand would go wrong.', gearSpanWrong13t: 'The gears do not reach each other: A + B and C + D are not equal.', gearDone13t: 'The clockwork ticks! Above the door, the great hands start to move. Something falls out of the works: a card.',
   gearRuns13t: 'The clockwork ticks steadily.', hatchLocked13t: 'The hatch is bolted to the clockwork. It only opens when the clock runs.',
-  cardTitle13t: 'Porter’s card', cardBody13t: (s) => `<div class="note">“My three signs, in order from the outer ring inward:”<br><br><b style="font-size:1.6em;letter-spacing:.2em">${s}</b></div>`,
+  cardTitle13t: 'Porter’s card', cardBody13t: (s) => `<div class="note">“My ${s.split(' ').length > 3 ? 'four' : 'three'} signs, in order from the outer ring inward:”<br><br><b style="font-size:1.6em;letter-spacing:.2em">${s}</b></div>`,
   ringsTitle13t: 'Brass rings', ringsBody13t: (n) => `Turn the rings until the marker ▼ shows the porter’s signs. Careful: ring 1 also turns ring 2, ring 2 also turns ring 3${n > 3 ? ', ring 3 also turns ring 4, and ring 1 turns ring 3 backwards' : ''}.`, ringsCard13t: (s) => `Porter’s card: ${s}`, ringsNoCard13t: 'Which signs? Nobody told you yet.', ringsDone13t: 'Click, click, click: the lock springs open. Inside: a pocket watch.', ringLbl13t: (i) => `Ring ${i}`,
   watchTitle13t: 'Pocket watch', watchBody13t: (t) => `<div class="note">The watch stopped long ago. Its hands, engraved in old numerals: <b style="font-size:1.4em">${t}</b><br><br>On the lid: “My watch keeps the true time. The tower runs behind the station clock in the yard. Set the tower to my time, plus however far it is behind, and ring.”</div>`,
   handsTitle13t: 'Great clock', handsBody13t: 'The shaft sets the great hands. Then pull the bell rope.', hourBtn13t: 'Hour', minBtn13t: 'Minute', ringBtn13t: 'Ring the bell', handsWrong13t: 'DONG… The bell rings out of time and the whole clockwork shudders (−2 min).', handsNoWatch13t: 'Set it to what? You need to know the time first.', handsLocked13t: 'The shaft is locked inside the brass rings.',
@@ -1746,7 +1746,7 @@ Object.assign(TXT.en.views, { yard13t: 'Courtyard', gears13t: 'Inside the tower'
 Object.assign(TXT.en.svg, { mosaic13t: 'MOSAIC', door13t: 'TOWER', rail13t: 'STATION', clockwork13t: 'CLOCKWORK', hatch13t: 'HATCH ↑', toYard13t: '⟵ courtyard', rings13t: 'RINGS', hands13t: 'HANDS', bell13t: 'BELL', toGears13t: '⟵ down' });
 Object.assign(TXT.en.aria, { yardScene13t: 'The courtyard with the clock tower', gearsScene13t: 'Inside the clock tower', faceScene13t: 'Behind the great dial', mosaic13t: 'Mosaic in the paving', door13t: 'Tower door', rail13t: 'Station clock', tower13t: 'Tower clock', fountain13t: 'Fountain', clockwork13t: 'Clockwork and gear box', hatch13t: 'Hatch up', goYard13t: 'Back to the courtyard', rings13t: 'Brass rings', hands13t: 'Hand shaft', bell13t: 'Bell rope', goGears13t: 'Back down' });
 Object.assign(TXT.en.items, {
-  card13t: ['Porter’s card', '', 'Three signs, outer ring first. Look at it at the brass rings.'],
+  card13t: ['Porter’s card', '', 'The porter’s signs, outer ring first. They belong to the brass rings.'],
   watch13t: ['Pocket watch', '', 'Stopped long ago. Read it at the great clock.'],
 });
 Object.assign(TXT.en.notes, {
@@ -1757,7 +1757,7 @@ Object.assign(TXT.en.notes, {
   porter13tn: ['Footprints', 'Wet footprints from the fountain to the tower door, and none coming back.'],
 });
 Object.assign(TXT.en.hints, {
-  c13_mosaic: ['The mosaic in the paving is a picture puzzle. The numbers count the dark tiles in each row and column.', 'Start with rows or columns whose numbers almost fill the line (like 7, or 3 1 2). Mark tiles you are sure are empty with ✕.', (s) => `The picture is a ${s}.`],
+  c13_mosaic: ['The mosaic in the paving is a picture puzzle. The numbers count the gold tiles in each row and column.', 'Start with rows or columns whose numbers almost fill the line (like 7, or 3 1 2). Mark tiles you are sure are empty with ✕.', (s) => `The picture is a ${s}.`],
   c13_door: ['The tower door has six symbols.', 'Press the symbol the mosaic shows.', (s) => `Press the ${s}.`],
   c13_gears: ['Inside the tower, the clockwork needs four gears.', 'You need B ÷ A times D ÷ C to be exactly 12, e.g. 3 × 4 or 2 × 6. Check the readout.', (s) => `For example: ${s}.`],
   c13_rings: ['The porter’s card fell out of the clockwork. It belongs to the brass rings behind the dial.', 'Set ring 1 first (it drags ring 2), then ring 2 (it drags ring 3), then ring 3.', (s) => `Next moves: ${s}.`],
@@ -1769,8 +1769,8 @@ Object.assign(TXT.de, {
   up13Eyebrow: '02:35, der Turm bleibt stumm', up13Title: 'Verpasst', up13Text: 'Die Hofuhr zeigt halb drei und ein bisschen mehr. Irgendwo über dir schließt sich eine Tür. (Oder mach in der Verlängerung weiter.)',
   win13Eyebrow: 'Kapitel 13 geschafft', win13EyebrowOver: 'Kapitel 13 geschafft, in der Verlängerung', win13Title: 'Der Turm läutet wieder',
   win13Text: (left, h, n) => `Zum ersten Mal seit 1912 dröhnt die große Glocke über die Dächer. Als das Echo verklingt, steht der Portier neben dir, nimmt die Mütze ab und drückt dir einen Ring uralter Schlüssel in die Hand: „Der Keller. Morgen Nacht.“ Restzeit: ${left}. Tipps: ${h}. Gefundene Notizen: ${n} von 5.`,
-  yard13t: 'Der Hof bei Nacht: ein Mosaik im Pflaster, der Uhrturm mit seiner Tür, eine Bahnhofsuhr auf einem Pfahl, der Brunnen.', toGears13t: 'Im Turm: ein stehendes Uhrwerk, eine Kiste Messingzahnräder, eine Leiter hinauf zu einer Luke.', backYard13t: 'Zurück im Hof.', toFace13t: 'Hinter dem großen Zifferblatt: die Zeigerwelle, drei Messingringe um ein Schloss, ein Glockenseil.', backGears13t: 'Wieder unten am Uhrwerk.',
-  mosaicTitle13t: 'Mosaik', mosaicBody13t: 'Die Zahlen sagen, wie viele Steine in einer Zeile (links) oder Spalte (oben) dunkel sind, in dieser Reihenfolge, mit Lücken zwischen den Gruppen. Tippe einen Stein an: dunkel → ✕ → leer.', mosaicDone13t: (s) => `Das Mosaik zeigt: ${s}. Dasselbe Zeichen ist in die Turmtür geschnitzt.`, mosaicOk13t: (s) => `Das Mosaik zeigt: ${s}.`,
+  yard13t: 'Der Hof bei Nacht: ein Mosaik im Pflaster, der Uhrturm mit seiner Tür, eine Bahnhofsuhr auf einem Pfahl, der Brunnen.', toGears13t: 'Im Turm: ein stehendes Uhrwerk, eine Kiste Messingzahnräder, eine Leiter hinauf zu einer Luke.', backYard13t: 'Zurück im Hof.', toFace13t: 'Hinter dem großen Zifferblatt: die Zeigerwelle, Messingringe um ein Schloss, ein Glockenseil.', backGears13t: 'Wieder unten am Uhrwerk.',
+  mosaicTitle13t: 'Mosaik', mosaicBody13t: 'Die Zahlen sagen, wie viele Steine in einer Zeile (links) oder Spalte (oben) golden sind, in dieser Reihenfolge, mit Lücken zwischen den Gruppen. Tippe einen Stein an: golden → ✕ → leer.', mosaicDone13t: (s) => `Das Mosaik zeigt: ${s}. Dasselbe Zeichen ist in die Turmtür geschnitzt.`, mosaicOk13t: (s) => `Das Mosaik zeigt: ${s}.`,
   doorTitle13t: 'Turmtür', doorBody13t: 'Sechs geschnitzte Zeichen. Drück eins.', doorWrong13t: 'KLACK. Falsches Zeichen: Das Schloss klemmt eine Weile (−3 Min.).', doorOpen13t: 'Die Tür schwingt nach innen auf. Staub, Öl und tickende Stille.', doorFirst13t: 'Sechs geschnitzte Zeichen an der Tür. Welches? Vielleicht weiß es das Mosaik am Boden.',
   clocksTitle13t: 'Uhren', clocksBody13t: 'Die Turmuhr über der Tür und die Bahnhofsuhr auf dem Pfahl.', towerLbl13t: 'Turm', railLbl13t: 'Bahnhofsuhr', towerStopped13t: 'Die Turmuhr steht still auf zwölf.',
   fountain13t: 'Münzen, Laub und ein Zettel am Brunnenrand. Du liest ihn noch einmal: vor 02:35.',
@@ -1778,7 +1778,7 @@ Object.assign(TXT.de, {
   gearRatio13t: (r) => `Jetzt: Der Stundenzeiger dreht sich einmal pro ${r} Umdrehungen der Minutenwelle.`, gearSpan13t: (a, b) => `Achsabstand: A + B = ${a}, C + D = ${b}.`, gearStart13t: 'Uhrwerk starten', gearMissing13t: 'Es braucht vier Zahnräder.',
   gearWrong13t: 'Das Uhrwerk läuft kurz, dann bleibt es stehen: Der Stundenzeiger würde falsch gehen.', gearSpanWrong13t: 'Die Zahnräder greifen nicht ineinander: A + B und C + D sind nicht gleich.', gearDone13t: 'Das Uhrwerk tickt! Über der Tür setzen sich die großen Zeiger in Bewegung. Aus dem Werk fällt etwas: eine Karte.',
   gearRuns13t: 'Das Uhrwerk tickt gleichmäßig.', hatchLocked13t: 'Die Luke ist mit dem Uhrwerk verriegelt. Sie geht erst auf, wenn die Uhr läuft.',
-  cardTitle13t: 'Karte des Portiers', cardBody13t: (s) => `<div class="note">„Meine drei Zeichen, vom äußeren Ring nach innen:“<br><br><b style="font-size:1.6em;letter-spacing:.2em">${s}</b></div>`,
+  cardTitle13t: 'Karte des Portiers', cardBody13t: (s) => `<div class="note">„Meine ${s.split(' ').length > 3 ? 'vier' : 'drei'} Zeichen, vom äußeren Ring nach innen:“<br><br><b style="font-size:1.6em;letter-spacing:.2em">${s}</b></div>`,
   ringsTitle13t: 'Messingringe', ringsBody13t: (n) => `Dreh die Ringe, bis die Markierung ▼ die Zeichen des Portiers zeigt. Achtung: Ring 1 dreht Ring 2 mit, Ring 2 dreht Ring 3 mit${n > 3 ? ', Ring 3 dreht Ring 4 mit, und Ring 1 dreht Ring 3 rückwärts' : ''}.`, ringsCard13t: (s) => `Karte des Portiers: ${s}`, ringsNoCard13t: 'Welche Zeichen? Das hat dir noch niemand verraten.', ringsDone13t: 'Klick, klick, klick: Das Schloss springt auf. Darin: eine Taschenuhr.', ringLbl13t: (i) => `Ring ${i}`,
   watchTitle13t: 'Taschenuhr', watchBody13t: (t) => `<div class="note">Die Uhr ist lange stehen geblieben. Ihre Zeiger, in alten Zahlen eingraviert: <b style="font-size:1.4em">${t}</b><br><br>Im Deckel: „Meine Uhr geht richtig. Der Turm geht hinter der Bahnhofsuhr im Hof nach. Stell den Turm auf meine Zeit plus das, was er nachgeht, und läute.“</div>`,
   handsTitle13t: 'Große Uhr', handsBody13t: 'Mit der Welle stellst du die großen Zeiger. Dann am Glockenseil ziehen.', hourBtn13t: 'Stunde', minBtn13t: 'Minute', ringBtn13t: 'Läuten', handsWrong13t: 'DONG… Die Glocke schlägt zur falschen Zeit, und das ganze Uhrwerk ruckelt (−2 Min.).', handsNoWatch13t: 'Auf welche Zeit? Die musst du erst wissen.', handsLocked13t: 'Die Welle ist in den Messingringen verriegelt.',
@@ -1789,7 +1789,7 @@ Object.assign(TXT.de.views, { yard13t: 'Hof', gears13t: 'Im Uhrturm', face13t: '
 Object.assign(TXT.de.svg, { mosaic13t: 'MOSAIK', door13t: 'TURM', rail13t: 'BAHNHOF', clockwork13t: 'UHRWERK', hatch13t: 'LUKE ↑', toYard13t: '⟵ Hof', rings13t: 'RINGE', hands13t: 'ZEIGER', bell13t: 'GLOCKE', toGears13t: '⟵ runter' });
 Object.assign(TXT.de.aria, { yardScene13t: 'Der Hof mit dem Uhrturm', gearsScene13t: 'Im Uhrturm', faceScene13t: 'Hinter dem großen Zifferblatt', mosaic13t: 'Mosaik im Pflaster', door13t: 'Turmtür', rail13t: 'Bahnhofsuhr', tower13t: 'Turmuhr', fountain13t: 'Brunnen', clockwork13t: 'Uhrwerk und Zahnradkiste', hatch13t: 'Luke nach oben', goYard13t: 'Zurück in den Hof', rings13t: 'Messingringe', hands13t: 'Zeigerwelle', bell13t: 'Glockenseil', goGears13t: 'Wieder runter' });
 Object.assign(TXT.de.items, {
-  card13t: ['Karte des Portiers', '', 'Drei Zeichen, äußerer Ring zuerst. Schau sie dir an den Messingringen an.'],
+  card13t: ['Karte des Portiers', '', 'Die Zeichen des Portiers, äußerer Ring zuerst. Sie gehören zu den Messingringen.'],
   watch13t: ['Taschenuhr', '', 'Lange stehen geblieben. Lies sie an der großen Uhr.'],
 });
 Object.assign(TXT.de.notes, {
@@ -1800,7 +1800,7 @@ Object.assign(TXT.de.notes, {
   porter13tn: ['Fußspuren', 'Nasse Fußspuren vom Brunnen zur Turmtür, und keine zurück.'],
 });
 Object.assign(TXT.de.hints, {
-  c13_mosaic: ['Das Mosaik im Pflaster ist ein Bilderrätsel. Die Zahlen zählen die dunklen Steine in jeder Zeile und Spalte.', 'Fang mit Zeilen oder Spalten an, deren Zahlen die Reihe fast füllen (wie 7 oder 3 1 2). Markier sichere leere Steine mit ✕.', (s) => `Das Bild ist: ${s}.`],
+  c13_mosaic: ['Das Mosaik im Pflaster ist ein Bilderrätsel. Die Zahlen zählen die goldenen Steine in jeder Zeile und Spalte.', 'Fang mit Zeilen oder Spalten an, deren Zahlen die Reihe fast füllen (wie 7 oder 3 1 2). Markier sichere leere Steine mit ✕.', (s) => `Das Bild ist: ${s}.`],
   c13_door: ['Die Turmtür hat sechs Zeichen.', 'Drück das Zeichen, das das Mosaik zeigt.', (s) => `Drück: ${s}.`],
   c13_gears: ['Im Turm braucht das Uhrwerk vier Zahnräder.', 'B ÷ A mal D ÷ C muss genau 12 sein, z. B. 3 × 4 oder 2 × 6. Schau auf die Anzeige.', (s) => `Zum Beispiel: ${s}.`],
   c13_rings: ['Die Karte des Portiers fiel aus dem Uhrwerk. Sie gehört zu den Messingringen hinter dem Zifferblatt.', 'Stell zuerst Ring 1 (er zieht Ring 2 mit), dann Ring 2 (zieht Ring 3 mit), dann Ring 3.', (s) => `Nächste Züge: ${s}.`],
@@ -2015,9 +2015,9 @@ const code = () => S.points.slice();   // star i has size rank i (0 = faintest),
 const breakfastText = () => `${S.breakfast[0]}:${String(S.breakfast[1]).padStart(2, '0')}`;
 
 function say(text) { $('say').innerHTML = text; }
-function hotel() {
-  if (S.ch >= 2) { const m2 = (S.ch === 13 ? 155 : S.ch === 12 ? 75 : S.ch === 11 ? 1380 : S.ch === 10 ? 720 : S.ch === 9 ? 600 : S.ch === 8 ? 555 : S.ch === 7 ? 510 : S.ch === 6 ? 465 : S.ch === 5 ? 420 : S.ch === 4 ? 360 : S.ch === 3 ? 240 : 180) - Math.ceil(S.left / 60); return `${String(Math.floor(m2 / 60)).padStart(2, '0')}:${String(m2 % 60).padStart(2, '0')}`; }
-  const m = 12 * 60 - Math.ceil(S.left / 60); return `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`; }
+function hotel(left = S.left) {
+  if (S.ch >= 2) { const m2 = (S.ch === 13 ? 155 : S.ch === 12 ? 75 : S.ch === 11 ? 1380 : S.ch === 10 ? 720 : S.ch === 9 ? 600 : S.ch === 8 ? 555 : S.ch === 7 ? 510 : S.ch === 6 ? 465 : S.ch === 5 ? 420 : S.ch === 4 ? 360 : S.ch === 3 ? 240 : 180) - Math.ceil(left / 60); return `${String(Math.floor(m2 / 60)).padStart(2, '0')}:${String(m2 % 60).padStart(2, '0')}`; }
+  const m = 12 * 60 - Math.ceil(left / 60); return `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`; }
 
 // ---------- scenes (SVG, viewBox 1000 x 600); every tappable thing has data-hot
 const A = (k) => esc(T().aria[k]);
@@ -2413,6 +2413,7 @@ function flipFuse(lo, i) {
 }
 const noteIds = ['sam', 'cleaner', 'diary', 'memo', 'lift'];
 const noteCount = () => noteIds.filter((n) => S.f['note_' + n]).length;
+const margin = (id) => `<p class="tip"><b>${esc(T().notes[id][0])}:</b> <i>${esc(T().notes[id][1])}</i></p>`;   // a small note inside another close-up
 function openNote(id) { const [title, body] = T().notes[id]; S.f['note_' + id] = true; Sound.click(); openModal(title, `<div class="note">${esc(body)}</div>`); save(); }
 
 function keyBoard(big) {
@@ -2435,15 +2436,15 @@ function sceneC2Hall() {
   <defs><linearGradient id="cw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${p ? '#2f7a76' : '#1b3236'}"/><stop offset="1" stop-color="${p ? '#245c5a' : '#142428'}"/></linearGradient></defs>
   <rect width="1000" height="470" fill="url(#cw)"/><rect y="470" width="1000" height="130" fill="${p ? '#44585f' : '#252f35'}"/><rect y="462" width="1000" height="10" fill="#10181c"/>
   <rect y="14" width="1000" height="14" fill="#9aaab2"/><rect y="52" width="1000" height="10" fill="#6c7c84"/>${lamp(200)}${lamp(500)}${lamp(800)}
-  ${hot('laundrydoor', `<rect x="40" y="140" width="160" height="330" fill="#3c8a66" stroke="#10181c" stroke-width="6"/><circle cx="120" cy="270" r="40" fill="#cfe8f2" stroke="#10181c" stroke-width="5"/><circle cx="120" cy="270" r="22" fill="#8ac4de"/><rect x="62" y="165" width="116" height="30" rx="4" fill="#efe6d2"/><text x="120" y="186" text-anchor="middle" font-family="Saira Semi Condensed, sans-serif" font-weight="700" font-size="16" fill="#2a2030">${W('laundry')}</text>`)}
+  ${hot('laundrydoor', `<rect x="40" y="140" width="160" height="330" fill="#3c8a66" stroke="#10181c" stroke-width="6"/><circle cx="120" cy="270" r="40" fill="#cfe8f2" stroke="#10181c" stroke-width="5"/><circle cx="120" cy="270" r="22" fill="#8ac4de"/><rect x="62" y="165" width="116" height="30" rx="4" fill="#efe6d2"/><text x="120" y="186" text-anchor="middle" font-family="Saira Semi Condensed, sans-serif" font-weight="700" font-size="16" data-max="22" fill="#2a2030">${W('laundry')}</text>`)}
   ${hot('poster', `<rect x="240" y="72" width="100" height="84" fill="#efe6d2" stroke="#2a1a10" stroke-width="3"/><rect x="252" y="82" width="76" height="9" fill="#d9a74a"/><rect x="252" y="97" width="76" height="9" fill="#d9a74a"/><rect x="252" y="112" width="76" height="9" fill="#d9a74a"/><rect x="252" y="127" width="76" height="9" fill="none" stroke="#c0392b" stroke-width="2" stroke-dasharray="4 3"/><rect x="252" y="142" width="76" height="9" fill="#d9a74a"/>`)}
   <text x="290" y="178" text-anchor="middle" font-family="Saira Stencil One, Saira Semi Condensed, sans-serif" font-weight="800" font-size="16" fill="#ffd23f">${W('snacks')}</text>
   ${hot('vend', `<rect x="225" y="185" width="130" height="285" rx="8" fill="#e8453c" stroke="#10181c" stroke-width="6"/><rect x="238" y="200" width="104" height="170" rx="4" fill="#bfeaf0"/>${snacks}<rect x="250" y="388" width="80" height="14" fill="#10181c"/><rect x="250" y="418" width="80" height="34" rx="4" fill="#10181c"/>`)}
   ${hot('lift', `<rect x="390" y="150" width="180" height="320" fill="#59666e" stroke="#10181c" stroke-width="6"/><rect x="402" y="162" width="76" height="308" fill="#9aa8b0"/><rect x="482" y="162" width="76" height="308" fill="#8a98a0"/>${f.liftOpen ? '<rect x="404" y="164" width="152" height="304" fill="#e0bd62"/><rect x="470" y="164" width="20" height="304" fill="#9a7a2e"/>' : ''}
     <rect x="420" y="104" width="120" height="36" rx="4" fill="#0b0910"/><text x="480" y="130" text-anchor="middle" font-family="Spline Sans Mono, monospace" font-weight="600" font-size="22" fill="${p ? '#ff5a4e' : '#3a2a2a'}">${p ? (f.liftOpen ? '4' : '3 · 5') : '– –'}</text>
     <rect x="585" y="280" width="26" height="46" rx="4" fill="#10181c"/><circle cx="598" cy="296" r="6" fill="${f.cardUsed ? '#6fdca8' : p ? '#ffb300' : '#444'}"/>`)}
-  ${hot('recdoor', `<rect x="620" y="140" width="150" height="330" fill="${f.recOpen ? '#0b0910' : '#8a5530'}" stroke="#10181c" stroke-width="6"/>${f.recOpen ? '<path d="M620 140 L680 158 L680 454 L620 470Z" fill="#8a5530"/>' : '<circle cx="748" cy="310" r="7" fill="#d9a74a"/><rect x="651" y="295" width="9" height="9" fill="#10181c"/>'}<rect x="645" y="165" width="100" height="28" rx="4" fill="#d9a74a"/><text x="695" y="185" text-anchor="middle" font-family="Saira Semi Condensed, sans-serif" font-weight="700" font-size="12" fill="#2a1a10">${W('reception')}</text>`)}
-  ${hot('fuse', `<rect x="820" y="190" width="120" height="170" rx="6" fill="#8a949a" stroke="#10181c" stroke-width="5"/><text x="880" y="218" text-anchor="middle" font-family="Saira Semi Condensed, sans-serif" font-weight="700" font-size="13" fill="#10181c">${W('fuse')}</text><rect x="832" y="230" width="96" height="120" fill="#2b3338"/>${leds}`)}
+  ${hot('recdoor', `<rect x="620" y="140" width="150" height="330" fill="${f.recOpen ? '#0b0910' : '#8a5530'}" stroke="#10181c" stroke-width="6"/>${f.recOpen ? '<path d="M620 140 L680 158 L680 454 L620 470Z" fill="#8a5530"/>' : '<circle cx="748" cy="310" r="7" fill="#d9a74a"/><rect x="651" y="295" width="9" height="9" fill="#10181c"/>'}<rect x="645" y="165" width="100" height="28" rx="4" fill="#d9a74a"/><text x="695" y="185" text-anchor="middle" font-family="Saira Semi Condensed, sans-serif" font-weight="700" font-size="12" data-max="20" fill="#2a1a10">${W('reception')}</text>`)}
+  ${hot('fuse', `<rect x="820" y="190" width="120" height="170" rx="6" fill="#8a949a" stroke="#10181c" stroke-width="5"/><text x="880" y="218" text-anchor="middle" font-family="Saira Semi Condensed, sans-serif" font-weight="700" font-size="13" data-max="19" fill="#10181c">${W('fuse')}</text><rect x="832" y="230" width="96" height="120" fill="#2b3338"/>${leds}`)}
   ${hot('mat', '<rect x="440" y="510" width="120" height="56" fill="#efe6d2" stroke="#b8a98a" stroke-width="2" transform="rotate(-6 500 538)"/><path d="M455 528 h90 M455 540 h80 M455 552 h60" stroke="#6b5f4a" stroke-width="3" transform="rotate(-6 500 538)"/>')}
   </svg>`;
 }
@@ -2775,7 +2776,7 @@ function sceneC3Hall() {
     <path d="M492 340 l4 -40 h48 l4 40z" fill="#c0752f" stroke="#2a1a10" stroke-width="3"/><path d="M520 300 q-40 -40 -20 -90 M520 300 q10 -60 40 -80 M520 300 q-6 -50 -2 -110 M520 300 q30 -30 50 -30" fill="none" stroke="#3fae6a" stroke-width="12" stroke-linecap="round"/>
     <rect x="532" y="262" width="34" height="44" fill="#efe6d2" stroke="#6b5f4a" stroke-width="2" transform="rotate(12 549 284)"/><path d="M538 274 h22 M538 284 h18 M538 294 h20" stroke="#6b5f4a" stroke-width="2" transform="rotate(12 549 284)"/>`)}
   ${hot('mdoor', `<rect x="610" y="120" width="180" height="350" fill="${f.mdoorOpen ? '#0b0910' : '#7a2a3a'}" stroke="#10181c" stroke-width="6"/>${f.mdoorOpen ? '<path d="M610 120 L676 140 L676 452 L610 470Z" fill="#7a2a3a"/><rect x="690" y="300" width="90" height="170" fill="#ffd58a" opacity="0.18"/>' : '<rect x="632" y="150" width="136" height="130" fill="none" stroke="#5a1f2a" stroke-width="5"/><rect x="632" y="300" width="136" height="140" fill="none" stroke="#5a1f2a" stroke-width="5"/><circle cx="765" cy="300" r="9" fill="#d9a74a"/>'}
-    <rect x="640" y="84" width="120" height="30" rx="4" fill="#d9a74a" stroke="#6b4a10" stroke-width="2"/><text x="700" y="105" text-anchor="middle" font-family="Saira Stencil One, Saira Semi Condensed, sans-serif" font-weight="800" font-size="16" fill="#2a1a10">${W('manager')}</text>
+    <rect x="640" y="84" width="120" height="30" rx="4" fill="#d9a74a" stroke="#6b4a10" stroke-width="2"/><text x="700" y="105" text-anchor="middle" font-family="Saira Stencil One, Saira Semi Condensed, sans-serif" font-weight="800" font-size="16" data-max="20" fill="#2a1a10">${W('manager')}</text>
     <rect x="806" y="260" width="34" height="50" rx="4" fill="#10181c" stroke="#d9a74a" stroke-width="2"/>${[0, 1, 2].map((r) => [0, 1].map((c) => `<rect x="${812 + c * 12}" y="${266 + r * 12}" width="9" height="9" fill="${f.mdoorOpen ? '#6fdca8' : '#ffb300'}"/>`).join('')).join('')}`)}
   ${hot('coat', `<rect x="905" y="120" width="10" height="340" fill="#4b3324"/><path d="M880 460 h60" stroke="#4b3324" stroke-width="10" stroke-linecap="round"/><path d="M895 128 l15 -10 l15 10" fill="none" stroke="#4b3324" stroke-width="6"/>
     <path d="M880 140 q30 -14 60 0 l14 210 h-88z" fill="#2a2a3a" stroke="#10181c" stroke-width="4"/><path d="M910 140 l-8 60 l8 10 l8 -10z" fill="#e8453c"/><rect x="928" y="250" width="22" height="30" rx="3" fill="#1a1a2a"/>${f.coat ? '' : '<rect x="932" y="240" width="14" height="18" fill="#3fd0e0" opacity="0.8"/>'}`)}
@@ -2818,7 +2819,7 @@ function sceneArchive() {
     <text x="505" y="180" text-anchor="middle" font-family="Spline Sans Mono, monospace" font-weight="600" font-size="34" fill="#ff5a4e">${S.overtime ? '00' : Math.ceil(S.left / 60)} ${W('min')}</text>`)}
   ${hot('patch', `<rect x="370" y="240" width="270" height="200" rx="8" fill="#2a3448" stroke="#0b0910" stroke-width="5"/>${mini}
     <rect x="352" y="${266 + P.sr * 40}" width="26" height="24" rx="4" fill="#d9a74a"/><rect x="632" y="${266 + P.er * 40}" width="26" height="24" rx="4" fill="${f.patched ? '#6fdca8' : '#d9a74a'}"/>`)}
-  ${hot('net', f.net ? '<path d="M720 150 q10 -16 20 0" fill="none" stroke="#a8b4ba" stroke-width="5"/>' : '<path d="M720 150 q10 -16 20 0" fill="none" stroke="#a8b4ba" stroke-width="5"/><rect x="726" y="150" width="8" height="120" fill="#c0752f"/><ellipse cx="730" cy="300" rx="34" ry="40" fill="none" stroke="#3fae6a" stroke-width="6"/><path d="M706 280 l48 40 M754 280 l-48 40 M700 300 h60" stroke="#3fae6a" stroke-width="2"/>')}
+  ${hot('net', f.net ? '<rect x="690" y="135" width="80" height="215" fill="#000" opacity="0"/><path d="M720 150 q10 -16 20 0" fill="none" stroke="#a8b4ba" stroke-width="5"/>' : '<rect x="690" y="135" width="80" height="215" fill="#000" opacity="0"/><path d="M720 150 q10 -16 20 0" fill="none" stroke="#a8b4ba" stroke-width="5"/><rect x="726" y="150" width="8" height="120" fill="#c0752f"/><ellipse cx="730" cy="300" rx="34" ry="40" fill="none" stroke="#3fae6a" stroke-width="6"/><path d="M706 280 l48 40 M754 280 l-48 40 M700 300 h60" stroke="#3fae6a" stroke-width="2"/>')}
   ${hot('lever', `<rect x="820" y="400" width="140" height="70" rx="8" fill="#ffd23f" stroke="#10181c" stroke-width="5"/><path d="M830 400 l20 -20 h20 l-20 20z M870 400 l20 -20 h20 l-20 20z M910 400 l20 -20 h20 l-20 20z" fill="#10181c"/>
     <rect x="874" y="${f.lever ? 380 : 180}" width="18" height="${f.lever ? 40 : 220}" fill="#8a949a" stroke="#10181c" stroke-width="3"/><circle cx="883" cy="${f.lever ? 380 : 170}" r="30" fill="#e8453c" stroke="#10181c" stroke-width="5"/>
     <rect x="910" y="420" width="36" height="30" rx="4" fill="#10181c"/><text x="928" y="442" text-anchor="middle" font-family="Saira Stencil One, Saira Semi Condensed, sans-serif" font-weight="800" font-size="18" fill="#d9a74a">M</text>
@@ -2839,7 +2840,7 @@ function openCodePad(title, html, answer, onOk) {
       btn.addEventListener('click', () => {
         Sound.click();
         if (k === 'C') typed = '';
-        else if (k === 'OK') { if (fixed ? typed === answer : answer.ok(typed)) { show(true); Sound.unlock(); onOk(msg, typed); save(); return; } Sound.nope(); msg.textContent = fixed ? t('codeWrong') : answer.why(typed); typed = ''; }
+        else if (k === 'OK') { if (typed.length < n) return; if (fixed ? typed === answer : answer.ok(typed)) { show(true); Sound.unlock(); onOk(msg, typed); save(); return; } Sound.nope(); msg.textContent = fixed ? t('codeWrong') : answer.why(typed); typed = ''; }
         else if (typed.length < n) typed += k;
         show();
       });
@@ -2871,7 +2872,7 @@ function openDesk3() {
   });
 }
 function openWheel() {
-  openModal(t('wheelTitle'), `<p>${t('wheelBody')}</p>${S.f.stickyRead ? `<div class="row"><div class="display enc">${S.enc}</div></div>` : ''}<div class="wheel" id="wh"></div><div class="row"><button class="key" type="button" id="wl" data-act="wl" aria-label="−1">‹</button><div class="display" id="wk" style="min-width:150px;font-size:22px"></div><button class="key" type="button" id="wr" data-act="wr" aria-label="+1">›</button></div>`, (b) => {
+  openModal(t('wheelTitle'), `<p>${t('wheelBody')}</p>${S.f.stickyRead ? `<div class="row"><div class="display enc">${S.enc}</div></div>` : ''}<div class="wheel" id="wh"></div><div class="row"><button class="key" type="button" id="wl" data-act="wl" aria-label="−1">‹</button><div class="display" id="wk" style="min-width:0;font-size:18px;letter-spacing:.04em"></div><button class="key" type="button" id="wr" data-act="wr" aria-label="+1">›</button></div>`, (b) => {
     const draw = () => {
       const k = S.wkey, half = (a) => `<div class="wrow">${Array.from({ length: 13 }, (_, i) => `<span>${String.fromCharCode(65 + a + i)}</span>`).join('')}</div><div class="wrow low">${Array.from({ length: 13 }, (_, i) => { const L = String.fromCharCode(65 + ((a + i + k) % 26)); return `<span class="${S.f.stickyRead && S.enc.includes(L) ? 'hit' : ''}">${L}</span>`; }).join('')}</div>`;
       b.querySelector('#wh').innerHTML = half(0) + half(13);
@@ -2969,7 +2970,7 @@ Object.assign(HOTS, {
 });
 function useItem3(id, h) {
   const f = S.f;
-  if (id === 'wheel' && (h === 'mdesk' || h === 'terminal')) { S.sel = null; openWheel(); return true; }
+  if (id === 'wheel' && (h === 'mdesk' || (h === 'terminal' && !f.stickyRead))) { S.sel = null; openWheel(); return true; }
   if (id === 'net' && h === 'tank') { take('net'); f.mkey = true; give('mkey'); Sound.water(); say(t('tankKey')); return true; }
   if (id === 'mkey' && h === 'lever') {
     S.sel = null;
@@ -3069,7 +3070,7 @@ function sceneBoiler() {
 }
 function sceneRecords() {
   const f = S.f;
-  const books = S.years.map((y, i) => `<g><rect x="${120 + i * 34}" y="${f.shelfOpen && y === S.year && f.bookTaken ? 300 : 210}" width="28" height="${f.shelfOpen && y === S.year && f.bookTaken ? 0 : 110}" fill="${['#7a2a3a', '#2f6a9a', '#3c8a66', '#9a6a2a'][i % 4]}" stroke="#10181c" stroke-width="2"/><text x="${134 + i * 34}" y="350" text-anchor="middle" font-family="Saira Semi Condensed, sans-serif" font-weight="700" font-size="11" fill="#d9a74a">${y}</text></g>`).join('');
+  const books = S.years.map((y, i) => `<g><rect x="${120 + i * 34}" y="${f.shelfOpen && y === S.year && f.bookTaken ? 300 : 210}" width="28" height="${f.shelfOpen && y === S.year && f.bookTaken ? 0 : 110}" fill="${['#7a2a3a', '#2f6a9a', '#3c8a66', '#9a6a2a'][i % 4]}" stroke="#10181c" stroke-width="2"/><text x="${134 + i * 34}" y="350" text-anchor="middle" font-family="Saira Semi Condensed, sans-serif" font-weight="700" font-size="11" data-max="14" fill="#d9a74a">${y}</text></g>`).join('');
   return `<svg viewBox="0 0 1000 600" role="img" aria-label="${A('recordsScene')}">
   <rect width="1000" height="470" fill="#20262c"/><rect y="470" width="1000" height="130" fill="#15191d"/>
   ${hot('shelf', `<rect x="100" y="180" width="430" height="190" fill="#3a2a1e" stroke="#10181c" stroke-width="6"/>${books}<rect x="108" y="190" width="414" height="172" fill="${f.shelfOpen ? '#9fd4ff' : '#cfe8f5'}" opacity="${f.shelfOpen ? 0.05 : 0.28}" stroke="#cfe8f5" stroke-width="2"/>`)}
@@ -3133,7 +3134,7 @@ Object.assign(HOTS, {
   wm2: () => openModal(t('machineTitle', 2), t('machineBody', T().fabrics[S.fab[1]])),
   wm3: () => openModal(t('machineTitle', 3), t('machineBody', T().fabrics[S.fab[2]])),
   wm4: () => openModal(t('machineTitle', 4), t('machineBody', T().fabrics[S.fab[3]])),
-  bin: () => { if (S.f.binOpen) say(t('binEmpty')); else openBin(); },
+  bin: () => { if (!S.f.binOpen) openBin(); else { say(t('binEmpty')); if (!S.f.note_lf4) openNote('lf4'); } },
   coat4: () => { if (!S.f.coat4) { S.f.coat4 = true; give('torch'); say(t('coatSay4')); renderScene(); openNote('coat4'); } else say(t('coatAgain4')); },
   chute4: () => say(t('chute4')),
   goBoiler: () => { go('boiler'); say(t('toBoiler')); },
@@ -3145,7 +3146,7 @@ Object.assign(HOTS, {
   vaultDoor: () => { if (S.f.thawed) { go('records'); say(t('toRecords')); } else { Sound.nope(); say(t('vaultFrozen')); } },
   grate: () => { Sound.nope(); say(t('grateLocked')); },
   term4: () => openTerm4(),
-  shelf: () => { if (!S.f.shelfOpen) { Sound.nope(); say(t('shelfLocked')); } else openShelf(); },
+  shelf: () => { if (!S.f.shelfOpen) { Sound.nope(); say(t('shelfLocked')); } else if (S.f.bookTaken && !S.f.note_book4) openNote('book4'); else openShelf(); },
   core: () => say(S.f.bookTaken ? t('coreNeed') : t('coreSay')),
   r4back: () => { go('boiler'); say(t('backBoiler')); },
 });
@@ -3730,7 +3731,7 @@ function room10(past) {
   const f = S.f, sepia = past ? '<rect width="1000" height="600" fill="#a07040" opacity="0.16" pointer-events="none"/>' : '';
   const win = past
     ? `<rect x="660" y="120" width="200" height="210" fill="#8a6a4a"/><rect x="660" y="250" width="200" height="80" fill="#5a3a1a"/>${f.planted ? '<path d="M740 268 q20 -24 40 0z" fill="#3a2a1a"/><path d="M760 262 v-16 m0 6 q8 -8 14 -2" stroke="#3fae6a" stroke-width="3" fill="none"/>' : ''}<rect x="690" y="190" width="40" height="24" fill="#b0603a" stroke="#5a2a1a" stroke-width="2"/>`
-    : `<rect x="660" y="120" width="200" height="210" fill="#bfe3ff"/>${f.planted ? '<rect x="735" y="200" width="50" height="130" fill="#6b4a2a"/><circle cx="700" cy="170" r="60" fill="#3f8f4a"/><circle cx="790" cy="140" r="70" fill="#4f9f5a"/><circle cx="830" cy="220" r="50" fill="#3f8f4a"/>' + (f.keyTaken ? '' : '<ellipse cx="760" cy="260" rx="10" ry="14" fill="#2a1a10"/>') : '<rect x="660" y="260" width="200" height="70" fill="#9aa0a6"/>'}`;
+    : `<rect x="660" y="120" width="200" height="210" fill="#bfe3ff"/>${f.planted ? '<svg x="660" y="120" width="200" height="210" viewBox="660 120 200 210"><rect x="735" y="200" width="50" height="130" fill="#6b4a2a"/><circle cx="700" cy="170" r="60" fill="#3f8f4a"/><circle cx="790" cy="140" r="70" fill="#4f9f5a"/><circle cx="830" cy="220" r="50" fill="#3f8f4a"/>' + (f.keyTaken ? '' : '<ellipse cx="760" cy="260" rx="10" ry="14" fill="#2a1a10"/>') + '</svg>' : '<rect x="660" y="260" width="200" height="70" fill="#9aa0a6"/>'}`;
   return `<svg viewBox="0 0 1000 600" role="img" aria-label="${A(past ? 'pastScene10' : 'nowScene10')}">
   <rect width="1000" height="470" fill="${past ? '#d8c8a0' : '#6b5a7a'}"/><rect y="470" width="1000" height="130" fill="${past ? '#8a6a4a' : '#3a2a3a'}"/><path d="M0 470 H1000" stroke="#2a1a10" stroke-width="6"/>
   ${past ? '<path d="M20 40 H980 M20 40 V470 M980 40 V470" stroke="#8a6a4a" stroke-width="8" opacity="0.5"/>' : ''}
@@ -3752,7 +3753,7 @@ Object.assign(HOTS, {
     openCodePad(t('safePastTitle10'), t('safePastBody10'), { len: 4, ok: validCode10, why: () => t('codeRule10') }, (msg, typed) => { S.myCode = typed; S.f.codeSet = true; msg.textContent = t('safePastSet10', typed); say(t('safePastSet10', typed)); renderScene(); }); },
   safeNow10: () => { if (S.f.safeOpen) { say(t('safeNowEmpty10')); return; }
     openCodePad(t('safeNowTitle10'), t('safeNowBody10'), S.f.codeSet ? S.myCode : { len: 4, ok: () => false, why: () => t('codeWrong') }, (msg) => { S.f.safeOpen = true; give('acorn10'); msg.textContent = t('safeNowOpen10'); say(t('safeNowOpen10')); renderScene(); setTimeout(() => { if (!$('modal').hidden) { closeModal(); openNote('safe10n'); } }, 1400); }); },
-  windowNow10: () => { if (!S.f.planted) { say(t('windowNow10')); return; } if (!S.f.keyTaken) { S.f.keyTaken = true; give('okey10'); Sound.unlock(); say(t('oak10') + ' ' + t('oakKey10')); renderScene(); return; } say(t('oakEmpty10')); openNote('oak10n'); },
+  windowNow10: () => { if (!S.f.planted) { say(t('windowNow10')); return; } if (!S.f.keyTaken || !has('okey10')) { S.f.keyTaken = true; give('okey10'); Sound.unlock(); say(t('oak10') + ' ' + t('oakKey10')); renderScene(); return; } say(t('oakEmpty10')); openNote('oak10n'); },
   windowPast10: () => say(S.f.planted ? t('soilDone10') : t('windowPast10')),
   old10: () => { S.f.talk10 = (S.f.talk10 || 0) + 1; say(t(S.f.talk10 % 2 ? 'oldself10' : 'oldself10b')); openNote('oldself10n'); },
   bedNow10: () => { say(t('bedNow10')); openNote('pillow10n'); },
@@ -3762,7 +3763,7 @@ Object.assign(HOTS, {
 });
 function useItem10(id, h) {
   if (id === 'acorn10' && h === 'windowPast10') { take('acorn10'); S.f.planted = true; Sound.tone(523, 0.3, 'triangle', 0.1); Sound.tone(784, 0.4, 'triangle', 0.1, 0, 0.2); say(t('planted10')); renderScene(); return true; }
-  if (id === 'okey10' && h === 'doorNow10') { take('okey10'); Sound.unlock(); Sound.door(); renderScene(); setTimeout(escape10, 1500); return true; }
+  if (id === 'okey10' && h === 'doorNow10') { S.sel = null; Sound.unlock(); Sound.door(); renderScene(); setTimeout(escape10, 1500); return true; }
   return false;
 }
 function escape10() {
@@ -3831,9 +3832,9 @@ function sceneRec11() {
   ${hot('rack11', `<rect x="40" y="70" width="230" height="170" rx="8" fill="#5a3a24" stroke="#d9a74a" stroke-width="5"/><text x="155" y="62" text-anchor="middle" font-family="Saira Semi Condensed, sans-serif" font-weight="800" font-size="16" fill="#d9a74a">${W('rack11')}</text>${[0, 1, 2, 3].map((i) => `<circle cx="${80 + i * 50}" cy="110" r="5" fill="#d9a74a"/><path d="M${80 + i * 50} 110 v18" stroke="#d9a74a" stroke-width="3"/><circle cx="${80 + i * 50}" cy="136" r="8" fill="none" stroke="${f.rack ? '#7dffb2' : '#d9a74a'}" stroke-width="3"/><text x="${80 + i * 50}" y="176" text-anchor="middle" font-family="Spline Sans Mono, monospace" font-size="15" data-max="25" fill="#efe6d2">${ROOMS11[i]}</text>`).join('')}<rect x="60" y="196" width="190" height="30" rx="4" fill="${f.rack ? '#2a1a10' : '#3a2a1a'}" stroke="#d9a74a" stroke-width="2"/>`)}
   ${hot('board11', `<rect x="720" y="60" width="240" height="210" rx="10" fill="#4a3a2a" stroke="#1a1210" stroke-width="5"/><text x="840" y="52" text-anchor="middle" font-family="Saira Semi Condensed, sans-serif" font-weight="800" font-size="16" fill="#d9a74a">${W('board11')}</text>${[0, 1, 2, 3].map((i) => `<circle cx="${760 + i * 54}" cy="120" r="16" fill="${f.board ? '#7dffb2' : f.boardOpen ? '#ffd23f' : '#6b5a4a'}" stroke="#1a1210" stroke-width="3"/><text x="${760 + i * 54}" y="165" text-anchor="middle" font-family="Spline Sans Mono, monospace" font-size="14" data-max="27" fill="#efe6d2">${ROOMS11[i]}</text>`).join('')}<path d="M740 210 q100 40 200 0" stroke="#1a1210" stroke-width="4" fill="none"/>`)}
   <rect x="240" y="330" width="520" height="140" fill="#6b4a2a" stroke="#1a1210" stroke-width="6"/><rect x="240" y="318" width="520" height="16" fill="#d9a74a"/>
-  ${hot('log11', `<path d="M300 318 l60 -14 l60 14 l-60 8z" fill="#efe6d2" stroke="#6b5f4a" stroke-width="3"/><circle cx="345" cy="312" r="9" fill="#6b4a2a" opacity="0.55"/><text x="360" y="300" text-anchor="middle" font-family="Saira Semi Condensed, sans-serif" font-weight="800" font-size="13" fill="#d9a74a">${W('log11')}</text>`)}
-  ${hot('spike11', `<path d="M480 318 v-60" stroke="#c0c8cc" stroke-width="4"/>${[0, 1, 2, 3].map((i) => `<rect x="${462 + (i % 2) * 6}" y="${266 + i * 10}" width="36" height="12" fill="#ffe9a8" stroke="#6b5f4a" stroke-width="1.5" transform="rotate(${i % 2 ? 6 : -5} 480 ${272 + i * 10})"/>`).join('')}`)}
-  ${hot('bell11', `<path d="M560 318 a16 16 0 0 1 32 0z" fill="#d9a74a" stroke="#6b4a10" stroke-width="3"/><circle cx="576" cy="300" r="3" fill="#6b4a10"/>`)}
+  ${hot('log11', `<rect x="290" y="272" width="135" height="46" fill="transparent"/><path d="M300 318 l60 -14 l60 14 l-60 8z" fill="#efe6d2" stroke="#6b5f4a" stroke-width="3"/><circle cx="345" cy="312" r="9" fill="#6b4a2a" opacity="0.55"/><text x="360" y="300" text-anchor="middle" font-family="Saira Semi Condensed, sans-serif" font-weight="800" font-size="13" fill="#d9a74a">${W('log11')}</text>`)}
+  ${hot('spike11', `<rect x="432" y="232" width="96" height="88" fill="transparent"/><path d="M480 318 v-60" stroke="#c0c8cc" stroke-width="4"/>${[0, 1, 2, 3].map((i) => `<rect x="${462 + (i % 2) * 6}" y="${266 + i * 10}" width="36" height="12" fill="#ffe9a8" stroke="#6b5f4a" stroke-width="1.5" transform="rotate(${i % 2 ? 6 : -5} 480 ${272 + i * 10})"/>`).join('')}`)}
+  ${hot('bell11', `<rect x="536" y="250" width="90" height="70" fill="transparent"/><path d="M560 318 a16 16 0 0 1 32 0z" fill="#d9a74a" stroke="#6b4a10" stroke-width="3"/><circle cx="576" cy="300" r="3" fill="#6b4a10"/>`)}
   ${hot('safe11', `<rect x="620" y="360" width="110" height="100" rx="6" fill="#3a4148" stroke="#1a1210" stroke-width="4"/><circle cx="675" cy="410" r="20" fill="#8a949a" stroke="#1a1210" stroke-width="3"/><text x="675" y="455" text-anchor="middle" font-family="Saira Semi Condensed, sans-serif" font-weight="800" font-size="12" fill="#efe6d2">${W('safe11')}</text>`)}
   ${hot('door11', `<rect x="840" y="300" width="130" height="170" fill="#5a3a24" stroke="#1a1210" stroke-width="5"/><rect x="880" y="360" width="50" height="10" rx="3" fill="${f.lugOpen ? '#7dffb2' : '#1a1210'}"/><text x="905" y="292" text-anchor="middle" font-family="Saira Semi Condensed, sans-serif" font-weight="800" font-size="16" fill="#d9a74a">${W('lug11')}</text>`)}
   </svg>`;
@@ -3872,7 +3873,7 @@ function openBoard11() {
   });
 }
 function openScale11() {
-  openModal(t('scaleTitle11'), `<p id="scHead"></p><div id="sc" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px"></div><p class="tip" id="scMsg"></p><div class="row"><button class="btn" id="scW" type="button" data-act="weigh">${t('weigh11')}</button><button class="btn ghost" id="scO" type="button" data-act="openmode">${t('open11')}</button></div>`, (b) => {
+  openModal(t('scaleTitle11'), `<p id="scHead"></p>${margin('cases11n')}<div id="sc" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px"></div><p class="tip" id="scMsg"></p><div class="row"><button class="btn" id="scW" type="button" data-act="weigh">${t('weigh11')}</button><button class="btn ghost" id="scO" type="button" data-act="openmode">${t('open11')}</button></div>`, (b) => {
     const box = b.querySelector('#sc'), msg = b.querySelector('#scMsg'); let opening = false;
     const draw = () => {
       b.querySelector('#scHead').innerHTML = opening ? t('openWhich11') : t('scaleBody11', S.weighs); box.innerHTML = '';
@@ -3882,7 +3883,7 @@ function openScale11() {
         btn.addEventListener('click', () => {
           if (S.f.case) return;
           if (!opening) { S.pan[i] = (S.pan[i] + 1) % 3; Sound.click(); save(); draw(); return; }
-          if (i + 1 === S.heavy) { S.f.case = true; give('book11'); Sound.unlock(); Sound.win(); msg.textContent = t('rightCase11'); say(t('rightCase11')); save(); setTimeout(() => { if (!$('modal').hidden) { closeModal(); openModal(t('bookTitle11'), t('bookBody11')); S.f.note_book11n = true; save(); } }, 1500); return; }
+          if (i + 1 === S.heavy) { S.f.case = true; give('book11'); Sound.unlock(); Sound.win(); msg.textContent = t('rightCase11'); say(t('rightCase11')); save(); setTimeout(() => { if (!$('modal').hidden) { closeModal(); openModal(t('bookTitle11'), t('bookBody11') + margin('book11n')); S.f.note_book11n = true; save(); } }, 1500); return; }
           S.left -= 180; Sound.nope(); let h; do { h = 1 + Math.floor(Math.random() * 9); } while (h === S.heavy); S.heavy = h; S.weighs = 2; S.pan = Array(9).fill(0); opening = false; msg.textContent = t('wrongCase11'); say(t('wrongCase11')); save(); tickClock(); draw();
         });
         box.appendChild(btn);
@@ -3910,16 +3911,16 @@ Object.assign(HOTS, {
   door11: () => { if (S.f.lugOpen) { go('luggage11'); say(t('toLug11')); } else { Sound.nope(); say(t('doorLocked11')); } },
   goRec11: () => { go('reception11'); say(t('backRec11')); },
   cases11: () => (S.f.case ? say(t('casesEmpty11')) : openScale11()),
-  safe11: () => openCodePad(t('safeTitle11'), t('safeBody11') + (S.inv.includes('book11') ? t('bookBody11') : ''), S.code, (msg) => {
-    if (!S.inv.includes('book11')) { msg.textContent = t('bookTitle11') + '?'; return; }
-    take('book11'); msg.textContent = t('safeOpened11'); say(t('safeOpened11')); setTimeout(escape11, 1400);
+  safe11: () => openCodePad(t('safeTitle11'), t('safeBody11') + (S.f.case ? t('bookBody11') : ''), S.code, (msg) => {
+    if (!S.f.case) { msg.textContent = t('bookTitle11') + '?'; return; }
+    msg.textContent = t('safeOpened11'); say(t('safeOpened11')); setTimeout(escape11, 1400);
   }),
   bell11: () => { Sound.unlock(); say(t('bell11')); },
 });
 function useItem11(id, h) {
   if (id === 'bkey11' && h === 'board11') { take('bkey11'); S.f.boardOpen = true; Sound.unlock(); renderScene(); setTimeout(openBoard11, 300); return true; }
   if (id === 'ticket11' && h === 'door11') { take('ticket11'); S.f.lugOpen = true; Sound.door(); say(t('doorOpen11')); renderScene(); setTimeout(() => { go('luggage11'); say(t('toLug11')); }, 700); return true; }
-  if (id === 'book11' && (h === 'log11' || h === 'safe11')) { openModal(t('bookTitle11'), t('bookBody11')); S.f.note_book11n = true; save(); return true; }
+  if (id === 'book11' && h === 'log11') { S.sel = null; openModal(t('bookTitle11'), t('bookBody11') + margin('book11n')); S.f.note_book11n = true; save(); return true; }
   return false;
 }
 function escape11() {
@@ -4078,7 +4079,7 @@ function openBeam12() {
 }
 function openSoko12() {
   const L = level12(S.lv);
-  openModal(t('trunksTitle12'), `<p>${t('trunksBody12')}</p><div id="sk"></div><p class="tip" id="skMsg"></p><div class="row" id="skPad"></div><div class="row" id="skTools"></div>`, (b) => {
+  openModal(t('trunksTitle12'), `<p>${t('trunksBody12')}</p>${margin('attic12n')}<div id="sk"></div><p class="tip" id="skMsg"></p><div class="row" id="skPad"></div><div class="row" id="skTools"></div>`, (b) => {
     const box = b.querySelector('#sk'), msg = b.querySelector('#skMsg');
     const draw = () => {
       box.innerHTML = ''; box.style.cssText = 'display:grid;grid-template-columns:repeat(7,1fr);gap:2px;max-width:300px;margin:0 auto';
@@ -4109,8 +4110,8 @@ function openWindow12() {
   });
 }
 Object.assign(HOTS, {
-  motto12: () => { openModal(t('mottoTitle12'), t('mottoBody12', MOTTO12, caesar12(MOTTO12, S.shift12))); S.f.note_motto12n = true; save(); },
-  note12: () => { openModal(t('noteTitle12'), t('noteBody12', caesar12(message12(), S.shift12))); S.f.note_note12n = true; save(); },
+  motto12: () => { openModal(t('mottoTitle12'), t('mottoBody12', MOTTO12, caesar12(MOTTO12, S.shift12)) + margin('motto12n')); S.f.note_motto12n = true; save(); },
+  note12: () => { openModal(t('noteTitle12'), t('noteBody12', caesar12(message12(), S.shift12)) + margin('note12n')); S.f.note_note12n = true; save(); },
   door12: () => { if (S.f.door) { go('room12'); say(t('toRoom12')); return; } openCodePad(t('doorTitle12'), t('doorBody12'), S.dcode12, (msg) => { S.f.door = true; msg.textContent = t('doorOpen12'); say(t('doorOpen12')); Sound.door(); setTimeout(() => { if (!$('modal').hidden) closeModal(); go('room12'); say(t('toRoom12')); }, 1200); }); },
   hatch12: () => { Sound.nope(); say(t('hatch12')); },
   lamp12: () => say(t('lamp12')),
@@ -4125,7 +4126,7 @@ Object.assign(HOTS, {
 });
 function useItem12(id, h) {
   if (id === 'crank12' && h === 'dumb12') { take('crank12'); S.f.up = true; Sound.door(); say(t('dumbCrank12')); renderScene(); setTimeout(() => { go('attic12'); say(t('toAttic12')); }, 900); return true; }
-  if (id === 'diary12') { if (h === 'window12') openWindow12(); else openModal(t('diaryTitle12'), t('diaryBody12', S.seq.shown.join(', '))); return true; }
+  if (id === 'diary12' && h === 'window12') { S.sel = null; openWindow12(); return true; }
   return false;
 }
 function escape12() {
@@ -4225,7 +4226,7 @@ function sceneFace13() {
   <rect width="1000" height="600" fill="#1a1622"/><circle cx="560" cy="270" r="230" fill="#efe6d2" opacity="0.12" stroke="#d9a74a" stroke-width="6"/>
   ${hot('hands13t', `${dial13(S.set, 560, 270, 120, '#efe6d2', '#d9a74a')}<text x="560" y="440" text-anchor="middle" font-family="Saira Semi Condensed, sans-serif" font-weight="800" font-size="24" fill="#d9a74a">${W('hands13t')}</text>`)}
   ${hot('rings13t', `${[100, 76, 52, 30].slice(0, S.rp.length).map((rr, i) => `<circle cx="170" cy="280" r="${rr}" fill="none" stroke="${f.rings ? '#7dffb2' : ['#d9a74a', '#c89a40', '#e8c070', '#b08030'][i]}" stroke-width="16"/>`).join('')}<path d="M160 160 L180 160 L170 176z" fill="#ff6b6b"/><text x="170" y="410" text-anchor="middle" font-family="Saira Semi Condensed, sans-serif" font-weight="800" font-size="24" fill="#d9a74a">${W('rings13t')}</text>`)}
-  ${hot('bell13t', `<path d="M900 0 V380" stroke="#c8a060" stroke-width="8"/><rect x="884" y="380" width="32" height="56" rx="12" fill="#8a3a2a"/><text x="900" y="470" text-anchor="middle" font-family="Saira Semi Condensed, sans-serif" font-weight="800" font-size="22" fill="#d9a74a">${W('bell13t')}</text>`)}
+  ${hot('bell13t', `<rect x="850" y="0" width="100" height="480" fill="transparent"/><path d="M900 0 V380" stroke="#c8a060" stroke-width="8"/><rect x="884" y="380" width="32" height="56" rx="12" fill="#8a3a2a"/><text x="900" y="470" text-anchor="middle" font-family="Saira Semi Condensed, sans-serif" font-weight="800" font-size="22" fill="#d9a74a">${W('bell13t')}</text>`)}
   ${hot('goGears13t', `<rect x="380" y="530" width="300" height="52" rx="12" fill="#0b0910" opacity="0.72"/><text x="530" y="564" text-anchor="middle" font-family="Saira Semi Condensed, sans-serif" font-weight="600" font-size="22" fill="#fff">${W('toGears13t')}</text>`)}
   </svg>`;
 }
@@ -4277,7 +4278,7 @@ function openClocks13() {
   openModal(t('clocksTitle13t'), `<p>${t('clocksBody13t')}</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">${big(S.f.gears ? S.tower : 0, t('towerLbl13t'))}${big(S.tower + S.diff, t('railLbl13t'))}</div>${S.f.gears ? '' : `<p class="tip">${t('towerStopped13t')}</p>`}`);
 }
 function openGears13() {
-  openModal(t('gearTitle13t'), `<p>${t('gearBody13t', !!S.expert)}</p><div id="gs" style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px"></div><div id="gv" style="margin:8px 0"></div><p class="tip" id="gr"></p><div id="gb" style="display:grid;grid-template-columns:repeat(6,1fr);gap:6px"></div><p class="tip" id="gMsg"></p><button class="btn" id="gGo" type="button" data-act="gearstart">${t('gearStart13t')}</button>`, (b) => {
+  openModal(t('gearTitle13t'), `<p>${t('gearBody13t', !!S.expert)}</p>${margin('gears13tn')}<div id="gs" style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px"></div><div id="gv" style="margin:8px 0"></div><p class="tip" id="gr"></p><div id="gb" style="display:grid;grid-template-columns:repeat(6,1fr);gap:6px"></div><p class="tip" id="gMsg"></p><button class="btn" id="gGo" type="button" data-act="gearstart">${t('gearStart13t')}</button>`, (b) => {
     const slots = b.querySelector('#gs'), box = b.querySelector('#gb'), msg = b.querySelector('#gMsg'); let cur = Math.max(0, S.gear.indexOf(0));
     const draw = () => {
       slots.innerHTML = '';
@@ -4302,7 +4303,7 @@ function openGears13() {
   });
 }
 function openRings13() {
-  openModal(t('ringsTitle13t'), `<p>${t('ringsBody13t', S.rp.length)}</p><p class="tip" id="rc"></p><div style="text-align:center;color:#ff6b6b">▼</div><div id="rg" style="display:grid;gap:8px"></div><p class="tip" id="rMsg"></p>`, (b) => {
+  openModal(t('ringsTitle13t'), `<p>${t('ringsBody13t', S.rp.length)}</p>${margin('rings13tn')}<p class="tip" id="rc"></p><div style="text-align:center;color:#ff6b6b">▼</div><div id="rg" style="display:grid;gap:8px"></div><p class="tip" id="rMsg"></p>`, (b) => {
     const box = b.querySelector('#rg'), msg = b.querySelector('#rMsg');
     b.querySelector('#rc').textContent = S.inv.includes('card13t') || S.f.rings ? t('ringsCard13t', cardSyms13()) : t('ringsNoCard13t');
     const turn = (i, d) => {
@@ -4325,7 +4326,7 @@ function openRings13() {
     draw();
   });
 }
-function openWatch13() { openModal(t('watchTitle13t'), t('watchBody13t', watchRoman13())); S.f.note_watch13tn = true; save(); }
+function openWatch13() { openModal(t('watchTitle13t'), t('watchBody13t', watchRoman13()) + margin('watch13tn')); S.f.note_watch13tn = true; save(); }
 function openHands13() {
   if (!S.f.rings) { Sound.nope(); say(t('handsLocked13t')); return; }
   openModal(t('handsTitle13t'), `<p>${t('handsBody13t')}</p><div id="hv" style="max-width:220px;margin:0 auto"></div><div class="row" id="hb" style="justify-content:center"></div><p class="tip" id="hMsg"></p><button class="btn" id="hGo" type="button" data-act="ringbell">${t('ringBtn13t')}</button>`, (b) => {
@@ -4354,10 +4355,16 @@ Object.assign(HOTS, {
   goGears13t: () => { go('gears13t'); say(t('backGears13t')); },
 });
 function useItem13(id, h) {
-  if (id === 'card13t') { if (h === 'rings13t') openRings13(); else openModal(t('cardTitle13t'), t('cardBody13t', cardSyms13())); return true; }
-  if (id === 'watch13t') { if (h === 'hands13t' || h === 'bell13t') openHands13(); else openWatch13(); return true; }
+  if (id === 'card13t' && h === 'rings13t') { S.sel = null; openRings13(); return true; }
+  if (id === 'watch13t' && (h === 'hands13t' || h === 'bell13t')) { S.sel = null; openHands13(); return true; }
   return false;
 }
+Object.assign(VIEW, {
+  book11: () => openModal(t('bookTitle11'), t('bookBody11') + margin('book11n')),
+  diary12: () => openModal(t('diaryTitle12'), t('diaryBody12', S.seq.shown.join(', '))),
+  card13t: () => openModal(t('cardTitle13t'), t('cardBody13t', cardSyms13())),
+  watch13t: () => openWatch13(),
+});
 function escape13() {
   if (!S || S.done || S.ch !== 13) return;
   S.done = true; paused = true; Sound.win(); setTimeout(() => Sound.win(), 700);
@@ -4372,8 +4379,8 @@ function newGame13() { S = freshState13(); if (XP()) { S.expert = true; S.left =
 
 // ---------- hints: the first unfinished goal decides which hints are offered
 const GOALS = [
-  ['remote', () => S.f.remote], ['batteries', () => S.f.batteries], ['combine', () => S.f.remoteWorks], ['tv', () => S.f.tvOn],
-  ['mirror', () => S.f.mirrorRead], ['drawer', () => S.f.drawerOpen], ['uv', () => S.f.uvTaken], ['tray', () => S.f.trayTaken],
+  ['remote', () => S.f.remote || S.f.safeOpen], ['batteries', () => S.f.batteries || S.f.safeOpen], ['combine', () => S.f.remoteWorks || S.f.safeOpen], ['tv', () => S.f.tvOn || S.f.safeOpen],
+  ['mirror', () => S.f.mirrorRead || S.f.drawerOpen || S.f.safeOpen], ['drawer', () => S.f.drawerOpen || S.f.safeOpen], ['uv', () => S.f.uvTaken || S.f.safeOpen], ['tray', () => S.f.trayTaken],
   ['melt', () => S.f.melted], ['wardrobe', () => S.f.wardrobeOpen], ['safe', () => S.f.safeOpen], ['handle', () => S.f.handleTaken],
   ['door', () => S.f.doorOpen], ['refresh', () => S.f.refreshed], ['exit', () => S.done],
 ].map(([id, done]) => ({ id, done, get hints() { return T().hints[id]; } }));
@@ -4382,11 +4389,11 @@ const GOALS2 = [
   ['c2_vend', () => S.f.btn4], ['c2_card', () => S.f.cardUsed], ['c2_bin', () => S.f.liftOpen], ['c2_place', () => S.done],
 ].map(([id, done]) => ({ id, done, get hints() { return T().hints[id]; } }));
 const GOALS3 = [
-  ['c3_door', () => S.f.mdoorOpen], ['c3_wheel', () => S.f.wheelTaken], ['c3_pass', () => S.f.termOk], ['c3_cab', () => S.f.filmATaken], ['c3_filmB', () => S.f.coat],
+  ['c3_door', () => S.f.mdoorOpen], ['c3_wheel', () => S.f.wheelTaken || S.f.termOk], ['c3_pass', () => S.f.termOk], ['c3_cab', () => S.f.filmATaken], ['c3_filmB', () => S.f.coat],
   ['c3_films', () => S.f.films], ['c3_arch', () => S.f.archOpen], ['c3_patch', () => S.f.patched], ['c3_net', () => S.f.net || S.f.mkey], ['c3_key', () => S.f.mkey], ['c3_lever', () => S.done],
 ].map(([id, done]) => ({ id, done, get hints() { return T().hints[id]; } }));
 const GOALS4 = [
-  ['c4_bin', () => S.f.binOpen], ['c4_torch', () => S.f.coat4], ['c4_fuse', () => S.f.power], ['c4_plaque', () => S.f.plaque], ['c4_valves', () => S.f.thawed],
+  ['c4_bin', () => S.f.binOpen], ['c4_torch', () => S.f.coat4 || S.f.termOk4], ['c4_fuse', () => S.f.power], ['c4_plaque', () => S.f.plaque || S.f.termOk4], ['c4_valves', () => S.f.thawed],
   ['c4_year', () => S.f.termOk4], ['c4_book', () => S.f.bookTaken], ['c4_core', () => S.done],
 ].map(([id, done]) => ({ id, done, get hints() { return T().hints[id]; } }));
 const GOALS5 = [
@@ -4422,9 +4429,9 @@ function openHints() {
   if (!g) return;
   const seen = S.hintSeen[g.id] || 0;
   const text = (h) => (typeof h === 'function' ? h(HINT_ARG[g.id] ? HINT_ARG[g.id]() : code().join('')) : h);
-  openModal(t('hintsTitle'), `<p>${t('hintsIntro')}${S.expert ? ` <b>${t('xpHints')}</b>` : ''}</p><ol class="hints" id="hl">${g.hints.slice(0, seen).map((h) => `<li>${esc(text(h))}</li>`).join('')}</ol><div class="row" id="hr"></div>`, (b) => {
+  openModal(t('hintsTitle'), `<p>${t('hintsIntro', S.expert ? 4 : 2)}</p><ol class="hints" id="hl">${g.hints.slice(0, seen).map((h) => `<li>${esc(text(h))}</li>`).join('')}</ol><div class="row" id="hr"></div>`, (b) => {
     const row = b.querySelector('#hr');
-    if (seen < g.hints.length) act(row, 'hint', seen ? t('hintMore') : t('hintFirst'), () => { S.hintSeen[g.id] = seen + 1; S.hints++; S.left -= HINT_COST * (S.expert ? 2 : 1); save(); tickClock(); openHints(); }, 'btn');
+    if (seen < g.hints.length) act(row, 'hint', t(seen ? 'hintMore' : 'hintFirst', S.expert ? 4 : 2), () => { S.hintSeen[g.id] = seen + 1; S.hints++; { const cost = HINT_COST * (S.expert ? 2 : 1); if (S.overtime) S.ot = (S.ot || 0) + cost; else S.left -= cost; } save(); tickClock(); openHints(); }, 'btn');
     else row.appendChild(mk('span', 'tip', esc(t('hintLast'))));
   });
 }
@@ -4434,7 +4441,7 @@ $('btnHint').addEventListener('click', () => { Sound.init(); openHints(); });
 let lastTick = 0, paused = true;
 function tickClock() {
   $('clock').textContent = S.overtime ? t('overtime') : hotel();
-  $('left').textContent = S.overtime ? t('overtimeLeft') : t('minLeft', Math.ceil(S.left / 60));
+  $('left').textContent = S.overtime ? t('overtimeLeft', hotel(0)) : t('minLeft', Math.ceil(S.left / 60));
   $('clockBox').classList.toggle('low', !S.overtime && S.left < 300);
   clockPenalty();
 }
@@ -4457,7 +4464,7 @@ function showEnd(eyebrow, title, text, left, overtimeOffer) {
   $('endEyebrow').textContent = eyebrow; $('endTitle').textContent = title; $('endText').textContent = text;
   $('endLeft').textContent = mmss(left); $('endHints').textContent = S.hints; { const bt = S.ch === 13 ? profile.best13 : S.ch === 12 ? profile.best12 : S.ch === 11 ? profile.best11 : S.ch === 10 ? profile.best10 : S.ch === 9 ? profile.best9 : S.ch === 8 ? profile.best8 : S.ch === 7 ? profile.best7 : S.ch === 6 ? profile.best6 : S.ch === 5 ? profile.best5 : S.ch === 4 ? profile.best4 : S.ch === 3 ? profile.best3 : S.ch === 2 ? profile.best2 : profile.best; $('endBest').textContent = bt ? mmss(bt) : '–'; }
   $('btnNextCh').hidden = !(S.done && (S.ch || 1) < 13); $('btnNextCh').textContent = t(S.ch === 12 ? 'nextCh13' : S.ch === 11 ? 'nextCh12' : S.ch === 10 ? 'nextCh11' : S.ch === 9 ? 'nextCh10' : S.ch === 8 ? 'nextCh9' : S.ch === 7 ? 'nextCh8' : S.ch === 6 ? 'nextCh7' : S.ch === 5 ? 'nextCh6' : S.ch === 4 ? 'nextCh5' : S.ch === 3 ? 'nextCh4' : S.ch === 2 ? 'nextCh3' : 'nextCh'); $('screenEnd').classList.remove('golden'); $('btnEndNew').textContent = t('playAgain');
-  $('btnOvertime').hidden = !overtimeOffer; $('screenEnd').hidden = false;
+  $('btnOvertime').hidden = !overtimeOffer; $('screenEnd').hidden = false; $('screenStart').hidden = true;
   endJuice(left, overtimeOffer);
 }
 function timeUp() {
@@ -4478,6 +4485,7 @@ function escape() {
   lbAfter(S.overtime ? 0 : left, S.hints);
 }
 $('btnOvertime').addEventListener('click', () => { S.overtime = true; save(); $('screenEnd').hidden = true; paused = false; tickClock(); say(t('overtimeSay')); });
+$('btnEndMenu').addEventListener('click', () => { showStart(); $('chList').hidden = false; $('btnChapters').setAttribute('aria-expanded', 'true'); });
 $('btnEndNew').addEventListener('click', () => (S && S.ch === 13 ? newGame13() : S && S.ch === 12 ? newGame12() : S && S.ch === 11 ? newGame11() : S && S.ch === 10 ? newGame10() : S && S.ch === 9 ? newGame9() : S && S.ch === 8 ? newGame8() : S && S.ch === 7 ? newGame7() : S && S.ch === 6 ? newGame6() : S && S.ch === 5 ? newGame5() : S && S.ch === 4 ? newGame4() : S && S.ch === 3 ? newGame3() : S && S.ch === 2 ? newGame2() : newGame()));
 $('btnNextCh').addEventListener('click', () => (S && S.ch === 12 ? newGame13() : S && S.ch === 11 ? newGame12() : S && S.ch === 10 ? newGame11() : S && S.ch === 9 ? newGame10() : S && S.ch === 8 ? newGame9() : S && S.ch === 7 ? newGame8() : S && S.ch === 6 ? newGame7() : S && S.ch === 5 ? newGame6() : S && S.ch === 4 ? newGame5() : S && S.ch === 3 ? newGame4() : S && S.ch === 2 ? newGame3() : newGame2()));
 
@@ -4569,6 +4577,9 @@ function begin() {
   $('screenStart').hidden = true; $('screenEnd').hidden = true; paused = false; lastTick = 0; $('app').classList.remove('timeup');
   bestAtBegin = bestOf(S.ch || 1); sceneShown = '';
   renderScene(); renderInv(); tickClock();
+  // the page was reloaded in the second between the last action and the end screen: finish the chapter now
+  const last = S.ch === 2 && S.f.btnPlaced ? escape2 : S.ch === 3 && S.f.lever ? escape3 : S.ch === 4 && S.f.bookTaken && !has('book') ? escape4 : null;
+  if (last) setTimeout(last, 900);
 }
 function newGame() { S = freshState(); save(); begin(); say(t('start')); }
 // starting over needs a second tap when there is a saved game (a confirm() dialog can be blocked inside embedded previews)
@@ -4649,13 +4660,13 @@ $('btnCh4').addEventListener('click', () => {
   if (sv && !sv.done && Date.now() - armedCh4 > 4000) { armedCh4 = Date.now(); $('btnCh4').textContent = t('confirmNew'); return; }
   armedCh4 = 0; newGame4();
 });
-$('btnContinue').addEventListener('click', () => { S = store.get(SAVE_KEY, null); if (!S || S.done) { newGame(); return; } begin(); say(t(S.ch >= 11 ? 'backOn' : 'back')); });
+$('btnContinue').addEventListener('click', () => { S = store.get(SAVE_KEY, null); if (!S || S.done) { newGame(); return; } begin(); say(t(S.ch >= 2 || S.view === 'hall' ? 'backOn' : 'back')); });
 $('btnMenu').addEventListener('click', () => { paused = true; save(); showStart(); });
 $('navL').addEventListener('click', () => go(S.view === 'bed' ? 'desk' : 'bed'));
 $('navR').addEventListener('click', () => go(S.view === 'bed' ? 'desk' : 'bed'));
 $('scene').addEventListener('click', (e) => { const h = e.target.closest('[data-hot]'); if (h) tapHot(h.getAttribute('data-hot')); });
 $('scene').addEventListener('keydown', (e) => { if (e.key !== 'Enter' && e.key !== ' ') return; const h = e.target.closest('[data-hot]'); if (h) { e.preventDefault(); tapHot(h.getAttribute('data-hot')); } });
-document.addEventListener('visibilitychange', () => { if (document.hidden) { paused = true; save(); } else if (S && $('screenStart').hidden && $('screenEnd').hidden) { paused = false; lastTick = 0; } });
+document.addEventListener('visibilitychange', () => { if (document.hidden) { paused = true; if ($('screenStart').hidden) save(); } else if (S && $('screenStart').hidden && $('screenEnd').hidden) { paused = false; lastTick = 0; } });
 document.addEventListener('gesturestart', (e) => e.preventDefault());
 function applyLang() {
   document.documentElement.lang = lang; document.title = t('docTitle');

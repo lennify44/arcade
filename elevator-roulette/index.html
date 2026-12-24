@@ -326,7 +326,7 @@ details.how summary { cursor: pointer; min-height: 44px; display: flex; align-it
 .hatch { aspect-ratio: 1; border-radius: 50%; border: 0; background: #0b0807; display: grid; place-items: center; cursor: pointer; color: inherit; padding: 0;
   box-shadow: inset 0 6px 12px rgba(0, 0, 0, 0.9), 0 0 0 4px #a87b35, 0 0 0 5px #1a1208, 0 0 0 6px rgba(243, 207, 122, 0.2); }
 .hatch .px { width: 48px; height: 48px; }
-.stackbox { position: relative; width: min(94%, 420px); height: 210px; border-bottom: 6px solid #3b1814; border-image: var(--tex-carpet) 0 0 6 0 / 0 0 6px 0 repeat; overflow: hidden; }
+.stackbox { position: relative; width: min(94%, 420px); height: 240px; border-bottom: 6px solid #3b1814; border-image: var(--tex-carpet) 0 0 6 0 / 0 0 6px 0 repeat; overflow: hidden; }
 /* luggage: leather cases with two straps */
 .bag { position: absolute; height: 24px; border-radius: 4px; background-color: #7a4a26; background-image: var(--tex-leather); background-size: 64px 24px; border: 1px solid #120b06;
   box-shadow: inset 0 1px 0 rgba(255, 220, 170, 0.3), inset 0 -3px 0 rgba(0, 0, 0, 0.3); }
@@ -359,18 +359,7 @@ body:has(.screen:not([hidden])) .bo { display: none; } /* menus scroll; Bo would
 .title-screen { display: block; padding: 0; background: var(--sheet); }
 .attract { position: relative; isolation: isolate; height: 42vh; height: 42svh; min-height: 250px; display: grid; place-items: center; padding: max(10px, env(safe-area-inset-top)) 16px 0; overflow: hidden;
   background-color: #1c140e; background-image: var(--tex-wood); background-size: 256px 256px; box-shadow: inset 0 0 90px rgba(0, 0, 0, 0.6); }
-.att-lift { width: min(100%, 360px); height: 100%; display: grid; grid-template-rows: auto 1fr; gap: 8px; }
-.att-panel { flex-wrap: nowrap; padding: 5px 9px; }
-.att-panel .floor b { font-size: 26px; }
-.att-panel .money b { font-size: 16px; }
-.att-shaft { border-bottom-width: 0; }
-.att-arena { padding: 10px 10px 30px; }
-.att-arena .verdict { font-size: clamp(28px, 8vw, 40px); animation: verdict-in 0.32s cubic-bezier(0.2, 1.5, 0.4, 1) both; }
-.att-shaft .reel { width: min(84%, 280px); padding: 7px 10px 8px; }
-.att-shaft .reel b { font-size: 24px; }
-.att-bo { position: absolute; left: 6px; bottom: 20px; z-index: 4; width: 56px; height: 56px; }
-.att-bo .px { width: 56px; height: 56px; filter: drop-shadow(0 3px 0 rgba(0, 0, 0, 0.45)); }
-.att-bo.cheer { animation: boHop 0.42s ease-out 2; }
+.attract canvas { position: absolute; left: 0; top: 0; display: block; image-rendering: pixelated; }
 .title-body {
   position: relative; z-index: 1; display: grid; gap: 30px; align-content: start; background: var(--sheet);
   padding-block: 0 max(26px, env(safe-area-inset-bottom)); padding-inline: max(18px, env(safe-area-inset-left)) max(18px, env(safe-area-inset-right));
@@ -381,6 +370,15 @@ body:has(.screen:not([hidden])) .bo { display: none; } /* menus scroll; Bo would
 .title-screen .logo { font-size: clamp(60px, min(19vw, 10.5vh), 118px); text-shadow: 0 3px 0 rgba(0, 0, 0, 0.6); }
 .title-screen .eyebrow { text-shadow: 0 1px 0 #000; }
 .play-block { display: grid; gap: 8px; width: 100%; max-width: 360px; margin-top: 4px; }
+.tonight { margin: 0; font-size: 15px; line-height: 1.35; color: var(--haze); text-wrap: pretty; } .tonight b { color: var(--lamp); font-weight: 600; }
+.band { position: absolute; z-index: 0; left: 50%; bottom: max(9%, 18px); transform: translateX(-50%); image-rendering: pixelated; pointer-events: none; -webkit-mask: linear-gradient(transparent, #000 22%); mask: linear-gradient(transparent, #000 22%); } .band[hidden] { display: none; }
+.lightrow { margin: 6px 0 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 12px; font-size: 15px; color: var(--chalk); text-shadow: 0 1px 0 #000; }
+.lamps { display: inline-flex; gap: 5px; } .lamps i { width: 13px; height: 19px; border: 2px solid #0d0a0a; outline: 1px solid #6a5746; background: #141a26; }
+.lamps i.on { background: linear-gradient(#ffe3a0 0 25%, #ffc65a 25%); } .lamps i.new { animation: lampon 0.7s steps(1) both; }
+@keyframes lampon { 0%, 30%, 60% { background: #141a26; } 15%, 45%, 80%, 100% { background: #ffd98a; } }
+.opened { margin-top: 4px; padding: 10px 16px 12px; max-width: 340px; background: rgba(11, 8, 7, 0.86); border: 1px solid var(--brass-lo); border-radius: 3px; display: grid; gap: 4px; } .opened .lightrow { margin: 0; }
+.oname { margin: 4px 0 0; font-family: var(--font-display); font-size: 26px; line-height: 1; color: var(--lamp); }
+.hotel-over { position: relative; height: 200px; overflow: hidden; display: grid; place-items: center; border: 1px solid var(--line); background: #0d1120; } .hotel-over canvas { display: block; image-rendering: pixelated; }
 .best-chip {
   justify-self: start; margin: 0; padding: 3px 8px 2px; border: 1px solid var(--line); border-radius: 3px; background: rgba(13, 10, 8, 0.7);
   font: 500 12px var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--amber); font-variant-numeric: tabular-nums;
@@ -400,7 +398,6 @@ body:has(.screen:not([hidden])) .bo { display: none; } /* menus scroll; Bo would
 @media (orientation: landscape) {
   .title-screen { display: grid; grid-template-columns: minmax(340px, 46%) 1fr; align-items: start; background-color: #1c140e; background-image: linear-gradient(90deg, rgba(13, 10, 8, 0.93) 0, rgba(13, 10, 8, 0.9) 40%, rgba(13, 10, 8, 0.4) 62%), var(--tex-wood); background-size: auto, 256px 256px; background-attachment: local, local; }
   .attract { grid-column: 2; grid-row: 1; position: sticky; top: 0; height: 100vh; height: 100svh; padding: 12px 18px; background: none; box-shadow: none; }
-  .att-lift { width: min(100%, 420px); }
   .title-body { grid-column: 1; grid-row: 1; background: none; padding-block: max(18px, env(safe-area-inset-top)) 22px; gap: 26px; }
   .title-body::before { display: none; }
   .title-main, .title-body > .side { margin-inline: 0; }
@@ -444,6 +441,21 @@ body:has(.screen:not([hidden])) .bo { display: none; } /* menus scroll; Bo would
   .screen:not([hidden]), #app.enter > *, #screenOver .stats div, .newbest:not([hidden]), .arena .verdict, .float-pop { animation-duration: 0.01s; animation-delay: 0s; }
   .bump, #app.nudge { animation: none; }
 }
+/* a returning player knows the rules: the hotel's news comes first, RIDE UP stays on screen */
+@media (max-height: 700px) { .title-screen.back .title-main > .lede { display: none; } }
+@media (orientation: landscape) and (max-height: 520px) { .title-screen:not(.back) .tonight { display: none; } .tonight { font-size: 14px; } .opened { padding: 6px 14px; grid-template-columns: auto auto; column-gap: 14px; align-items: center; max-width: 560px; } .hotel-over { height: 150px; } }
+@media (prefers-reduced-motion: reduce) { .lamps i.new { animation: none; } }
+#arena:focus, #mb:focus { outline: none; }
+/* phone on its side: the words stand next to the tall games instead of being cut off above them */
+@media (orientation: landscape) and (max-height: 520px) {
+  .arena { padding: 6px 12px 10px; gap: 8px; }
+  .arena:has(> .whack), .arena:has(> .stackbox), .arena:has(> .pumpwrap) { grid-template-columns: minmax(150px, 240px) auto; justify-content: center; column-gap: 26px; }
+  .arena:has(> .whack) > p, .arena:has(> .stackbox) > p, .arena:has(> .pumpwrap) > p { grid-column: 1; }
+  .arena > .whack, .arena > .stackbox, .arena > .pumpwrap { grid-column: 2; grid-row: 1 / span 4; margin: 0; }
+  .arena > .whack { width: auto; grid-template-columns: repeat(3, 72px); } .arena > .whack .hatch { width: 72px; height: 72px; min-width: 0; min-height: 0; }
+  .arena > .stackbox { width: min(46vw, 400px); }
+  .arena:has(> .grid) > .title { font-size: 22px; } .arena > .grid { gap: 4px; }
+}
 </style>
 <!-- /source:head -->
 </head>
@@ -463,8 +475,9 @@ body:has(.screen:not([hidden])) .bo { display: none; } /* menus scroll; Bo would
     </button>
   </header>
   <main class="shaft" id="shaft">
-    <div class="arena" id="arena"></div>
-    <div class="doors" id="doors"><div class="door l"></div><div class="door r"></div><div class="lights"></div><div class="reel" id="reel">NEXT FLOOR<b id="reelText">…</b><span class="mod" id="reelMod"></span><span class="quip" id="quip"></span></div></div>
+    <canvas class="band" id="band" hidden aria-hidden="true"></canvas>
+    <div class="arena" id="arena" tabindex="-1"></div>
+    <div class="doors" id="doors"><div class="door l"></div><div class="door r"></div><div class="lights"></div><div class="reel" id="reel"><span id="reelTop">NEXT FLOOR</span><b id="reelText">…</b><span class="mod" id="reelMod"></span><span class="quip" id="quip"></span></div></div>
     <div class="timer"><i id="timerBar"></i></div>
     <div class="flash" id="flash"></div>
     <div class="bo" id="bo" aria-hidden="true"><div class="bub" id="boBub"></div><div id="boFace"></div></div>
@@ -473,23 +486,14 @@ body:has(.screen:not([hidden])) .bo { display: none; } /* menus scroll; Bo would
 
   <section class="screen title-screen" id="screenStart" aria-label="Start">
     <div class="attract" aria-hidden="true">
-      <div class="att-lift">
-        <div class="panel att-panel">
-          <div class="floor" id="attFloorBox"><span class="arrow"><svg viewBox="0 0 12 12"><path d="M6 1.5 11 10H1z"/></svg></span><b id="attFloor">00</b><small id="attTag">LOBBY</small></div>
-          <div class="money"><div class="pot">Pot<b id="attPot">$100</b></div><div class="cable" id="attCable">Snap risk<b id="attSnap">0%</b></div></div>
-        </div>
-        <div class="shaft att-shaft" id="attShaft">
-          <div class="arena att-arena" id="attArena"></div>
-          <div class="doors" id="attDoors"><div class="door l"></div><div class="door r"></div><div class="lights"></div><div class="reel">NEXT FLOOR<b id="attReel">…</b><span class="mod" id="attMod"></span></div></div>
-          <div class="att-bo" id="attBo"></div>
-        </div>
-      </div>
+      <canvas id="hotelTitle"></canvas>
     </div>
     <div class="title-body">
       <div class="title-main">
         <h1 class="logo">Elevator<br><span>Roulette</span></h1>
         <p class="lede">Every floor opens on a mini-game. Win and the pot grows, lose once and it is gone. <strong>Get out before the cable does.</strong></p>
         <div class="play-block">
+          <p class="tonight" id="tonight"></p>
           <p class="best-chip" id="bestChip" hidden></p>
           <button class="btn btn-play" id="btnStart" type="button"><span>Ride up</span></button>
           <div class="sec-row">
@@ -506,6 +510,8 @@ body:has(.screen:not([hidden])) .bo { display: none; } /* menus scroll; Bo would
               <dt><kbd>←</kbd><kbd>→</kbd></dt><dd>dodge the falling bolts</dd>
             </dl>
             <dl class="pairs">
+              <div><dt>The lights</dt><dd>The hotel has been dark since 1931. Every floor you win puts one of its lights back on, for good, even if you lose the pot. All lights on and the floor is open again, with something left there for your toolbox.</dd></div>
+              <div><dt>Tonight</dt><dd>One floor flickers every night. Win there and all its lights come on at once.</dd></div>
               <div><dt>Start</dt><dd>Every ride starts with a $100 pot.</dd></div>
               <div><dt>Each floor</dt><dd>Win the mini-game and the pot grows (×1.4, a bit more on every floor). Every 5th floor is a VIP floor: harder, ×2.5.</dd></div>
               <div><dt>Twists</dt><dd>The second dial can add Double pay, Hot seat, Tip jar, Slow-mo, Free pass or a rare Jackpot floor.</dd></div>
@@ -525,6 +531,7 @@ body:has(.screen:not([hidden])) .bo { display: none; } /* menus scroll; Bo would
         <dl class="stats">
           <div><dt>Best cash-out</dt><dd id="startBest">$0</dd></div>
           <div><dt>Highest floor</dt><dd id="startFloor">0</dd></div>
+          <div><dt>Floors open</dt><dd id="startOpen">0/16</dd></div>
           <div><dt>Rides</dt><dd id="startRides">0</dd></div>
         </dl>
         <div class="sub-row">
@@ -570,8 +577,9 @@ body:has(.screen:not([hidden])) .bo { display: none; } /* menus scroll; Bo would
           <div class="lb-row"><input id="lbName" maxlength="16" autocomplete="nickname" spellcheck="false"><button class="link-btn" id="lbSend" type="button">Post score</button></div>
         </div>
         <p class="tip" id="lbResult"></p>
-        <p class="label">The lift</p>
-        <p class="hint">The cable is fine. The cable has always been fine. Nobody has checked the cable since 1931.</p>
+        <p class="label">The hotel</p>
+        <div class="hotel-over"><canvas id="hotelOver" aria-hidden="true"></canvas></div>
+        <p class="hint" id="overHotel"></p>
       </div>
     </div>
   </section>
@@ -606,7 +614,7 @@ function mk(tag, cls, html) { const e = document.createElement(tag); if (cls) e.
 // tap or Enter/Space; returns a function that removes both listeners again
 function onTap(el, fn) {
   const down = (e) => { e.preventDefault(); fn(e); };
-  const key = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fn(e); } };
+  const key = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (!e.repeat) fn(e); } };
   el.addEventListener('pointerdown', down); el.addEventListener('keydown', key);
   return () => { el.removeEventListener('pointerdown', down); el.removeEventListener('keydown', key); };
 }
@@ -860,7 +868,7 @@ function renderMute() {
 $('btnMute').addEventListener('click', () => { profile.muted = !profile.muted; saveProfile(); Sound.init(); Sound.setMuted(profile.muted); renderMute(); });
 
 // ---------- ride state and the money rules
-const ride = { note: '', floor: 0, pot: 0, active: false, cleanup: null, timerEnd: 0, timerTotal: 0, onTimeout: null, timeMul: 1, modTime: 1, grease: false, mod: null, chances: 0 };
+const ride = { note: '', floor: 0, pot: 0, active: false, cleanup: null, timerEnd: 0, timerTotal: 0, onTimeout: null, timeMul: 1, modTime: 1, grease: false, mod: null, chances: 0, lights: 0, opened: [], lastLit: 0, was: {} };
 const baseMult = (floor) => Math.min(2, 1.4 + 0.05 * (floor - 1));
 const multFor = (floor) => (floor % 5 === 0 ? 2.5 : baseMult(floor));
 const snapChance = (from) => { const p = from < 3 ? 0 : Math.min(0.2, (from - 2) * 0.015); return ride.grease ? p / 2 : p; };
@@ -891,6 +899,200 @@ const QUIPS = [
 ];
 const FACES = ['old', 'lady', 'bell', 'chef', 'sleuth', 'suit', 'tourist', 'girl', 'doc', 'dog'];
 const faceImg = () => px('f_' + pick(FACES));
+
+// ---------- the hotel: dark since 1931. Every floor you win puts one light back on for good, even if the pot is lost afterwards.
+// All lights of a floor on = the floor is open again. Every night one floor flickers: a win there lights all of it.
+const FLOORS = [
+  ['Lobby', ''],
+  ['Cloakroom', 'One of the coats is breathing.'],
+  ['Breakfast room', 'The table has been set since 1931. The coffee is hot.'],
+  ['Laundry', 'The sheets fold themselves. Do not help.'],
+  ['Aquarium', 'Nobody remembers filling it.'],
+  ['Casino', 'The wheel never stopped. It only got dark.'],
+  ['Library', 'Every book is the guest book.'],
+  ['Winter garden', 'It has outgrown the ceiling. Twice.'],
+  ['Music room', 'So this is where the muzak comes from.'],
+  ['The open window', 'Someone forgot to close it. It is always January here.'],
+  ['Ballroom', 'The last dance is still going.'],
+  ['The other way up', 'Mind the ceiling.'],
+  ['Telephone exchange', 'It is for you. It is always for you.'],
+  ['Floor 13', 'Does not exist. Please stop looking at it.'],
+  ['Clock room', 'All of them are right, just not today.'],
+  ['Pool', 'Please do not feed the bathing cap.'],
+  ['The owner’s suite', 'The portrait looks a lot like Bo.'],
+];
+const TOP = FLOORS.length - 1;
+const Hotel = {
+  need: (f) => (f < 6 ? 4 : f < 11 ? 3 : f < 16 ? 2 : 1),
+  lit(f) { return f === 0 ? 1 : Math.min(this.need(f), profile.lights[f] || 0); },
+  open(f) { return f === 0 || (f <= TOP && this.lit(f) >= this.need(f)); },
+  count() { let n = 0; for (let f = 1; f <= TOP; f++) n += this.open(f); return n; },
+  day() { const d = new Date(); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; },
+  // players from before the lights keep what they climbed: half the lights on every floor they had reached
+  load() {
+    if (!profile.lights || typeof profile.lights !== 'object') { profile.lights = {}; for (let f = 1; f <= Math.min(TOP, profile.floor); f++) profile.lights[f] = Math.ceil(this.need(f) / 2); }
+    if (!profile.tonight || typeof profile.tonight !== 'object') profile.tonight = { day: '', f: 0, done: false };
+    this.night();
+  },
+  // tonight's floor: one of the dark floors near the top of what you can reach
+  night() {
+    if (profile.tonight.day === this.day()) return;
+    const reach = Math.min(TOP, Math.max(3, profile.floor + 1)), dark = [];
+    for (let f = 1; f <= TOP; f++) if (!this.open(f) && (f <= reach || !dark.length)) dark.push(f);
+    const c = dark.length > 2 ? dark.slice(1).slice(-4) : dark; let h = 7; for (const ch of this.day()) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+    profile.tonight = { day: this.day(), f: c.length ? c[h % c.length] : 0, done: false }; saveProfile();
+  },
+  tonight() { const n = profile.tonight; return n.f && !n.done && !this.open(n.f) ? n.f : 0; },
+  // the floor the player is working on: tonight's, or the lowest dark one
+  goal() { const t = this.tonight(); if (t) return t; for (let f = 1; f <= TOP; f++) if (!this.open(f)) return f; return 0; },
+  // a won floor: returns what changed, or null when there is nothing left to light here
+  win(f) {
+    if (f < 1 || f > TOP || this.open(f)) return null;
+    const from = this.lit(f), night = f === this.tonight(); profile.lights[f] = night ? this.need(f) : from + 1; if (night) profile.tonight.done = true;
+    const r = { f, from, lit: this.lit(f), need: this.need(f), night, opened: this.open(f), gift: '' };
+    if (r.opened) { const it = ITEMS[(f - 1) % ITEMS.length]; if ((profile.kit[it.id] || 0) < 5) { profile.kit[it.id] = (profile.kit[it.id] || 0) + 1; r.gift = it.name; } else { profile.bank += it.price; r.gift = `$${fmt(it.price)}`; } }
+    ride.lights += r.lit - from; if (r.opened) ride.opened.push(f); ride.lastLit = f; saveProfile(); return r;
+  },
+  lamps(f, from) { const n = this.need(f), l = this.lit(f); return `<span class="lamps" role="img" aria-label="${l} of ${n} lights on">${Array.from({ length: n }, (_, i) => `<i class="${i < l ? 'on' : ''}${i < l && i >= from ? ' new' : ''}"></i>`).join('')}</span>`; },
+  report(r) {
+    if (!r) return '';
+    if (!r.opened) return `<p class="lightrow">${this.lamps(r.f, r.from)}<span>A light is back on. ${r.need - r.lit} to go.</span></p>`;
+    return `<div class="opened"><p class="lightrow">${this.lamps(r.f, r.from)}<span>${r.night ? 'The flicker holds. The whole floor is on.' : 'Floor open again.'}</span></p><p class="oname">${FLOORS[r.f][0]}</p><p class="hint">${FLOORS[r.f][1]}</p><p class="hint">Left there for you: <b>${r.gift}</b></p></div>`;
+  },
+  line() {
+    const n = this.count(), t = this.tonight();
+    if (n >= TOP) return 'Every floor is on. <b>The hotel was waiting for you.</b>';
+    if (!profile.rides && !n) return `Dark since 1931. <b>Every floor you win puts a light back on,</b> even if you lose the pot. Tonight floor ${t} flickers.`;
+    if (t) return `Tonight <b>floor ${t}</b> flickers. Win there and the whole floor comes on.`;
+    const g = this.goal(), k = this.need(g) - this.lit(g); return `${profile.tonight.done ? `Floor ${profile.tonight.f} is on. Another one flickers tomorrow. ` : ''}<b>Floor ${g}</b> needs ${k} more ${k === 1 ? 'win' : 'wins'}.`;
+  },
+};
+
+// ---------- the building in pixels: a cutaway with the lift shaft, guest windows on the left (one per light) and each floor's odd room on the right
+const RW = 72, RH = 22, FH = 24;
+const P = (g, x, y, w, h, c) => { g.fillStyle = c; g.fillRect(Math.round(x), Math.round(y), w, h); };
+const noise = (n) => { const s = Math.sin(n * 127.1) * 43758.5453; return s - Math.floor(s); };
+function walls(g, w, base, stripe, wains, fl) { P(g, 0, 0, w, RH, base); for (let x = 1; x < w; x += 6) P(g, x, 0, 1, 15, stripe); if (wains) { P(g, 0, 14, w, 6, wains); P(g, 0, 14, w, 1, 'rgba(255,225,170,.16)'); } P(g, 0, 20, w, 2, fl || '#3d1813'); P(g, 0, 20, w, 1, 'rgba(255,225,170,.12)'); }
+function man(g, x, c, h, y = 20, s = '#d9a882') { P(g, x, y - 8, 4, 5, c); P(g, x, y - 11, 4, 3, s); P(g, x, y - 12, 4, 1, h); P(g, x, y - 3, 1, 3, '#17120e'); P(g, x + 3, y - 3, 1, 3, '#17120e'); }
+const lampOn = (g, x, y) => { P(g, x, 0, 1, y, '#6e5124'); P(g, x - 2, y, 5, 2, '#d9a441'); P(g, x - 1, y + 2, 3, 1, '#ffe3a0'); };
+const ROOMS = [
+  // 0 lobby
+  (g) => { walls(g, RW, '#3b2519', '#43301f', '#2a1a11', '#5a211a'); P(g, 34, 3, 24, 9, '#21150d'); for (let i = 0; i < 12; i++) P(g, 36 + (i % 6) * 4, 5 + (i > 5 ? 4 : 0), 1, 2, '#d9a441'); man(g, 45, '#a8342a', '#d9a441', 18); P(g, 34, 13, 26, 7, '#6b4424'); P(g, 33, 12, 28, 1, '#a3703c'); P(g, 38, 11, 2, 1, '#f3cf6a'); P(g, 8, 12, 5, 8, '#4d3a22'); P(g, 6, 6, 9, 6, '#3b6127'); P(g, 9, 4, 4, 3, '#5c8f3c'); lampOn(g, 24, 4); P(g, 64, 11, 5, 9, '#7c2119'); P(g, 63, 15, 7, 5, '#8f2b20'); },
+  // 1 cloakroom: the sixth coat breathes
+  (g, t) => { walls(g, RW, '#33261f', '#3b2d24', '#241a14'); P(g, 5, 5, 62, 1, '#b98a40'); P(g, 5, 2, 62, 1, '#5a4024'); const C = ['#4a4f5a', '#6b5137', '#7c2f25', '#2f5f58', '#8a7454', '#1f2430', '#5e3c5a', '#6e6a5a']; for (let i = 0; i < 9; i++) { const br = i === 5 ? Math.round(Math.sin(t * 1.7) * 0.9 + 0.6) : 0, x = 7 + i * 7; P(g, x + 2, 5, 1, 2, '#d6d0c4'); P(g, x - br, 7, 5 + br * 2, 10, C[i % 8]); P(g, x + 2, 8, 1, 9, 'rgba(0,0,0,.35)'); P(g, x - br, 7, 1, 10, 'rgba(255,235,200,.14)'); if (i % 3 === 0) { P(g, x, 1, 5, 1, '#1d1712'); P(g, x + 1, 0, 3, 1, '#1d1712'); } } },
+  // 2 breakfast: steam, and a fork that floats
+  (g, t) => { walls(g, RW, '#3d3322', '#463b28', '#2c2417'); P(g, 28, 2, 14, 10, '#141c2c'); P(g, 34, 2, 1, 10, '#8a6a3a'); P(g, 37, 4, 3, 3, '#e8e2cc'); for (let i = 0; i < 3; i++) { const x = 4 + i * 24; P(g, x, 13, 18, 2, '#ece6da'); P(g, x + 1, 15, 16, 3, '#c9c1b3'); P(g, x + 8, 18, 2, 2, '#4d3520'); P(g, x + 3, 12, 3, 1, '#d9a441'); P(g, x + 11, 11, 3, 2, '#f2ede4'); const s = Math.floor(t * 3 + i) % 4; P(g, x + 12, 9 - s, 1, 1, 'rgba(240,235,225,.6)'); P(g, x + 11, 7 - s, 1, 1, 'rgba(240,235,225,.35)'); } P(g, 24 + Math.sin(t), 6 + Math.sin(t * 1.4), 1, 5, '#d8d8d8'); P(g, 23 + Math.sin(t), 6 + Math.sin(t * 1.4), 3, 1, '#d8d8d8'); },
+  // 3 laundry: the middle sheet folds itself
+  (g, t) => { walls(g, RW, '#26343a', '#2c3c42', '', '#3f4a4c'); for (let i = 0; i < 2; i++) { const x = 3 + i * 14; P(g, x, 8, 12, 12, '#cfd0ca'); P(g, x, 8, 12, 2, '#a4a69f'); P(g, x + 3, 11, 6, 6, '#3a4348'); P(g, x + 4, 12, 4, 4, '#6fa3b4'); const a = Math.floor(t * 5 + i * 2) % 4; P(g, x + 4 + (a === 1 || a === 2 ? 2 : 0), 12 + (a > 1 ? 2 : 0), 2, 2, '#ece6da'); P(g, x + 9, 9, 1, 1, '#c8402f'); } P(g, 32, 3, 38, 1, '#8d8674'); for (let i = 0; i < 3; i++) { const x = 34 + i * 12, f = i === 1 ? Math.abs(Math.sin(t * 0.8 + 1)) : 1, h = Math.round(5 + 7 * f); P(g, x, 4, 9, h, '#e6e0d4'); P(g, x + 7, 4, 2, h, '#b9b2a4'); if (i === 1 && f > 0.6) { P(g, x + 2, 7, 1, 2, '#26343a'); P(g, x + 5, 7, 1, 2, '#26343a'); } } P(g, 58, 16, 10, 4, '#8a6a3a'); P(g, 59, 14, 8, 2, '#ece6da'); },
+  // 4 aquarium
+  (g, t) => { P(g, 0, 0, RW, RH, '#143f52'); for (let y = 0; y < 18; y += 3) P(g, 0, y, RW, 1, y % 2 ? '#174a5f' : '#1a5269'); P(g, 0, 18, RW, 4, '#a08a58'); for (let i = 0; i < 7; i++) { const x = 4 + i * 10, h = 5 + (i * 3) % 6; for (let k = 0; k < h; k++) P(g, x + Math.round(Math.sin(t * 1.5 + k * 0.6 + i)), 18 - k, 1, 1, i % 2 ? '#4f9a5a' : '#2f7a55'); } const F = [['#f08a3c', 5, 9], ['#e8d25a', 9, 6], ['#c65a7a', 13, 4]]; F.forEach(([c, y, v], i) => { const x = ((t * v + 18 + i * 24) % (RW + 12)) - 6; P(g, x, y, 5, 3, c); P(g, x - 2, y, 2, 1, c); P(g, x - 2, y + 2, 2, 1, c); P(g, x + 4, y + 1, 1, 1, '#111'); P(g, x + 1, y, 1, 3, 'rgba(255,255,255,.55)'); }); for (let i = 0; i < 5; i++) P(g, 14 + i * 13, 17 - ((t * 5 + i * 4) % 17), 1, 1, '#bfe6ee'); },
+  // 5 casino
+  (g, t) => { walls(g, RW, '#1d3a31', '#234539', '#14271f', '#57201a'); for (let i = 0; i < 2; i++) { const x = 4 + i * 10; P(g, x, 6, 8, 14, '#8f2b20'); P(g, x + 1, 8, 6, 4, '#f0e6cc'); for (let k = 0; k < 3; k++) P(g, x + 1 + k * 2, 9 + (Math.floor(t * 6 + k + i) % 2), 1, 2, ['#c8402f', '#2f7a55', '#d9a441'][(Math.floor(t * 2) + k + i) % 3]); P(g, x + 2, 4, 4, 2, Math.floor(t * 4 + i) % 2 ? '#ffd76a' : '#a8742a'); P(g, x + 8, 9, 1, 4, '#c9c4b8'); } P(g, 28, 14, 34, 3, '#2f7a55'); P(g, 27, 13, 36, 1, '#8a5a2a'); P(g, 31, 17, 2, 3, '#4d3018'); P(g, 57, 17, 2, 3, '#4d3018'); const a = t * 2.2; P(g, 40, 6, 9, 7, '#6b4424'); P(g, 41, 5, 7, 9, '#6b4424'); for (let k = 0; k < 6; k++) P(g, 44 + Math.cos(a + k * 1.05) * 3.4, 9 + Math.sin(a + k * 1.05) * 3.4, 1, 1, k % 2 ? '#d8402f' : '#140f0b'); P(g, 44, 9, 1, 1, '#f3cf6a'); P(g, 53, 11, 3, 2, '#c8402f'); P(g, 33, 11, 3, 2, '#d9a441'); lampOn(g, 66, 5); },
+  // 6 library: a ladder that wanders
+  (g, t) => { P(g, 0, 0, RW, RH, '#2a1b10'); const C = ['#7c2f25', '#3f5a44', '#8a7038', '#2f4a66', '#6a4a2e', '#8f8468', '#54324a']; for (let s = 0; s < 3; s++) { P(g, 0, 6 + s * 7, RW, 1, '#6b4424'); for (let x = 1, i = 0; x < RW - 2; i++) { const w = 1 + Math.floor(noise(s * 50 + i) * 2.4), h = 4 + Math.floor(noise(s * 90 + i + 7) * 2); if (noise(i * 3 + s) > 0.08) P(g, x, 6 + s * 7 - h, w, h, C[Math.floor(noise(i + s * 31) * 7)]); x += w + (noise(i + s * 11) > 0.8 ? 2 : 0); } } P(g, 0, 20, RW, 2, '#4a1d16'); const lx = 34 + Math.round(Math.sin(t * 0.5) * 14); P(g, lx, 0, 1, 20, '#b98a4a'); P(g, lx + 4, 0, 1, 20, '#b98a4a'); for (let y = 2; y < 20; y += 3) P(g, lx, y, 5, 1, '#b98a4a'); P(g, 6, 13, 9, 7, '#6e241c'); P(g, 6, 9, 3, 6, '#8a3226'); P(g, 17, 12, 1, 8, '#6e5124'); P(g, 15, 9, 5, 3, '#f0c860'); },
+  // 7 winter garden
+  (g, t) => { walls(g, RW, '#22382c', '#294334', '', '#3b5a2a'); for (let x = 3; x < RW; x += 11) P(g, x, 0, 1, 20, '#7d9a8c'); P(g, 0, 7, RW, 1, '#7d9a8c'); P(g, 33, 0, 6, 20, '#5a3f28'); P(g, 33, 0, 2, 20, '#73543a'); P(g, 30, 18, 12, 2, '#5a3f28'); for (let i = 0; i < 26; i++) { const x = 12 + noise(i) * 46, y = noise(i + 40) * 9; P(g, x, y, 5, 3, ['#3f7a3a', '#5c9a48', '#2f6132'][i % 3]); } for (let i = 0; i < 4; i++) { const x = [3, 13, 52, 62][i]; P(g, x, 16, 5, 4, '#a5583a'); P(g, x + 2, 11, 1, 5, '#4f8a3e'); P(g, x + 1, 9 + (i % 2), 3, 3, ['#d8607a', '#e8c25a', '#e0dccb', '#c65a3a'][i]); } const bx = 40 + Math.sin(t * 0.9) * 18, by = 12 + Math.sin(t * 2.3) * 3; P(g, bx, by, 1, 2, '#1a1512'); if (Math.floor(t * 7) % 2) { P(g, bx - 1, by, 1, 1, '#f0a83c'); P(g, bx + 1, by, 1, 1, '#f0a83c'); } else P(g, bx, by - 1, 1, 1, '#f0a83c'); },
+  // 8 music room: the piano plays itself
+  (g, t) => { walls(g, RW, '#35243a', '#3f2c44', '#251929'); P(g, 12, 11, 24, 9, '#17120e'); P(g, 12, 4, 20, 7, '#1f1813'); P(g, 12, 4, 20, 1, '#3f342a'); P(g, 11, 13, 26, 2, '#ece6da'); const k = Math.floor(t * 6); for (let i = 0; i < 8; i++) P(g, 13 + i * 3, 13, 1, 1, '#17120e'); P(g, 12 + (k * 5) % 24, 14, 2, 1, '#e0a53e'); P(g, 12 + (k * 7 + 9) % 24, 14, 2, 1, '#e0a53e'); P(g, 21, 17, 6, 1, '#6e241c'); P(g, 22, 18, 1, 2, '#6e5124'); P(g, 25, 18, 1, 2, '#6e5124'); for (let i = 0; i < 3; i++) { const q = (t * 0.5 + i / 3) % 1, x = 36 + q * 14 + Math.sin(q * 9) * 2, y = 11 - q * 10; P(g, x, y, 2, 2, '#f3cf6a'); P(g, x + 1, y - 3, 1, 3, '#f3cf6a'); } P(g, 56, 4, 2, 16, '#d9a441'); P(g, 58, 4, 8, 1, '#d9a441'); for (let i = 0; i < 4; i++) P(g, 59 + i * 2, 5, 1, 12 - i * 2, 'rgba(240,230,200,.55)'); P(g, 57, 18, 9, 2, '#b98a40'); },
+  // 9 the open window: snow
+  (g, t) => { walls(g, RW, '#2d4152', '#33495b', '#22323f', '#c9d6df'); P(g, 24, 1, 22, 14, '#0e1626'); P(g, 23, 0, 24, 1, '#8a6a3a'); P(g, 23, 15, 24, 1, '#dfe8ee'); P(g, 28, 4, 1, 1, '#fff'); P(g, 41, 6, 1, 1, '#fff'); P(g, 36, 3, 4, 4, '#eef0e4'); const w = Math.round(Math.sin(t * 1.6) * 2); for (let y = 1; y < 15; y += 2) { P(g, 20 - Math.round(y * 0.25) - (y > 6 ? w : 0), y, 5, 2, '#b5402f'); P(g, 45 + Math.round(y * 0.3) + (y > 6 ? w : 0), y, 5, 2, '#b5402f'); } P(g, 0, 18, RW, 2, '#dfe8ee'); P(g, 50, 16, 20, 3, '#eef4f7'); P(g, 57, 11, 7, 6, '#f4f8fa'); P(g, 58, 7, 5, 4, '#f4f8fa'); P(g, 58, 5, 5, 2, '#a8342a'); P(g, 59, 8, 1, 1, '#111'); P(g, 61, 8, 1, 1, '#111'); P(g, 60, 9, 1, 1, '#e8842c'); P(g, 5, 14, 9, 5, '#5a3f28'); P(g, 5, 13, 9, 1, '#f4f8fa'); for (let i = 0; i < 16; i++) P(g, (noise(i) * RW + t * 6 + 4 + Math.sin(t + i) * 2) % RW, (noise(i + 20) * 20 + t * 5) % 19, 1, 1, '#f4f8fa'); },
+  // 10 ballroom: three couples
+  (g, t) => { walls(g, RW, '#4a2430', '#54303a', '#331822', '#8a7a5a'); for (const x of [2, 65]) { P(g, x, 0, 5, 20, '#c9bfa8'); P(g, x, 0, 1, 20, '#ece6da'); P(g, x - 1, 0, 7, 2, '#d9a441'); P(g, x - 1, 18, 7, 2, '#a3937a'); } P(g, 36, 0, 1, 2, '#6e5124'); P(g, 28, 2, 17, 2, '#d9a441'); for (let i = 0; i < 6; i++) P(g, 28 + i * 3, 1 + (i % 2), 1, 1, Math.floor(t * 5 + i) % 5 ? '#fff0b8' : '#e8a83c'); for (let i = 0; i < 5; i++) P(g, 30 + i * 3, 4, 1, 2, '#cfe6ea'); for (let x = 0; x < RW; x += 8) P(g, x, 20, 4, 1, '#4d3a28'); for (let i = 0; i < 3; i++) { const c = 17 + i * 19 + Math.sin(t * 0.6 + i * 2) * 4, s = Math.cos(t * 1.8 + i) > 0 ? 1 : -1, d = ['#a33a2e', '#d9b25a', '#4f9a87'][i]; P(g, c - 1, 10, 3, 6, '#1d1a22'); P(g, c, 7, 2, 3, '#d9a882'); P(g, c - 1, 16, 1, 4, '#1d1a22'); P(g, c + 1, 16, 1, 4, '#1d1a22'); P(g, c + s * 3, 10, 2, 4, d); P(g, c + s * 3 - 1, 14, 5, 6, d); P(g, c + s * 3, 7, 2, 3, '#f0c9a4'); } },
+  // 11 the other way up
+  (g, t) => { P(g, 0, 0, RW, RH, '#3a3226'); for (let x = 1; x < RW; x += 6) P(g, x, 6, 1, 16, '#443b2d'); P(g, 0, 2, RW, 5, '#2a2319'); P(g, 0, 0, RW, 2, '#5a211a'); P(g, 0, 20, RW, 2, '#4d4433'); P(g, 8, 8, 16, 2, '#8a5a2a'); P(g, 9, 2, 1, 6, '#8a5a2a'); P(g, 22, 2, 1, 6, '#8a5a2a'); P(g, 14, 10, 4, 3, '#cfe0e4'); P(g, 15, 13, 2, 2, '#d8607a'); P(g, 30, 2, 9, 5, '#6e241c'); P(g, 30, 2, 3, 9, '#8a3226'); const s = Math.round(Math.sin(t * 1.1)); P(g, 48 + s, 5, 4, 5, '#4a4f5a'); P(g, 48 + s, 10, 4, 3, '#d9a882'); P(g, 48 + s, 13, 4, 1, '#2a1d14'); P(g, 48 + s, 2, 1, 3, '#17120e'); P(g, 51 + s, 2, 1, 3, '#17120e'); P(g, 62, 14, 1, 6, '#6e5124'); P(g, 58, 12, 9, 2, '#d9a441'); for (let i = 0; i < 4; i++) P(g, 58 + i * 2, 10 + (i % 2), 1, 2, '#ffe3a0'); P(g, 25, 18, 12, 1, '#a8302a'); },
+  // 12 telephone exchange: one of them rings
+  (g, t) => { walls(g, RW, '#2a2f2a', '#303630', '#1e221e'); const r = (Math.floor(t * 0.8) * 5 + 2) % 14; for (let i = 0; i < 14; i++) { const on = i === r, x = 3 + (i % 7) * 7 + (on ? Math.floor(t * 14) % 2 : 0), y = 2 + Math.floor(i / 7) * 7; P(g, x, y + 2, 5, 3, on ? '#c8402f' : '#17140f'); P(g, x - 1, y, 7, 2, on ? '#e2604c' : '#3f3a2e'); P(g, x + 2, y + 3, 1, 1, '#d9a441'); } P(g, 53, 5, 17, 12, '#6b4424'); P(g, 54, 6, 15, 8, '#2a1b10'); for (let i = 0; i < 10; i++) P(g, 55 + (i % 5) * 3, 7 + (i > 4 ? 3 : 0), 1, 1, (Math.floor(t * 3) + i * 3) % 7 < 2 ? '#ffd76a' : '#7a5a2a'); P(g, 57, 9, 1, 5, '#c8402f'); P(g, 58, 13, 4, 1, '#c8402f'); P(g, 62, 9, 1, 5, '#c8402f'); P(g, 60, 17, 5, 1, '#6e241c'); P(g, 62, 18, 1, 2, '#6e5124'); },
+  // 13 bricked up, and something looks out
+  (g, t) => { P(g, 0, 0, RW, RH, '#1a1310'); for (let y = 0, r = 0; y < RH; y += 4, r++) for (let x = (r % 2) * -5; x < RW; x += 10) { const q = noise(x + r * 17); P(g, x, y, 9, 3, q > 0.66 ? '#5e3a2c' : q > 0.33 ? '#54342a' : '#4a2d25'); P(g, x, y, 9, 1, 'rgba(255,210,170,.09)'); } digits(g, '13', 9, 6, '#cfc8b8'); P(g, 7, 13, 12, 1, 'rgba(207,200,184,.5)'); P(g, 38, 5, 16, 11, '#050403'); P(g, 36, 8, 20, 5, '#050403'); if (t % 4.2 > 0.25) { const l = Math.round(Math.sin(t * 0.7) * 2); P(g, 41 + l, 9, 3, 2, '#f3cf6a'); P(g, 48 + l, 9, 3, 2, '#f3cf6a'); P(g, 42 + l, 9, 1, 2, '#17120e'); P(g, 49 + l, 9, 1, 2, '#17120e'); } P(g, 40, 18, 7, 3, '#5e3a2c'); P(g, 49, 19, 6, 2, '#54342a'); },
+  // 14 clock room
+  (g, t) => { walls(g, RW, '#3a2c1c', '#433421', '#281d12'); const cl = (x, y, r, v) => { P(g, x - r, y - r + 1, r * 2 + 1, r * 2 - 1, '#b98a40'); P(g, x - r + 1, y - r, r * 2 - 1, r * 2 + 1, '#b98a40'); P(g, x - r + 1, y - r + 1, r * 2 - 1, r * 2 - 1, '#efe6cf'); const a = t * v - 1, b = a / 5; for (let k = 0; k < r; k++) P(g, x + Math.cos(a) * k, y + Math.sin(a) * k, 1, 1, '#17120e'); for (let k = 0; k < r - 1; k++) P(g, x + Math.cos(b) * k, y + Math.sin(b) * k, 1, 1, '#a8342a'); }; cl(9, 7, 4, 1.2); cl(22, 5, 3, -2); cl(33, 9, 5, 0.6); cl(20, 14, 2, 3); cl(46, 5, 3, 1.7); P(g, 54, 1, 11, 19, '#5a3a20'); P(g, 55, 9, 9, 10, '#1c120a'); cl(59, 5, 3, 0.9); const s = Math.round(Math.sin(t * 3) * 2); P(g, 59 + Math.round(s / 2), 10, 1, 5, '#d9a441'); P(g, 58 + s, 15, 3, 3, '#f3cf6a'); P(g, 44, 12, 3, 8, '#5a3a20'); },
+  // 15 pool
+  (g, t) => { P(g, 0, 0, RW, RH, '#2f6a68'); for (let x = 0; x < RW; x += 4) P(g, x, 0, 1, 12, 'rgba(12,40,40,.4)'); for (let y = 3; y < 12; y += 4) P(g, 0, y, RW, 1, 'rgba(12,40,40,.4)'); P(g, 0, 11, RW, 2, '#d8d2c2'); P(g, 0, 13, RW, 9, '#1f8f9e'); for (let i = 0; i < 9; i++) P(g, (i * 9 + t * 4 + (i % 3) * 3) % RW, 14 + (i * 5) % 7, 4, 1, '#7fd6d8'); const x = 24 + Math.sin(t * 0.5) * 12; P(g, x, 13, 5, 3, '#d8402f'); P(g, x + 1, 12, 3, 1, '#f0e6cc'); P(g, x - 3, 16, 11, 1, '#bfeeee'); P(g, 58, 5, 14, 1, '#ece6da'); P(g, 67, 5, 2, 7, '#9aa09a'); P(g, 44, 3, 4, 4, '#ef8aa0'); P(g, 48, 1, 1, 4, '#ef8aa0'); P(g, 49, 1, 2, 1, '#ef8aa0'); P(g, 46, 7, 1, 4, '#c65a7a'); P(g, 4, 8, 11, 1, '#e8c25a'); P(g, 3, 5, 2, 4, '#e8c25a'); P(g, 6, 9, 1, 2, '#8a6a3a'); P(g, 13, 9, 1, 2, '#8a6a3a'); },
+  // 16 the owner's suite: the portrait
+  (g, t) => { walls(g, RW, '#2e1f26', '#38272f', '#1f1419', '#6e241c'); P(g, 3, 2, 26, 12, '#0f1626'); for (let i = 0; i < 9; i++) { const h = 3 + Math.floor(noise(i + 3) * 7); P(g, 3 + i * 3, 14 - h, 2, h, '#1f2a40'); if (Math.floor(t * 0.7 + i * 1.7) % 4) P(g, 3 + i * 3, 15 - h, 1, 1, '#f0c860'); } P(g, 15, 2, 1, 12, '#8a6a3a'); P(g, 36, 1, 12, 12, '#d9a441'); P(g, 37, 2, 10, 10, '#3a2418'); P(g, 39, 5, 6, 5, '#f0c49c'); P(g, 38, 3, 8, 2, '#a8342a'); P(g, 39, 5, 6, 1, '#f3cf6a'); P(g, 40, 7, 1, 1, '#17120e'); P(g, 43, 7, 1, 1, '#17120e'); P(g, 41, 9, 3, 1, '#7a3a2a'); P(g, 38, 10, 8, 2, '#a8342a'); P(g, 34, 15, 24, 5, '#5a3018'); P(g, 33, 14, 26, 1, '#a3703c'); P(g, 60, 6, 8, 14, '#6e241c'); P(g, 61, 7, 6, 6, '#8a3226'); P(g, 50, 12, 5, 2, '#1d1a16'); P(g, 54, 11, 2, 2, '#1d1a16'); P(g, 49, 11 + (Math.floor(t * 2) % 2), 1, 2, '#1d1a16'); for (let i = 0; i < 3; i++) P(g, 59 - i + Math.sin(t + i) * 1.5, 11 - ((t * 3 + i * 3) % 10), 1, 1, 'rgba(230,225,215,.5)'); },
+];
+const FONT = { 0: ['111', '101', '101', '101', '111'], 1: ['010', '110', '010', '010', '111'], 2: ['111', '001', '111', '100', '111'], 3: ['111', '001', '011', '001', '111'], 4: ['101', '101', '111', '001', '001'], 5: ['111', '100', '111', '001', '111'], 6: ['111', '100', '111', '101', '111'], 7: ['111', '001', '010', '010', '010'], 8: ['111', '101', '111', '101', '111'], 9: ['111', '101', '111', '001', '111'], '-': ['000', '000', '111', '000', '000'] };
+function digits(g, s, x, y, c) { [...s].forEach((ch, i) => FONT[ch].forEach((row, yy) => { for (let k = 0; k < 3; k++) if (row[k] === '1') P(g, x + i * 4 + k, y + yy, 1, 1, c); })); }
+const SIGN = { H: ['10001', '10001', '11111', '10001', '10001', '10001'], O: ['01110', '10001', '10001', '10001', '10001', '01110'], T: ['11111', '00100', '00100', '00100', '00100', '00100'], E: ['11111', '10000', '11110', '10000', '10000', '11111'], L: ['10000', '10000', '10000', '10000', '10000', '11111'] };
+const flick = (t) => reduceMotion || (noise(Math.floor(t * 11)) > 0.42 && t % 3.1 > 0.35);
+// one storey, 156 px wide: number, windows, shaft, room
+const BW = 156;
+function storey(g, f, t, mark) {
+  const open = Hotel.open(f), vip = f > 0 && f % 5 === 0, need = f ? Hotel.need(f) : 0, lit = Hotel.lit(f), night = f > 0 && Hotel.tonight() === f, fl = night && flick(t);
+  P(g, 0, 0, BW, FH, '#2b211c'); P(g, 0, FH - 2, BW, 2, '#473a30'); P(g, 0, FH - 2, BW, 1, '#5e4e40');
+  // the guest wing
+  P(g, 3, 0, 56, RH, open ? '#4a3626' : '#1f1a1b'); for (let x = 5; x < 59; x += 5) P(g, x, 0, 1, RH, open ? '#523d2b' : '#231e1f');
+  if (f) digits(g, f === 13 ? '--' : String(f).padStart(2, '0'), 5, 8, night ? (fl ? '#ffb43c' : '#6e4a1c') : open ? (vip ? '#62c4ae' : '#e0a53e') : '#6e5e52');
+  const sp = 44 / Math.max(1, need);
+  for (let i = 0; i < need; i++) {
+    const x = Math.round(14 + sp * i + sp / 2 - 4), on = i < lit || fl;
+    P(g, x - 1, 4, 10, 14, '#0d0a0a'); P(g, x, 5, 8, 12, on ? '#ffc65a' : '#141a26');
+    if (on) { P(g, x, 5, 8, 3, '#ffe3a0'); P(g, x, 5, 2, 12, '#b5402f'); P(g, x + 6, 5, 2, 12, '#b5402f'); if ((f * 7 + i * 3) % 4 === 0) { P(g, x + 3, 10, 2, 7, '#3a2418'); P(g, x + 3, 9, 2, 2, '#5a3a28'); } else if ((f + i) % 3 === 0) P(g, x + 3, 13, 2, 4, '#7a4a20'); }
+    else { P(g, x + 1, 6, 1, 4, '#253048'); if ((f + i) % 2) P(g, x, 9, 8, 2, '#33271d'); }
+    P(g, x + 4, 5, 1, 12, on ? 'rgba(90,50,10,.5)' : '#0d0a0a'); P(g, x - 1, 17, 10, 1, '#6a5746');
+    if (mark && mark.has(f + ':' + i) && (reduceMotion || Math.floor(t * 4) % 2)) { P(g, x - 2, 3, 12, 1, '#fff0b8'); P(g, x - 2, 18, 12, 1, '#fff0b8'); P(g, x - 2, 3, 1, 16, '#fff0b8'); P(g, x + 9, 3, 1, 16, '#fff0b8'); }
+  }
+  if (!f) { P(g, 6, 3, 50, 5, '#17120e'); for (let i = 0; i < 12; i++) P(g, 8 + i * 4, 5, 1, 1, Math.floor(t * 5) % 3 === i % 3 ? '#fff0b8' : '#a8742a'); P(g, 20, 9, 22, 13, '#8a5a2a'); P(g, 22, 10, 8, 12, '#ffc65a'); P(g, 32, 10, 8, 12, '#ffc65a'); P(g, 9, 11, 7, 9, '#ffc65a'); P(g, 46, 11, 7, 9, '#ffc65a'); }
+  // the shaft
+  P(g, 59, 0, 2, FH, '#6a5746'); P(g, 61, 0, 16, FH, '#0c0a09'); for (let y = 1; y < FH; y += 4) P(g, 61 + (y % 8 === 1 ? 0 : 8), y, 8, 1, '#17120f'); P(g, 63, 0, 1, FH, '#3b322a'); P(g, 74, 0, 1, FH, '#3b322a'); P(g, 77, 0, 2, FH, '#6a5746');
+  // the odd room
+  g.save(); g.translate(79, 0); g.beginPath(); g.rect(0, 0, RW, RH); g.clip(); ROOMS[f](g, open ? t : 1);
+  if (!open) P(g, 0, 0, RW, RH, fl ? 'rgba(10,9,14,.45)' : 'rgba(10,9,14,.84)');
+  g.restore(); P(g, 151, 0, 2, RH, '#3a2d25'); P(g, 153, 0, 3, FH, '#382b24'); P(g, 0, 0, 3, FH, '#382b24'); P(g, 0, 0, 1, FH, '#5b483b');
+}
+// a canvas that looks at the building. focus = the floor in the middle; the start screen also rides up once from the lobby and then tours slowly
+class View {
+  constructor(id, tour) { this.c = $(id); this.g = this.c && this.c.getContext ? this.c.getContext('2d') : null; this.tour = tour; this.on = false; this.mark = null; }
+  start(focus, mark) {
+    if (!this.g) return; const calm = !this.tour || reduceMotion; this.mark = mark || null; this.focus = focus; this.t = 1; this.last = 0; this.car = calm ? focus : 0; this.cam = calm ? focus : Math.min(focus, 1.2);
+    this.fit(); this.draw(); if (!this.on) { this.on = true; requestAnimationFrame((n) => this.tick(n)); }
+  }
+  stop() { this.on = false; }
+  fit() {
+    const r = this.c.parentNode.getBoundingClientRect(), z = r.width >= 480 && r.height >= 420 ? 3 : 2, W = Math.max(BW + 4, Math.ceil(r.width / z)), H = Math.max(60, Math.ceil(r.height / z));
+    if (this.W === W && this.H === H) return false; this.W = W; this.H = H; this.c.width = W; this.c.height = H; this.c.style.width = `${W * z}px`; this.c.style.height = `${H * z}px`; return true;
+  }
+  tick(now) {
+    if (!this.on) return; requestAnimationFrame((n) => this.tick(n));
+    if (document.hidden || now - this.last < 80) return; const dt = Math.min(0.2, (now - (this.last || now)) / 1000); this.last = now;
+    if (reduceMotion) { if (this.fit()) this.draw(); return; }
+    this.t += dt; this.fit(); let want = this.focus;
+    if (this.tour && this.t > 12) { const top = Math.min(TOP + 0.6, Math.max(6, profile.floor + 2)), q = ((this.t - 12) / 40) % 1, s = Math.sin(q * 2 * Math.PI); want = this.focus + (s > 0 ? s * Math.max(0, top - this.focus) : s * (this.focus - 1)); }
+    this.cam += (want - this.cam) * Math.min(1, dt * 1.5); const to = clamp(Math.round(want), 0, TOP); this.car += clamp(to - this.car, -dt * 2.6, dt * 2.6);
+    this.draw();
+  }
+  draw() {
+    const { g, W, H, t } = this, x0 = Math.floor((W - BW) / 2), mid = this.tour ? H * 0.44 : H * 0.52, base = Math.min((TOP + 1) * FH + 34, Math.max(H - 9, Math.round(mid + this.cam * FH + FH / 2))), topY = base - (TOP + 1) * FH;   // base = y of the street
+    const sky = g.createLinearGradient(0, 0, 0, H); sky.addColorStop(0, '#0d1120'); sky.addColorStop(1, '#231a22'); g.fillStyle = sky; g.fillRect(0, 0, W, H);
+    for (let i = 0; i < 40; i++) P(g, noise(i) * W, noise(i + 60) * H * 0.8, 1, 1, i % 5 ? 'rgba(236,230,218,.28)' : 'rgba(236,230,218,.7)');
+    for (let i = 0; i < W / 14; i++) { const h = 20 + Math.floor(noise(i + 9) * 44), y = Math.round((base - H) * 0.3 + H - h); if (y > H) continue; P(g, i * 14, y, 13, H, '#15131b'); for (let k = 0; k < 6; k++) if (noise(i * 9 + k) > 0.6) P(g, i * 14 + 3 + (k % 2) * 5, y + 5 + k * 6, 2, 2, '#4a3a26'); }
+    // roof: machine room and the sign, one more letter for every few floors that are open again
+    if (topY > -4) {
+      P(g, x0 - 2, topY - 3, BW + 4, 3, '#5e4e40'); P(g, x0 + 54, topY - 15, 30, 12, '#2b211c'); P(g, x0 + 53, topY - 16, 32, 1, '#5e4e40'); const a = this.car * 5; P(g, x0 + 65, topY - 13, 8, 8, '#17120e'); P(g, x0 + 69, topY - 9, 1, 1, '#e0a53e'); P(g, x0 + 69 + Math.cos(a) * 3, topY - 9 + Math.sin(a) * 3, 1, 1, '#e0a53e');
+      const n = Hotel.count(); [...'HOTEL'].forEach((ch, i) => { const on = n >= [2, 5, 8, 12, 16][i]; SIGN[ch].forEach((row, y) => { for (let k = 0; k < 5; k++) if (row[k] === '1') P(g, x0 + 96 + i * 10 + k, topY - 13 + y, 1, 1, on ? '#ff8a4a' : '#5a4a42'); }); P(g, x0 + 98 + i * 10, topY - 6, 1, 3, '#3a2d25'); });
+    }
+    for (let f = 0; f <= TOP; f++) { const y = base - (f + 1) * FH; if (y > H || y < -FH) continue; g.save(); g.translate(x0, y); storey(g, f, t + f * 3.7, this.mark); g.restore(); }
+    if (base < H) { P(g, 0, base, W, H - base, '#1a1719'); P(g, 0, base, W, 1, '#4d4640'); for (const lx of [x0 - 6, x0 + BW + 4]) { P(g, lx, base - 16, 1, 16, '#3b352f'); P(g, lx - 1, base - 18, 3, 3, '#ffd98a'); } }
+    // the lift: cable, car, Bo at the lever
+    const cy = Math.round(base - (this.car + 1) * FH), cx = x0 + 62, y0 = Math.max(0, topY); if (cy > y0) P(g, cx + 6, y0, 1, cy + 2 - y0, '#8d8674');
+    P(g, cx, cy + 1, 14, 21, '#d9a441'); P(g, cx + 1, cy + 3, 12, 17, '#ffdf9a'); P(g, cx + 1, cy + 17, 12, 4, '#8a5a2a'); P(g, cx + 4, cy + 10, 6, 7, '#a8342a'); P(g, cx + 5, cy + 7, 4, 3, '#f0c49c'); P(g, cx + 4, cy + 5, 6, 2, '#a8342a'); P(g, cx + 4, cy + 6, 6, 1, '#f3cf6a');
+  }
+}
+const titleView = new View('hotelTitle', true), overView = new View('hotelOver', false);
+// the floor you are standing on: its own room along the back wall of the corridor, dark until the floor is open
+const Band = {
+  f: -1, t: 1, id: 0,
+  show(f) { this.f = f; this.paint(); if (!this.id && !reduceMotion) this.id = setInterval(() => { if (!document.hidden && !ride.cleanup && ride.active && Hotel.open(this.f) && doors.classList.contains('open')) { this.t += 0.1; this.paint(); } }, 100); },
+  paint() {
+    const c = $('band'), g = c && c.getContext && c.getContext('2d'); if (!g) return; const f = this.f; c.hidden = f < 1 || f > TOP; if (c.hidden) return;
+    const w = $('shaft').clientWidth, h = $('shaft').clientHeight, z = Math.max(2, Math.min(Math.ceil(w / RW), Math.floor(h * 0.24 / 20))), W = Math.ceil(w / z);
+    if (c.width !== W || c.style.height !== `${20 * z}px`) { c.width = W; c.height = 20; c.style.width = `${W * z}px`; c.style.height = `${20 * z}px`; }
+    const x = Math.floor((W - RW) / 2); for (let k = x > 0 ? x % RW - RW : x; k < W; k += RW) { g.save(); g.translate(k, 0); g.beginPath(); g.rect(0, 0, RW, 20); g.clip(); ROOMS[f](g, this.t); g.restore(); }
+    P(g, 0, 0, W, 20, Hotel.open(f) ? 'rgba(18,13,10,.42)' : 'rgba(18,13,10,.84)');
+  },
+};
+Hotel.load();
+addEventListener('resize', () => { if (ride.active) Band.paint(); });
 
 function updatePanel() {
   const vip = ride.floor > 0 && ride.floor % 5 === 0;
@@ -1341,9 +1543,11 @@ const GAMES = {
       const step = (now) => { if (!live) return; const dt = Math.min(0.05, (now - last) / 1000); last = now; if (holding) size += rate * dt * (1 + size / 120); pb.style.width = `${size * 1.3}px`; pb.style.height = `${size * 2}px`; if (size > hi) { live = false; pb.style.background = 'none'; pb.innerHTML = px('burst'); Sound.nope && Sound.nope(); done(false); return; } requestAnimationFrame(step); };
       requestAnimationFrame(step);
       const downF = (e) => { e.preventDefault(); holding = true; }, upF = () => { if (!holding || !live) return; holding = false; live = false; done(size >= lo && size <= hi); };
+      const kd = (e) => { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) downF(e); }, ku = (e) => { if (e.key === ' ' || e.key === 'Enter') upF(); };
+      arena.addEventListener('keydown', kd); addEventListener('keyup', ku);
       arena.addEventListener('pointerdown', downF); addEventListener('pointerup', upF);
       timer(7, () => { live = false; done(false); });
-      return () => { live = false; arena.removeEventListener('pointerdown', downF); removeEventListener('pointerup', upF); };
+      return () => { live = false; arena.removeEventListener('keydown', kd); removeEventListener('keyup', ku); arena.removeEventListener('pointerdown', downF); removeEventListener('pointerup', upF); };
     },
   }
 };
@@ -1357,9 +1561,11 @@ async function openDoors() { doors.classList.add('open'); doors.classList.remove
 async function spinReel(skipLast) {
   let key = pick(GAME_KEYS);
   while (key === skipLast) key = pick(GAME_KEYS);
+  if (!profile.rides && ride.floor === 1) key = pick(['bar', 'mash', 'chips']);   // the very first floor ever: a game that explains itself
   const mod = ride.floor >= 2 ? rollMod() : MODS[0];
   const rt = $('reelText'), rm = $('reelMod'), q = $('quip');
   rm.textContent = ''; q.innerHTML = ride.note || (Math.random() < 0.65 ? `${faceImg()}<span>“${pick(QUIPS)}”</span>` : ''); ride.note = '';
+  { const f = ride.floor; $('reelTop').textContent = f > TOP || Hotel.open(f) ? `FLOOR ${f}` : Hotel.tonight() === f ? `FLOOR ${f} · FLICKERS TONIGHT` : `FLOOR ${f} · LIGHTS ${Hotel.lit(f)}/${Hotel.need(f)}`; }
   const steps = reduceMotion ? 3 : 14;
   for (let i = 0; i < steps; i++) { rt.textContent = GAMES[GAME_KEYS[(i * 5) % GAME_KEYS.length]].name; Sound.tick(); await wait(50 + i * 12); }
   rt.textContent = GAMES[key].name; Sound.ding();
@@ -1374,13 +1580,13 @@ let lastGame = '';
 async function rideUp() {
   const p = snapChance(ride.floor);
   setControls([]); arena.innerHTML = ''; stopTimer();
-  $('reelText').textContent = '…'; $('reelMod').textContent = ''; $('quip').textContent = '';
+  $('reelTop').textContent = 'NEXT FLOOR'; $('reelText').textContent = '…'; $('reelMod').textContent = ''; $('quip').textContent = '';
   doors.classList.add('moving');
   await closeDoors();
   if (Math.random() < p) { await wait(500); return snap(`The cable snapped between floor ${ride.floor} and ${ride.floor + 1}.`); }
   ride.floor++; updatePanel(); bump($('floorNum'));
   if (ride.floor % 5 === 0) Sound.vip();
-  playFloor();
+  Band.show(ride.floor); playFloor();
 }
 async function playFloor() {
   const { key, mod } = await spinReel(lastGame);
@@ -1394,6 +1600,7 @@ async function playFloor() {
   let finished = false;
   const lv = Math.min(10, ride.floor + (vip ? 2 : 0) + (mod.lv || 0));
   Bo.go();
+  setTimeout(() => { if (ride.cleanup) (arena.querySelector('#mb, #rb') || arena).focus({ preventScroll: true }); }, 0);   // Space plays the floor's game
   ride.cleanup = g.play(lv, (win) => {
     if (finished) return; finished = true;
     stopTimer(); if (ride.cleanup) ride.cleanup(); ride.cleanup = null;
@@ -1429,12 +1636,13 @@ function floorResult(win) {
     ride.pot = Math.round(before * (1 + (m - 1) * (mod.gain || 1)));
     let tip = 0;
     if (mod.id === 'tips') { tip = Math.max(25, Math.round(ride.pot * rnd(0.15, 0.35))); ride.pot += tip; }
-    Sound.good(); updatePanel(); Bo.win(ride.floor);
+    const light = Hotel.win(ride.floor); Band.show(ride.floor); if (light && light.opened) setTimeout(() => Sound.vip(), 420);
+    Sound.good(); updatePanel(); if (light && light.opened) { Bo.set('hype', ''); $('boBub').classList.remove('on'); } else Bo.win(ride.floor);   // an opened room has the word: Bo only cheers
     countUp($('pot'), before, ride.pot, fmt, 650); bump($('pot').parentNode); floatPop($('pot'), `+$${fmt(ride.pot - before)}`);
     const vip = ride.floor % 5 === 0;
     arena.innerHTML = `<p class="verdict ${vip || mod.id === 'jackpot' ? 'vip' : 'good'}">${mod.id === 'jackpot' ? 'Jackpot floor!' : `Floor ${ride.floor} cleared`}</p>`
       + `<p class="hint">Pot $${fmt(before)} → <b>$${fmt(ride.pot)}</b>${mod.gain && mod.id !== 'jackpot' ? ` (${mod.name})` : ''}${tip ? ` · tip +$${fmt(tip)}` : ''}</p>`
-      + `<p class="hint">Next floor pays ${xs(multFor(ride.floor + 1))}${(ride.floor + 1) % 5 === 0 ? ' (VIP)' : ''}</p>`;
+      + `<p class="hint">Next floor pays ${xs(multFor(ride.floor + 1))}${(ride.floor + 1) % 5 === 0 ? ' (VIP)' : ''}</p>` + Hotel.report(light);
     rideButtons();
   } else {
     Sound.bad(); Bo.lose();
@@ -1455,7 +1663,7 @@ async function retryFloor() {
 }
 async function express() {
   setControls([]); arena.innerHTML = ''; stopTimer(); Sound.whoosh();
-  $('reelText').textContent = 'EXPRESS'; $('reelMod').textContent = 'skipping 3 floors'; $('quip').innerHTML = `${faceImg()}<span>“${pick(['Hold on to something.', 'My ears just popped.', 'This is a bad idea.', 'I can hear the cable thinking.'])}”</span>`;
+  $('reelTop').textContent = 'NEXT FLOOR'; $('reelText').textContent = 'EXPRESS'; $('reelMod').textContent = 'skipping 3 floors'; $('quip').innerHTML = `${faceImg()}<span>“${pick(['Hold on to something.', 'My ears just popped.', 'This is a bad idea.', 'I can hear the cable thinking.'])}”</span>`;
   doors.classList.add('moving', 'express');
   await closeDoors();
   const start = ride.floor, before = ride.pot;
@@ -1464,7 +1672,7 @@ async function express() {
     ride.floor = start + i; ride.pot = Math.round(ride.pot * baseMult(ride.floor)); Sound.tick(); updatePanel(); bump($('floorNum')); bump($('pot'));
     if (i === 2 && Math.random() < expressSnap()) { await wait(300); ride.pot = before; return snap('The express was too much for the cable.'); }
   }
-  $('reelText').textContent = `FLOOR ${ride.floor}`;
+  $('reelText').textContent = `FLOOR ${ride.floor}`; Band.show(ride.floor);
   await openDoors();
   Sound.cash();
   arena.innerHTML = `<p class="verdict vip">Express made it!</p><p class="hint">Floors ${start + 1}–${ride.floor} skipped · pot $${fmt(before)} → <b>$${fmt(ride.pot)}</b></p>`;
@@ -1476,7 +1684,7 @@ async function snap(why) {
   app.classList.remove('shake'); void app.offsetWidth; app.classList.add('shake');
   fl.classList.add('on'); setTimeout(() => fl.classList.remove('on'), 60);
   doors.classList.remove('moving', 'express');
-  $('reelText').textContent = 'SNAP!'; $('reelMod').textContent = ''; $('quip').textContent = '';
+  $('reelTop').textContent = 'THE CABLE'; $('reelText').textContent = 'SNAP!'; $('reelMod').textContent = ''; $('quip').textContent = '';
   await wait(900);
   arena.innerHTML = `<p class="verdict bad">The cable snapped</p><p class="hint">${why}</p>`;
   await openDoors();
@@ -1501,17 +1709,20 @@ function endRide(cashed, saved = 0, why = '') {
   $('overTitle').textContent = cashed ? `+$${fmt(ride.pot)}` : 'Busted';
   $('overText').textContent = cashed
     ? `You stepped out on floor ${ride.floor} with $${fmt(ride.pot)}. It is in your bank now.`
-    : `${why ? why + ' ' : ''}You made it to floor ${floorReached}.${saved ? ` Insurance paid $${fmt(saved)} into your bank.` : ' Next time, cash out a floor earlier?'}`;
+    : `${why ? why + ' ' : ''}${floorReached ? `You made it to floor ${floorReached}.` : 'You did not get past the first floor.'}${saved ? ` Insurance paid $${fmt(saved)} into your bank.` : ride.lights ? ' The lights you lit stay on.' : ' Next time, cash out a floor earlier?'}`;
   $('overFloor').textContent = ride.floor; $('overBank').textContent = `$${fmt(profile.bank)}`; $('overBest').textContent = `$${fmt(profile.best)}`;
   if (cashed) countUp($('overTitle'), 0, ride.pot, (v) => `+$${fmt(v)}`, 850);
   countUp($('overFloor'), 0, ride.floor, String, 600);
   $('overNew').hidden = !(cashed && ride.pot > prevBest && prevBest > 0);
   updatePanel(); $('screenOver').hidden = false; setControls([]);
+  const mark = new Set(); for (let f = 1; f <= TOP; f++) for (let i = ride.was[f] || 0; i < Hotel.lit(f); i++) mark.add(`${f}:${i}`);   // the lights of this ride blink
+  overView.start(ride.lastLit || Hotel.goal() || 1, mark);
+  $('overHotel').innerHTML = `${ride.lights ? `This ride: <b>${ride.lights} ${ride.lights === 1 ? 'light' : 'lights'}</b>${ride.opened.length ? `, ${ride.opened.length > 1 ? `floors ${ride.opened.slice(0, -1).join(', ')} and ${ride.opened[ride.opened.length - 1]}` : `floor ${ride.opened[0]}`} open again` : ''}. ` : ''}${Hotel.count()} of ${TOP} floors open. ${Hotel.line()}`;
   lbAfterRide(cashed ? ride.pot : 0, ride.floor);
 }
 function startRide() {
-  Sound.init();
-  Object.assign(ride, { floor: 0, pot: 100, active: true, timeMul: 1, modTime: 1, grease: false, mod: null, chances: 0 });
+  Sound.init(); Hotel.night();
+  Object.assign(ride, { floor: 0, pot: 100, active: true, timeMul: 1, modTime: 1, grease: false, mod: null, chances: 0, lights: 0, opened: [], lastLit: 0, was: Object.assign({}, profile.lights) });
   const packed = [];
   if (profile.kit.time > 0) { profile.kit.time--; ride.timeMul = 1.3; packed.push('Extra time'); }
   if (profile.kit.grease > 0) { profile.kit.grease--; ride.grease = true; packed.push('Cable grease'); }
@@ -1523,46 +1734,9 @@ function startRide() {
   ride.note = packed.length ? `${ICON.box}<span>From the toolbox: ${packed.join(' + ')}</span>` : '';
   rideUp();
 }
-// ---------- title-screen attract: a small lift rides up on its own, spins the reel, opens on a cleared floor (visual only)
-const att = { on: false, t: 0, floor: 0, pot: 100, run: 0 };
-const attWait = (ms) => new Promise((r) => { att.t = setTimeout(r, reduceMotion ? Math.min(ms, 400) : ms); });
-async function attractLoop(run) {
-  const D = $('attDoors'), live = () => att.on && att.run === run && !$('screenStart').hidden;
-  const panel = () => {
-    const vip = att.floor > 0 && att.floor % 5 === 0;
-    $('attFloor').textContent = String(att.floor).padStart(2, '0'); $('attTag').textContent = att.floor === 0 ? 'LOBBY' : vip ? 'VIP FLOOR' : 'FLOOR';
-    $('attFloorBox').classList.toggle('vip', vip); $('attShaft').classList.toggle('vip', vip);
-    $('attPot').textContent = `$${fmt(att.pot)}`; const p = att.floor < 3 ? 0 : Math.min(0.2, (att.floor - 2) * 0.015);
-    $('attSnap').textContent = pct(p); $('attCable').classList.toggle('warn', p >= 0.06);
-  };
-  att.floor = 0; att.pot = 100; panel(); $('attBo').innerHTML = px('bo_idle'); $('attArena').innerHTML = '';
-  await attWait(700);
-  while (live()) {
-    if (document.hidden) { await attWait(500); continue; }
-    $('attReel').textContent = '…'; $('attMod').textContent = '';
-    D.classList.remove('open'); D.classList.add('moving');
-    await attWait(1100); if (!live()) break;
-    att.floor++; panel(); bump($('attFloor'));
-    for (let i = 0; i < 12; i++) { $('attReel').textContent = GAMES[GAME_KEYS[(i * 5 + att.floor) % GAME_KEYS.length]].name; await attWait(55 + i * 12); if (!live()) return; }
-    const key = pick(GAME_KEYS); $('attReel').textContent = GAMES[key].name;
-    if (att.floor % 5 === 0) $('attMod').textContent = 'VIP FLOOR · ×2.5';
-    await attWait(900); if (!live()) break;
-    const before = att.pot; att.pot = Math.round(att.pot * multFor(att.floor));
-    $('attArena').innerHTML = `<p class="verdict ${att.floor % 5 === 0 ? 'vip' : 'good'}">Floor ${att.floor} cleared</p><p class="hint">Pot $${fmt(before)} → <b>$${fmt(att.pot)}</b></p>`;
-    D.classList.remove('moving'); D.classList.add('open');
-    const bo = $('attBo'); bo.innerHTML = px('bo_cheer'); bo.className = 'att-bo'; void bo.offsetWidth; bo.className = 'att-bo cheer';
-    await attWait(500); panel(); bump($('attPot'));
-    await attWait(1300); if (!live()) break;
-    bo.innerHTML = px('bo_idle'); bo.className = 'att-bo';
-    if (att.floor >= 7) {
-      D.classList.remove('open'); await attWait(650); if (!live()) break;
-      $('attReel').textContent = `CASH OUT $${fmt(att.pot)}`; $('attMod').textContent = 'back to the lobby';
-      await attWait(1500); att.floor = 0; att.pot = 100; panel(); $('attArena').innerHTML = '';
-    }
-  }
-}
-function startAttract() { if (att.on && !$('screenStart').hidden) return; att.on = true; att.run++; clearTimeout(att.t); attractLoop(att.run); }
-function stopAttract() { att.on = false; clearTimeout(att.t); }
+// the start screen shows the hotel itself
+function startAttract() { titleView.start(Hotel.goal() || TOP); }
+function stopAttract() { titleView.stop(); overView.stop(); }
 const bumpAt = new WeakMap();
 function bump(el, gap = 0) {
   const now = performance.now(); if (!el || reduceMotion || now - (bumpAt.get(el) || 0) < gap) return;
@@ -1586,7 +1760,8 @@ function renderLobby() {
   ride.floor = 0; ride.pot = 0; updatePanel(); renderLeaderboard();
   const chip = $('bestChip'); chip.hidden = !profile.best && !profile.floor;
   chip.textContent = `Best $${fmt(profile.best)} · floor ${profile.floor}`;
-  startAttract();
+  Hotel.night(); $('startOpen').textContent = `${Hotel.count()}/${TOP}`; $('tonight').innerHTML = Hotel.line();
+  $('screenStart').classList.toggle('back', profile.rides > 0); overView.stop(); startAttract();
 }
 // "How to play" is open on the very first visit, then it remembers what the player chose
 { const h = $('howto'), v = store.get('elevator-roulette-howto', null); h.open = v === null ? !profile.rides : v === 'open'; let skip = h.open; h.addEventListener('toggle', () => { if (skip) { skip = false; return; } store.set('elevator-roulette-howto', h.open ? 'open' : 'closed'); }); }
@@ -1614,7 +1789,7 @@ $('btnShop').addEventListener('click', () => openShop('screenStart'));
 $('btnShop2').addEventListener('click', () => openShop('screenOver'));
 $('btnShopBack').addEventListener('click', () => {
   $('screenShop').hidden = true;
-  if (shopReturn === 'screenOver') { $('overBank').textContent = `$${fmt(profile.bank)}`; $('screenOver').hidden = false; }
+  if (shopReturn === 'screenOver') { $('overBank').textContent = `$${fmt(profile.bank)}`; $('screenOver').hidden = false; overView.start(ride.lastLit || Hotel.goal() || 1, null); }
   else { $('screenStart').hidden = false; renderLobby(); }
 });
 
