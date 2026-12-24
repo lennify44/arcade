@@ -534,7 +534,7 @@ function nextWave() {
   for (let i = 0; i < has('stash') * 5; i++) game.pieces.push(newPiece());
   scatterScrap(Math.max(0, 8 - game.free.length));
   game.call = { text: boss ? `WAVE ${game.wave} · BOSS` : `WAVE ${game.wave}`, t: 0, big: true };
-  if (game.wave % 2 === 0) dropPart();
+  if (game.wave % 4 === 2) dropPart();
   if (boss) { const k = ['boss', 'queen', 'magboss'][(game.wave / 5 - 1) % 3]; spawn(k); game.call.text = `WAVE ${game.wave} · ${KINDS[k].name}`; }
   updateHud();
 }
@@ -914,7 +914,7 @@ function partArt(p) {
   const key = 'p' + p.n + p.need; let c = ART.foes.get(key); if (c) return c;
   c = bake((p.w + 8) * 2, (p.h + 8) * 2, (g) => { g.scale(2, 2); g.translate(p.w / 2 + 4 - p.cx, p.h / 2 + 4 - p.cy); paintPart(g, p, mulberry(p.need * 31)); }); ART.foes.set(key, c); return c;
 }
-// the next part comes down on every second wave, away from its own mark
+// the next part comes down on waves 2, 6, 10..., away from its own mark
 function dropPart() {
   const y = yardNow(); if (y.i >= MACHINES.length || game.part || game.drive) return;
   const p = y.m.parts[y.k], sx = AW / 2 + p.cx, sy = yardY() + p.cy; let best = null;

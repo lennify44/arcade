@@ -868,7 +868,7 @@ function renderMute() {
 $('btnMute').addEventListener('click', () => { profile.muted = !profile.muted; saveProfile(); Sound.init(); Sound.setMuted(profile.muted); renderMute(); });
 
 // ---------- ride state and the money rules
-const ride = { note: '', floor: 0, pot: 0, active: false, cleanup: null, timerEnd: 0, timerTotal: 0, onTimeout: null, timeMul: 1, modTime: 1, grease: false, mod: null, chances: 0, lights: 0, opened: [], lastLit: 0, was: {} };
+const ride = { note: '', floor: 0, pot: 0, active: false, cleanup: null, timerEnd: 0, timerTotal: 0, onTimeout: null, timeMul: 1, modTime: 1, grease: false, mod: null, chances: 0, lights: 0, opened: [], lastLit: 0, held: -1, was: {} };
 const baseMult = (floor) => Math.min(2, 1.4 + 0.05 * (floor - 1));
 const multFor = (floor) => (floor % 5 === 0 ? 2.5 : baseMult(floor));
 const snapChance = (from) => { const p = from < 3 ? 0 : Math.min(0.2, (from - 2) * 0.015); return ride.grease ? p / 2 : p; };
@@ -1583,7 +1583,7 @@ async function rideUp() {
   $('reelTop').textContent = 'NEXT FLOOR'; $('reelText').textContent = '…'; $('reelMod').textContent = ''; $('quip').textContent = '';
   doors.classList.add('moving');
   await closeDoors();
-  if (Math.random() < p) { await wait(500); return snap(`The cable snapped between floor ${ride.floor} and ${ride.floor + 1}.`); }
+  if (Math.random() < p) { await wait(500); ride.held = ride.floor; return snap(`The cable snapped between floor ${ride.floor} and ${ride.floor + 1}.`); }
   ride.floor++; updatePanel(); bump($('floorNum'));
   if (ride.floor % 5 === 0) Sound.vip();
   Band.show(ride.floor); playFloor();
@@ -1701,7 +1701,7 @@ function endRide(cashed, saved = 0, why = '') {
   ride.active = false; stopTimer();
   const prevBest = profile.best;
   if (ride.cleanup) { ride.cleanup(); ride.cleanup = null; }
-  const floorReached = cashed ? ride.floor : Math.max(0, ride.floor - 1);
+  const floorReached = cashed || ride.held === ride.floor ? ride.floor : Math.max(0, ride.floor - 1);   // held: this floor was won, the cable went on the way up from it
   profile.floor = Math.max(profile.floor, floorReached); profile.rides++;
   if (cashed) { profile.bank += ride.pot; profile.best = Math.max(profile.best, ride.pot); Sound.cash(); Bo.set('hype', pick(['Ka-ching.', 'Smart move.', 'Rich.']), 2400); } else Bo.lose();
   saveProfile();
@@ -1722,7 +1722,7 @@ function endRide(cashed, saved = 0, why = '') {
 }
 function startRide() {
   Sound.init(); Hotel.night();
-  Object.assign(ride, { floor: 0, pot: 100, active: true, timeMul: 1, modTime: 1, grease: false, mod: null, chances: 0, lights: 0, opened: [], lastLit: 0, was: Object.assign({}, profile.lights) });
+  Object.assign(ride, { floor: 0, pot: 100, active: true, timeMul: 1, modTime: 1, grease: false, mod: null, chances: 0, lights: 0, opened: [], lastLit: 0, held: -1, was: Object.assign({}, profile.lights) });
   const packed = [];
   if (profile.kit.time > 0) { profile.kit.time--; ride.timeMul = 1.3; packed.push('Extra time'); }
   if (profile.kit.grease > 0) { profile.kit.grease--; ride.grease = true; packed.push('Cable grease'); }
@@ -1883,6 +1883,9 @@ document.addEventListener('gesturestart', (e) => e.preventDefault());
   $('timerBar').style.transform = `scaleX(${clamp(left / ride.timerTotal, 0, 1).toFixed(3)})`;
   if (left <= 0) { const f = ride.onTimeout; ride.onTimeout = null; f(); }
 })();
+// a call or another app in the middle of a floor: the clock stands still, coming back must not cost the pot
+let hidAt = 0;
+document.addEventListener('visibilitychange', () => { const now = performance.now(); if (document.hidden) hidAt = now; else { if (hidAt && ride.onTimeout) ride.timerEnd += now - Math.max(hidAt, ride.timerEnd - ride.timerTotal * 1000); hidAt = 0; } });
 renderMute();
 renderLobby();
 // the game browser link opens in the same tab on the public site (keeps a home-screen app in one window)
