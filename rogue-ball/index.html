@@ -88,7 +88,9 @@ body {
 .goal .meter i { background: var(--brass); }
 .goal small { font-family: var(--font-mono); font-weight: 500; font-size: 12px; letter-spacing: -0.03em; color: var(--paper); font-variant-numeric: tabular-nums; }
 .heat { display: grid; justify-items: end; gap: 6px; }
-.heat .row { display: flex; align-items: center; gap: 8px; pointer-events: auto; }
+.heat .row { display: flex; flex-wrap: nowrap; align-items: center; gap: 8px; }
+.heat .meter { width: clamp(84px, 27vw, 130px); }
+.heat .icon-btn { pointer-events: auto; flex: none; }
 .heat small { font-family: var(--font-mono); font-weight: 500; font-size: 12px; letter-spacing: 0.02em; text-transform: uppercase; color: var(--dim); text-align: right; max-width: 190px; }
 .heat small.warn { color: var(--heat); }
 .heat:has(small.warn) .meter i { background: var(--red); }
@@ -111,12 +113,14 @@ body {
 .stake[aria-checked="true"] { border-color: var(--brass); background: rgba(217, 164, 65, 0.16); box-shadow: inset 0 0 0 1px var(--brass); }
 .stake.allin[aria-checked="true"] { border-color: var(--red); background: rgba(216, 71, 61, 0.18); box-shadow: inset 0 0 0 1px var(--red); }
 .stake:disabled { opacity: 0.5; cursor: default; }
+.panel button:disabled { pointer-events: none; }
 .row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 14px; }
 .btn { min-height: 48px; border: 1px solid #f1cf7e; border-radius: 3px; cursor: pointer; padding: 0 30px; color: #17130b; background: var(--brass); font-family: var(--font-body); font-weight: 700; font-size: 17px; letter-spacing: 0.14em; text-transform: uppercase; box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.22), 0 2px 0 rgba(0, 0, 0, 0.45); }
 .btn:active { transform: translateY(1px); }
 .btn:disabled { opacity: 0.4; cursor: default; }
 .ghost, a.ghost { min-height: 44px; display: inline-grid; place-items: center; padding: 0 16px; border: 1px solid #5a5240; border-radius: 3px; background: transparent; color: var(--paper); cursor: pointer; font-family: var(--font-body); font-weight: 700; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none; }
 .ghost:disabled { opacity: 0.4; cursor: default; }
+@media (orientation: portrait) { .panel .row { flex-wrap: nowrap; } .panel .row .btn { flex: none; } }   /* the bribe sits beside Spin: a second row would push the panel over the wheel */
 #btnBribe { max-width: 320px; min-height: 44px; font-size: 12px; letter-spacing: 0.08em; line-height: 1.25; padding: 6px 12px; color: var(--brass-hi); border-color: var(--brass-lo); }
 .link-btn, a.link-btn { min-height: 44px; display: inline-flex; align-items: center; border: 0; background: none; padding: 0; cursor: pointer; color: var(--dim); font-family: var(--font-body); font-weight: 600; font-size: 14px; text-decoration: underline; text-underline-offset: 4px; }
 .link-btn:disabled { opacity: 0.4; cursor: default; }
@@ -171,6 +175,16 @@ kbd { display: inline-grid; place-items: center; min-width: 26px; height: 24px; 
 .lb-post { display: grid; gap: 6px; margin: 0; font-size: 13px; color: var(--dim); }
 .lb-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 .lb-row input { width: 12em; max-width: 100%; min-height: 44px; padding: 6px 10px; border: 1px solid #4a4f5a; border-radius: 3px; background: #0d0f13; color: var(--paper); font: 600 16px var(--font-body); }
+.file { display: grid; gap: 8px; }
+.file-top { display: grid; grid-template-columns: 52px 1fr auto; gap: 12px; align-items: center; }
+.file-top canvas { width: 52px; height: 52px; }
+.file-top b { display: block; margin-top: 2px; font-family: var(--font-display); font-weight: 400; font-size: 27px; line-height: 1; color: var(--paper); }
+.file-top .stamp { font-size: 15px; }
+.file .shots { display: block; width: 100%; }
+.file p { margin: 0; font-size: 14px; line-height: 1.4; color: #c9c5bc; }
+.file p b { color: var(--paper); }
+.file .next { font-family: var(--font-mono); font-weight: 500; font-size: 12px; color: var(--brass-hi); }
+.file .meter { width: 100%; height: 10px; } .file .meter i { background: var(--brass); }
 .tip { margin: 6px 0 0; font-size: 14px; color: #c9c5bc; }
 
 /* ---------- charm pick: ivory cards with a felt medallion */
@@ -307,9 +321,11 @@ kbd { display: inline-grid; place-items: center; min-width: 26px; height: 24px; 
             <div><dt>Break the bank</dt><dd>Every casino has a chip target. Reach it within 8 spins and you move on to a bigger casino with a faster wheel. Miss it and the bank holds: game over. Five casinos buy your freedom; after that, the high-roller tables never end.</dd></div>
             <div><dt>Table limit</dt><dd>Every casino caps your bet at a fifth of its bank target: no single lucky spin breaks it.</dd></div>
             <div><dt>Charms</dt><dd>After every broken bank, pick one of three ball charms. Wins in a row heat up: each one pays a quarter more, up to double.</dd></div>
+            <div><dt>House file</dt><dd>Security measures every drop, before diamonds and rattling. The average miss of your last 24 drops sets your grade. A grade is never taken back: it changes your ball and the motto on the wheel.</dd></div>
             <div><dt>Score</dt><dd>Your peak chip stack.</dd></div>
           </dl>
         </details>
+        <div class="card file" id="fileStart" hidden></div>
         <div class="card">
           <h2 class="label">World leaderboard <span id="lbWho"></span></h2>
           <div class="lb-tabs" id="lbTabs"><button type="button" data-lb="alltime" aria-pressed="true">All time</button><button type="button" data-lb="daily" aria-pressed="false">Today</button></div>
@@ -338,10 +354,7 @@ kbd { display: inline-grid; place-items: center; min-width: 26px; height: 24px; 
         <div class="play"><button class="btn big" id="btnAgain" type="button"><span>Roll again</span></button><button class="ghost" id="btnMenu" type="button">Menu</button></div>
       </div>
       <div class="side">
-        <div class="card">
-          <h2 class="label">Floor manager's note</h2>
-          <p class="tip" style="margin-top:8px">Ball removed from the table. Do not let it near the wheel again. It will be back tomorrow.</p>
-        </div>
+        <div class="card file" id="fileOver"></div>
         <div class="lb-post card" id="lbPost" hidden>
           <label for="lbName">Your name on the world leaderboard</label>
           <div class="lb-row"><input id="lbName" maxlength="16" autocomplete="nickname" spellcheck="false"><button class="ghost" id="lbSend" type="button">Post score</button></div>
@@ -361,7 +374,9 @@ const TAU = Math.PI * 2;
 const rnd = (a, b) => a + Math.random() * (b - a);
 const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
 const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
-const fmt = (n) => String(Math.floor(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+const UNITS = [[1e18, 'Qi'], [1e15, 'Qa'], [1e12, 'T'], [1e9, 'B']];   // high-roller stacks outgrow the HUD
+const fmt = (n) => { for (const [v, u] of UNITS) if (n >= v) return `${(Math.floor(n / v * 100) / 100).toFixed(2)}${u}`; return fmtLong(n); };
+const fmtLong = (n) => String(Math.floor(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
 const wrap = (a) => ((a % TAU) + TAU) % TAU;
 const angDiff = (a, b) => { const d = wrap(a - b); return d > Math.PI ? d - TAU : d; };
 const reduceMotion = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -403,6 +418,81 @@ const CHARMS = [
   { id: 'extra', name: 'Night owl', desc: '+2 spins in every casino.' },
   { id: 'friend', name: 'Pit boss pal', desc: 'Bribes cost half.' },
 ];
+// ---------- the house file: security measures every drop, over all runs. Pure aim: it never changes odds, payouts or score.
+// max = average miss (pockets) over the last WINDOW drops, need = drops on file. ball = [light, body, shade, caps, face]
+const FILE_KEY = 'rogue-ball-file', WINDOW = 24;
+const GRADES = [
+  { name: 'Nobody', word: 'USUALLY', ball: ['#fffdf6', '#e6e0d2', '#a9a293', null, '#17150f'], note: 'A ball. It rolls. No further interest.' },
+  { name: 'Noticed', max: 5.2, need: 8, word: 'MOSTLY', ball: ['#fffdf6', '#e6e0d2', '#a9a293', '#b8302f', '#17150f'], note: 'Lands near the call a little too often. Probably nothing.' },
+  { name: 'Regular', max: 4.2, need: 12, word: 'MORE OR LESS', ball: ['#fffdf6', '#e6e0d2', '#a9a293', '#1f7a50', '#17150f'], note: 'It keeps coming back. Staff have started to greet it.' },
+  { name: 'Watched', max: 3.4, need: 24, word: 'ON GOOD DAYS', ball: ['#fffdf6', '#e6e0d2', '#a9a293', '#2f5f9e', '#17150f'], note: 'Camera 4 points at it now. Only at it.' },
+  { name: 'Suspect', max: 2.7, need: 24, word: 'SOMETIMES', ball: ['#e0a877', '#a9653a', '#5b3018', '#ebe2cc', '#1a0d06'], note: 'We had the wheel checked. The wheel is fine.' },
+  { name: 'Sharp', max: 2.2, need: 24, word: 'RARELY', ball: ['#ffffff', '#b9c0c8', '#6b737d', '#3d444d', '#14171b'], note: 'The dealer swears it looked at the number first.' },
+  { name: 'Cheat', max: 1.8, need: 24, word: 'ONCE', ball: ['#fff0bd', '#d9a441', '#7d5a1e', '#7d1d1b', '#1f1405'], note: 'We X-rayed it. Nothing inside. It was smiling.' },
+  { name: 'Barred', max: 1.4, need: 24, word: 'NOT ANY MORE', ball: ['#7a7f8a', '#2b2e36', '#0c0d10', '#b8302f', '#f3ead4'], note: 'Barred from every table we own. It got in again.' },
+  { name: 'Legend', max: 1.1, need: 24, word: 'USUALLY', top: 'THE BALL ALWAYS WINS', ball: ['#7a7f8a', '#2b2e36', '#0c0d10', '#d9a441', '#f6dc98'], note: 'Never call a number where it can hear you.' },
+];
+const file = (() => {
+  const f = store.get(FILE_KEY, null) || {}, ok = (v) => Number.isInteger(v) && Math.abs(v) <= 12;
+  return { d: (Array.isArray(f.d) ? f.d : []).filter(ok).slice(-WINDOW), g: clamp(Math.floor(Number(f.g)) || 0, 0, GRADES.length - 1), n: Math.max(0, Math.floor(Number(f.n)) || 0) };
+})();
+const avgMiss = () => (file.d.length ? file.d.reduce((a, v) => a + Math.abs(v), 0) / file.d.length : 0);
+// where a drop made now would land without diamonds and rattling, in pockets off the call: below 0 = too early, above 0 = too late
+function measureAim() {
+  let a = game.ballA, w = game.ballW, wa = game.wheelA, t = 0;
+  while (t < game.dropDur) { t += STEP; wa += game.wheelW * STEP; w *= Math.exp(-game.k * STEP); a += w * STEP; }
+  const off = ((Math.floor(wrap(a - wa) / PA) % N) - game.target + N + 12) % N - 12;
+  return off * (Math.sign(game.ballW * Math.exp(-game.k * game.dropDur) - game.wheelW) || -1) + 0;
+}
+// one drop goes on file; at most one grade per drop, and a grade is kept for good
+function fileDrop(aim) {
+  file.d.push(aim); if (file.d.length > WINDOW) file.d.shift(); file.n++; game.drops++;
+  const next = GRADES[file.g + 1], up = !!next && file.d.length >= next.need && avgMiss() <= next.max;
+  if (up) { file.g++; game.promoted = true; }
+  store.set(FILE_KEY, file); return up;
+}
+const pockets = (n) => `${n} pocket${n === 1 ? '' : 's'}`;
+function aimWords() {
+  const a = game.aim, m = Math.abs(a), hit = game.landed === game.target;
+  if (!m) return hit ? '<b>On the call.</b> Exactly there.' : `<b>On the call.</b> ${game.deflected ? 'The diamond knocked you off.' : 'The rattling moved you on.'}`;
+  if (hit) return `<b>${pockets(m)} ${a < 0 ? 'early' : 'late'}</b>, and the bounce put you in. Lucky.`;
+  if (m > 6) return '<b>Far off the call.</b> Tap when the dot is a few pockets in front of the called one.';
+  return `<b>${pockets(m)} ${a < 0 ? 'early.</b> Wait a touch longer.' : 'late.</b> Tap a touch sooner.'}`;
+}
+// the card on the start and the game over screen: ball, grade, shot group, next grade
+function renderFile(box, runOnly) {
+  const g = GRADES[file.g], next = GRADES[file.g + 1], avg = avgMiss(), n = file.d.length, lean = n ? file.d.reduce((a, v) => a + v, 0) / n : 0;
+  box.innerHTML = `<div class="file-top"><canvas></canvas><div><h2 class="label">House file</h2><b>${g.name}</b></div>${runOnly && game.promoted ? '<span class="stamp">New grade</span>' : ''}</div><p>${g.note}</p><canvas class="shots" role="img" aria-label="Your last ${n} drops around the called pocket"></canvas>`
+    + `<p>${n ? `Average miss <b>${avg.toFixed(1)}</b> pockets over your last ${n === 1 ? 'drop' : `${n} drops`}.${n >= 8 && Math.abs(lean) >= 1 ? ` You mostly drop <b>${lean < 0 ? 'too early' : 'too late'}</b>.` : ''}` : 'No drops on file yet.'}</p>`
+    + (next ? `<div class="meter"><i style="width:${n ? Math.round(clamp((6.3 - avg) / (6.3 - next.max), 0.03, 1) * Math.min(1, n / next.need) * 100) : 0}%"></i></div><p class="next">Next grade: ${next.name} · average ${next.max.toFixed(1)} or less${n < next.need ? ` over ${next.need} drops` : ''}</p>` : '<p class="next">There is no higher grade. They closed the file.</p>');
+  const dpr = Math.min(2, window.devicePixelRatio || 1), [bc, sc] = box.querySelectorAll('canvas');
+  bc.width = bc.height = 52 * dpr; const b = bc.getContext('2d'); b.setTransform(dpr, 0, 0, dpr, 0, 0); paintBall(b, 26, 26, 23, g.ball);
+  b.fillStyle = b.strokeStyle = g.ball[4]; b.lineWidth = 2; b.lineCap = 'round'; for (const s of [-1, 1]) { b.beginPath(); b.arc(26 + s * 7, 23, 2.8, 0, TAU); b.fill(); } b.beginPath(); b.arc(26, 27, 7, 0.2 * Math.PI, 0.8 * Math.PI); b.stroke();
+  drawShots(sc, dpr, runOnly ? game.drops : WINDOW);
+}
+// the shot group: a piece of the wheel with the call in the middle, one mark per drop (the marks of this run are bright)
+function drawShots(c, dpr, fresh) {
+  const per = 3, cnt = {}; file.d.forEach((v) => { const i = clamp(v, -6, 6); cnt[i] = (cnt[i] || 0) + 1; });
+  const top = 10 + 7 * Math.max(3, ...Object.values(cnt).map((n) => Math.ceil(n / per)));   // the tallest stack sets the height
+  const w = c.clientWidth || 300, h = top + 56, g = c.getContext('2d'); c.style.height = `${h}px`; c.width = w * dpr; c.height = h * dpr; g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const pw = Math.min(30, w / 13.6), rad = w * 2.2, oy = top + rad, at = (i, r) => { const a = (i * pw) / rad; return [w / 2 + Math.sin(a) * r, oy - Math.cos(a) * r, a]; };
+  const slice = (i, r0, r1) => { const q = [at(i - 0.5, r0), at(i + 0.5, r0), at(i + 0.5, r1), at(i - 0.5, r1)]; g.beginPath(); q.forEach((v, k) => (k ? g.lineTo(v[0], v[1]) : g.moveTo(v[0], v[1]))); g.closePath(); };
+  for (let i = -6; i <= 6; i++) {
+    slice(i, rad - 24, rad); g.fillStyle = i ? (i % 2 ? '#17181c' : '#8e2927') : '#b8302f'; g.fill();
+    slice(i, rad - 24, rad - 18); g.fillStyle = 'rgba(0,0,0,0.35)'; g.fill();
+    slice(i, rad - 24, rad); g.strokeStyle = '#8a6424'; g.lineWidth = 1; g.stroke();
+  }
+  slice(0, rad - 25, rad + 1); g.strokeStyle = '#f6dc98'; g.lineWidth = 2.5; g.stroke();
+  g.font = `700 12px ${FONT_B}`; g.textBaseline = 'alphabetic'; g.fillStyle = '#9a9ea7';
+  g.textAlign = 'left'; g.fillText('EARLY', 2, h - 3); g.textAlign = 'right'; g.fillText('LATE', w - 2, h - 3); g.textAlign = 'center'; g.fillStyle = '#f1cf7e'; g.fillText('THE CALL', w / 2, h - 3);
+  const sp = Math.min(6.6, pw / 3.5), seen = {};
+  file.d.forEach((v, k) => {
+    const i = clamp(v, -6, 6), m = seen[i] = (seen[i] || 0) + 1, col = (m - 1) % per, row = Math.floor((m - 1) / per), inRow = Math.min(per, cnt[i] - row * per);
+    const [x, y] = at(i + (col - (inRow - 1) / 2) * sp / pw, rad + 6 + row * 7), old = k < file.d.length - fresh;
+    g.globalAlpha = old ? 0.4 : 1; g.fillStyle = '#efe7d4'; g.beginPath(); g.arc(x, y, 2.9, 0, TAU); g.fill(); g.strokeStyle = '#0d0907'; g.lineWidth = 0.8; g.stroke();
+  });
+  g.globalAlpha = 1;
+}
 // drawn charm icons (24 px grid, 1.75 stroke) for the ivory charm cards
 const CHARM_ICON = {
   steady: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5"/><path d="M12 4v5.5M12 14.5V20M4 12h5.5M14.5 12H20"/><path d="M2.6 8.2A10 10 0 0 1 6.5 3.6"/><path d="M6.5 3.6 4 3.4M6.5 3.6 6.1 6"/></svg>',
@@ -431,7 +521,7 @@ const MODS = [
 const Sound = {
   ctx: null, master: null,
   init() {
-    if (this.ctx) { if (this.ctx.state === 'suspended') this.ctx.resume(); return; }
+    if (this.ctx) { if (this.ctx.state !== 'running') this.ctx.resume(); return; }
     try { const AC = window.AudioContext || window.webkitAudioContext; this.ctx = new AC(); this.master = this.ctx.createGain(); this.master.gain.value = profile.muted ? 0 : 0.5; this.master.connect(this.ctx.destination); } catch (e) { this.ctx = null; }
   },
   setMuted(m) { if (this.master) this.master.gain.value = m ? 0 : 0.5; },
@@ -463,7 +553,7 @@ function layout() {
   Object.assign(L, { W, H, dpr });
   const pr = $('panel').hidden ? null : $('panel').getBoundingClientRect();
   let x0 = 0, x1 = W, y0 = 64, y1 = H;
-  if (pr && pr.width) { if (pr.left > W * 0.4) x1 = pr.left; else y1 = pr.top + 16; }
+  if (pr && pr.width) { if (pr.left > W * 0.4) x1 = pr.left; else y1 = pr.top + 8; }
   else y1 = H - 10;
   if (!$('screenStart').hidden) { if (W > H && H <= 600) { x0 = W * 0.42; y0 = 8; y1 = H - 8; } else { y0 = 10; y1 = Math.max(260, Math.min(H * 0.46, H - 300)); } }
   L.cx = (x0 + x1) / 2; L.cy = (y0 + y1) / 2;
@@ -504,11 +594,12 @@ function spin() {
   const dir = game.mod && game.mod.id === 'reverse' ? -1 : 1, turbo = game.mod && game.mod.id === 'turbo' ? 1.6 : 1;
   game.wheelW = dir * TAU * (0.28 + Math.min(0.12, game.cspins * 0.012)) * turbo * casinoAt(game.cas).wheel * (hasCharm('steady') ? 0.8 : 1);
   game.ballW = -TAU * rnd(1.5, 2.1);
-  game.ballR = R_TRACK; game.phase = 'spin'; game.trail = [];
+  game.ballR = R_TRACK; game.phase = 'spin'; game.trail = []; game.spinAt = performance.now();
   renderPanel();
 }
 function drop(auto) {
   if (game.phase !== 'spin') return;
+  game.aim = measureAim(); game.gradeUp = fileDrop(game.aim);
   game.phase = 'drop'; game.dropT = 0; game.deflected = false;
   if (auto) floatText('The ball got tired and dropped', L.cx, L.cy - L.R * 0.2, '#8f939c', 1.2, 0.8);
   renderPanel();
@@ -542,13 +633,16 @@ function resolve() {
   game.chips += win; game.peak = Math.max(game.peak, game.chips); game.heat = clamp(game.heat + heat, 0, 100);
   game.result = { p, d, win, kind };
   game.face = kind === 'bull' || kind === 'win' ? 'grin' : kind === 'lose' || kind === 'house' ? 'sad' : 'calm';
+  if (kind === 'lose' || kind === 'house') Sound.lose();
   if (kind === 'bull') { Sound.win(true); burst(L.cx, L.cy, ['#f1cf7e', '#f6dc98', '#ebe7df'], 40); kick(5, 0.24, 0.32, '#f6dc98'); }
   else if (kind === 'lose') kick(3, 0.16); else if (kind === 'house') kick(4, 0.2, 0.18, '#5ec27f');
-  else if (kind === 'win') Sound.win(false); else if (kind === 'push') Sound.push(); else Sound.lose();
+  else if (kind === 'win') Sound.win(false); else if (kind === 'push') Sound.push();
   floatText(text, L.cx, L.cy - L.R * 0.15, color, 1.6, 1.2);
   floatText(win > 0 ? `+${fmt(win)}` : win < 0 ? `−${fmt(-win)}` : '±0', L.cx, L.cy + L.R * 0.1, win > 0 ? '#5ec27f' : win < 0 ? '#e2553b' : '#8f939c', 1.6, 1);
+  { const m = Math.abs(game.aim); floatText(!m ? 'aim: on the call' : m > 6 ? 'aim: far off' : `aim: ${m} ${game.aim < 0 ? 'early' : 'late'}`, L.cx, L.cy + L.R * 0.28, '#d8cfb8', 1.6, 0.62); }
   game.phase = 'result'; updateHud(); renderPanel();
   const id = game.id;
+  if (game.gradeUp) setTimeout(() => { if (game.id === id) gradeUp(); }, 500);
   setTimeout(() => {
     if (game.id !== id || !game.running) return;
     if (game.chips >= casinoAt(game.cas).target) bankBroken();
@@ -557,6 +651,13 @@ function resolve() {
     else if (game.cspins >= spinsPer()) endGame('closed');
     else newRound();
   }, 1700);
+}
+// a new grade: the ball changes its finish and the motto on the wheel is engraved again
+function gradeUp() {
+  const [x, y] = pt(game.ballA, game.ballR); game.gradeUp = false; bakeAll();
+  Sound.coin(); sparks(x, y, 16); kick(2, 0.14, 0.12, '#f6dc98');
+  floatText(`House file: ${GRADES[file.g].name}`, L.cx, L.cy - L.R * 0.42, '#f1cf7e', 2.2, 0.95);
+  $('hint').innerHTML = `<b>New grade.</b> ${GRADES[file.g].note}`;
 }
 // every bribe costs more than the last (25%, 50%, 75% of your chips) and the pit boss takes three at most
 const bribeCost = () => Math.max(20, Math.round(game.chips * 0.25 * (game.bribes + 1) * (hasCharm('friend') ? 0.5 : 1)));
@@ -568,6 +669,7 @@ function bribe() {
   floatText(`Pit boss bribed −${fmt(cost)}`, L.cx, L.cy, '#f1cf7e', 1.4, 0.9);
   updateHud(); renderPanel();
 }
+let charmsAt = 0;   // a tap that was meant for the wheel must not pick a card
 // a broken bank: celebrate, pick a charm, move on to the next casino
 function bankBroken() {
   const c = casinoAt(game.cas); game.cleared++; game.phase = 'picking';
@@ -580,12 +682,12 @@ function bankBroken() {
   $('charmTitle').textContent = game.cas === CASINOS.length - 1 ? 'Freedom bought!' : `${c.name}: bank broken!`;
   $('charmText').textContent = game.cas === CASINOS.length - 1 ? 'You beat all five casinos. The high-roller tables are open: pick a charm and keep rolling.' : `Next: ${casinoAt(game.cas + 1).name}, break ${fmt(casinoAt(game.cas + 1).target)} in ${spinsPer()} spins. Pick a charm for your ball.`;
   const row = $('charmRow'); row.textContent = '';
-  for (const ch of pickN) { const b = mk('button', 'charm'); b.setAttribute('data-charm', ch.id); const i = mk('i'); i.innerHTML = CHARM_ICON[ch.id] || ''; const n = mk('b'); n.textContent = ch.name; const d = mk('span'); d.textContent = ch.desc; b.append(i, n, d); b.addEventListener('click', () => takeCharm(ch.id)); row.appendChild(b); }
-  const id = game.id; setTimeout(() => { if (game.id === id && game.running) { $('charms').hidden = false; updateHud(); } }, 1400);
+  for (const ch of pickN) { const b = mk('button', 'charm'); b.setAttribute('data-charm', ch.id); const i = mk('i'); i.innerHTML = CHARM_ICON[ch.id] || ''; const n = mk('b'); n.textContent = ch.name; const d = mk('span'); d.textContent = ch.desc; b.append(i, n, d); b.addEventListener('click', () => { if (performance.now() - charmsAt > 350) takeCharm(ch.id); }); row.appendChild(b); }
+  const id = game.id; setTimeout(() => { if (game.id === id && game.running) { $('charms').hidden = false; charmsAt = performance.now(); updateHud(); } }, 1400);
 }
 function takeCharm(id) {
   if (game.phase !== 'picking') return;
-  if (id === 'cash') game.chips = Math.round(game.chips * 1.25); else game.charms[id] = true;
+  if (id === 'cash') { game.chips = Math.round(game.chips * 1.25); game.peak = Math.max(game.peak, game.chips); } else game.charms[id] = true;
   $('charms').hidden = true; Sound.coin();
   game.cas++; game.cspins = 0; game.bribes = 0; game.insured = false; game.heat = Math.round(game.heat * 0.3);
   const c = casinoAt(game.cas);
@@ -610,12 +712,12 @@ function endGame(why) {
     : `Out of chips in the ${where}. The house always wins. Usually.`) + (game.cleared >= CASINOS.length ? ' But you had already bought your freedom.' : ` ${CASINOS.length - game.cleared} more bank${CASINOS.length - game.cleared === 1 ? '' : 's'} to freedom.`);
   $('overPeak').textContent = fmt(game.peak); $('overSpins').textContent = game.cleared; $('overBest').textContent = fmt(profile.best);
   $('overStamp').hidden = !isBest; countUp($('overPeak'), game.peak);
-  $('hud').hidden = true; $('panel').hidden = true; $('screenOver').hidden = false; layout();
-  lbAfterGame(game.peak, game.cleared);
+  $('hud').hidden = true; $('panel').hidden = true; $('screenOver').hidden = false; layout(); renderFile($('fileOver'), true);
+  lbAfterGame(Math.min(game.peak, 1e15), game.cleared);   // the board takes no more than 1e15
 }
 function startGame() {
   Sound.init();
-  Object.assign(game, { id: game.id + 1, running: true, chips: 100, peak: 100, heat: 0, spins: 0, bribes: 0, stakeK: 0.1, floats: [], parts: [], trail: [], guards: 0, ballR: R_TRACK, ballW: 0, cas: 0, cspins: 0, cleared: 0, streak: 0, charms: {}, insured: false });
+  Object.assign(game, { id: game.id + 1, running: true, chips: 100, peak: 100, heat: 0, spins: 0, bribes: 0, stakeK: 0.1, aim: 0, drops: 0, promoted: false, gradeUp: false, floats: [], parts: [], trail: [], guards: 0, ballR: R_TRACK, ballW: 0, cas: 0, cspins: 0, cleared: 0, streak: 0, charms: {}, insured: false });
   CT.shown = null; demo.phase = 'roll';
   $('charms').hidden = true; $('screenStart').hidden = true; $('screenOver').hidden = true; $('hud').hidden = false; $('panel').hidden = false;
   layout(); newRound();
@@ -638,7 +740,7 @@ function renderPanel() {
   $('btnBribe').textContent = `Bribe the pit boss (−${fmt(cost)}, heat −40 · ${MAX_BRIBES - game.bribes} left)`;
   $('btnBribe').disabled = cost > game.chips - 10;
   $('hint').innerHTML = game.phase === 'spin' ? '<b>Tap anywhere</b> to drop. Lead the called pocket: it keeps moving while you fall.'
-    : game.phase === 'bet' ? (game.heat >= 60 ? 'Too hot? Drop into the <b>green H</b> on purpose: it takes double, but cools you down a lot.' : game.cspins >= spinsPer() - 1 ? `Last spin here: you need ${fmt(Math.max(0, casinoAt(game.cas).target - game.chips))} more chips. Time to go big?` : `Pick a stake, then spin. Table limit ${fmt(tableMax())}.`) : ' ';
+    : game.phase === 'bet' ? (game.heat >= 60 ? 'Too hot? Drop into the <b>green H</b> on purpose: it takes double, but cools you down a lot.' : game.cspins >= spinsPer() - 1 ? `Last spin here: you need ${fmt(Math.max(0, casinoAt(game.cas).target - game.chips))} more chips. Time to go big?` : `Pick a stake, then spin. Table limit ${fmt(tableMax())}.`) : game.phase === 'result' ? aimWords() : ' ';
 }
 function updateHud() {
   const c = casinoAt(game.cas);
@@ -756,10 +858,6 @@ function bakeTable() {
   // printed layout: thin gold rings and the house motto arched around the wheel
   g.strokeStyle = 'rgba(217,164,65,0.22)'; g.lineWidth = 1.5; g.beginPath(); g.arc(cx, cy, R * 1.06, 0, TAU); g.stroke();
   g.lineWidth = 1; g.setLineDash([2, 5]); g.beginPath(); g.arc(cx, cy, R * 1.2, 0, TAU); g.stroke(); g.setLineDash([]);
-  const fs = Math.max(9, Math.round(R * 0.055)), rr2 = R * 1.13, step = (fs * 0.8) / rr2;
-  g.font = `700 ${fs}px ${FONT_B}`; g.fillStyle = 'rgba(217,164,65,0.26)'; g.textAlign = 'center'; g.textBaseline = 'middle';
-  const arch = (text, top) => { const n = text.length; for (let j = 0; j < n; j++) { const off = (j - (n - 1) / 2) * step, a = top ? -Math.PI / 2 + off : Math.PI / 2 - off; g.save(); g.translate(cx + Math.cos(a) * rr2, cy + Math.sin(a) * rr2); g.rotate(top ? a + Math.PI / 2 : a - Math.PI / 2); g.fillText(text[j], 0, 0); g.restore(); } };
-  arch('THE HOUSE ALWAYS WINS', true); arch('USUALLY', false);
   // vignette
   const v = g.createRadialGradient(cx, cy, R * 0.9, cx, cy, Math.max(W, H) * 0.8);
   v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,0.55)'); g.fillStyle = v; g.fillRect(0, 0, W, H);
@@ -770,6 +868,18 @@ function bakeTable() {
   g.save(); g.beginPath(); g.arc(cx, cy, R, 0, TAU); g.arc(cx, cy, R * 0.9, 0, TAU, true); g.clip();
   for (let i = 0; i < 70; i++) { const rr = R * (0.9 + rnd2() * 0.1), a0 = rnd2() * TAU, len = 0.3 + rnd2() * 1.2; g.strokeStyle = rnd2() < 0.5 ? 'rgba(20,8,2,0.35)' : 'rgba(150,96,52,0.25)'; g.lineWidth = 0.6 + rnd2() * 1.2; g.beginPath(); g.arc(cx, cy, rr, a0, a0 + len); g.stroke(); }
   g.restore();
+  // the motto is engraved in the rim, where no panel can cover it; the lower half tells what your house file says
+  const gr = GRADES[file.g], fs = Math.max(9, R * 0.062), rr2 = R * 0.95;
+  g.font = `700 ${fs}px ${FONT_B}`; g.textAlign = 'center'; g.textBaseline = 'middle';
+  const arch = (text, top) => {
+    const ws = [...text].map((ch) => g.measureText(ch).width + fs * 0.16), all = ws.reduce((a, v) => a + v, 0); let s = -all / 2;
+    [...text].forEach((ch, j) => {
+      const off = (s + ws[j] / 2) / rr2, a = top ? -Math.PI / 2 + off : Math.PI / 2 - off; s += ws[j];
+      g.save(); g.translate(cx + Math.cos(a) * rr2, cy + Math.sin(a) * rr2); g.rotate(top ? a + Math.PI / 2 : a - Math.PI / 2);
+      g.fillStyle = 'rgba(10,4,0,0.85)'; g.fillText(ch, 0, -1); g.fillStyle = '#d9a441'; g.fillText(ch, 0, 0); g.restore();
+    });
+  };
+  arch(gr.top || 'THE HOUSE ALWAYS WINS', true); arch(gr.word, false);
   // brass bands
   const band = (r0, w) => { g.lineWidth = w; g.strokeStyle = '#8a6424'; g.beginPath(); g.arc(cx, cy, r0, 0, TAU); g.stroke(); g.lineWidth = Math.max(1, w * 0.35); g.strokeStyle = '#f1cf7e'; g.beginPath(); g.arc(cx, cy, r0 - w * 0.2, Math.PI * 1.05, Math.PI * 1.75); g.stroke(); };
   band(R * 0.995, Math.max(2, R * 0.018)); band(R * 0.9, Math.max(2, R * 0.014));
@@ -840,19 +950,24 @@ function bakeHub() {
   ART.hub = c; ART.hubS = s;
 }
 // the ivory ball (the face is drawn live because it looks at the call)
+function paintBall(g, x, y, br, [hi, body, lo, caps]) {
+  const grd = g.createRadialGradient(x - br * 0.35, y - br * 0.4, br * 0.1, x, y, br);
+  grd.addColorStop(0, hi); grd.addColorStop(0.7, body); grd.addColorStop(1, lo);
+  g.fillStyle = grd; g.beginPath(); g.arc(x, y, br, 0, TAU); g.fill();
+  if (caps) { g.fillStyle = caps; for (const s of [-1, 1]) { g.beginPath(); g.arc(x, y, br, s * Math.PI / 2 - 0.98, s * Math.PI / 2 + 0.98); g.closePath(); g.fill(); } }
+  g.strokeStyle = body === '#2b2e36' ? 'rgba(235,231,223,0.75)' : 'rgba(20,16,10,0.7)';   // the black balls need a light edge on a black pocket
+  g.lineWidth = 1; g.beginPath(); g.arc(x, y, br - 0.5, 0, TAU); g.stroke();
+  g.fillStyle = 'rgba(255,255,255,0.8)'; g.beginPath(); g.ellipse(x - br * 0.38, y - br * 0.5, br * 0.22, br * 0.13, -0.6, 0, TAU); g.fill();
+}
 function bakeBall() {
   const { R, dpr } = L, br = R * 0.045, s = br * 2 + 4, c = canvasOf(s * dpr, s * dpr), g = c.getContext('2d'), o = s / 2;
   g.setTransform(dpr, 0, 0, dpr, 0, 0);
-  const grd = g.createRadialGradient(o - br * 0.35, o - br * 0.4, br * 0.1, o, o, br);
-  grd.addColorStop(0, '#fffdf6'); grd.addColorStop(0.7, '#e6e0d2'); grd.addColorStop(1, '#a9a293');
-  g.fillStyle = grd; g.beginPath(); g.arc(o, o, br, 0, TAU); g.fill();
-  g.strokeStyle = 'rgba(20,16,10,0.7)'; g.lineWidth = 1; g.beginPath(); g.arc(o, o, br - 0.5, 0, TAU); g.stroke();
-  g.fillStyle = 'rgba(255,255,255,0.9)'; g.beginPath(); g.ellipse(o - br * 0.38, o - br * 0.45, br * 0.22, br * 0.13, -0.6, 0, TAU); g.fill();
+  paintBall(g, o, o, br, GRADES[file.g].ball);
   ART.ball = c; ART.ballS = s;
 }
 function bakeAll() {
   bakeTextures();
-  const key = `${L.W}x${L.H}x${L.dpr}x${Math.round(L.R)}x${Math.round(L.cx)}x${Math.round(L.cy)}`;
+  const key = `${L.W}x${L.H}x${L.dpr}x${Math.round(L.R)}x${Math.round(L.cx)}x${Math.round(L.cy)}g${file.g}`;
   if (key === ART.key) return;
   ART.key = key; bakeTable(); bakeRing(); bakeHub(); bakeBall();
 }
@@ -908,9 +1023,9 @@ function drawBall() {
   // two eyes that look at the called pocket, and a small mouth for the mood
   if (br > 6) {
     const look = pocketCenterAbs(game.target), [lx, ly] = pt(look, R_POCKET), la = Math.atan2(ly - y, lx - x), ex = Math.cos(la) * br * 0.18, ey = Math.sin(la) * br * 0.18;
-    ctx.fillStyle = '#17150f';
+    ctx.fillStyle = GRADES[file.g].ball[4];
     ctx.beginPath(); ctx.arc(x - br * 0.32 + ex, y - br * 0.15 + ey, br * 0.13, 0, TAU); ctx.arc(x + br * 0.32 + ex, y - br * 0.15 + ey, br * 0.13, 0, TAU); ctx.fill();
-    ctx.strokeStyle = '#17150f'; ctx.lineWidth = Math.max(1, br * 0.1); ctx.lineCap = 'round'; ctx.beginPath();
+    ctx.strokeStyle = GRADES[file.g].ball[4]; ctx.lineWidth = Math.max(1, br * 0.1); ctx.lineCap = 'round'; ctx.beginPath();
     if (game.face === 'grin') ctx.arc(x, y + br * 0.1, br * 0.32, 0.2 * Math.PI, 0.8 * Math.PI);
     else if (game.face === 'sad') ctx.arc(x, y + br * 0.6, br * 0.28, 1.25 * Math.PI, 1.75 * Math.PI);
     else { ctx.moveTo(x - br * 0.2, y + br * 0.38); ctx.lineTo(x + br * 0.2, y + br * 0.38); }
@@ -995,8 +1110,8 @@ function drawDemoBall() {
   ctx.drawImage(ART.ball, x - bs / 2, y - bs / 2, bs, bs);
   if (br > 6) {
     const la = d.a - Math.PI / 2 * Math.sign(d.w || -1), ex = Math.cos(la) * br * 0.18, ey = Math.sin(la) * br * 0.18;
-    ctx.fillStyle = '#17150f'; ctx.beginPath(); ctx.arc(x - br * 0.32 + ex, y - br * 0.15 + ey, br * 0.13, 0, TAU); ctx.arc(x + br * 0.32 + ex, y - br * 0.15 + ey, br * 0.13, 0, TAU); ctx.fill();
-    ctx.strokeStyle = '#17150f'; ctx.lineWidth = Math.max(1, br * 0.1); ctx.lineCap = 'round'; ctx.beginPath();
+    ctx.fillStyle = GRADES[file.g].ball[4]; ctx.beginPath(); ctx.arc(x - br * 0.32 + ex, y - br * 0.15 + ey, br * 0.13, 0, TAU); ctx.arc(x + br * 0.32 + ex, y - br * 0.15 + ey, br * 0.13, 0, TAU); ctx.fill();
+    ctx.strokeStyle = GRADES[file.g].ball[4]; ctx.lineWidth = Math.max(1, br * 0.1); ctx.lineCap = 'round'; ctx.beginPath();
     if (d.phase === 'ride') ctx.arc(x, y + br * 0.1, br * 0.32, 0.2 * Math.PI, 0.8 * Math.PI); else { ctx.moveTo(x - br * 0.2, y + br * 0.38); ctx.lineTo(x + br * 0.2, y + br * 0.38); }
     ctx.stroke(); ctx.lineCap = 'butt';
   }
@@ -1026,7 +1141,9 @@ function frame(now) {
   drawFrame();
 }
 cv.addEventListener('pointerdown', (e) => { e.preventDefault(); Sound.init(); if (game.phase === 'spin') drop(false); });
-addEventListener('keydown', (e) => { if (e.target.tagName === 'INPUT') return; if ((e.key === ' ' || e.key === 'Enter') && game.phase === 'spin') { e.preventDefault(); drop(false); } });
+// 'Tap anywhere' includes the bet panel (not in the first moment: a double tap on Spin must not drop the ball)
+$('stage').addEventListener('pointerdown', (e) => { if (game.phase === 'spin' && e.target !== cv && !e.target.closest('#btnMute') && performance.now() - game.spinAt > 450) drop(false); });
+addEventListener('keydown', (e) => { if (e.repeat || e.target.tagName === 'INPUT') return; if ((e.key === ' ' || e.key === 'Enter') && game.phase === 'spin') { e.preventDefault(); drop(false); } });
 $('btnStart').addEventListener('click', startGame);
 $('btnAgain').addEventListener('click', startGame);
 $('btnMenu').addEventListener('click', () => { $('screenOver').hidden = true; showStart(); });
@@ -1079,16 +1196,17 @@ function lbAfterGame(score, banks) {
 async function lbSend() {
   const name = $('lbName').value.trim().replace(/[^\p{L}\p{N} _.\-]/gu, '').slice(0, 16), out = $('lbResult');
   if (!name) { out.textContent = 'Type a name (letters, numbers, spaces) to post this score.'; $('lbName').focus(); return; }
-  if (!lbLast || LB.posting) return;
+  if (!lbLast || LB.posting) return; const sent = lbLast;
   if (name !== profile.name) { profile.name = name; saveProfile(); }
   LB.posting = true; out.textContent = 'Posting…';
   try {
-    const r = await fetch(`${LEADERBOARD_URL}/scores`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: deviceId(), name, ...lbLast }) });
+    const r = await fetch(`${LEADERBOARD_URL}/scores`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: deviceId(), name, ...sent }) });
     const res = await r.json().catch(() => ({}));
     if (!r.ok) out.textContent = r.status === 429 ? 'Too fast, try again in a few seconds.' : 'The leaderboard did not take this score.';
-    else { const rk = res.rank || {}; out.textContent = (rk.alltime ? `World rank #${rk.alltime}` : 'Not in the world top 50 yet') + (rk.daily ? ` · today #${rk.daily}` : '') + '.'; lbLast = null; LB.at = 0; }
+    else { const rk = res.rank || {}; out.textContent = (rk.alltime ? `World rank #${rk.alltime}` : 'Not in the world top 50 yet') + (rk.daily ? ` · today #${rk.daily}` : '') + '.'; if (lbLast === sent) lbLast = null; LB.at = 0; }
   } catch (e) { out.textContent = 'Could not reach the leaderboard right now.'; }
   LB.posting = false;
+  if (lbLast && lbLast !== sent) setTimeout(lbSend, 5200); // a newer run ended while this one was on its way; the server wants 5 s between two posts
 }
 $('lbSend').addEventListener('click', lbSend);
 $('lbName').addEventListener('keydown', (e) => { e.stopPropagation(); if (e.key === 'Enter') { e.preventDefault(); lbSend(); } });
@@ -1096,10 +1214,12 @@ $('lbName').addEventListener('keydown', (e) => { e.stopPropagation(); if (e.key 
 function showStart() {
   $('bestStart').innerHTML = profile.best ? `Best <b>${fmt(profile.best)}</b> · <b>${profile.bullseyes}</b> bullseye${profile.bullseyes === 1 ? '' : 's'}` : ''; $('bestStart').hidden = !profile.best;
   { const pref = store.get(HOW_KEY, null); $('howFold').open = pref ? pref === 'open' : !profile.games; }
+  game.guards = 0; game.mod = null; game.heat = 0;   // the guards of the last run used to stay on the start screen
   $('screenStart').hidden = false; $('hud').hidden = true; $('panel').hidden = true; layout(); renderLeaderboard();
+  $('fileStart').hidden = !(file.n || profile.games); if (!$('fileStart').hidden) renderFile($('fileStart'));
   game.wheelW = TAU * 0.12;   // idle spin behind the menu
 }
-if (location.hash === '#bot') window.__game = { game, bankBroken, takeCharm, endGame, spin };
+if (location.hash === '#bot') window.__game = { game, file, GRADES, measureAim, bankBroken, takeCharm, endGame, spin };
 renderMute(); layout(); showStart();
 requestAnimationFrame(frame);
 // the game browser link opens in the same tab on the public site (keeps a home-screen app in one window)
