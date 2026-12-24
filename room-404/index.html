@@ -2037,7 +2037,7 @@ function paintingSvg(w, h, big) {
 const hot = (id, inner) => `<g data-hot="${id}" tabindex="0" role="button" aria-label="${A(id)}">${inner}</g>`;
 function sceneBed() {
   const f = S.f;
-  return `<svg viewBox="0 0 1000 600" role="img" aria-label="${A('bedScene')}">
+  return `<svg viewBox="0 0 1000 600" role="group" aria-label="${A('bedScene')}">
   <defs><pattern id="wp" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="#2c2235"/><path d="M20 4 l6 16 -6 16 -6 -16z" fill="#33283d"/></pattern>
   <radialGradient id="lampglow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#ffd58a" stop-opacity="${f.lampOff ? 0 : 0.45}"/><stop offset="1" stop-color="#ffd58a" stop-opacity="0"/></radialGradient></defs>
   <rect width="1000" height="470" fill="url(#wp)"/><rect y="470" width="1000" height="130" fill="#4a2228"/><rect y="462" width="1000" height="10" fill="#2a1418"/>
@@ -2064,7 +2064,7 @@ function sceneBed() {
 function sceneDesk() {
   const f = S.f;
   const tv = f.tvOn ? `<rect x="330" y="150" width="260" height="150" fill="#0d1a14"/><text x="460" y="232" text-anchor="middle" font-family="Spline Sans Mono, monospace" font-size="22" fill="#c9f7dd">${W('ch')} ${esc(S.tvCh || '1')}</text>` : '<rect x="330" y="150" width="260" height="150" fill="#08080a"/>';
-  return `<svg viewBox="0 0 1000 600" role="img" aria-label="${A('deskScene')}">
+  return `<svg viewBox="0 0 1000 600" role="group" aria-label="${A('deskScene')}">
   <defs><pattern id="wp2" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="#2c2235"/><path d="M20 4 l6 16 -6 16 -6 -16z" fill="#33283d"/></pattern></defs>
   <rect width="1000" height="470" fill="url(#wp2)"/><rect y="470" width="1000" height="130" fill="#4a2228"/><rect y="462" width="1000" height="10" fill="#2a1418"/>
   ${hot('tv', `<rect x="310" y="135" width="300" height="180" rx="10" fill="#151318" stroke="#2c2832" stroke-width="6"/>${tv}<rect x="440" y="315" width="40" height="20" fill="#151318"/>`)}
@@ -2080,7 +2080,7 @@ function sceneDesk() {
 }
 function sceneBath() {
   const f = S.f, steam = S.steam, o = ((steam - 0.6) * 2.5).toFixed(2);
-  return `<svg viewBox="0 0 1000 600" role="img" aria-label="${A('bathScene')}">
+  return `<svg viewBox="0 0 1000 600" role="group" aria-label="${A('bathScene')}">
   <defs><pattern id="tile" width="50" height="50" patternUnits="userSpaceOnUse"><rect width="50" height="50" fill="#cfd8dc"/><path d="M0 0H50V50" fill="none" stroke="#aab6bb" stroke-width="2"/></pattern></defs>
   <rect width="1000" height="470" fill="url(#tile)"/><rect y="470" width="1000" height="130" fill="#6d7d86"/>
   ${hot('shower', `<rect x="30" y="60" width="250" height="410" fill="#b9c9d0" stroke="#7a8a92" stroke-width="5"/><rect x="40" y="70" width="230" height="390" fill="#e8f3f7" opacity="0.35"/>
@@ -2100,7 +2100,7 @@ function sceneBath() {
 function sceneHall() {
   const f = S.f;
   const doors = [[150, '401'], [290, '402'], [380, '403'], [620, '405'], [710, '406'], [850, '407']];
-  return `<svg viewBox="0 0 1000 600" role="img" aria-label="${A('hallScene')}">
+  return `<svg viewBox="0 0 1000 600" role="group" aria-label="${A('hallScene')}">
   <rect width="1000" height="600" fill="#24182c"/><path d="M0 0 L420 230 L580 230 L1000 0Z" fill="#1b1222"/><path d="M0 600 L420 370 L580 370 L1000 600Z" fill="#5a1f2a"/>
   <path d="M0 0 L420 230 L420 370 L0 600Z" fill="#3a2a40"/><path d="M1000 0 L580 230 L580 370 L1000 600Z" fill="#3a2a40"/>
   ${[0.2, 0.45, 0.7].map((k) => `<ellipse cx="500" cy="${(30 + k * 190).toFixed(0)}" rx="${(60 - k * 50).toFixed(0)}" ry="${(10 - k * 7).toFixed(0)}" fill="#ffe2a0" opacity="0.8"/>`).join('')}
@@ -2434,7 +2434,7 @@ function sceneC2Hall() {
   const leds = Array.from({ length: 9 }, (_, i) => `<circle cx="${850 + (i % 3) * 30}" cy="${255 + Math.floor(i / 3) * 30}" r="9" fill="${p || lo[i] ? '#ffd54a' : '#2a2a2f'}"/>`).join('');
   const snackCols = ['#ffd23f', '#ff8a1f', '#7bd88f', '#c79bff', '#ff7aa8', '#8ad0ff'];
   const snacks = snackCols.map((c, i) => `<rect x="${248 + (i % 2) * 48}" y="${210 + Math.floor(i / 2) * 52}" width="38" height="36" rx="5" fill="${c}"/>`).join('');
-  return `<svg viewBox="0 0 1000 600" role="img" aria-label="${A('c2Scene')}">
+  return `<svg viewBox="0 0 1000 600" role="group" aria-label="${A('c2Scene')}">
   <defs><linearGradient id="cw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${p ? '#2f7a76' : '#1b3236'}"/><stop offset="1" stop-color="${p ? '#245c5a' : '#142428'}"/></linearGradient></defs>
   <rect width="1000" height="470" fill="url(#cw)"/><rect y="470" width="1000" height="130" fill="${p ? '#44585f' : '#252f35'}"/><rect y="462" width="1000" height="10" fill="#10181c"/>
   <rect y="14" width="1000" height="14" fill="#9aaab2"/><rect y="52" width="1000" height="10" fill="#6c7c84"/>${lamp(200)}${lamp(500)}${lamp(800)}
@@ -2453,7 +2453,7 @@ function sceneC2Hall() {
 function sceneLaundry() {
   const machine = (x) => `<rect x="${x}" y="230" width="110" height="240" rx="8" fill="#f1f4f6" stroke="#10181c" stroke-width="5"/><circle cx="${x + 55}" cy="340" r="40" fill="#8ac4de" stroke="#10181c" stroke-width="5"/><circle cx="${x + 55}" cy="340" r="22" fill="#e07a8a"/><rect x="${x + 12}" y="246" width="86" height="22" rx="4" fill="#4a5a64"/><circle cx="${x + 30}" cy="257" r="5" fill="#ffd23f"/>`;
   const clothes = ['#ff6b6b', '#ffd23f', '#6fdca8', '#8ad0ff', '#c79bff'].map((c, i) => `<rect x="${615 + i * 28}" y="${340 - (i % 2) * 14}" width="40" height="44" rx="8" fill="${c}"/>`).join('');
-  return `<svg viewBox="0 0 1000 600" role="img" aria-label="${A('laundryScene')}">
+  return `<svg viewBox="0 0 1000 600" role="group" aria-label="${A('laundryScene')}">
   <defs><pattern id="ltile" width="50" height="50" patternUnits="userSpaceOnUse"><rect width="50" height="50" fill="#37a79a"/><path d="M0 0H50V50" fill="none" stroke="#2a8a80" stroke-width="2"/></pattern></defs>
   <rect width="1000" height="470" fill="url(#ltile)"/><rect y="470" width="1000" height="130" fill="#5c6f78"/><rect y="40" width="1000" height="14" fill="#a8b8c0"/>
   ${hot('washer', `${machine(30)}${machine(160)}${machine(290)}`)}
@@ -2465,7 +2465,7 @@ function sceneLaundry() {
 }
 function sceneRecep() {
   const boxes = Array.from({ length: 12 }, (_, i) => `<rect x="${58 + (i % 4) * 50}" y="${120 + Math.floor(i / 4) * 66}" width="44" height="58" fill="#2a1418" stroke="#d9a74a" stroke-width="3"/>${[1, 3, 4, 8, 10].includes(i) ? `<rect x="${62 + (i % 4) * 50}" y="${150 + Math.floor(i / 4) * 66}" width="36" height="24" fill="#efe6d2" transform="rotate(${i % 2 ? -6 : 5} ${80 + (i % 4) * 50} ${162 + Math.floor(i / 4) * 66})"/>` : ''}`).join('');
-  return `<svg viewBox="0 0 1000 600" role="img" aria-label="${A('recepScene')}">
+  return `<svg viewBox="0 0 1000 600" role="group" aria-label="${A('recepScene')}">
   <defs><pattern id="rwp" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="#7a2a3a"/><path d="M20 4 l6 16 -6 16 -6 -16z" fill="#8a3446"/></pattern></defs>
   <rect width="1000" height="470" fill="url(#rwp)"/><rect y="400" width="1000" height="70" fill="#4a2a18"/><rect y="470" width="1000" height="130" fill="#2c3a4a"/>
   <circle cx="500" cy="90" r="120" fill="#ffd58a" opacity="0.12"/>
@@ -2480,7 +2480,7 @@ function sceneRecep() {
 function sceneLift() {
   const f = S.f, slots = [['M', 160], ['5', 215], ['4', 270], ['3', 325], ['2', 380], ['1', 435]];
   const btns = slots.map(([n, y]) => n === '4' ? hot('liftsock', `<circle cx="740" cy="${y}" r="24" fill="${f.btnPlaced ? '#d9a74a' : '#0b0910'}" stroke="#10181c" stroke-width="4"/>${f.btnPlaced ? `<text x="740" y="${y + 8}" text-anchor="middle" font-family="Saira Stencil One, Saira Semi Condensed, sans-serif" font-weight="800" font-size="24" fill="#2a1a10">4</text>` : `<text x="780" y="${y + 6}" font-family="Saira Stencil One, Saira Semi Condensed, sans-serif" font-weight="800" font-size="16" fill="#a99cb5">4</text>`}`) : `<circle cx="740" cy="${y}" r="24" fill="#d9a74a" stroke="#10181c" stroke-width="4"/><text x="740" y="${y + 8}" text-anchor="middle" font-family="Saira Stencil One, Saira Semi Condensed, sans-serif" font-weight="800" font-size="24" fill="#2a1a10">${n}</text>`).join('');
-  return `<svg viewBox="0 0 1000 600" role="img" aria-label="${A('liftScene')}">
+  return `<svg viewBox="0 0 1000 600" role="group" aria-label="${A('liftScene')}">
   <defs><linearGradient id="lw" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9a7a2e"/><stop offset="0.5" stop-color="#e0bd62"/><stop offset="1" stop-color="#9a7a2e"/></linearGradient></defs>
   <rect width="1000" height="600" fill="url(#lw)"/><rect y="500" width="1000" height="100" fill="#3a2a20"/><rect y="0" width="1000" height="40" fill="#fff3b0" opacity="0.5"/>
   <rect x="380" y="120" width="230" height="300" rx="6" fill="#cfe1e8" stroke="#6b5424" stroke-width="8"/><path d="M390 130 L500 130 L390 250Z" fill="#fff" opacity="0.3"/>
@@ -2765,7 +2765,7 @@ function pipeSvg(m, lit) {
 function sceneC3Hall() {
   const f = S.f;
   const frames = Array.from({ length: 9 }, (_, i) => `<g transform="translate(${262 + (i % 3) * 58} ${118 + Math.floor(i / 3) * 74}) scale(0.5)">${portrait(i)}</g>`).join('');
-  return `<svg viewBox="0 0 1000 600" role="img" aria-label="${A('c3Scene')}">
+  return `<svg viewBox="0 0 1000 600" role="group" aria-label="${A('c3Scene')}">
   <defs><pattern id="ewp" width="44" height="44" patternUnits="userSpaceOnUse"><rect width="44" height="44" fill="#1d3a4a"/><path d="M22 6 l8 16 -8 16 -8 -16z" fill="#244657"/><circle cx="0" cy="0" r="3" fill="#d9a74a" opacity="0.5"/></pattern>
   <radialGradient id="lglow3" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#ffd58a" stop-opacity="0.5"/><stop offset="1" stop-color="#ffd58a" stop-opacity="0"/></radialGradient></defs>
   <rect width="1000" height="470" fill="url(#ewp)"/><rect y="440" width="1000" height="30" fill="#5d3f2a"/><rect y="470" width="1000" height="130" fill="#3a1a24"/>
@@ -2786,7 +2786,7 @@ function sceneC3Hall() {
 }
 function sceneOffice() {
   const f = S.f;
-  return `<svg viewBox="0 0 1000 600" role="img" aria-label="${A('officeScene')}">
+  return `<svg viewBox="0 0 1000 600" role="group" aria-label="${A('officeScene')}">
   <defs><pattern id="wood3" width="60" height="470" patternUnits="userSpaceOnUse"><rect width="60" height="470" fill="#6b3a1e"/><rect width="4" height="470" fill="#4a2512"/><path d="M20 0 q10 120 0 240 t0 230" fill="none" stroke="#7a4626" stroke-width="3"/></pattern></defs>
   <rect width="1000" height="470" fill="url(#wood3)"/><rect y="470" width="1000" height="130" fill="#2c4a3a"/><rect y="462" width="1000" height="10" fill="#2a1408"/>
   ${hot('window', `<rect x="300" y="50" width="330" height="200" fill="#16213f" stroke="#2a1408" stroke-width="10"/><circle cx="570" cy="100" r="26" fill="#fff3b0"/><circle cx="582" cy="92" r="24" fill="#16213f"/>
@@ -2812,7 +2812,7 @@ function sceneArchive() {
   const mini = P.t.map((x, i) => { const m = rotN(x.m, x.r), cx = 410 + (i % 4) * 50, cy = 278 + Math.floor(i / 4) * 40, lit = tr.lit.includes(i), col = lit ? '#6fdca8' : '#5a6a7a', e = { 1: [0, -20], 2: [25, 0], 4: [0, 20], 8: [-25, 0] };
     return [1, 2, 4, 8].filter((b) => m & b).map((b) => `<line x1="${cx}" y1="${cy}" x2="${cx + e[b][0]}" y2="${cy + e[b][1]}" stroke="${col}" stroke-width="8"/>`).join('') + `<circle cx="${cx}" cy="${cy}" r="6" fill="${col}"/>`; }).join('');
   const racks = [40, 130, 220].map((x, k) => `<rect x="${x}" y="90" width="80" height="380" fill="#1a2438" stroke="#0b0910" stroke-width="4"/>${Array.from({ length: 12 }, (_, j) => `<rect x="${x + 8}" y="${102 + j * 30}" width="64" height="22" fill="#24324a"/><circle class="${(j + k) % 3 ? '' : 'blink'}" cx="${x + 18}" cy="${113 + j * 30}" r="4" fill="${['#6fdca8', '#ffd23f', '#ff5a4e', '#8ad0ff'][(j * 3 + k) % 4]}"/>`).join('')}`).join('');
-  return `<svg viewBox="0 0 1000 600" role="img" aria-label="${A('archScene')}">
+  return `<svg viewBox="0 0 1000 600" role="group" aria-label="${A('archScene')}">
   <rect width="1000" height="470" fill="#0e1a2e"/><rect y="470" width="1000" height="130" fill="#1a2a40"/>${Array.from({ length: 10 }, (_, i) => `<line x1="${i * 110}" y1="470" x2="${i * 110 - 60}" y2="600" stroke="#24364f" stroke-width="3"/>`).join('')}
   <rect y="0" width="1000" height="26" fill="#2f6aff" opacity="0.35"/>
   ${hot('racks', racks)}
@@ -3038,7 +3038,7 @@ function sceneLaundry4() {
     return hot('wm' + (i + 1), `<rect x="${x}" y="250" width="116" height="190" rx="10" fill="#e9eef2" stroke="#10181c" stroke-width="5"/><rect x="${x + 10}" y="262" width="96" height="22" rx="4" fill="#c9d3da"/><circle cx="${x + 86}" cy="273" r="7" fill="#8a949a"/>
       <text x="${x + 24}" y="280" font-family="Saira Semi Condensed, sans-serif" font-weight="800" font-size="18" fill="#10181c">${i + 1}</text>
       <circle cx="${x + 58}" cy="355" r="42" fill="#5b6b75" stroke="#10181c" stroke-width="5"/><circle cx="${x + 58}" cy="355" r="32" fill="${FABCOL[fb]}" opacity="0.92"/><path d="M${x + 40} 340 q18 -14 36 0" stroke="#fff" stroke-width="4" fill="none" opacity="0.5"/>`); }).join('');
-  return `<svg viewBox="0 0 1000 600" role="img" aria-label="${A('washScene4')}">
+  return `<svg viewBox="0 0 1000 600" role="group" aria-label="${A('washScene4')}">
   <defs><pattern id="tile4" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="#cfd8d2"/><path d="M0 0 H40 V40" fill="none" stroke="#aebbb3" stroke-width="2"/></pattern></defs>
   <rect width="1000" height="460" fill="url(#tile4)"/><rect y="440" width="1000" height="20" fill="#7f8c86"/><rect y="460" width="1000" height="140" fill="#6d5a4a"/>
   <path d="M0 470 H1000" stroke="#5a483a" stroke-width="4"/><circle cx="560" cy="80" r="24" fill="#fff6c8" opacity="0.9"/><path d="M560 0 V56" stroke="#10181c" stroke-width="4"/>
@@ -3056,7 +3056,7 @@ function sceneBoiler() {
   const vx = [430, 510, 590, 670];
   const valves = S.valves.map((v, i) => `<g><rect x="${vx[i] - 4}" y="300" width="8" height="40" fill="#8a949a"/><circle cx="${vx[i]}" cy="292" r="26" fill="none" stroke="${S.vopen[i] ? '#3fae6a' : '#c0392b'}" stroke-width="7"/><path d="M${vx[i] - 26} 292 h52 M${vx[i]} 266 v52" stroke="${S.vopen[i] ? '#3fae6a' : '#c0392b'}" stroke-width="5"/><text x="${vx[i]}" y="${on ? 252 : 252}" text-anchor="middle" font-family="Saira Semi Condensed, sans-serif" font-weight="800" font-size="20" fill="${on ? '#ffd23f' : '#4a4a4a'}">${v}</text></g>`).join('');
   const pr = S.valves.reduce((a, v, i) => a + (S.vopen[i] ? v : 0), 0), maxP = S.valves.reduce((a, v) => a + v, 0), ang = (p) => -120 + 240 * (p / Math.max(1, maxP));
-  return `<svg viewBox="0 0 1000 600" role="img" aria-label="${A('boilerScene')}">
+  return `<svg viewBox="0 0 1000 600" role="group" aria-label="${A('boilerScene')}">
   <rect width="1000" height="470" fill="${on ? '#3a3330' : '#141110'}"/><rect y="470" width="1000" height="130" fill="${on ? '#2a2420' : '#0c0a09'}"/>
   <path d="M0 90 H1000 M0 120 H1000" stroke="${on ? '#6b5a4a' : '#2a2420'}" stroke-width="14"/>
   ${hot('goLaundry', `<rect x="20" y="150" width="150" height="300" fill="${on ? '#4a5a62' : '#1e2428'}" stroke="#10181c" stroke-width="6"/><circle cx="148" cy="300" r="8" fill="#d9a74a"/><text x="95" y="140" text-anchor="middle" font-family="Saira Semi Condensed, sans-serif" font-weight="600" font-size="20" fill="#fff">${W('toLaundry')}</text>`)}
@@ -3073,7 +3073,7 @@ function sceneBoiler() {
 function sceneRecords() {
   const f = S.f;
   const books = S.years.map((y, i) => `<g><rect x="${120 + i * 34}" y="${f.shelfOpen && y === S.year && f.bookTaken ? 300 : 210}" width="28" height="${f.shelfOpen && y === S.year && f.bookTaken ? 0 : 110}" fill="${['#7a2a3a', '#2f6a9a', '#3c8a66', '#9a6a2a'][i % 4]}" stroke="#10181c" stroke-width="2"/><text x="${134 + i * 34}" y="350" text-anchor="middle" font-family="Saira Semi Condensed, sans-serif" font-weight="700" font-size="11" data-max="14" fill="#d9a74a">${y}</text></g>`).join('');
-  return `<svg viewBox="0 0 1000 600" role="img" aria-label="${A('recordsScene')}">
+  return `<svg viewBox="0 0 1000 600" role="group" aria-label="${A('recordsScene')}">
   <rect width="1000" height="470" fill="#20262c"/><rect y="470" width="1000" height="130" fill="#15191d"/>
   ${hot('shelf', `<rect x="100" y="180" width="430" height="190" fill="#3a2a1e" stroke="#10181c" stroke-width="6"/>${books}<rect x="108" y="190" width="414" height="172" fill="${f.shelfOpen ? '#9fd4ff' : '#cfe8f5'}" opacity="${f.shelfOpen ? 0.05 : 0.28}" stroke="#cfe8f5" stroke-width="2"/>`)}
   ${hot('term4', `<rect x="580" y="250" width="160" height="120" rx="10" fill="#c9bfa4" stroke="#10181c" stroke-width="5"/><rect x="596" y="264" width="128" height="80" fill="#0b2a12"/><text x="606" y="290" font-family="Spline Sans Mono, monospace" font-size="14" fill="#5dff8f">${f.termOk4 ? 'OK ' + S.year : W('yearQ') + ' _'}</text><rect x="560" y="370" width="200" height="40" rx="6" fill="#a99f86" stroke="#10181c" stroke-width="4"/>`)}
@@ -3195,7 +3195,7 @@ function sceneGarden5() {
   const beds = S.beds.map((c, i) => { const x = 60 + i * 150, n = S.count[c];
     const fl = Array.from({ length: n }, (_, k) => `<g transform="translate(${x + 18 + (k % 5) * 22} ${395 + Math.floor(k / 5) * 26})"><path d="M0 0 v18" stroke="#3fae6a" stroke-width="3"/><circle r="8" fill="${COL5[c]}" stroke="#2a1a10" stroke-width="2"/><circle r="3" fill="#ffd23f"/></g>`).join('');
     return hot('bed5' + 'abcd'[i], `<rect x="${x}" y="380" width="130" height="70" rx="10" fill="#6b4a2a" stroke="#3a2a1a" stroke-width="4"/>${fl}`); }).join('');
-  return `<svg viewBox="0 0 1000 600" role="img" aria-label="${A('gardenScene5')}">
+  return `<svg viewBox="0 0 1000 600" role="group" aria-label="${A('gardenScene5')}">
   <rect width="1000" height="360" fill="#bfe3ff"/><circle cx="470" cy="80" r="46" fill="#ffd58a" opacity="0.9"/><rect y="340" width="1000" height="260" fill="#5fae5a"/><g fill="#3f8f4a" stroke="#2a5a30" stroke-width="3"><circle cx="700" cy="470" r="38"/><circle cx="750" cy="455" r="44"/><circle cx="805" cy="475" r="34"/><circle cx="920" cy="500" r="40"/></g><path d="M640 540 q60 -20 120 0 t120 0" stroke="#e8e0c8" stroke-width="18" fill="none" stroke-linecap="round" opacity="0.6"/>
   <rect x="560" y="120" width="440" height="240" fill="#d8cfc0" stroke="#6b5f4a" stroke-width="5"/><rect x="600" y="160" width="110" height="80" fill="#ffe9a8" stroke="#6b5f4a" stroke-width="4"/>
   ${hot('kdoor5', `<rect x="790" y="190" width="110" height="170" fill="${f.kdoor ? '#0b0910' : '#7a4a2a'}" stroke="#3a2a1a" stroke-width="5"/><circle cx="880" cy="280" r="7" fill="#d9a74a"/><text x="845" y="182" text-anchor="middle" font-family="Saira Semi Condensed, sans-serif" font-weight="700" font-size="18" fill="#2a1a10">${W('toKitchen5')}</text>`)}
@@ -3206,7 +3206,7 @@ function sceneGarden5() {
 }
 function sceneKitchen5() {
   const f = S.f;
-  return `<svg viewBox="0 0 1000 600" role="img" aria-label="${A('kitchenScene5')}">
+  return `<svg viewBox="0 0 1000 600" role="group" aria-label="${A('kitchenScene5')}">
   <rect width="1000" height="470" fill="#dfe6e8"/><path d="M0 0 H1000 V40 H0Z" fill="#c9d3d6"/><path d="M280 70 H660" stroke="#5b6b75" stroke-width="6"/>${[320, 400, 480, 560, 620].map((x, i) => `<path d="M${x} 70 v${20 + i % 2 * 14}" stroke="#5b6b75" stroke-width="3"/><circle cx="${x}" cy="${110 + i % 2 * 14}" r="${18 + (i * 7) % 12}" fill="#b0603a" stroke="#10181c" stroke-width="3"/>`).join('')}<rect y="440" width="1000" height="160" fill="#7f8c86"/><path d="M0 440 H1000" stroke="#5b6b75" stroke-width="6"/>
   ${hot('goGarden5', `<rect x="20" y="170" width="120" height="270" fill="#7a4a2a" stroke="#3a2a1a" stroke-width="5"/><text x="80" y="160" text-anchor="middle" font-family="Saira Semi Condensed, sans-serif" font-weight="600" font-size="18" fill="#10181c">${W('toGarden5')}</text>`)}
   ${hot('book5', `<rect x="170" y="300" width="90" height="20" fill="#6b4a2a"/><path d="M175 300 l40 -12 l40 12 l-40 8z" fill="#efe6d2" stroke="#6b5f4a" stroke-width="3"/><rect x="185" y="320" width="60" height="120" fill="#a99f86"/>`)}
@@ -3217,7 +3217,7 @@ function sceneKitchen5() {
   </svg>`;
 }
 function sceneLobby5() {
-  return `<svg viewBox="0 0 1000 600" role="img" aria-label="${A('lobbyScene5')}">
+  return `<svg viewBox="0 0 1000 600" role="group" aria-label="${A('lobbyScene5')}">
   <rect width="1000" height="470" fill="#4a2a3a"/><rect y="470" width="1000" height="130" fill="#2a1a24"/><circle cx="500" cy="200" r="220" fill="#ffd58a" opacity="0.12"/><rect x="330" y="60" width="340" height="150" rx="8" fill="#3a1a2a" stroke="#d9a74a" stroke-width="4"/>${Array.from({ length: 12 }, (_, i) => { const x = 360 + (i % 6) * 56, y = 95 + Math.floor(i / 6) * 60, empty = i === 11; return `<circle cx="${x}" cy="${y}" r="4" fill="#d9a74a"/>${empty ? `<text x="${x}" y="${y + 34}" text-anchor="middle" font-family="Spline Sans Mono, monospace" font-size="13" fill="#d9a74a">405</text>` : `<path d="M${x} ${y} v16" stroke="#d9a74a" stroke-width="3"/><circle cx="${x}" cy="${y + 22}" r="7" fill="none" stroke="#d9a74a" stroke-width="3"/>`}`; }).join('')}
   ${hot('chair5', `<rect x="640" y="250" width="90" height="120" rx="12" fill="#7a2a3a" stroke="#10181c" stroke-width="5"/><rect x="636" y="360" width="98" height="20" fill="#5a1a2a"/>`)}
   ${hot('desk5', `<rect x="230" y="330" width="540" height="140" fill="#6b4a2a" stroke="#2a1a10" stroke-width="6"/><rect x="230" y="320" width="540" height="20" fill="#d9a74a"/><text x="500" y="420" text-anchor="middle" font-family="Saira Stencil One, Saira Semi Condensed, sans-serif" font-weight="800" font-size="30" fill="#d9a74a">${W('desk5')}</text>${S.done ? '<circle cx="500" cy="306" r="14" fill="#d9a74a"/>' : ''}`)}
@@ -3300,7 +3300,7 @@ function clock6(cx, cy, r) {
 }
 function sceneRoom6() {
   const f = S.f;
-  return `<svg viewBox="0 0 1000 600" role="img" aria-label="${A('roomScene6')}">
+  return `<svg viewBox="0 0 1000 600" role="group" aria-label="${A('roomScene6')}">
   <rect width="1000" height="470" fill="#5a4a6a"/><rect y="470" width="1000" height="130" fill="#3a2a3a"/><path d="M0 470 H1000" stroke="#2a1a2a" stroke-width="6"/>
   ${hot('door6', `<rect x="30" y="180" width="120" height="290" fill="#7a4a2a" stroke="#2a1a10" stroke-width="5"/><text x="90" y="225" text-anchor="middle" font-family="Saira Stencil One, Saira Semi Condensed, sans-serif" font-weight="800" font-size="26" fill="#d9a74a">${W('door6')}</text><rect x="118" y="300" width="22" height="34" rx="4" fill="#10181c"/><circle cx="129" cy="310" r="4" fill="${f.lit ? '#5dff8f' : '#e8453c'}"/>`)}
   ${hot('panel6', `<rect x="165" y="270" width="44" height="64" rx="6" fill="#d8cfc0" stroke="#2a1a10" stroke-width="4"/>${[0, 1, 2].map((r) => `<rect x="174" y="${280 + r * 16}" width="26" height="9" rx="3" fill="${f.lit ? '#ffd23f' : f.power ? '#8a7a4a' : '#6b5f4a'}"/>`).join('')}<text x="187" y="262" text-anchor="middle" font-family="Saira Semi Condensed, sans-serif" font-weight="800" font-size="14" fill="#efe6d2">${W('panel6')}</text>`)}
@@ -3315,7 +3315,7 @@ function sceneRoom6() {
 }
 function sceneBath6() {
   const f = S.f, kg = t('kg6', S.z + (f.caseOnScale ? S.w : 0));
-  return `<svg viewBox="0 0 1000 600" role="img" aria-label="${A('bathScene6')}">
+  return `<svg viewBox="0 0 1000 600" role="group" aria-label="${A('bathScene6')}">
   <rect width="1000" height="470" fill="#cfe3e6"/>${Array.from({ length: 10 }, (_, i) => `<path d="M${i * 100} 0 V470" stroke="#b5ccd0" stroke-width="3"/>`).join('')}<rect y="470" width="1000" height="130" fill="#e9e4da"/>
   ${hot('sink6', `<rect x="140" y="90" width="160" height="130" rx="10" fill="#9ab8c8" stroke="#8a949a" stroke-width="6"/><path d="M120 300 h200 l-24 50 h-152z" fill="#fff" stroke="#8a949a" stroke-width="5"/><rect x="212" y="350" width="16" height="120" fill="#c0c8cc"/><path d="M220 270 v-24 h22" stroke="#8a949a" stroke-width="6" fill="none"/>`)}
   ${hot('towel6', `<path d="M400 200 H560" stroke="#8a949a" stroke-width="8"/><rect x="420" y="204" width="120" height="170" rx="6" fill="#f4f1ea" stroke="#b5a98a" stroke-width="4"/><path d="M420 340 H540" stroke="#d9a74a" stroke-width="6"/>${f.note_towel6n ? '' : '<rect x="462" y="250" width="36" height="28" fill="#ffe9a8" stroke="#6b5f4a" stroke-width="2"/>'}`)}
@@ -3421,7 +3421,7 @@ const wireTaps7 = () => Object.keys(S.want).map((i) => { const k = Math.min(...S
 function pigeon7(x, y, s = 1) { return `<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="0" cy="0" rx="16" ry="11" fill="#8a949a" stroke="#2a2a2a" stroke-width="2.5"/><circle cx="12" cy="-10" r="7" fill="#6b7880" stroke="#2a2a2a" stroke-width="2.5"/><path d="M18 -10 l7 2 l-7 2z" fill="#e8a33d"/><circle cx="13" cy="-11" r="1.6" fill="#e8453c"/><path d="M8 -4 q-6 4 -2 8" stroke="#3fae6a" stroke-width="3" fill="none"/></g>`; }
 function sceneRoof7() {
   const f = S.f;
-  return `<svg viewBox="0 0 1000 600" role="img" aria-label="${A('roofScene7')}">
+  return `<svg viewBox="0 0 1000 600" role="group" aria-label="${A('roofScene7')}">
   <rect width="1000" height="420" fill="#a9d4f0"/><circle cx="150" cy="80" r="40" fill="#ffe9a8"/><path d="M0 330 h80 v-60 h50 v60 h60 v-100 h40 v100 h90 v-40 h70 v40 h610 v90 H0Z" fill="#9aa8b8" opacity="0.6"/><rect y="420" width="1000" height="180" fill="#6b6b75"/><path d="M0 420 H1000" stroke="#3a3a44" stroke-width="6"/>
   ${hot('gate7', `<rect x="20" y="250" width="150" height="190" fill="none" stroke="#2a2a2a" stroke-width="8"/>${[45, 70, 95, 120, 145].map((x) => `<path d="M${x} 250 V440" stroke="#2a2a2a" stroke-width="5"/>`).join('')}<rect x="80" y="330" width="26" height="30" rx="4" fill="#d9a74a" stroke="#6b4a10" stroke-width="3"/><text x="95" y="238" text-anchor="middle" font-family="Saira Semi Condensed, sans-serif" font-weight="800" font-size="16" fill="#2a1a10">${W('gate7')}</text>${f.lit ? '' : [40, 75, 110, 145].map((x, k) => pigeon7(x, 238 + (k % 2) * 4, k % 2 ? -1 : 1)).join('') + pigeon7(70, 300) + pigeon7(130, 380, -1)}`)}
   ${f.lit && !f.keyTaken ? hot('key7', `<circle cx="215" cy="520" r="26" fill="#ffd23f" opacity="0.25"/><path d="M200 520 h22 m-6 0 v8 m-6 -8 v6" stroke="#d9a74a" stroke-width="5" fill="none"/><circle cx="196" cy="520" r="8" fill="none" stroke="#d9a74a" stroke-width="5"/><ellipse cx="250" cy="540" rx="10" ry="4" fill="#c0c8cc"/><ellipse cx="180" cy="548" rx="8" ry="3" fill="#c0c8cc"/>`) : ''}
@@ -3437,7 +3437,7 @@ function sceneRoof7() {
 }
 function sceneSign7() {
   const f = S.f;
-  return `<svg viewBox="0 0 1000 600" role="img" aria-label="${A('signScene7')}">
+  return `<svg viewBox="0 0 1000 600" role="group" aria-label="${A('signScene7')}">
   <rect width="1000" height="600" fill="#7fa8c8"/><rect y="470" width="1000" height="130" fill="#5a5a64"/>
   ${[100, 300, 500, 700, 900].map((x) => `<path d="M${x} 470 V120" stroke="#3a3a44" stroke-width="10"/>`).join('')}<path d="M40 180 H960 M40 330 H960" stroke="#3a3a44" stroke-width="8"/>
   <g transform="translate(1000 0) scale(-1 1)"><text x="500" y="300" text-anchor="middle" font-family="Saira Stencil One, Saira Semi Condensed, sans-serif" font-weight="900" font-size="128" fill="${f.lit ? '#ff4a3d' : '#4a4a54'}" stroke="${f.lit ? '#ffd0c0' : '#2a2a2a'}" stroke-width="4" ${f.lit ? 'style="filter:drop-shadow(0 0 14px #ff4a3d)"' : ''}>GRAND</text><text x="500" y="440" text-anchor="middle" font-family="Saira Stencil One, Saira Semi Condensed, sans-serif" font-weight="900" font-size="128" fill="${f.lit ? '#ff4a3d' : '#4a4a54'}" stroke="${f.lit ? '#ffd0c0' : '#2a2a2a'}" stroke-width="4">PARADOX</text></g>
@@ -3540,7 +3540,7 @@ function sceneLobby8() {
   const f = S.f;
   const plan = f.planDone ? '<rect x="190" y="130" width="100" height="160" fill="#3a2a1a"/><circle cx="240" cy="230" r="10" fill="#d9a74a" opacity="0.5"/>'
     : S.board.map((v, i) => v === '0' ? '' : `<rect x="${192 + (i % 3) * 32}" y="${150 + Math.floor(i / 3) * 44}" width="30" height="42" fill="#efe6d2" stroke="#6b5f4a" stroke-width="2"/><text x="${207 + (i % 3) * 32}" y="${178 + Math.floor(i / 3) * 44}" text-anchor="middle" font-family="Saira Stencil One, Saira Semi Condensed, sans-serif" font-weight="800" font-size="20" fill="#2a1a10">${v}</text>`).join('');
-  return `<svg viewBox="0 0 1000 600" role="img" aria-label="${A('lobbyScene8')}">
+  return `<svg viewBox="0 0 1000 600" role="group" aria-label="${A('lobbyScene8')}">
   <rect width="1000" height="470" fill="#efe2c8"/>${Array.from({ length: 20 }, (_, i) => `<rect x="${i * 50}" y="470" width="50" height="130" fill="${i % 2 ? '#c9b48a' : '#e9dcc0'}"/>`).join('')}<path d="M0 470 H1000" stroke="#8a6a4a" stroke-width="6"/>
   ${hot('door8', `<rect x="20" y="180" width="130" height="290" fill="#cfe7f2" stroke="#8a6a4a" stroke-width="6"/><path d="M85 180 V470 M20 325 H150" stroke="#8a6a4a" stroke-width="5"/><path d="M40 200 l30 30 M100 200 l30 30" stroke="#fff" stroke-width="4" opacity="0.7"/>`)}
   ${hot('plan8', `<rect x="180" y="110" width="120" height="190" fill="#3a2a1a" stroke="#d9a74a" stroke-width="7"/>${plan}${f.frameOpen || f.planDone ? '' : '<rect x="186" y="116" width="108" height="178" fill="#bfe3ff" opacity="0.35"/>'}`)}
@@ -3552,7 +3552,7 @@ function sceneLobby8() {
 }
 function sceneLounge8() {
   const f = S.f;
-  return `<svg viewBox="0 0 1000 600" role="img" aria-label="${A('loungeScene8')}">
+  return `<svg viewBox="0 0 1000 600" role="group" aria-label="${A('loungeScene8')}">
   <rect width="1000" height="470" fill="#5a3a2a"/>${Array.from({ length: 10 }, (_, i) => `<path d="M${i * 100 + 50} 0 V470" stroke="#4a2a1a" stroke-width="4"/>`).join('')}<rect y="470" width="1000" height="130" fill="#3a1a1a"/>
   ${hot('piano8', `<rect x="100" y="230" width="300" height="200" rx="8" fill="#1a1010" stroke="#000" stroke-width="5"/><rect x="110" y="330" width="280" height="40" fill="#f4f1ea"/>${Array.from({ length: 13 }, (_, i) => `<path d="M${110 + i * 21.5} 330 V370" stroke="#2a2a2a" stroke-width="2"/>`).join('')}${[1, 2, 4, 5, 6, 8, 9, 11, 12].map((i) => `<rect x="${104 + i * 21.5}" y="330" width="12" height="24" fill="#1a1010"/>`).join('')}<rect x="120" y="440" width="260" height="30" fill="${f.piano ? '#2a1a10' : '#3a2a2a'}" stroke="#000" stroke-width="4"/><path d="M140 250 h60 v50 h-60z" fill="#efe6d2" opacity="0.7"/>`)}
   ${hot('chair8', `<rect x="450" y="340" width="110" height="110" rx="20" fill="#3f7a4a" stroke="#1a2a1a" stroke-width="5"/><rect x="440" y="380" width="130" height="60" rx="14" fill="#4f8f5a" stroke="#1a2a1a" stroke-width="5"/>`)}
@@ -3638,7 +3638,7 @@ function sceneHall13() {
   const f = S.f;
   const doors = DOORS9.map((n, k) => { const x = 30 + k * 160, open = f.closet && n === S.door;
     return hot('d' + n, `<rect x="${x}" y="170" width="120" height="260" fill="${open ? '#0b0910' : '#5a3a2a'}" stroke="#2a1a10" stroke-width="5"/>${open ? `<rect x="${x + 10}" y="200" width="100" height="10" fill="#efe6d2"/><rect x="${x + 14}" y="230" width="40" height="30" fill="#e9dcc0"/>` : `<rect x="${x + 14}" y="190" width="92" height="100" fill="none" stroke="#3a2a1a" stroke-width="4"/><circle cx="${x + 100}" cy="320" r="7" fill="#d9a74a"/>`}<rect x="${x + 30}" y="146" width="60" height="22" rx="4" fill="#d9a74a"/><text x="${x + 60}" y="163" text-anchor="middle" font-family="Saira Stencil One, Saira Semi Condensed, sans-serif" font-weight="800" font-size="16" fill="#2a1a10">${n}</text>`); }).join('');
-  return `<svg viewBox="0 0 1000 600" role="img" aria-label="${A('hallScene13')}">
+  return `<svg viewBox="0 0 1000 600" role="group" aria-label="${A('hallScene13')}">
   <rect width="1000" height="440" fill="#2f4a3a"/>${Array.from({ length: 25 }, (_, i) => `<circle cx="${20 + i * 40}" cy="${60 + (i % 2) * 30}" r="4" fill="#3f5a4a"/>`).join('')}<rect y="440" width="1000" height="160" fill="#4a2a2a"/><path d="M0 440 H1000" stroke="#2a1a1a" stroke-width="6"/><path d="M60 600 L400 440 H600 L940 600" fill="#6b2a2a" opacity="0.6"/>
   ${[110, 430, 750].map((x) => `<path d="M${x + 60} 60 v40" stroke="#d9a74a" stroke-width="4"/><path d="M${x + 48} 100 h24 l-4 24 h-16z" fill="#ffd58a"/><circle cx="${x + 60}" cy="112" r="26" fill="#ffd58a" opacity="0.18"/>`).join('')}
   ${doors}
@@ -3649,7 +3649,7 @@ function sceneHall13() {
 }
 function sceneEnd13() {
   const f = S.f, back = !f.wound;
-  return `<svg viewBox="0 0 1000 600" role="img" aria-label="${A('endScene13')}">
+  return `<svg viewBox="0 0 1000 600" role="group" aria-label="${A('endScene13')}">
   <rect width="1000" height="460" fill="#2f4a3a"/>${Array.from({ length: 60 }, (_, i) => `<path transform="translate(${20 + (i % 15) * 66} ${36 + Math.floor(i / 15) * 100})" d="M4 9a4 4 0 1 1 0 .1M8 9h11M15 9v4M19 9v3" fill="none" stroke="#3f5a4a" stroke-width="2.2" stroke-linecap="round"/>`).join('')}<rect y="460" width="1000" height="140" fill="#4a2a2a"/>
   ${hot('clock13', `<rect x="140" y="90" width="150" height="380" rx="10" fill="#6b3a2a" stroke="#2a1a10" stroke-width="6"/><circle cx="215" cy="170" r="52" fill="#efe6d2" stroke="#d9a74a" stroke-width="6"/>${Array.from({ length: 12 }, (_, i) => { const a = i * Math.PI / 6; return `<circle cx="${(215 + Math.sin(a) * 42).toFixed(1)}" cy="${(170 - Math.cos(a) * 42).toFixed(1)}" r="3" fill="#2a1a10"/>`; }).join('')}<path d="M215 170 L${back ? 190 : 215} ${back ? 150 : 128} M215 170 L${back ? 245 : 241} ${back ? 186 : 170}" stroke="#2a1a10" stroke-width="5" stroke-linecap="round"/><rect x="175" y="250" width="80" height="190" fill="#2a1a10"/><path d="M215 255 V400" stroke="#d9a74a" stroke-width="4"/><circle cx="215" cy="410" r="18" fill="#d9a74a"/>${back ? '<text x="215" y="80" text-anchor="middle" font-family="Saira Semi Condensed, sans-serif" font-weight="800" font-size="22" fill="#ffd58a">↺</text>' : ''}`)}
   ${f.wound ? hot('door1313', `<rect x="420" y="170" width="140" height="290" fill="#3a1a2a" stroke="#d9a74a" stroke-width="6"/><rect x="455" y="140" width="70" height="26" rx="4" fill="#d9a74a"/><text x="490" y="160" text-anchor="middle" font-family="Saira Stencil One, Saira Semi Condensed, sans-serif" font-weight="800" font-size="18" fill="#2a1a10">${W('door1313')}</text>${[0, 1, 2, 3].map((k) => `<circle cx="${448 + k * 28}" cy="320" r="11" fill="#d9a74a" stroke="#2a1a10" stroke-width="3"/>`).join('')}`) : hot('wall13', `<rect x="420" y="170" width="140" height="290" fill="#000" opacity="0.001"/>`)}
@@ -3736,7 +3736,7 @@ function room10(past) {
   const win = past
     ? `<rect x="660" y="120" width="200" height="210" fill="#8a6a4a"/><rect x="660" y="250" width="200" height="80" fill="#5a3a1a"/>${f.planted ? '<path d="M740 268 q20 -24 40 0z" fill="#3a2a1a"/><path d="M760 262 v-16 m0 6 q8 -8 14 -2" stroke="#3fae6a" stroke-width="3" fill="none"/>' : ''}<rect x="690" y="190" width="40" height="24" fill="#b0603a" stroke="#5a2a1a" stroke-width="2"/>`
     : `<rect x="660" y="120" width="200" height="210" fill="#bfe3ff"/>${f.planted ? '<svg x="660" y="120" width="200" height="210" viewBox="660 120 200 210"><rect x="735" y="200" width="50" height="130" fill="#6b4a2a"/><circle cx="700" cy="170" r="60" fill="#3f8f4a"/><circle cx="790" cy="140" r="70" fill="#4f9f5a"/><circle cx="830" cy="220" r="50" fill="#3f8f4a"/>' + (f.keyTaken ? '' : '<ellipse cx="760" cy="260" rx="10" ry="14" fill="#2a1a10"/>') + '</svg>' : '<rect x="660" y="260" width="200" height="70" fill="#9aa0a6"/>'}`;
-  return `<svg viewBox="0 0 1000 600" role="img" aria-label="${A(past ? 'pastScene10' : 'nowScene10')}">
+  return `<svg viewBox="0 0 1000 600" role="group" aria-label="${A(past ? 'pastScene10' : 'nowScene10')}">
   <rect width="1000" height="470" fill="${past ? '#d8c8a0' : '#6b5a7a'}"/><rect y="470" width="1000" height="130" fill="${past ? '#8a6a4a' : '#3a2a3a'}"/><path d="M0 470 H1000" stroke="#2a1a10" stroke-width="6"/>
   ${past ? '<path d="M20 40 H980 M20 40 V470 M980 40 V470" stroke="#8a6a4a" stroke-width="8" opacity="0.5"/>' : ''}
   ${hot(past ? 'doorPast10' : 'doorNow10', `<rect x="40" y="180" width="130" height="290" fill="${past ? '#c09a6a' : '#7a4a2a'}" stroke="#2a1a10" stroke-width="5"/><text x="105" y="225" text-anchor="middle" font-family="Saira Stencil One, Saira Semi Condensed, sans-serif" font-weight="800" font-size="26" fill="#d9a74a">404</text><circle cx="150" cy="330" r="6" fill="#2a1a10"/>`)}
@@ -3831,7 +3831,7 @@ const noteCount11 = () => noteIds11.filter((n) => S.f['note_' + n]).length;
 const guestIn11 = (r) => S.sol.indexOf(r);
 function sceneRec11() {
   const f = S.f;
-  return `<svg viewBox="0 0 1000 600" role="img" aria-label="${A('recScene11')}">
+  return `<svg viewBox="0 0 1000 600" role="group" aria-label="${A('recScene11')}">
   <rect width="1000" height="470" fill="#2a1f1a"/><rect y="470" width="1000" height="130" fill="#1a1210"/><circle cx="520" cy="120" r="200" fill="#ffd58a" opacity="0.07"/>
   ${hot('rack11', `<rect x="40" y="70" width="230" height="170" rx="8" fill="#5a3a24" stroke="#d9a74a" stroke-width="5"/><text x="155" y="62" text-anchor="middle" font-family="Saira Semi Condensed, sans-serif" font-weight="800" font-size="16" fill="#d9a74a">${W('rack11')}</text>${[0, 1, 2, 3].map((i) => `<circle cx="${80 + i * 50}" cy="110" r="5" fill="#d9a74a"/><path d="M${80 + i * 50} 110 v18" stroke="#d9a74a" stroke-width="3"/><circle cx="${80 + i * 50}" cy="136" r="8" fill="none" stroke="${f.rack ? '#7dffb2' : '#d9a74a'}" stroke-width="3"/><text x="${80 + i * 50}" y="176" text-anchor="middle" font-family="Spline Sans Mono, monospace" font-size="15" data-max="25" fill="#efe6d2">${ROOMS11[i]}</text>`).join('')}<rect x="60" y="196" width="190" height="30" rx="4" fill="${f.rack ? '#2a1a10' : '#3a2a1a'}" stroke="#d9a74a" stroke-width="2"/>`)}
   ${hot('board11', `<rect x="720" y="60" width="240" height="210" rx="10" fill="#4a3a2a" stroke="#1a1210" stroke-width="5"/><text x="840" y="52" text-anchor="middle" font-family="Saira Semi Condensed, sans-serif" font-weight="800" font-size="16" fill="#d9a74a">${W('board11')}</text>${[0, 1, 2, 3].map((i) => `<circle cx="${760 + i * 54}" cy="120" r="16" fill="${f.board ? '#7dffb2' : f.boardOpen ? '#ffd23f' : '#6b5a4a'}" stroke="#1a1210" stroke-width="3"/><text x="${760 + i * 54}" y="165" text-anchor="middle" font-family="Spline Sans Mono, monospace" font-size="14" data-max="27" fill="#efe6d2">${ROOMS11[i]}</text>`).join('')}<path d="M740 210 q100 40 200 0" stroke="#1a1210" stroke-width="4" fill="none"/>`)}
@@ -3844,7 +3844,7 @@ function sceneRec11() {
   </svg>`;
 }
 function sceneLug11() {
-  return `<svg viewBox="0 0 1000 600" role="img" aria-label="${A('lugScene11')}">
+  return `<svg viewBox="0 0 1000 600" role="group" aria-label="${A('lugScene11')}">
   <rect width="1000" height="470" fill="#3a3028"/><rect y="470" width="1000" height="130" fill="#241c16"/><path d="M0 200 H1000 M0 330 H1000" stroke="#5a4a3a" stroke-width="8"/>
   ${hot('cases11', `${Array.from({ length: 9 }, (_, i) => `<g transform="translate(${70 + i * 100} 360)"><rect x="-38" y="0" width="76" height="90" rx="10" fill="${['#8a5a2a', '#6b3a2a', '#4a5a6a'][i % 3]}" stroke="#1a1210" stroke-width="4"/><path d="M-14 0 v-14 h28 v14" stroke="#1a1210" stroke-width="5" fill="none"/><text x="0" y="56" text-anchor="middle" font-family="Saira Stencil One, Saira Semi Condensed, sans-serif" font-weight="800" font-size="28" fill="#efe6d2">${i + 1}</text></g>`).join('')}
     <path d="M500 140 v80 M380 150 h240" stroke="#c0c8cc" stroke-width="7"/><path d="M380 150 l-40 50 h80z M620 150 l-40 50 h80z" fill="#d9a74a" stroke="#6b4a10" stroke-width="3"/><rect x="470" y="220" width="60" height="16" fill="#8a949a"/>`)}
@@ -4026,7 +4026,7 @@ function freshState12() {
 const noteCount12 = () => noteIds12.filter((n) => S.f['note_' + n]).length;
 function sceneCorr12() {
   const f = S.f;
-  return `<svg viewBox="0 0 1000 600" role="img" aria-label="${A('corrScene12')}">
+  return `<svg viewBox="0 0 1000 600" role="group" aria-label="${A('corrScene12')}">
   <rect width="1000" height="470" fill="#1a1622"/><rect y="470" width="1000" height="130" fill="#2a0f14"/><path d="M0 470 L1000 470" stroke="#4a1a22" stroke-width="6"/><circle cx="500" cy="60" r="16" fill="#ffd58a" opacity="0.5"/><circle cx="500" cy="60" r="140" fill="#ffd58a" opacity="0.05"/>
   ${hot('motto12', `<rect x="60" y="110" width="260" height="170" rx="6" fill="#3a2a1a" stroke="#d9a74a" stroke-width="6"/><rect x="78" y="128" width="224" height="134" fill="#efe6d2"/><path d="M98 170 h184 M98 196 h150 M98 222 h184 M98 244 h120" stroke="#7a2a2a" stroke-width="5" stroke-dasharray="10 6"/><text x="190" y="100" text-anchor="middle" font-family="Saira Semi Condensed, sans-serif" font-weight="800" font-size="16" fill="#d9a74a">${W('motto12')}</text>`)}
   ${hot('door12', `<rect x="420" y="160" width="170" height="310" fill="#3a1a12" stroke="#120a08" stroke-width="6"/><circle cx="505" cy="215" r="30" fill="none" stroke="#d9a74a" stroke-width="4"/><text x="505" y="227" text-anchor="middle" font-family="Saira Stencil One, Saira Semi Condensed, sans-serif" font-weight="800" font-size="34" fill="#d9a74a">${W('door12')}</text><rect x="555" y="320" width="22" height="40" rx="4" fill="${f.door ? '#7dffb2' : '#8a949a'}"/>`)}
@@ -4037,7 +4037,7 @@ function sceneCorr12() {
 function sceneRoom12() {
   const f = S.f, B = S.beam, tr = trace12(B.n, B.r0, B.mir), lit = new Set(tr.cells), s = 260 / B.n;
   const tiles = []; for (let y = 0; y < B.n; y++) for (let x = 0; x < B.n; x++) { const k = x + ',' + y, m = B.mir[k]; tiles.push(`<rect x="${370 + x * s}" y="${300 + y * s * 0.6}" width="${s - 3}" height="${s * 0.6 - 3}" fill="${lit.has(k) ? '#6b5a2a' : '#2a2430'}"/>${m === undefined ? '' : `<path d="${m === 0 ? `M${372 + x * s} ${297 + (y + 1) * s * 0.6} L${367 + (x + 1) * s} ${302 + y * s * 0.6}` : `M${372 + x * s} ${302 + y * s * 0.6} L${367 + (x + 1) * s} ${297 + (y + 1) * s * 0.6}`}" stroke="#c0e8ff" stroke-width="4"/>`}`); }
-  return `<svg viewBox="0 0 1000 600" role="img" aria-label="${A('roomScene12')}">
+  return `<svg viewBox="0 0 1000 600" role="group" aria-label="${A('roomScene12')}">
   <rect width="1000" height="470" fill="#221c28"/><rect y="290" width="1000" height="310" fill="#18141c"/>
   ${hot('lamp12', `<path d="M290 ${300 + (B.r0 + 0.5) * s * 0.6} l60 -22 v44z" fill="#ffd58a" opacity="0.8"/><rect x="250" y="${280 + (B.r0 + 0.5) * s * 0.6}" width="44" height="40" rx="6" fill="#8a6a2a"/>`)}
   ${hot('grid12', `<rect x="364" y="294" width="${B.n * s + 6}" height="${B.n * s * 0.6 + 6}" fill="#120e16"/>${tiles.join('')}<text x="${370 + B.n * s / 2}" y="285" text-anchor="middle" font-family="Saira Semi Condensed, sans-serif" font-weight="800" font-size="16" fill="#d9a74a">${W('grid12')}</text>`)}
@@ -4051,7 +4051,7 @@ function sceneAttic12() {
   for (let y = 0; y < 7; y++) for (let x = 0; x < 7; x++) { const k = x + ',' + y; if (L.walls.has(k)) continue; cells.push(`<rect x="${ox + x * c}" y="${oy + y * c * 0.7}" width="${c - 2}" height="${c * 0.7 - 2}" fill="#5a4630"/>`); }
   L.goals.forEach(([x, y]) => cells.push(`<text x="${ox + x * c + c / 2}" y="${oy + y * c * 0.7 + 19}" text-anchor="middle" font-size="18" fill="#efe6d2">✕</text>`));
   S.sk.b.forEach(([x, y]) => cells.push(`<rect x="${ox + x * c + 3}" y="${oy + y * c * 0.7 + 1}" width="${c - 8}" height="${c * 0.7 - 4}" rx="3" fill="#8a3a2a" stroke="#120a08" stroke-width="2"/>`));
-  return `<svg viewBox="0 0 1000 600" role="img" aria-label="${A('atticScene12')}">
+  return `<svg viewBox="0 0 1000 600" role="group" aria-label="${A('atticScene12')}">
   <rect width="1000" height="600" fill="#2a2018"/><path d="M0 200 L500 20 L1000 200" stroke="#4a3624" stroke-width="22" fill="none"/><rect y="470" width="1000" height="130" fill="#1e1610"/>
   ${hot('window12', `<circle cx="500" cy="130" r="62" fill="#0e1830" stroke="#8a6a3a" stroke-width="10"/><path d="M500 68 v124 M438 130 h124" stroke="#8a6a3a" stroke-width="6"/><circle cx="560" cy="160" r="6" fill="${S.done ? '#7dffb2' : '#d9a74a'}"/><text x="500" y="222" text-anchor="middle" font-family="Saira Semi Condensed, sans-serif" font-weight="800" font-size="16" fill="#d9a74a">${W('window12')}</text>`)}
   ${hot('trunks12', `${cells.join('')}<text x="${ox + 3.5 * c}" y="${oy + 7 * c * 0.7 + 18}" text-anchor="middle" font-family="Saira Semi Condensed, sans-serif" font-weight="800" font-size="16" fill="#d9a74a">${W('trunks12')}</text>`)}
@@ -4199,7 +4199,7 @@ function dial13(t, cx, cy, r, face, rim, nums) {
 function sceneYard13() {
   const f = S.f, c = 26;
   const tiles = S.grid.map((v, i) => `<rect x="${130 + (i % 7) * c}" y="${478 + Math.floor(i / 7) * 15}" width="${c - 3}" height="12" fill="${v === 1 ? '#d9a74a' : '#4a4a55'}"/>`).join('');
-  return `<svg viewBox="0 0 1000 600" role="img" aria-label="${A('yardScene13t')}">
+  return `<svg viewBox="0 0 1000 600" role="group" aria-label="${A('yardScene13t')}">
   <rect width="1000" height="600" fill="#0e1426"/><rect y="470" width="1000" height="130" fill="#2a2a33"/>${[[80, 60], [260, 120], [700, 50], [900, 140], [820, 90]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2" fill="#fff" opacity=".7"/>`).join('')}
   <rect x="400" y="30" width="200" height="440" fill="#4a4048" stroke="#120a08" stroke-width="5"/><path d="M390 30 L500 -20 L610 30z" fill="#3a3038"/>
   ${hot('tower13t', dial13(f.gears ? S.tower : 0, 500, 150, 72, '#efe6d2', '#d9a74a'))}
@@ -4216,7 +4216,7 @@ function gearSvg13(g, run) {
 }
 function sceneGears13() {
   const f = S.f;
-  return `<svg viewBox="0 0 1000 600" role="img" aria-label="${A('gearsScene13t')}">
+  return `<svg viewBox="0 0 1000 600" role="group" aria-label="${A('gearsScene13t')}">
   <rect width="1000" height="600" fill="#2a2420"/><rect y="470" width="1000" height="130" fill="#1a1410"/>
   ${[[110, 160, 70], [170, 330, 46], [70, 420, 34]].map(([x, y, rr]) => `<circle cx="${x}" cy="${y}" r="${rr}" fill="none" stroke="#5a4a30" stroke-width="14" stroke-dasharray="10 8"/>`).join('')}
   ${hot('clockwork13t', `<rect x="260" y="150" width="440" height="300" rx="10" fill="#3a3028" stroke="#d9a74a" stroke-width="5"/>${gearSvg13(S.gear, f.gears).replace('<svg ', '<svg x="270" y="160" width="420" height="280" ').replace(' width="100%" style="max-height:170px"', '')}<text x="480" y="140" text-anchor="middle" font-family="Saira Semi Condensed, sans-serif" font-weight="800" font-size="24" fill="#d9a74a">${W('clockwork13t')}</text>`)}
@@ -4226,7 +4226,7 @@ function sceneGears13() {
 }
 function sceneFace13() {
   const f = S.f;
-  return `<svg viewBox="0 0 1000 600" role="img" aria-label="${A('faceScene13t')}">
+  return `<svg viewBox="0 0 1000 600" role="group" aria-label="${A('faceScene13t')}">
   <rect width="1000" height="600" fill="#1a1622"/><circle cx="560" cy="270" r="230" fill="#efe6d2" opacity="0.12" stroke="#d9a74a" stroke-width="6"/>
   ${hot('hands13t', `${dial13(S.set, 560, 270, 120, '#efe6d2', '#d9a74a')}<text x="560" y="440" text-anchor="middle" font-family="Saira Semi Condensed, sans-serif" font-weight="800" font-size="24" fill="#d9a74a">${W('hands13t')}</text>`)}
   ${hot('rings13t', `${[100, 76, 52, 30].slice(0, S.rp.length).map((rr, i) => `<circle cx="170" cy="280" r="${rr}" fill="none" stroke="${f.rings ? '#7dffb2' : ['#d9a74a', '#c89a40', '#e8c070', '#b08030'][i]}" stroke-width="16"/>`).join('')}<path d="M160 160 L180 160 L170 176z" fill="#ff6b6b"/><text x="170" y="410" text-anchor="middle" font-family="Saira Semi Condensed, sans-serif" font-weight="800" font-size="24" fill="#d9a74a">${W('rings13t')}</text>`)}
