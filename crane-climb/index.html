@@ -208,6 +208,11 @@ kbd { font: 500 12px var(--font-mono); color: var(--paper); border: 1px solid #4
 @keyframes stamp-in { from { opacity: 0; transform: rotate(-16deg) scale(1.9); } }
 .over-sec { display: flex; flex-wrap: wrap; gap: 8px; max-width: 360px; }
 .over-sec > .btn { flex: 1 1 0; justify-content: center; min-height: 46px; padding: 0 12px; font-size: 13px; }
+.tower { margin: 0; display: grid; gap: 8px; }
+.tower canvas { display: block; width: 100%; height: 190px; border: 1px solid var(--line); border-radius: 4px; background: #232a38; }
+.tower figcaption { font-size: 14px; line-height: 1.4; color: var(--dim); text-wrap: pretty; }
+.tower figcaption b { color: var(--paper); font-weight: 600; }
+.over-lock { pointer-events: none; }
 .bump { animation: bump 0.22s ease-out; }
 @keyframes bump { 40% { transform: scale(1.35); } }
 .bump { display: inline-block; }
@@ -225,7 +230,7 @@ kbd { font: 500 12px var(--font-mono); color: var(--paper); border: 1px solid #4
   <div class="hud" id="hud" hidden>
     <div>
       <div class="height"><span id="floor">0</span><small>Floor</small><span class="stg" id="stageName">Foundations</span></div>
-      <div class="sub"><span class="c">Coins <b id="coins">0</b></span><span>Hat <b id="helmet">0</b></span></div>
+      <div class="sub"><span class="c">Coins <b id="coins">0</b></span><span>Hat <b id="helmet">0</b></span><span>Tower <b id="towerN">0</b></span></div>
       <div class="storm" id="storm">Dust storm: 6 floors below</div>
     </div>
     <div class="hud-btns">
@@ -263,7 +268,8 @@ kbd { font: 500 12px var(--font-mono); color: var(--paper); border: 1px solid #4
               <dt>Same wall</dt><dd>Tap the wall you are on and you hop straight up one floor.</dd>
               <dt class="r">Red lane</dt><dd>Something is about to drop down it. Get out of that lane.</dd>
               <dt>No beam</dt><dd>You slide down to the next one. Rust cracks if you hang on, glass slips.</dd>
-              <dt class="a">Hook</dt><dd>Tap the side a crane hook is on as it swings past and ride it six floors up.</dd>
+              <dt class="a">Load</dt><dd>Steel swings past on the crane. Tap the side it is on while it is level with you and ride it six floors up.</dd>
+              <dt class="a">Tower</dt><dd>Every load you ride adds one storey to your own tower across the street, for good. Coins buy its walls.</dd>
               <dt class="d">Dust</dt><dd>It never stops rising. Stay ahead of it.</dd>
             </dl>
           </div>
@@ -283,6 +289,7 @@ kbd { font: 500 12px var(--font-mono); color: var(--paper); border: 1px solid #4
         <h1 class="logo sm">Climbing<br><span>gear</span></h1>
         <p class="lede">In the bank: <b><svg class="coin-ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><circle cx="8" cy="8" r="6"/><circle cx="8" cy="8" r="2.25"/></svg> <span id="shopBank">0</span></b> coins. Gear stays bought.</p>
         <div class="cta-row"><button class="btn ghost" id="btnShopBack" type="button"><span>Back</span></button></div>
+        <figure class="tower" id="shopTower"><canvas id="shopSky" aria-hidden="true"></canvas><figcaption id="shopTowerText"></figcaption></figure>
       </div>
       <div class="items" id="shopItems"></div>
     </div>
@@ -316,6 +323,7 @@ kbd { font: 500 12px var(--font-mono); color: var(--paper); border: 1px solid #4
         <div class="sub-row"><button class="link-btn" type="button" data-feedback data-feedback-btn>Feedback</button></div>
       </div>
       <div class="side">
+        <figure class="tower"><canvas id="overSky" aria-hidden="true"></canvas><figcaption id="overTower"></figcaption></figure>
         <div class="lb-post" id="lbPost" hidden>
           <label for="lbName">Your name on the world leaderboard</label>
           <div class="lb-row"><input id="lbName" maxlength="16" autocomplete="nickname" spellcheck="false"><button class="link-btn" id="lbSend" type="button">Post height</button></div>
@@ -343,6 +351,17 @@ const PROFILE_KEY = 'crane-climb-profile';
 const profile = Object.assign({ bank: 0, best: 0, bestStage: 0, up: {}, name: '', deviceId: '', muted: false }, store.get(PROFILE_KEY, {}));
 if (!profile.name) profile.name = (store.get('rooftop-roulette-profile', {}) || {}).name || '';
 const saveProfile = () => store.set(PROFILE_KEY, profile);
+// ---------- your own tower across the street: every crane load you ride adds one storey of raw steel, coins buy its walls
+const TOWER_KEY = 'crane-climb-tower', WALL_PRICE = 25;
+const tower = (() => { const t = store.get(TOWER_KEY, {}) || {}, n = Math.max(0, Math.floor(+t.n || 0)); return { n, walls: Math.min(n, Math.max(0, Math.floor(+t.walls || 0))) }; })();
+const saveTower = () => store.set(TOWER_KEY, tower);
+const NEIGHBOURS = [[2, 'site hut'], [4, 'bakery'], [7, 'school'], [12, 'gasworks'], [18, 'town hall'], [26, 'grand hotel'], [36, 'water tower'], [48, 'savings bank'], [64, 'cathedral'], [85, 'TV mast'], [120, 'insurance tower']];
+const nextNeighbour = (n) => NEIGHBOURS.find((x) => x[0] >= n) || null;
+const storeys = (n) => `${n} ${n === 1 ? 'storey' : 'storeys'}`;
+function towerGoal(n) {
+  const nb = nextNeighbour(n); if (!nb) return 'Nothing in town is taller.';
+  return `${storeys(nb[0] + 1 - n)} more and it is taller than the ${nb[1]}.`;
+}
 const COIN_SVG = '<svg class="coin-ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><circle cx="8" cy="8" r="6"/><circle cx="8" cy="8" r="2.25"/></svg>';
 function mk(tag, cls, html) { const e = document.createElement(tag); if (cls) e.className = cls; if (html !== undefined) e.innerHTML = html; if (tag === 'button') e.type = 'button'; return e; }
 
@@ -394,13 +413,15 @@ const L = { W: 0, H: 0, dpr: 1, fh: 50, wallL: 0, wallR: 0, camY: 0.62 };
 // visual-only state (never read by the simulation): attract scene on the title screen, squash, pops, flashes
 const RM = (() => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } })();
 const attract = { on: false, wait: 0.6, nextHaz: 2.2, nextHook: 5 };
-const vis = { land: 0, hit: 0, fade: 0, rise: 0, dying: 0, pops: [], homers: [], streakShown: 0, pulse: 0 };
+const vis = { land: 0, hit: 0, fade: 0, rise: 0, dying: 0, pops: [], homers: [], gone: [], streakShown: 0, pulse: 0 };
 function layout() {
   const W = cv.clientWidth || innerWidth, H = cv.clientHeight || innerHeight, dpr = Math.min(2, window.devicePixelRatio || 1);
   cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
-  const shaftW = Math.min(W * 0.9, H * 0.75, 520), wide = W > H * 1.1;
+  let shaftW = Math.min(W * 0.9, H * 0.75, 520); const wide = W > H * 1.1;
   // title screen: portrait shows the climber in the top third, landscape moves the shaft right of the menu column
-  const mid = attract.on && wide ? Math.min(W * 0.7, W - shaftW / 2 - 24) : W / 2;
+  // (in portrait it steps aside for your own tower once there is one)
+  const aside = attract.on && !wide && tower.n > 0; if (aside) shaftW *= 0.68;
+  const mid = attract.on && wide ? Math.min(W * 0.7, W - shaftW / 2 - 24) : aside ? shaftW / 2 + W * 0.05 : W / 2;
   Object.assign(L, { W, H, dpr, fh: clamp(H / 13, 34, 70), wallL: mid - shaftW / 2, wallR: mid + shaftW / 2, camY: attract.on && !wide ? 0.3 : 0.62 });
 }
 addEventListener('resize', layout);
@@ -426,8 +447,8 @@ function genFloor(f) {
 // ---------- flow
 function startRun() {
   Sound.init(); attract.on = false; camF = 0;
-  Object.assign(vis, { land: 0, hit: 0, fade: RM ? 0 : 0.22, rise: 0, dying: 0, pops: [], homers: [], streakShown: 0, pulse: 0 }); clearTimeout(overTimer);
-  Object.assign(game, { id: game.id + 1, running: true, paused: false, t: 0, floor: 0, side: 0, from: null, moveT: 0, queued: null, beams: [], storm: -6, coins: 0, helmet: has('helmet') ? 1 : 0, hazards: [], hooks: [], riding: null, clingT: 0, maxFloor: 0, nextHazard: 2, nextHook: rnd(10, 16), stage: STAGES[0], parts: [], floats: [], ended: false, shake: 0, spring: 0, lastStage: 0, streak: 0, lastStreakFloor: 0, call: null, flash: 0 });
+  Object.assign(vis, { land: 0, hit: 0, fade: RM ? 0 : 0.22, rise: 0, dying: 0, pops: [], homers: [], gone: [], streakShown: 0, pulse: 0 }); clearTimeout(overTimer);
+  Object.assign(game, { id: game.id + 1, running: true, paused: false, t: 0, floor: 0, side: 0, from: null, moveT: 0, queued: null, beams: [], storm: -6, coins: 0, helmet: has('helmet') ? 1 : 0, hazards: [], hooks: [], riding: null, clingT: 0, maxFloor: 0, nextHazard: 2, nextHook: rnd(10, 16), stage: STAGES[0], parts: [], floats: [], ended: false, shake: 0, spring: 0, lastStage: 0, streak: 0, lastStreakFloor: 0, call: null, flash: 0, loads: 0, bootsAt: 0 });
   ['screenStart', 'screenOver', 'screenPause', 'screenShop'].forEach((id) => { $(id).hidden = true; });
   $('hud').hidden = false; $('zones').hidden = false; $('zones').classList.remove('fade'); setTimeout(() => $('zones').classList.add('fade'), 5000);
   layout(); beam(30, 0); updateHud(); toast('The dust storm is coming. Climb.');
@@ -439,13 +460,17 @@ function endRun(why) {
   profile.best = Math.max(profile.best, game.maxFloor); profile.bestStage = Math.max(profile.bestStage, stageNo); profile.bank += game.coins; saveProfile();
   $('overEyebrow').textContent = `${stageAt(game.maxFloor).name}: ${why === 'storm' ? 'the dust storm caught you' : 'you climbed down'}`;
   $('overTitle').textContent = isBest && game.maxFloor > 0 ? 'New record' : why === 'storm' ? 'Swallowed by dust' : 'Climb over';
-  $('overText').textContent = `You reached floor ${game.maxFloor} in ${game.t.toFixed(0)} seconds and picked up ${game.coins} coins.`;
+  $('overText').textContent = `You reached floor ${game.maxFloor} in ${game.t.toFixed(0)} seconds and picked up ${game.coins} ${game.coins === 1 ? 'coin' : 'coins'}.`;
   $('overFloor').textContent = game.maxFloor; $('overCoins').textContent = game.coins; $('overBest').textContent = profile.best;
   // death: the dust rolls over the frozen climber for a moment (visual only), then the results sheet
   const runId = game.id, showOver = () => {
     if (game.id !== runId || game.running) return;
     $('hud').hidden = true; $('zones').hidden = true; $('screenOver').hidden = false;
     countUp($('overFloor'), game.maxFloor); countUp($('overCoins'), game.coins);
+    showTower('overSky', tower.n - game.loads, tower.n);
+    $('overTower').innerHTML = game.loads ? `<b>${storeys(game.loads)} added to your tower.</b> ${towerGoal(tower.n)}` : tower.n ? `<b>Your tower: ${storeys(tower.n)}.</b> ${towerGoal(tower.n)} Ride a crane load to add one.` : '<b>This plot across the street is yours.</b> Ride a crane load on the way up and its steel becomes the first storey of your tower.';
+    // the last hectic taps of a run must not press a button on the sheet that just slid under the finger
+    $('screenOver').classList.add('over-lock'); setTimeout(() => $('screenOver').classList.remove('over-lock'), 450);
     const st = $('overStats'); st.classList.remove('show'); void st.offsetWidth; st.classList.add('show');
     const stp = $('overStamp'); stp.hidden = !(isBest && game.maxFloor > 0); stp.classList.remove('show'); void stp.offsetWidth; stp.classList.add('show');
     if (isBest && game.maxFloor > 0) setTimeout(() => Sound.stage(), RM ? 0 : 500);
@@ -466,7 +491,7 @@ function pause(on) { if (!game.running) return; game.paused = on; $('screenPause
 let toastTimer = 0;
 function toast(text) { const el = $('toast'); el.textContent = text; el.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => { el.hidden = true; }, 1600); }
 function updateHud() {
-  $('floor').textContent = game.floor; $('coins').textContent = game.coins; $('stageName').textContent = game.stage.name; $('helmet').textContent = game.helmet;
+  $('floor').textContent = game.floor; $('coins').textContent = game.coins; $('stageName').textContent = game.stage.name; $('helmet').textContent = game.helmet; $('towerN').textContent = tower.n;
   const d = Math.max(0, game.floor - game.storm); const el = $('storm'); el.textContent = `Dust storm: ${d.toFixed(0)} floors below`; el.classList.toggle('close', d < 3);
 }
 function floatText(t, x, y, c, life = 1, size = 1, mono = false) { game.floats.push({ t, x, y, c, life, max: life, size, mono }); }
@@ -485,11 +510,22 @@ function coinFx(x, y, n) {
 // ---------- moves
 function tap(side) {
   if (!game.running || game.paused) return;
-  // a crane hook passing on that side is grabbed instead of jumping
-  const hk = game.hooks.find((h) => !h.used && Math.abs(h.floor - game.floor) <= 1.2 && (side === 0 ? h.x < 0.5 : h.x >= 0.5));
-  if (hk && !game.riding && game.moveT <= 0) { hk.used = true; game.riding = { hook: hk, t: 0, from: game.floor, to: game.floor + 6 }; Sound.hook(); toast('Riding the crane'); return; }
   if (game.moveT > 0 || game.riding) { game.queued = side; return; }
+  act(side);
+}
+const inReach = (h) => !h.used && Math.abs(h.floor - game.floor) <= 1.2;
+// a crane load passing on that side is grabbed instead of jumping (also when the tap was queued during a leap)
+function act(side) {
+  const hk = game.hooks.find((h) => inReach(h) && (side === 0 ? h.x < 0.5 : h.x >= 0.5));
+  if (hk) { hk.used = true; game.riding = { hook: hk, t: 0, from: game.floor, to: game.floor + 6 }; Sound.hook(); toast('Riding the load'); return; }
   move(side);
+}
+// the load goes on across the street without you: one more storey, kept at once so closing the page loses nothing
+function deliver(hk) {
+  tower.n++; game.loads++; saveTower();
+  vis.gone.push({ x: clamp(hk.x, 0.1, 0.9), f: game.floor, t: 0 });
+  toast(`Storey ${tower.n} for your tower`);
+  const el = $('towerN'); if (!RM) { el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); }
 }
 function move(side) {
   const S = game.stage;
@@ -511,7 +547,8 @@ function arrive() {
   if (has('magnet')) { const o = beam(game.floor, 1 - game.side); if (o.coin) { o.coin = false; game.coins++; } }
   if (game.floor > game.maxFloor) {
     game.maxFloor = game.floor;
-    if (has('boots') && game.maxFloor % 15 === 0) { game.spring = 3; toast('Spring boots charged'); }
+    // counted in blocks of 15: a ride or a slide past the exact floor must not cost the charge
+    const block = Math.floor(game.maxFloor / 15); if (has('boots') && block > game.bootsAt) { game.bootsAt = block; game.spring = 3; toast('Spring boots charged'); }
   }
 }
 function coinBurst(x, y, n) { for (let i = 0; i < 6 + n * 4; i++) { const a = rnd(0, Math.PI * 2), v = rnd(80, 260); game.parts.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 120, life: rnd(0.4, 0.8), c: i % 3 ? '#f1c93b' : '#fff3b8', r: rnd(2.5, 5) }); } }
@@ -539,10 +576,10 @@ function update(dt) {
   if (game.riding) {
     const r = game.riding; r.t += dt; const k = Math.min(1, r.t / 1.3);
     game.floor = Math.round(r.from + (r.to - r.from) * k);
-    if (k >= 1) { game.riding = null; game.side = r.hook.x < 0.5 ? 0 : 1; arrive(); if (!game.riding && game.queued !== null) { const q = game.queued; game.queued = null; move(q); } }
+    if (k >= 1) { game.riding = null; game.side = r.hook.x < 0.5 ? 0 : 1; arrive(); if (!r.hook.jet) deliver(r.hook); if (!game.riding && game.queued !== null) { const q = game.queued; game.queued = null; act(q); } }
   } else if (game.moveT > 0) {
     game.moveT -= dt;
-    if (game.moveT <= 0) { game.moveT = 0; arrive(); if (game.queued !== null) { const q = game.queued; game.queued = null; move(q); } }
+    if (game.moveT <= 0) { game.moveT = 0; arrive(); if (!game.riding && game.queued !== null) { const q = game.queued; game.queued = null; act(q); } }
   } else {
     // clinging: rust cracks and glass slips if you stay too long
     const b = beam(game.floor, game.side);
@@ -567,7 +604,7 @@ function update(dt) {
   }
   game.hazards = game.hazards.filter((h) => h.floor > game.floor - 8);
   // crane hooks swing across the shaft
-  if (game.t >= game.nextHook) { game.hooks.push({ floor: game.floor + 1, x: Math.random() < 0.5 ? -0.1 : 1.1, dir: 0, used: false }); const hk = game.hooks[game.hooks.length - 1]; hk.dir = hk.x < 0 ? 1 : -1; game.nextHook = game.t + rnd(12, 20); }
+  if (game.t >= game.nextHook) { game.hooks.push({ floor: game.floor + 1, x: Math.random() < 0.5 ? -0.1 : 1.1, dir: 0, used: false }); const hk = game.hooks[game.hooks.length - 1]; hk.dir = hk.x < 0 ? 1 : -1; if (!tower.n) toast('Steel on the crane: tap its side to ride it'); game.nextHook = game.t + rnd(12, 20); }
   for (const hk of game.hooks) hk.x += hk.dir * dt * 0.45;
   game.hooks = game.hooks.filter((hk) => hk.x > -0.3 && hk.x < 1.3 && !(hk.used && !game.riding));
   for (let i = game.parts.length - 1; i >= 0; i--) { const p = game.parts[i]; p.life -= dt; if (p.life <= 0) game.parts.splice(i, 1); }
@@ -597,7 +634,7 @@ function rimmed(src, color, d) {
 function speckle(g, x, y, w, h, n, rnd, lite = 0.05, dark = 0.22) { for (let i = 0; i < n; i++) { g.fillStyle = rnd() < 0.5 ? `rgba(255,255,255,${lite})` : `rgba(0,0,0,${dark})`; g.fillRect(x + Math.floor(rnd() * w), y + Math.floor(rnd() * h), rnd() < 0.15 ? 2 : 1, 1); } }
 const ART = { key: '', sky: [] };
 function bakeArt() {
-  const key = [L.W, L.H, L.dpr, L.fh].join('x');
+  const key = [L.W, L.H, L.dpr, L.fh, L.wallR - L.wallL].join('x');
   if (ART.key === key) return;
   ART.key = key; ART.sky = [];
   const sw = Math.ceil(L.wallR - L.wallL), fh = L.fh;
@@ -608,7 +645,7 @@ function bakeArt() {
   ART.coin = rimmed(bakeCoin(), 'rgba(255,226,140,0.8)', 1.25);
   ART.haz = { hammer: bakeHammer(), nut: bakeNut(), bucket: bakeBucket(), brick: bakeBrick() };
   for (const k in ART.haz) ART.haz[k] = rimmed(ART.haz[k], '#e0592c', 1.75);
-  ART.sign = bakeSign(); ART.tape = bakeTape(); ART.hook = bakeHook(); ART.jet = bakeJet();
+  ART.sign = bakeSign(); ART.tape = bakeTape(); ART.hook = bakeHook(); ART.load = bakeLoad(); ART.jet = bakeJet();
   ART.city = [bakeCity(1), bakeCity(2)];
   ART.dust = [bakeDust(0), bakeDust(1)]; ART.grain = bakeGrain();
   ART.px = Math.max(2, Math.round(fh / 22));
@@ -792,6 +829,16 @@ function bakeHook() {
   g.strokeStyle = '#c9cfd8'; g.lineWidth = 1.25; g.beginPath(); g.moveTo(15, 25); g.lineTo(15, 33); g.stroke();
   return s;
 }
+// the steel on the hook: two raw I-beams strapped together, painted white at the ends
+function bakeLoad() {
+  const s = surface(76, 16), g = s.g, rnd = mulberry(616);
+  g.fillStyle = INK; g.fillRect(0, 0, 76, 15);
+  for (const y of [1, 8]) { g.fillStyle = '#7d8592'; g.fillRect(1, y, 74, 6); g.fillStyle = '#b4bbc6'; g.fillRect(1, y, 74, 1); g.fillStyle = '#59606c'; g.fillRect(1, y + 2, 74, 2); g.fillStyle = '#454b56'; g.fillRect(1, y + 5, 74, 1); }
+  speckle(g, 1, 1, 74, 13, 60, rnd, 0.14, 0.22);
+  for (const x of [1, 66]) { g.fillStyle = '#ebe7df'; g.fillRect(x, 1, 9, 6); g.fillRect(x, 8, 9, 6); g.fillStyle = 'rgba(0,0,0,0.25)'; g.fillRect(x, 3, 9, 2); g.fillRect(x, 10, 9, 2); }
+  for (const x of [18, 55]) { g.fillStyle = INK; g.fillRect(x - 1, 0, 5, 15); g.fillStyle = '#d6962a'; g.fillRect(x, 0, 3, 14); }
+  return s;
+}
 function bakeJet() {
   const s = surface(26, 28), g = s.g;
   g.fillStyle = INK; g.fillRect(2, 1, 22, 24);
@@ -938,7 +985,17 @@ function drawHazard(kind, x, y, speed) {
   ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.drawImage(sp.c, -sp.w / 2, -sp.h / 2, sp.w, sp.h); ctx.restore();
 }
 const wallX = (side) => (side === 0 ? L.wallL + 26 : L.wallR - 26);
-let camF = 0;
+// one load: cable, hook, two slings and the steel, with the deck of the load on the floor line; hot = close enough to tap
+function drawLoad(x, y, hot) {
+  const top = y - ART.px * 22 - 34, deck = y + 6;
+  ctx.fillStyle = INK; ctx.fillRect(x - 2, 0, 4, top + 2); ctx.fillStyle = '#6b7280'; ctx.fillRect(x - 1, 0, 1, top + 2); ctx.fillStyle = '#3a3f4a'; ctx.fillRect(x, 0, 1, top + 2);
+  for (const [w, c] of [[3.5, INK], [1.5, '#9aa1ad']]) { ctx.strokeStyle = c; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(x - 19, deck); ctx.lineTo(x - 6, top + 42); ctx.lineTo(x + 20, deck); ctx.stroke(); }
+  ctx.drawImage(ART.hook.c, x - 16, top, 32, 50);
+  if (hot) { const o = 3 + (RM ? 0 : Math.round(Math.sin(game.t * 9) + 1)); ctx.strokeStyle = '#f0a92a'; ctx.lineWidth = 2; ctx.strokeRect(x - 38 - o, deck - o, 76 + o * 2, 15 + o * 2); }
+  ctx.drawImage(ART.load.c, x - 38, deck, 76, 16);
+  if (hot && tower.n < 4) { ctx.font = '700 14px "Saira Semi Condensed", sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineWidth = 4; ctx.lineJoin = 'round'; ctx.strokeStyle = 'rgba(10,11,14,0.85)'; ctx.strokeText('TAP THIS SIDE', x, deck + 32); ctx.fillStyle = '#f0a92a'; ctx.fillText('TAP THIS SIDE', x, deck + 32); }
+}
+let camF = 0, frameDt = 1 / 60;
 function fy(f) { return L.H * L.camY - (f - camF) * L.fh; }
 // the climber sprite, feet on the beam line, mirrored to face the wall it is on
 function drawClimber(x, y, flip, pose) {
@@ -962,15 +1019,17 @@ function drawFrame() {
   bakeArt();
   // smooth camera on the climber
   let pf = game.floor;
-  if (game.moveT > 0 && game.from) pf = game.from.floor + (game.floor - game.from.floor) * (1 - game.moveT / MOVE_T);
-  camF += (pf - camF) * 0.15;
+  if (game.riding) pf = game.riding.from + (game.riding.to - game.riding.from) * Math.min(1, game.riding.t / 1.3);
+  else if (game.moveT > 0 && game.from) pf = game.from.floor + (game.floor - game.from.floor) * (1 - game.moveT / MOVE_T);
+  camF += (pf - camF) * (1 - Math.pow(0.85, frameDt * 60)); // same speed on 60 and 120 Hz screens
   ctx.drawImage(skyFor(Math.max(0, STAGES.indexOf(S))).c, 0, 0, W, H);
   // city far below, sinking as you climb
   const c1 = ART.city[0], c2 = ART.city[1];
   const y1 = H - c1.h * 0.75 + camF * 1.2, y2 = H - c2.h * 0.55 + camF * 3;
   if (y1 < H) ctx.drawImage(c1.c, 0, y1, c1.w, c1.h);
   if (y2 < H) { ctx.drawImage(c2.c, 0, y2, c2.w, c2.h); if (y2 + c2.h < H) { ctx.fillStyle = '#465063'; ctx.fillRect(0, y2 + c2.h, W, H - y2 - c2.h); } }
-  ctx.save(); if (game.shake) ctx.translate(rnd(-game.shake, game.shake) * 0.4, rnd(-game.shake, game.shake) * 0.4);
+  drawOwnTower();
+  ctx.save(); if (game.shake && !RM) ctx.translate(rnd(-game.shake, game.shake) * 0.4, rnd(-game.shake, game.shake) * 0.4);
   // core wall and steel columns, locked to the floors
   const base = H * L.camY + camF * L.fh, mx = (L.wallL + L.wallR) / 2;
   ctx.globalAlpha = 0.5; tileV(ART.wall, L.wallL, base); ctx.globalAlpha = 1; // the core wall is a dim screen: the stage's sky still shows through the shaft
@@ -1006,23 +1065,22 @@ function drawFrame() {
       }
     }
   }
-  // crane hooks on their cables
-  for (const hk of game.hooks) {
-    const x = L.wallL + (L.wallR - L.wallL) * hk.x, y = fy(hk.floor);
-    ctx.fillStyle = INK; ctx.fillRect(x - 2, 0, 4, y - 20); ctx.fillStyle = '#6b7280'; ctx.fillRect(x - 1, 0, 1, y - 20); ctx.fillStyle = '#3a3f4a'; ctx.fillRect(x, 0, 1, y - 20);
-    ctx.drawImage(ART.hook.c, x - 16, y - 22, 32, 50);
-  }
+  // crane loads on their cables: passing by, and the ones you let go at the top of a ride
+  const shaftX = (x) => L.wallL + (L.wallR - L.wallL) * x;
+  for (const hk of game.hooks) if (!hk.used) drawLoad(shaftX(hk.x), fy(hk.floor), game.running && inReach(hk));
+  for (const o of vis.gone) drawLoad(shaftX(o.x), fy(o.f + o.t * o.t * 9), false);
   // hazards and their warnings
   const laneX = (l) => (l === 0 ? wallX(0) : l === 2 ? wallX(1) : mx);
   for (const h of game.hazards) {
     const x = laneX(h.lane);
     if (h.warn > 0) {
       // the lane turns red and blinks, caution tape across the top, a warning sign under the HUD
-      const on = Math.sin(game.t * 22) > 0;
+      const on = RM || Math.sin(game.t * 22) > 0;
       ctx.fillStyle = on ? 'rgba(224,70,40,0.30)' : 'rgba(224,70,40,0.18)'; ctx.fillRect(x - 34, 0, 68, H);
       ctx.fillStyle = 'rgba(224,70,40,0.55)'; ctx.fillRect(x - 34, 0, 2, H); ctx.fillRect(x + 32, 0, 2, H);
-      ctx.drawImage(ART.tape.c, x - 34, attract.on ? 10 : 120, 68, 12);
-      const wy = (attract.on ? 70 : 190) + (on ? 0 : 2);
+      const flat = attract.on || H < 520; // on a phone held sideways the sign would sit on the climber
+      ctx.drawImage(ART.tape.c, x - 34, flat ? 10 : 120, 68, 12);
+      const wy = (flat ? 62 : 190) + (on ? 0 : 2);
       ctx.drawImage(ART.sign.c, x - 30, wy - 30, 60, 54);
       continue;
     }
@@ -1031,7 +1089,13 @@ function drawFrame() {
   // the climber
   let cx = wallX(game.side), cy = fy(game.floor);
   if (game.moveT > 0 && game.from) { const k = 1 - game.moveT / MOVE_T; cx = wallX(game.from.side) + (wallX(game.side) - wallX(game.from.side)) * k; cy = fy(game.from.floor + (game.floor - game.from.floor) * k) - Math.sin(k * Math.PI) * 20; }
-  if (game.riding) { const hk = game.riding.hook; cx = L.wallL + (L.wallR - L.wallL) * clamp(hk.x, 0.1, 0.9); cy = fy(game.floor) + 10; }
+  if (game.riding) {
+    // stepping over onto the load, then standing on it all the way up
+    const r = game.riding, k = r.hook.jet ? 1 : Math.min(1, r.t / 0.14), lx = shaftX(clamp(r.hook.x, 0.1, 0.9));
+    cx = r.hook.jet ? wallX(game.side) : wallX(game.side) + (lx - wallX(game.side)) * k; cy = fy(pf);
+    if (r.hook.jet) { const fl = 8 + (Math.floor(game.t * 20) % 3) * 4, jy = cy - ART.px * 13; for (const fx of [cx - 9, cx + 3]) { ctx.fillStyle = '#e0592c'; ctx.fillRect(fx, jy + 26, 6, fl); ctx.fillStyle = '#f6c21c'; ctx.fillRect(fx + 2, jy + 26, 2, fl - 3); } ctx.drawImage(ART.jet.c, cx - 13, jy, 26, 28); }
+    else drawLoad(lx, cy, false);
+  }
   drawClimber(cx, cy, game.side === 0 && game.moveT <= 0 ? -1 : 1, game.riding ? 'ride' : game.moveT > 0 ? 'jump' : 'cling');
   // the dust storm: two billow bands drifting at different speeds over a grainy body
   const sy = fy(game.storm) - vis.rise * L.fh;
@@ -1061,7 +1125,7 @@ function drawFrame() {
     ctx.fillStyle = game.streak >= 25 ? '#f0a92a' : '#ebe7df'; ctx.fillText(t, 0, 1); ctx.restore();
   }
   if (game.call) {
-    game.call.t += 1 / 60; const c = game.call, a = clamp(1.5 - c.t, 0, 1), sc = 1 + Math.max(0, 0.2 - c.t) * 1.5;
+    game.call.t += frameDt; const c = game.call, a = clamp(1.5 - c.t, 0, 1), sc = 1 + Math.max(0, 0.2 - c.t) * 1.5;
     const sz = Math.round(Math.min(c.big ? 64 : 50, W / 7.5));
     ctx.save(); ctx.translate(W / 2, H * 0.34); ctx.scale(sc, sc); ctx.globalAlpha = a;
     ctx.font = `${sz}px "Saira Stencil One", Impact, sans-serif`;
@@ -1086,12 +1150,126 @@ function drawFrame() {
   ctx.globalAlpha = 1;
 }
 
+// ---------- drawing your own tower (start scene, wide screens during a climb, results, gear shop)
+const TIERS = [[12, 66], [30, 54], [64, 44], [1e9, 34]]; // it steps back as it grows
+const tierW = (i) => TIERS.find((t) => i < t[0])[1];
+const SKINS = [['#84452f', '#a65c40', '#5a2c1d'], ['#857a66', '#a89c84', '#595143'], ['#5f6874', '#838d9a', '#3f4650'], ['#3f5c6e', '#6d8fa3', '#283c49']]; // brick, sandstone, concrete, glass
+// one storey i standing on y (its floor line); u = drawing scale, sh = storey height in px
+function drawStorey(g, cx, y, sh, u, i, walled, isTop) {
+  const w = Math.round(tierW(i) * u), x = Math.round(cx - w / 2), y1 = Math.round(y), y0 = Math.round(y - sh), h = y1 - y0, r = mulberry(i * 131 + 17);
+  if (!walled) {
+    const bays = 3, col = Math.max(1, Math.round(2 * u));
+    if (h >= 7) { g.strokeStyle = 'rgba(138,90,22,0.9)'; g.lineWidth = 1; const b = i % bays, bx = x + (w * b) / bays, bw = w / bays; g.beginPath(); g.moveTo(bx, y1); g.lineTo(bx + bw, y0); g.moveTo(bx + bw, y1); g.lineTo(bx, y0); g.stroke(); }
+    for (let c = 0; c <= bays; c++) { const px = Math.round(x + ((w - col) * c) / bays); g.fillStyle = '#b27a1e'; g.fillRect(px, y0, col, h); if (col > 1) { g.fillStyle = '#efb345'; g.fillRect(px, y0, 1, h); } if (isTop) { g.fillStyle = '#7a3a22'; g.fillRect(px, y0 - 3, 1, 3); } }
+    g.fillStyle = '#d6962a'; g.fillRect(x - 1, y0, w + 2, 2); g.fillStyle = '#ffd27a'; g.fillRect(x - 1, y0, w + 2, 1); g.fillStyle = '#6b4612'; g.fillRect(x - 1, y0 + 2, w + 2, 1);
+    return;
+  }
+  const S = SKINS[TIERS.findIndex((t) => i < t[0])];
+  g.fillStyle = S[0]; g.fillRect(x, y0, w, h);
+  speckle(g, x, y0, w, h, Math.floor(w * h / 14), r, 0.08, 0.16);
+  g.fillStyle = S[1]; g.fillRect(x, y0, w, 1); g.fillRect(x, y0, 1, h); g.fillStyle = S[2]; g.fillRect(x, y1 - 1, w, 1); g.fillRect(x + w - Math.max(2, Math.round(4 * u)), y0 + 1, Math.max(2, Math.round(4 * u)), h - 1);
+  const wy = y0 + Math.max(1, Math.round(h * 0.26)), wh = Math.max(1, Math.round(h * 0.46));
+  if (i === 0) { // shop front with an awning
+    g.fillStyle = '#f3cf86'; g.fillRect(x + 4, wy, w - 10, h - (wy - y0) - 1); g.fillStyle = '#1b1e24'; g.fillRect(cx - 4 * u, wy, 8 * u, h - (wy - y0)); for (let k = 0, a = x + 2; a < x + w - 6; a += 5, k++) { g.fillStyle = k % 2 ? '#ebe7df' : '#b8452c'; g.fillRect(a, wy - 1, 5, 3); }
+    return;
+  }
+  if (i % 10 === 9) { g.fillStyle = '#1b1e24'; for (let k = 0; k < 3; k++) g.fillRect(x + 4, y0 + 2 + Math.round(k * h / 3.4), w - 11, 1); return; } // plant floor
+  const n = Math.max(3, Math.round(w / (11 * Math.max(0.6, u)))), step = (w - 6) / n;
+  for (let k = 0; k < n; k++) {
+    const a = Math.round(x + 3 + k * step), ww = Math.max(1, Math.round(step * 0.6)), lit = r() < 0.55;
+    g.fillStyle = lit ? (r() < 0.2 ? '#cfe0ea' : '#f0c878') : '#1d2430'; g.fillRect(a, wy, ww, wh);
+    if (lit && wh > 3 && r() < 0.5) { g.fillStyle = 'rgba(90,50,20,0.55)'; g.fillRect(a + Math.floor(r() * Math.max(1, ww - 2)), wy + 2, Math.max(1, ww >> 1), wh - 2); } // someone or something stands in the window
+    if (wh > 4) { g.fillStyle = S[1]; g.fillRect(a - 1, wy + wh, ww + 2, 1); }
+  }
+}
+function drawTowerCrane(g, x, y, u) {
+  const h = Math.round(38 * Math.max(0.7, u)), jib = Math.round(62 * Math.max(0.7, u));
+  g.fillStyle = '#c98d24'; g.fillRect(x, y - h, 1, h); g.fillRect(x + 5, y - h, 1, h);
+  g.strokeStyle = '#8a5a16'; g.lineWidth = 1; g.beginPath(); for (let k = y; k > y - h; k -= 6) { g.moveTo(x, k); g.lineTo(x + 6, k - 6); } g.stroke();
+  g.fillStyle = '#efb345'; g.fillRect(x - jib, y - h, jib + 20, 1); g.fillStyle = '#c98d24'; g.fillRect(x - jib, y - h + 4, jib + 20, 1);
+  g.beginPath(); for (let k = x - jib; k < x + 16; k += 5) { g.moveTo(k, y - h + 4); g.lineTo(k + 2.5, y - h); g.lineTo(k + 5, y - h + 4); } g.stroke();
+  g.fillStyle = '#3a3f4a'; g.fillRect(x + 12, y - h + 3, 8, 7); g.fillStyle = '#ebe7df'; g.fillRect(x - 1, y - h - 1, 8, 7); g.fillStyle = '#e0592c'; g.fillRect(x + 2, y - h - 4, 2, 2);
+  return { hx: x - Math.round(jib * 0.6), hy: y - h + 5 };
+}
+// the houses next door, each with its own roof so you know what you just outgrew
+function drawNeighbour(g, idx, cx, y, sh, u) {
+  const [n, name] = NEIGHBOURS[idx], H = n * sh, r = mulberry(idx * 77 + 5), top = y - H;
+  const w = Math.round([46, 60, 78, 66, 56, 84, 44, 66, 60, 16, 58][idx] * u), x = Math.round(cx - w / 2);
+  const body = ['#4e5a50', '#6a5348', '#6b4a40', '#4a5460', '#6a6252', '#5e5464', '#4c5662', '#59616e', '#5e5a55', '#525a66', '#3f5566'][idx];
+  const box = (bx, by, bw, bh, c) => { g.fillStyle = c || body; g.fillRect(Math.round(bx), Math.round(by), Math.round(bw), Math.round(bh)); };
+  const tri = (ax, ay, bx, by, dx, dy, c) => { g.fillStyle = c; g.beginPath(); g.moveTo(ax, ay); g.lineTo(bx, by); g.lineTo(dx, dy); g.closePath(); g.fill(); };
+  const wins = (bx, by, bw, bh) => { const px = 7 * Math.max(0.7, u), py = Math.max(4, sh); for (let a = by + 3; a < by + bh - 3; a += py) for (let b = bx + 4; b < bx + bw - 4; b += px) { g.fillStyle = r() < 0.28 ? 'rgba(236,200,128,0.75)' : 'rgba(18,21,28,0.55)'; g.fillRect(Math.round(b), Math.round(a), Math.max(1, Math.round(px * 0.45)), Math.max(1, Math.round(py * 0.45))); } };
+  const shade = (bx, by, bw, bh) => { speckle(g, bx, by, bw, bh, Math.floor(bw * Math.min(bh, 400) / 16), r, 0.05, 0.14); box(bx, by, bw, 1, 'rgba(255,255,255,0.16)'); box(bx + bw - 3 * u, by, 3 * u, bh, 'rgba(0,0,0,0.22)'); };
+  const roof = '#2b2f38';
+  if (name === 'school' || name === 'bakery') { const rh = Math.min(H * 0.35, 20 * u); box(x, top + rh, w, H - rh); shade(x, top + rh, w, H - rh); tri(x - 3, top + rh, cx, top, x + w + 3, top + rh, '#7a3b2a'); wins(x, top + rh, w, H - rh); if (name === 'school') { box(cx - 4 * u, top + rh * 0.45, 8 * u, 8 * u, '#ebe7df'); box(cx, top + rh * 0.5, 1, 4 * u, INK); } else for (let k = 0, a = x; a < x + w - 3; a += 6, k++) box(a, y - 12 * u, 6, 4 * u, k % 2 ? '#ebe7df' : '#b07a42'); }
+  else if (name === 'gasworks') { box(x, top + H * 0.3, w, H * 0.7, '#59493f'); shade(x, top + H * 0.3, w, H * 0.7); for (let k = 0; k <= 4; k++) box(x + (w - 2) * k / 4, top, 2, H, '#7a818e'); for (let k = 0; k < 4; k++) box(x, top + H * k * 0.25, w, 1, '#7a818e'); }
+  else if (name === 'town hall') { box(x, y - H * 0.55, w, H * 0.55); shade(x, y - H * 0.55, w, H * 0.55); wins(x, y - H * 0.55, w, H * 0.55); const tw = 18 * u; box(cx - tw / 2, top + 14 * u, tw, H * 0.5); tri(cx - tw / 2 - 2, top + 14 * u, cx, top, cx + tw / 2 + 2, top + 14 * u, '#4d7466'); box(cx - 5 * u, top + 19 * u, 10 * u, 10 * u, '#ebe7df'); box(cx, top + 20 * u, 1, 5 * u, INK); }
+  else if (name === 'grand hotel') { const rh = 14 * u; box(x, top + rh, w, H - rh); shade(x, top + rh, w, H - rh); g.fillStyle = '#39434a'; g.beginPath(); g.moveTo(x - 2, top + rh); g.lineTo(x + 6 * u, top); g.lineTo(x + w - 6 * u, top); g.lineTo(x + w + 2, top + rh); g.fill(); wins(x, top + rh, w, H - rh); box(cx - 16 * u, top + rh + 3, 32 * u, 6 * u, '#b8452c'); }
+  else if (name === 'water tower') { const th = 40 * u; for (const k of [0.12, 0.38, 0.62, 0.88]) box(x + w * k - 1, top + th, 2, H - th, '#7a818e'); for (let a = top + th + 10; a < y; a += 16) box(x + w * 0.12, a, w * 0.76, 1, '#5e6570'); box(x, top + 9 * u, w, th - 9 * u, '#6a4a34'); shade(x, top + 9 * u, w, th - 9 * u); tri(x - 3, top + 9 * u, cx, top, x + w + 3, top + 9 * u, roof); }
+  else if (name === 'cathedral') { box(x, y - H * 0.6, w, H * 0.6); shade(x, y - H * 0.6, w, H * 0.6); for (const s of [-1, 1]) { const tx = cx + s * w * 0.3, tw = w * 0.34; box(tx - tw / 2, top + H * 0.22, tw, H * 0.5); shade(tx - tw / 2, top + H * 0.22, tw, H * 0.4); tri(tx - tw / 2 - 1, top + H * 0.22, tx, top, tx + tw / 2 + 1, top + H * 0.22, '#4d7466'); box(tx - 1.5 * u, top + H * 0.28, 3 * u, 12 * u, '#e8b765'); } }
+  else if (name === 'TV mast') { for (let a = top; a < y; a += 6) { const hw = 2 + (a - top) / H * w * 0.5; g.strokeStyle = Math.floor((a - top) / 24) % 2 ? '#ebe7df' : '#b8452c'; g.lineWidth = 1; g.beginPath(); g.moveTo(cx - hw, a); g.lineTo(cx + hw, a + 6); g.moveTo(cx + hw, a); g.lineTo(cx - hw, a + 6); g.moveTo(cx - hw, a); g.lineTo(cx - hw, a + 6); g.moveTo(cx + hw, a); g.lineTo(cx + hw, a + 6); g.stroke(); } box(cx - 9 * u, top + 26 * u, 18 * u, 7 * u, '#7d8592'); }
+  else { box(x, top, w, H); shade(x, top, w, H); wins(x, top, w, H); box(x - 1, top - 2, w + 2, 3, roof); if (idx > 3) box(cx - 8 * u, top - 7 * u, 16 * u, 6 * u, roof); }
+}
+// the picture of the town: your tower beside the house it has to outgrow next. New storeys come down on the crane one by one.
+const sky = { tok: 0 };
+function showTower(id, from, to) {
+  const c = $(id), tok = ++sky.tok, W = c.clientWidth || 340, H = c.clientHeight || 190, dpr = Math.min(2, window.devicePixelRatio || 1);
+  c.width = Math.round(W * dpr); c.height = Math.round(H * dpr);
+  const nb = nextNeighbour(to), ni = nb ? NEIGHBOURS.indexOf(nb) : NEIGHBOURS.length, goal = nb ? nb[0] : to + 4, prev = ni > 0 ? NEIGHBOURS[ni - 1][0] : 0;
+  const ground = 14, head = 48, topN = Math.max(goal, to), low = Math.max(0, Math.min(prev, to) - 4);
+  const sh = clamp((H - ground - head) / (topN - low), 2.5, 13), u = clamp(sh / 11, 0.42, 1.1), cam = Math.max(0, topN * sh - (H - ground - head)), base = H - ground + cam;
+  const cx = Math.round(W * 0.42), nx = Math.round(W * 0.8), px = Math.round(W * 0.1);
+  // everything that stands still is painted once
+  const back = surface(W, H, dpr), g = back.g, r = mulberry(909), gr = g.createLinearGradient(0, 0, 0, H);
+  gr.addColorStop(0, '#2b354b'); gr.addColorStop(1, '#8a776b'); g.fillStyle = gr; g.fillRect(0, 0, W, H);
+  for (let k = 0; k < 7; k++) { g.fillStyle = 'rgba(255,255,255,0.03)'; g.fillRect(r() * W, r() * H * 0.6, 60 + r() * 120, 2 + r() * 2); }
+  if (!cam) for (let x = -6; x < W; ) { const bw = 16 + r() * 26, bh = 14 + r() * 34; g.fillStyle = '#4d5465'; g.fillRect(x, base - bh, bw, bh); x += bw; }
+  speckle(g, 0, 0, W, H, Math.floor(W * H / 70), r, 0.03, 0.1);
+  if (ni > 0) drawNeighbour(g, ni - 1, px, base, sh, u);
+  if (nb) drawNeighbour(g, ni, nx, base, sh, u);
+  if (base < H + 1) { g.fillStyle = '#1b1e24'; g.fillRect(0, base, W, H - base); g.fillStyle = '#3a3f4a'; g.fillRect(0, base, W, 2); speckle(g, 0, base, W, H - base, 160, r, 0.06, 0.2); for (let x = cx - 60, k = 0; x < cx + 60; x += 10, k++) { g.fillStyle = k % 2 ? '#c88a22' : '#17181b'; g.fillRect(x, base - 4, 10, 4); } }
+  if (nb) {
+    const y = Math.round(base - goal * sh) - 0.5; g.strokeStyle = 'rgba(235,231,223,0.55)'; g.setLineDash([4, 4]); g.lineWidth = 1; g.beginPath(); g.moveTo(cx - 44 * u, y); g.lineTo(W, y); g.stroke(); g.setLineDash([]);
+    g.font = '600 12px "Spline Sans Mono", monospace'; g.textAlign = 'right'; g.textBaseline = 'alphabetic'; const t = `${nb[1]} ${goal}`, ly = y - (ni > 3 ? 9 * u : 2) - 5; g.lineWidth = 3; g.lineJoin = 'round'; g.strokeStyle = 'rgba(16,18,23,0.8)'; g.strokeText(t, W - 8, ly); g.fillStyle = '#ebe7df'; g.fillText(t, W - 8, ly);
+  }
+  const G = c.getContext('2d'), t0 = performance.now(), drops = RM ? 0 : Math.min(to - from, 8), first = to - drops, each = 0.62; let landed = first;
+  const paint = (now) => {
+    if (sky.tok !== tok) return;
+    const t = (now - t0) / 1000 - 0.45, done = clamp(first + Math.floor(Math.max(0, t) / each), first, to), k = done < to ? clamp(t / each - (done - first), 0, 1) : 0;
+    while (landed < done) { landed++; Sound.clang(); }
+    G.setTransform(dpr, 0, 0, dpr, 0, 0); G.drawImage(back.c, 0, 0, W, H);
+    for (let i = Math.max(0, Math.floor(low - 3)); i < done; i++) drawStorey(G, cx, base - i * sh, sh, u, i, i < tower.walls, i === done - 1);
+    const topY = Math.round(base - done * sh), cr = drawTowerCrane(G, cx + Math.round(tierW(Math.max(0, done - 1)) * u / 2) + 2, Math.max(topY + Math.min(sh * 2, 14), 0), u);
+    if (done < to && t > 0) { const e = k * k, y = topY - (1 - e) * 13 * u; G.fillStyle = '#c9cfd8'; G.fillRect(cx, cr.hy, 1, Math.max(0, y - sh - cr.hy)); drawStorey(G, cx, y, sh, u, done, false, true); }
+    G.font = '700 13px "Spline Sans Mono", monospace'; G.textAlign = 'right'; G.textBaseline = 'middle'; G.lineWidth = 3; G.lineJoin = 'round'; G.strokeStyle = 'rgba(16,18,23,0.85)'; const lx = cx - 46 * u, ly = clamp(topY, 10, H - ground - 8); G.strokeText(String(done), lx, ly); G.fillStyle = '#f0a92a'; G.fillText(String(done), lx, ly);
+    if (done < to) requestAnimationFrame(paint);
+  };
+  paint(t0);
+}
+// your tower in the scene itself: beside the title climber, and next to the shaft where the screen is wide enough
+function drawOwnTower() {
+  const space = L.W - L.wallR - 10, aside = attract.on && L.W <= L.H * 1.1;
+  if (!tower.n || space < 62) return;
+  const u = Math.min(1.25, space / 78), sh = Math.round(13 * u), key = [tower.n, tower.walls, sh, L.H, L.dpr, aside].join('x');
+  const card = aside ? $('screenStart').querySelector('.start-card') : null, floorY = Math.round(aside ? ((card && card.offsetTop) || L.H * 0.5) - 6 : L.H * 0.94);
+  const headY = Math.round(L.H * (aside ? 0.13 : 0.24)), full = tower.n * sh, fit = Math.min(full, floorY - headY), w = Math.ceil(84 * u + 30), crane = 60;
+  if (!ART.own || ART.own.key !== key + floorY) {
+    const s = surface(w, fit + crane), g = s.g, cx = w / 2 - 8; s.key = key + floorY; ART.own = s;
+    for (let i = Math.floor((full - fit) / sh); i < tower.n; i++) drawStorey(g, cx, crane + full - i * sh, sh, u, i, i < tower.walls, i === tower.n - 1);
+    drawTowerCrane(g, Math.round(cx + tierW(tower.n - 1) * u / 2 + 2), crane + Math.min(full, 16), u);
+  }
+  const s = ART.own, x = Math.round(L.wallR + 10 + (space - s.w) / 2 + 8), y = Math.round(floorY - fit - crane + (attract.on ? 0 : camF * 3));
+  if (y > L.H) return;
+  ctx.drawImage(s.c, x, y, s.w, s.h);
+  const by = y + s.h; if (by < L.H) { ctx.fillStyle = '#23272f'; ctx.fillRect(L.wallR, by, L.W - L.wallR, L.H - by); ctx.fillStyle = '#4a505c'; ctx.fillRect(L.wallR, by, L.W - L.wallR, 2); for (let a = L.wallR, k = 0; a < L.W; a += 10, k++) { ctx.fillStyle = k % 2 ? '#c88a22' : '#17181b'; ctx.fillRect(a, by - 4, Math.min(10, L.W - a), 4); } }
+}
+
 // ---------- loop and input
 let last = 0, acc = 0;
 const STEP = 1 / 120;
 function frame(now) {
   requestAnimationFrame(frame);
-  const dt = Math.min(0.1, (now - (last || now)) / 1000); last = now;
+  const dt = Math.min(0.1, (now - (last || now)) / 1000); last = now; frameDt = dt;
   acc += dt; while (acc >= STEP) { update(STEP); acc -= STEP; }
   stepVis(dt);
   if (attract.on) stepAttract(dt);
@@ -1101,13 +1279,14 @@ function stepVis(dt) {
   vis.land = Math.max(0, vis.land - dt); vis.hit = Math.max(0, vis.hit - dt); vis.fade = Math.max(0, vis.fade - dt); vis.pulse = Math.max(0, vis.pulse - dt * 3);
   if (vis.dying > 0) { vis.dying = Math.max(0, vis.dying - dt * 1.4); vis.rise += dt * 7; game.shake = Math.max(0, game.shake - dt * 20); }
   for (let i = vis.pops.length - 1; i >= 0; i--) { vis.pops[i].t += dt; if (vis.pops[i].t > 0.28) vis.pops.splice(i, 1); }
+  for (let i = vis.gone.length - 1; i >= 0; i--) { vis.gone[i].t += dt; if (vis.gone[i].t > 1.2) vis.gone.splice(i, 1); }
   for (let i = vis.homers.length - 1; i >= 0; i--) { const h = vis.homers[i]; h.t += dt; if (h.t >= h.d) { vis.homers.splice(i, 1); const el = $('coins'); if (el && !RM) { el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); } } }
 }
 // ---------- attract scene: a demo climber hops up the shaft behind the title (no sim, no sound, no score)
 function startAttract() {
   attract.on = true; Object.assign(attract, { wait: 0.8, nextHaz: 2.4, nextHook: 6 });
   Object.assign(game, { beams: [], floor: 0, side: 0, from: null, moveT: 0, queued: null, hooks: [], hazards: [], parts: [], floats: [], storm: -4.6, t: 0, helmet: has('helmet') ? 1 : 0, stage: STAGES[0], call: null, flash: 0, shake: 0, riding: null, streak: 0 });
-  Object.assign(vis, { land: 0, hit: 0, fade: 0, rise: 0, dying: 0, pops: [], homers: [] });
+  Object.assign(vis, { land: 0, hit: 0, fade: 0, rise: 0, dying: 0, pops: [], homers: [], gone: [] });
   camF = 0; layout();
 }
 function stepAttract(dt) {
@@ -1143,7 +1322,7 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) pause
 document.addEventListener('gesturestart', (e) => e.preventDefault());
 
 // ---------- menus
-function showStart() { ['screenOver', 'screenShop', 'screenPause'].forEach((id) => { $(id).hidden = true; }); clearTimeout(overTimer); $('bankStart').textContent = fmt(profile.bank); $('bestStart').textContent = profile.best ? `Best: floor ${profile.best} · ${STAGES[Math.max(0, profile.bestStage - 1)].name}` : ''; $('screenStart').hidden = false; renderLeaderboard(); if (!attract.on) startAttract(); layout(); }
+function showStart() { ['screenOver', 'screenShop', 'screenPause'].forEach((id) => { $(id).hidden = true; }); clearTimeout(overTimer); $('bankStart').textContent = fmt(profile.bank); $('bestStart').textContent = profile.best ? `Best: floor ${profile.best} · ${STAGES[Math.max(0, profile.bestStage - 1)].name}${tower.n ? ` · tower ${tower.n}` : ''}` : ''; $('screenStart').hidden = false; renderLeaderboard(); if (!attract.on) startAttract(); layout(); }
 // "How to play": open on the very first visit, then it remembers whether you closed it
 const HOWTO_KEY = 'crane-climb-howto', howto = $('howto');
 howto.open = (() => { try { const v = localStorage.getItem(HOWTO_KEY); return v === null ? !profile.best : v === '1'; } catch (e) { return false; } })();
@@ -1162,7 +1341,15 @@ function showShop(from) {
     b.addEventListener('click', () => { if (has(u.id) || profile.bank < u.price) return; profile.bank -= u.price; profile.up[u.id] = true; saveProfile(); Sound.init(); Sound.coin(); showShop(shopFrom); });
     el.appendChild(b); box.appendChild(el);
   }
+  // the walls of your tower: something worth a coin long after the gear is bought
+  const raw = tower.n - tower.walls, el = mk('div', 'item', `<span class="nm">Tower walls</span><p>${tower.n ? `Bricks and windows for one raw storey of your tower. ${tower.walls} of ${tower.n} done.` : 'For your own tower across the street. Ride a crane load first: it brings the steel.'}</p>`);
+  const b = mk('button', '', raw > 0 ? `Buy ${COIN_SVG} ${WALL_PRICE}` : tower.n ? 'All built' : 'No steel yet');
+  b.id = 'btnWalls'; b.disabled = raw <= 0 || profile.bank < WALL_PRICE;
+  b.addEventListener('click', () => { if (tower.walls >= tower.n || profile.bank < WALL_PRICE) return; profile.bank -= WALL_PRICE; tower.walls++; saveProfile(); saveTower(); Sound.init(); Sound.clang(); showShop(shopFrom); $('btnWalls').focus({ preventScroll: true }); });
+  el.appendChild(b); box.appendChild(el);
   $('screenShop').hidden = false;
+  $('shopTower').hidden = !tower.n; $('shopTowerText').textContent = tower.n ? `Your tower: ${storeys(tower.n)}. ${towerGoal(tower.n)}` : '';
+  if (tower.n) showTower('shopSky', tower.n, tower.n);
 }
 $('btnPlay').addEventListener('click', startRun);
 $('btnShop').addEventListener('click', () => showShop('screenStart'));
