@@ -211,6 +211,16 @@ kbd { font: 500 12px var(--mono); color: var(--paper); border: 1px solid #484e5b
 }
 #stage { --acc: var(--ice); --scrim: 20, 12, 27; }
 .pick-panel { display: grid; gap: 4px; }
+/* your sky: five strips, one per layer */
+.sky-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; max-width: 400px; }
+.sky { min-width: 0; padding: 0 0 4px; border: 1px solid var(--line); border-radius: 4px; background: #171a20; color: var(--dim); cursor: pointer; display: grid; justify-items: center; overflow: hidden; font: 600 12px var(--body); }
+.sky canvas { width: 100%; height: auto; display: block; margin-bottom: 4px; }
+.sky b { font: 700 15px/1.2 var(--mono); color: var(--paper); }
+.sky.fresh { border-color: var(--gold); } .sky.fresh b { color: var(--gold); }
+.sky:focus-visible { outline: 2px solid var(--paper); outline-offset: 2px; }
+#panelStars .label { margin-bottom: 4px; }
+.sec-row { flex-wrap: nowrap; gap: 6px; }
+.sec-btn { min-width: 0; padding: 4px 8px; letter-spacing: 0.08em; line-height: 1.25; white-space: normal; }
 .start .logo.logo-one { font-size: clamp(40px, 16.6vw, 92px); white-space: nowrap; }
 @media (min-aspect-ratio: 5/4) { .start .logo.logo-one { font-size: clamp(40px, min(14vh, 6vw), 96px); } }
 @media (max-aspect-ratio: 5/4) { .start-head { margin-top: -72px; } }   /* a one-line title is shorter than the usual two */
@@ -226,6 +236,7 @@ kbd { font: 500 12px var(--mono); color: var(--paper); border: 1px solid #484e5b
       <div class="score" id="score">0</div>
       <div class="sub"><span>Alt</span><b><span id="height">0</span> m</b><span>Best</span><b id="bestHud">0</b></div>
       <div class="hprow"><span>Hull</span><div class="hpbar" aria-label="Health"><i id="hpBar"></i></div></div>
+      <div class="sub"><span id="starZ">Sunset stars</span><b id="starN">0/5</b></div>
     </div>
     <div class="hud-btns">
       <button class="icon-btn" id="btnMute" type="button" aria-label="Sound on" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path id="muteWave" d="M17 9a4 4 0 0 1 0 6"/><path id="muteX" d="M17 9l5 6M22 9l-5 6" hidden/></svg></button>
@@ -250,7 +261,9 @@ kbd { font: 500 12px var(--mono); color: var(--paper); border: 1px solid #484e5b
         <div class="sec-row">
           <button class="sec-btn" id="btnSuits" type="button" aria-expanded="false" aria-controls="panelSuit">Suit</button>
           <button class="sec-btn" id="btnTrails" type="button" aria-expanded="false" aria-controls="panelTrail">Trail</button>
+          <button class="sec-btn" id="btnStars" type="button" aria-expanded="false" aria-controls="panelStars">Your sky</button>
         </div>
+        <div class="pick-panel" id="panelStars" hidden><p class="label">Your sky</p><div class="sky-row" id="skyRow"></div><p class="tip" id="skyLine"></p><p class="tip">A chain is drawn as stars. The longest one in each layer stays up there.</p></div>
         <div class="pick-panel" id="panelSuit" hidden><p class="label" id="suitLabel">Suit</p><div class="pick-row" id="suitRow"></div></div>
         <div class="pick-panel" id="panelTrail" hidden><p class="label" id="trailLabel">Dash trail</p><div class="pick-row" id="trailRow"></div></div>
         <details class="howto" id="howto">
@@ -260,6 +273,7 @@ kbd { font: 500 12px var(--mono); color: var(--paper); border: 1px solid #484e5b
             <dl class="keys">
               <dt><kbd>Tap</kbd></dt><dd>Dash toward that spot, as far as the dotted ring.</dd>
               <dt><kbd>Drone</kbd></dt><dd>Smash it to reload. Three in a row raise the multiplier.</dd>
+              <dt><kbd>Chain</kbd></dt><dd>Draws stars. The longest chain in each layer of the sky stays there for good.</dd>
               <dt><kbd>Crosshair</kbd></dt><dd>Gives one shot. The only thing that kills a flanker.</dd>
               <dt><kbd>Mine</kbd></dt><dd>Red and spiked. Costs hull, never touch it.</dd>
             </dl>
@@ -299,6 +313,8 @@ kbd { font: 500 12px var(--mono); color: var(--paper); border: 1px solid #484e5b
         <div class="cta-row"><button class="btn" id="btnAgain" type="button"><span>Climb again</span></button><button class="link-btn ghost" id="btnMenu" type="button">Menu</button></div>
       </div>
       <div class="side">
+        <div class="sky-row" id="overSky"></div>
+        <p class="tip" id="overStars"></p>
         <p class="tip" id="overTip"></p>
         <div class="lb-post" id="lbPost" hidden>
           <label for="lbName">Your name on the world leaderboard</label>
@@ -380,6 +396,81 @@ const trailOf = () => TRAILS.find((k) => k.id === profile.trail && k.need <= pro
 // sky colours by height (metres): sunset → dusk → night → aurora → space
 const SKY = [[0, '#4a2848', '#8a4a5c'], [150, '#3c2048', '#743a5e'], [350, '#281a44', '#4a2a5a'], [600, '#141638', '#1e3448'], [900, '#08070f', '#16122c']];
 
+// ---------- your own constellations: an unbroken chain is drawn as stars joined by a line, right where the drones were.
+// The longest one flown in each layer of the sky stays there for good. It never touches the score. Own save key.
+const STARS_KEY = 'skybreaker-stars', STAR_MIN = 5;
+const ZONES = SKY.map((k, i) => ({ from: k[0], to: i < SKY.length - 1 ? SKY[i + 1][0] : 1250, name: ['Sunset', 'Dusk', 'Night', 'Aurora', 'Space'][i] }));
+const STAR_NAMES = [[5, 'The Twig'], [8, 'The Fishhook'], [12, 'The Ladder'], [16, 'The Scaffold'], [21, 'The Lightning Rod'], [27, 'The Skybreaker']];
+const stars = (() => { const v = store.get(STARS_KEY, null), out = {}; if (v && typeof v === 'object') for (let z = 0; z < ZONES.length; z++) { const k = v[z]; if (k && k.n >= STAR_MIN && Array.isArray(k.p) && k.p.length >= 4) out[z] = { n: k.n | 0, p: k.p.map(Number) }; } return out; })();
+const zoneAt = (m) => { let z = 0; while (z < ZONES.length - 1 && m >= ZONES[z + 1].from) z++; return z; };
+const starName = (n) => STAR_NAMES.filter((k) => k[0] <= n).pop()[1];
+const starGoal = (z) => Math.max(STAR_MIN, (stars[z] ? stars[z].n : 0) + 1);
+function starShape(pts) {   // world points → 0..100 on both axes, at most 60 of them
+  const q = pts.length > 60 ? Array.from({ length: 60 }, (_, i) => pts[Math.round(i * (pts.length - 1) / 59)]) : pts, xs = q.map((k) => k[0]), ys = q.map((k) => k[1]);
+  const w = Math.max(140, Math.max(...xs) - Math.min(...xs)), h = Math.max(140, Math.max(...ys) - Math.min(...ys)), mx = (Math.max(...xs) + Math.min(...xs)) / 2, my = (Math.max(...ys) + Math.min(...ys)) / 2;
+  return q.flatMap(([x, y]) => [Math.round(50 + (x - mx) / w * 100), Math.round(50 + (y - my) / h * 100)]);
+}
+function starHit(f) {
+  const z = zoneAt(-f.y / 10), sec = game.sec[z] || (game.sec[z] = []); game.zone = z; sec.push([f.x, f.y]);
+  if (!(z in game.goal)) game.goal[z] = starGoal(z);
+  if (sec.length === game.goal[z]) { pop(`NEW STARS · ${ZONES[z].name.toUpperCase()}`, L.PW / 2, game.hero.y - 130, '#efc145', 1.5, 1.3); Sound.stars(6); }
+}
+// the chain broke: keep what is longer than before, let the drawn stars fall
+function starClose() {
+  let kept = false;
+  for (const [z, sec] of Object.entries(game.sec)) {
+    if (sec.length >= game.goal[z]) { if (!(z in game.newStars)) game.newStars[z] = stars[z] ? stars[z].n : 0; stars[z] = { n: sec.length, p: starShape(sec) }; game.lit[z] = 0; kept = true; }
+    else game.near[z] = Math.max(game.near[z] || 0, sec.length);
+    if (sec.length > 2 && !RM) for (const [x, y] of sec.slice(-14)) game.parts.push({ x, y, vx: rnd(-20, 20), vy: rnd(-30, 10), life: 0.8, max: 0.8, c: sec.length >= game.goal[z] ? '#efc145' : '#ebe7df', star: true, r: 3, g: 420 });
+  }
+  game.sec = {}; game.goal = {}; if (kept) store.set(STARS_KEY, stars);
+}
+function drawConst(c, p, x, y, w, h, shown, a, R, col) {
+  const n = Math.min(p.length / 2, Math.ceil(shown)), X = (i) => x + p[i * 2] / 100 * w, Y = (i) => y + p[i * 2 + 1] / 100 * h;
+  c.lineJoin = 'round'; c.strokeStyle = col; c.globalAlpha = a * 0.45; c.lineWidth = Math.max(1, R * 0.4); c.beginPath(); for (let i = 0; i < n; i++) (i ? c.lineTo(X(i), Y(i)) : c.moveTo(X(i), Y(i))); c.stroke();
+  c.fillStyle = col; for (let i = 0; i < n; i++) { const big = i === 0 || i === n - 1 || i % 4 === 0; c.globalAlpha = a; starPath(c, X(i), Y(i), R * (big ? 1.7 : 1.15), 0); }
+  c.globalAlpha = 1;
+}
+// in a run: the kept ones hang far behind the drones and light up star by star when you reach their layer
+function drawStars(m, W, H) {
+  for (const z of Object.keys(stars)) {
+    const Z = ZONES[z], k0 = (m - Z.from) / (Z.to - Z.from), k = +z === ZONES.length - 1 ? Math.min(0.5, k0) : k0; if (k < -0.35 || k > 1.35) continue;
+    const a = clamp(Math.min(k + 0.35, 1.35 - k) * 3.5, 0, 1) * 0.8, w = Math.min(W * 0.62, 460), h = Math.min(H * 0.42, 420), y = H * (0.5 + (k - 0.5) * 0.75) - h / 2;
+    drawConst(ctx, stars[z].p, (W - w) / 2, y, w, h, RM ? 99 : (game.lit[z] || 0) * 9, a, 3, '#e6dcc0');
+  }
+}
+function drawChain() {
+  const top = game.camY - 60, bot = game.camY + L.H / L.s + 60;
+  for (const [z, sec] of Object.entries(game.sec)) {
+    if (sec.length < 2) continue; const col = sec.length >= game.goal[z] ? '#efc145' : '#ebe7df';
+    ctx.strokeStyle = col; ctx.globalAlpha = 0.38; ctx.lineWidth = 2; ctx.lineJoin = 'round'; ctx.beginPath(); sec.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y))); ctx.stroke();
+    ctx.globalAlpha = 0.85; ctx.fillStyle = col; for (const [x, y] of sec) if (y > top && y < bot) starPath(ctx, x, y, 7, 0);
+  }
+  ctx.globalAlpha = 1;
+}
+// five strips of sky side by side, the ground on the left, space on the right
+function renderSky(box, line, fresh) {
+  box.textContent = '';
+  const say = (z) => { const k = stars[z], up = k && STAR_NAMES.find((q) => q[0] > k.n); line.textContent = k ? `${ZONES[z].name}: ${starName(k.n)}, ${k.n} stars.${up ? ` ${up[0]} in one chain make ${up[1]}.` : ''}` : `${ZONES[z].name}: empty. Smash ${STAR_MIN} in one chain ${z ? `above ${ZONES[z].from} m` : 'right after the start'}.`; };
+  ZONES.forEach((Z, z) => {
+    const k = stars[z], b = mk('button', 'sky' + (fresh && z in fresh ? ' fresh' : '')), c = document.createElement('canvas'), w = 140, h = 260; c.width = w; c.height = h; const g = c.getContext('2d');
+    const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, SKY[z][1]); gr.addColorStop(1, SKY[z][2]); g.fillStyle = gr; g.fillRect(0, 0, w, h);
+    const r = mulberry(90 + z); speckle(g, w, h, 900, r, 0.05, 0.12); g.fillStyle = 'rgba(235,231,223,0.4)'; for (let i = 0; i < 5 + z * 9; i++) g.fillRect(r() * w | 0, r() * h | 0, 2, 2);
+    if (k) drawConst(g, k.p, 24, 24, w - 48, h - 48, 99, 1, 5, fresh && z in fresh ? '#efc145' : '#f0e8d2');
+    else { g.strokeStyle = 'rgba(235,231,223,0.3)'; g.lineWidth = 2; g.setLineDash([5, 9]); g.beginPath(); [[60, 220], [90, 170], [50, 130], [96, 90], [70, 40]].forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.stroke(); }
+    const t = mk('span'), n = mk('b'); t.textContent = Z.name; n.textContent = k ? k.n : '–'; b.append(c, t, n);
+    b.setAttribute('aria-label', `${Z.name}: ${k ? `${k.n} stars` : 'empty'}`); b.addEventListener('click', () => say(z)); box.appendChild(b);
+  });
+  if (!fresh) { const e = ZONES.findIndex((Z, z) => !stars[z]); say(e < 0 ? ZONES.reduce((a, Z, z) => (stars[z].n < stars[a].n ? z : a), 0) : e); }
+}
+function overSky() {
+  const fresh = game.newStars, ks = Object.keys(fresh); renderSky($('overSky'), $('overStars'), fresh); if (ks.length) showPanel('btnStars', true);
+  const near = Object.entries(game.near).map(([z, n]) => [z, starGoal(z) - n]).sort((a, b) => a[1] - b[1])[0], e = ZONES.findIndex((Z, z) => !stars[z]);
+  $('overStars').textContent = ks.length ? `New in your sky: ${ks.map((z) => `${ZONES[z].name}, ${stars[z].n} stars${fresh[z] ? ` (was ${fresh[z]})` : ''}`).join(' · ')}.`
+    : near && near[1] <= 4 ? `${ZONES[near[0]].name}: ${near[1]} more in that chain and it would have been new stars.`
+    : e >= 0 ? `${ZONES[e].name} is still empty: smash ${STAR_MIN} in one chain ${e ? `above ${ZONES[e].from} m` : 'right after the start'}.` : 'Longest unbroken chain in each layer of the sky. They stay.';
+}
+
 // ---------- layout: the playfield fills the width in portrait; in landscape it is a tall column with the sky around it
 const L = { W: 0, H: 0, dpr: 1, s: 1, PW: 420, ox: 0 };
 function layout() {
@@ -388,12 +479,20 @@ function layout() {
   const s = Math.min(W / 420, H / 620), PW = clamp(W / s, 420, 640);
   Object.assign(L, { W, H, dpr, s, PW, ox: (W - PW * s) / 2 });
 }
-addEventListener('resize', layout);
+// a turned phone changes the width of the playfield: move everything along, or half the drones hang outside it
+addEventListener('resize', () => {
+  const old = L.PW; layout(); const k = L.PW / old;
+  if (!game.running || k === 1 || !game.hero) return;
+  game.hero.x *= k; game.key.x *= k; for (const f of game.foes) { f.x *= k; f.x0 *= k; }
+  for (const a of [game.bolts, game.shots, game.parts, game.pops, game.rings]) for (const o of a) o.x *= k;
+  game.hero.trail.length = 0; for (const pts of Object.values(game.sec)) for (const q of pts) q[0] *= k;
+  hudTarget();
+});
 
 // ---------- sound
 const Sound = {
   ctx: null, master: null,
-  init() { if (this.ctx) { if (this.ctx.state === 'suspended') this.ctx.resume(); return; } try { const AC = window.AudioContext || window.webkitAudioContext; this.ctx = new AC(); this.master = this.ctx.createGain(); this.master.gain.value = profile.muted ? 0 : 0.55; this.master.connect(this.ctx.destination); } catch (e) { this.ctx = null; } },
+  init() { if (this.ctx) { if (this.ctx.state !== 'running') this.ctx.resume().catch(() => {}); return; } /* iOS says 'interrupted' after a call or a locked screen */ try { const AC = window.AudioContext || window.webkitAudioContext; this.ctx = new AC(); this.master = this.ctx.createGain(); this.master.gain.value = profile.muted ? 0 : 0.55; this.master.connect(this.ctx.destination); } catch (e) { this.ctx = null; } },
   setMuted(m) { if (this.master) this.master.gain.value = m ? 0 : 0.55; },
   tone(f, dur, type = 'sine', vol = 0.1, slide = 0, delay = 0) {
     if (!this.ctx) return; const t0 = this.ctx.currentTime + delay, o = this.ctx.createOscillator(), g = this.ctx.createGain();
@@ -403,6 +502,7 @@ const Sound = {
   noise(dur, vol = 0.1, f0 = 2000, f1 = 0, type = 'bandpass') { if (!this.ctx) return; const n = Math.floor(this.ctx.sampleRate * dur), buf = this.ctx.createBuffer(1, n, this.ctx.sampleRate), d = buf.getChannelData(0); for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n); const s = this.ctx.createBufferSource(), f = this.ctx.createBiquadFilter(), g = this.ctx.createGain(); s.buffer = buf; f.type = type; f.frequency.setValueAtTime(f0, this.ctx.currentTime); if (f1) f.frequency.exponentialRampToValueAtTime(f1, this.ctx.currentTime + dur); g.gain.value = vol; s.connect(f); f.connect(g); g.connect(this.master); s.start(); },
   dash() { this.noise(0.16, 0.35, 900, 4000); },
   smash(combo) { const f = 330 * Math.pow(1.06, Math.min(combo, 24)); this.tone(f, 0.12, 'square', 0.07, f); this.noise(0.22, 0.3, 1200, 200, 'lowpass'); },
+  stars(n) { const S = [523, 587, 659, 784, 880, 1047, 1175]; for (let i = 0; i < n; i++) this.tone(S[(i * 3) % 7], 0.3, 'sine', 0.045, 0, i * 0.11); },
   gold() { [988, 1319, 1760].forEach((f, i) => this.tone(f, 0.14, 'triangle', 0.08, 0, i * 0.05)); },
   hurt() { this.tone(140, 0.35, 'sawtooth', 0.12, -70); this.noise(0.35, 0.4, 600, 100, 'lowpass'); },
   empty() { this.tone(200, 0.08, 'square', 0.04, -60); },
@@ -441,7 +541,7 @@ function renderMute() {
 $('btnMute').addEventListener('click', () => { profile.muted = !profile.muted; saveProfile(); Sound.init(); Sound.setMuted(profile.muted); renderMute(); });
 
 // ---------- state (world y grows downward; height = start y − y)
-const game = { flank: [], bolts: [], shots: [], flankT: 6, cause: 'storm', dying: 0, bossAt: 0, bossN: 0, unlocks: [], running: false, paused: false, ended: false, t: 0, hero: null, foes: [], parts: [], pops: [], rings: [], camY: 0, storm: 0, key: null, score: 0, kills: 0, combo: 0, comboT: 0, bestCombo: 0, maxH: 0, shake: 0, freeze: 0, slow: 0, flash: 0, bolt: 0, boltT: 4, hintT: 0 };
+const game = { sec: {}, goal: {}, lit: {}, near: {}, newStars: {}, zone: 0, overAt: 0, leftAt: 0, flank: [], bolts: [], shots: [], flankT: 6, cause: 'storm', dying: 0, bossAt: 0, bossN: 0, unlocks: [], running: false, paused: false, ended: false, t: 0, hero: null, foes: [], parts: [], pops: [], rings: [], camY: 0, storm: 0, key: null, score: 0, kills: 0, combo: 0, comboT: 0, bestCombo: 0, maxH: 0, shake: 0, freeze: 0, slow: 0, flash: 0, bolt: 0, boltT: 4, hintT: 0 };
 const heightM = () => Math.max(0, Math.floor((game.hero ? -game.hero.y : 0) / 10));
 const mult = () => Math.min(10, 1 + Math.floor(game.combo / 3));
 function newHero() { return { x: 210, y: 0, vx: 0, vy: 0, hover: true, regen: 0, charges: 1, dash: 0, dx: 0, dy: 0, trail: [], hurtT: 0, face: 1, squash: 0, hp: HP_MAX, aim: false }; }
@@ -449,6 +549,7 @@ function startRun() {
   Sound.init(); layout();
   Object.assign(game, { running: true, paused: false, ended: false, t: 0, hero: newHero(), dying: 0, bossAt: 0, bossN: 0, unlocks: [...SUITS.map((k) => ({ ...k, what: 'SUIT' })), ...TRAILS.map((k) => ({ ...k, what: 'TRAIL' }))].filter((k) => k.need > profile.best).sort((a, b) => a.need - b.need), foes: [], parts: [], pops: [], rings: [], camY: -L.H / L.s * 0.6, storm: 520, key: { x: L.PW / 2, y: -60 }, score: 0, kills: 0, combo: 0, comboT: 0, bestCombo: 0, maxH: 0, shake: 0, freeze: 0, slow: 0, flash: 0, bolt: 0, boltT: 4, hintT: 4 });
   game.hero.x = L.PW / 2; game.flank = []; game.bolts = []; game.shots = []; game.flankT = 6; game.bubbleT = 0; game.cause = 'storm';
+  Object.assign(game, { sec: {}, goal: {}, lit: {}, near: {}, newStars: {}, zone: 0, leftAt: 0 });
   spawnUpTo(game.camY - 600);
   ['screenStart', 'screenOver', 'screenPause'].forEach((id) => { $(id).hidden = true; });
   $('hud').hidden = false; $('hint').hidden = false; $('hint').classList.remove('fade'); updateHud();
@@ -456,7 +557,7 @@ function startRun() {
 }
 function endRun() {
   if (game.ended) return;
-  game.ended = true; game.running = false; Sound.stopBeat();
+  game.ended = true; game.running = false; Sound.stopBeat(); starClose(); game.overAt = performance.now();
   const sc = Math.floor(game.score), h = Math.floor(game.maxH / 10), isBest = sc > profile.best, old = profile.best;
   const newSuits = SUITS.filter((k) => k.need > old && k.need <= sc), newTrails = TRAILS.filter((k) => k.need > old && k.need <= sc);
   if (newSuits.length) profile.suit = newSuits[newSuits.length - 1].id;
@@ -465,16 +566,16 @@ function endRun() {
   const next = [...SUITS.map((k) => ({ ...k, w: 'suit' })), ...TRAILS.map((k) => ({ ...k, w: 'trail' }))].filter((k) => k.need > Math.max(old, sc)).sort((a, b) => a.need - b.need)[0];
   $('overUnlock').textContent = fresh.length ? `Unlocked: ${fresh.join(' + ')}. You are wearing it now.` : next ? `Next: ${next.name} ${next.w} at ${fmt(next.need)} points` : 'Every suit and trail unlocked. Respect.';
   profile.best = Math.max(profile.best, sc); profile.bestHeight = Math.max(profile.bestHeight, h); profile.runs++; saveProfile();
-  $('overEyebrow').textContent = isBest && sc > 0 ? 'New best score' : game.cause === 'hp' ? 'Shot down' : 'The storm got you';
+  $('overEyebrow').textContent = isBest && sc > 0 ? 'New best score' : game.cause === 'hp' ? 'Shot down' : game.cause === 'quit' ? 'Run ended' : 'The storm got you';
   $('overTitle').textContent = fmt(sc); countUp($('overTitle'), sc); $('overStamp').hidden = !(isBest && sc > 0);
-  $('overHeight').textContent = `${fmt(h)} m`; $('overKills').textContent = game.kills; $('overCombo').textContent = `×${game.bestCombo}`; $('overBest').textContent = fmt(profile.best);
+  $('overHeight').textContent = `${fmt(h)} m`; $('overKills').textContent = game.kills; $('overCombo').textContent = game.bestCombo; $('overBest').textContent = fmt(profile.best);
   $('overTip').textContent = game.cause === 'hp' ? 'Dash into a crosshair bubble, then tap a flanker: one shot kills it and heals you.' : game.kills < 5 ? 'Aim for the drones above you: each smash gives your dash back.' : game.bestCombo < 10 ? 'Chain smashes fast: every 3 in a row raise the multiplier.' : 'Gold drones give two dashes. Never touch the red mines.';
-  $('hud').hidden = true; $('hint').hidden = true;
+  $('hud').hidden = true; $('hint').hidden = true; overSky();
   $('screenOver').hidden = false;
   lbAfterGame(sc, h);
 }
 function pause(on) { if (!game.running) return; game.paused = on; $('screenPause').hidden = !on; if (on) Sound.stopBeat(); else if (!game.hero.hover) Sound.startBeat(); }
-function updateHud() { $('score').textContent = fmt(game.score); $('height').textContent = fmt(heightM()); $('bestHud').textContent = fmt(profile.best); if (game.hero) $('hpBar').style.width = `${Math.max(0, game.hero.hp) / HP_MAX * 100}%`; }
+function updateHud() { $('score').textContent = fmt(game.score); $('height').textContent = fmt(heightM()); $('bestHud').textContent = fmt(profile.best); const sn = (game.sec[game.zone] || []).length, sg = game.zone in game.goal ? game.goal[game.zone] : starGoal(game.zone), st = `${sn}/${sg}`; if ($('starN').textContent !== st) { $('starZ').textContent = `${ZONES[game.zone].name} stars`; $('starN').textContent = st; $('starN').style.color = sn >= sg ? '#efc145' : ''; } if (game.hero) $('hpBar').style.width = `${Math.max(0, game.hero.hp) / HP_MAX * 100}%`; }
 function heal(n, why) { const h = game.hero; if (!h || h.hp >= HP_MAX) return; h.hp = Math.min(HP_MAX, h.hp + n); pop(`+${n} HP${why ? ' · ' + why : ''}`, h.x, h.y - 70, '#7ad874', 0.9, 0.9); updateHud(); }
 
 // ---------- spawning: a chain of reachable "key" drones guarantees a way up; mines and extras make it interesting
@@ -523,7 +624,7 @@ function segDist(px, py, ax, ay, bx, by) { const dx = bx - ax, dy = by - ay, l2 
 
 // ---------- dash
 function tapAt(sx, sy) {
-  if (!game.running || game.paused) return;
+  if (!game.running || game.paused || game.dying) return;
   const h = game.hero, wx = (sx - L.ox) / L.s, wy = game.camY + sy / L.s;
   if (h.aim) {   // the bubble's one shot: fires where you tap, kills anything it touches
     const a = Math.atan2(wy - h.y, wx - h.x); h.aim = false; game.slow = 0;
@@ -533,7 +634,7 @@ function tapAt(sx, sy) {
   if (h.charges <= 0 || h.dash > 0) { if (h.charges <= 0) { Sound.empty(); pop('no dash', h.x, h.y - 40, '#a3a7b0', 0.7); } return; }
   let dx = wx - h.x, dy = wy - h.y; const d = Math.hypot(dx, dy) || 1, len = Math.min(DASH_MAX, d);
   dx /= d; dy /= d;
-  if (h.hover) Sound.startBeat();
+  if (h.hover) { Sound.startBeat(); game.leftAt = game.t; }
   h.charges--; h.dash = DASH_T; h.hover = false; h.dx = dx * len / DASH_T; h.dy = dy * len / DASH_T; h.face = dx < 0 ? -1 : 1;
   Sound.dash(); game.hintT = Math.min(game.hintT, 0.6);
   for (let i = 0; i < 6; i++) game.parts.push({ x: h.x, y: h.y, vx: -dx * rnd(80, 220) + rnd(-60, 60), vy: -dy * rnd(80, 220) + rnd(-60, 60), life: 0.35, max: 0.35, c: '#ebe7df', r: rnd(2, 4) });
@@ -542,6 +643,7 @@ function smash(f) {
   const h = game.hero, K = KINDS[f.kind];
   f.dead = true; game.kills++;
   game.combo = game.comboT > 0 ? game.combo + 1 : 1; game.comboT = COMBO_T; game.bestCombo = Math.max(game.bestCombo, game.combo);
+  if (game.combo === 1) starClose(); starHit(f);
   const m = mult(), pts = K.pts * m; game.score += pts;
   h.charges = Math.max(h.charges, f.kind === 'gold' ? 2 : 1); h.regen = 0;
   h.vy = Math.min(h.vy, -320); h.dash = Math.min(h.dash, 0.02);
@@ -572,7 +674,7 @@ function hurtAt(fx, fy, why, dmg = DMG.zap) {
   if (why) pop(why, h.x, h.y - 80, '#e8503c', 0.9, 1.2);
   h.hurtT = 0.8; h.dash = 0; h.charges = 0; h.regen = 0.35; h.vy = 180; h.vx *= 0.3;
   if (game.combo >= 3) pop('combo lost', h.x, h.y - 50, '#e0503c', 1);
-  game.combo = 0; game.comboT = 0; game.shake = 22; game.freeze = 0.09; game.flash = 0.2; Sound.hurt();
+  game.combo = 0; game.comboT = 0; starClose(); game.shake = 22; game.freeze = 0.09; game.flash = 0.2; Sound.hurt();
   game.rings.push({ x: f.x, y: f.y, r: 10, max: 90, life: 0.4, c: '#e0503c' });
   for (let i = 0; i < 20; i++) { const a = rnd(0, Math.PI * 2), v = rnd(150, 450); game.parts.push({ x: f.x, y: f.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 0.6, max: 0.6, c: i % 2 ? '#e0503c' : '#eea040', r: rnd(3, 6), g: 400 }); }
 }
@@ -728,7 +830,7 @@ function update(dtReal) {
   game.foes = game.foes.filter((f) => !f.dead && f.y < game.storm + 200);
   updateFlank(dt, h);
   // combo timer
-  if (game.comboT > 0) { game.comboT -= dt; if (game.comboT <= 0 && game.combo >= 3) pop(`×${mult()} chain ended`, h.x, h.y - 50, '#a3a7b0', 0.8); if (game.comboT <= 0) game.combo = 0; }
+  if (game.comboT > 0) { game.comboT -= dt; if (game.comboT <= 0 && game.combo >= 3) pop(`×${mult()} chain ended`, h.x, h.y - 50, '#a3a7b0', 0.8); if (game.comboT <= 0) { game.combo = 0; starClose(); } }
   // height score, camera, storm
   const H = -h.y; if (H > game.maxH) { game.score += (H - game.maxH) / 10; game.maxH = H; }
   const viewH = L.H / L.s;
@@ -738,6 +840,8 @@ function update(dtReal) {
   // the storm holds back during a boss fight on screen
   const duel = game.foes.some((f) => f.kind === 'boss' && !f.dead && Math.abs(f.y - h.y) < viewH * 0.6);
   if (!h.hover) game.storm -= dt * (30 + 170 * level()) * (duel ? 0.4 : 1);
+  // the storm waits below until the first smash (6 s at most): one wrong first tap must not end the run after a second
+  if (!game.kills && game.t - game.leftAt < 6) game.storm = Math.max(game.storm, h.y + 330);
   game.storm = Math.min(game.storm, h.y + Math.max(1100, viewH * 1.1));
   if (h.y + HERO_R > game.storm && !game.dying) { die(); }
   spawnUpTo(game.camY - 500);
@@ -747,6 +851,8 @@ function update(dtReal) {
   for (let i = game.parts.length - 1; i >= 0; i--) { const p = game.parts[i]; p.life -= dt; p.x += p.vx * dt; p.y += p.vy * dt; p.vx *= Math.pow(0.3, dt); p.vy = p.vy * Math.pow(0.3, dt) + (p.g || 0) * dt; if (p.life <= 0) game.parts.splice(i, 1); }
   for (let i = game.pops.length - 1; i >= 0; i--) { const p = game.pops[i]; p.life -= dt; p.y -= 50 * dt; if (p.life <= 0) game.pops.splice(i, 1); }
   for (let i = game.rings.length - 1; i >= 0; i--) { const r = game.rings[i]; r.life -= dt; r.r = lerp(r.r, r.max, 0.25); if (r.life <= 0) game.rings.splice(i, 1); }
+  const z = zoneAt(Math.max(0, -h.y / 10)); game.zone = z;
+  if (stars[z]) { const was = game.lit[z] || 0; game.lit[z] = was + dt; if (!was && !h.hover) Sound.stars(Math.min(7, stars[z].n)); }
   updateHud();
 }
 
@@ -1052,6 +1158,7 @@ function drawFrame() {
   const starA = clamp((m - 250) / 300, 0, 1);
   if (starA > 0) { for (let i = 0; i < 60; i++) { const x = Math.round((i * 137.5) % W), y = Math.round(((i * 89 + camY * 0.05 * s) % H + H) % H), big = i % 7 === 0; ctx.fillStyle = `rgba(235,231,223,${starA * (big ? 0.85 : 0.5)})`; ctx.fillRect(x, y, big ? 2 : 1, big ? 2 : 1); if (big && i % 3 === 0) { ctx.fillRect(x - 2, y, 6, 1); ctx.fillRect(x + 0.5, y - 2, 1, 6); } } }
   if (m > 550) { const a = clamp((m - 550) / 200, 0, 1) * (m > 950 ? clamp((1150 - m) / 200, 0, 1) : 1); for (let k = 0; k < 3; k++) { ctx.strokeStyle = `rgba(${k === 1 ? '110,200,160' : '90,170,200'},${0.12 * a})`; ctx.lineWidth = 36; ctx.beginPath(); for (let x = 0; x <= W; x += 24) ctx.lineTo(x, Math.round(H * (0.2 + k * 0.08) + Math.sin(x / 90 + now * 0.6 + k) * 30)); ctx.stroke(); } }
+  if (!idle) drawStars(Math.max(0, -game.camY / 10 - H / s / 20), W, H);
   // the city far below sinks away as you climb
   const cityY = idle ? H * 0.86 : H * 0.78 + Math.max(0, -game.camY) * 0.25 * s;
   if (cityY < H + 60) drawCity(cityY);
@@ -1073,6 +1180,7 @@ function drawFrame() {
   const h = game.hero;
   // aim guide: a faint ring shows how far one dash reaches
   ctx.strokeStyle = h.charges > 0 ? 'rgba(94,200,220,0.22)' : 'rgba(235,231,223,0.06)'; ctx.lineWidth = 1.5; ctx.setLineDash([4, 10]); ctx.beginPath(); ctx.arc(h.x, h.y, DASH_MAX, 0, TAU); ctx.stroke(); ctx.setLineDash([]);
+  drawChain();
   for (const f of game.foes) if (!f.dead && f.y > game.camY - 60 && f.y < game.camY + H / s + 60) drawFoe(f);
   for (const r of game.rings) { ctx.globalAlpha = clamp(r.life * 3, 0, 1); ctx.strokeStyle = INK; ctx.lineWidth = 5; ctx.beginPath(); ctx.arc(r.x, r.y, r.r, 0, TAU); ctx.stroke(); ctx.strokeStyle = r.c; ctx.lineWidth = 2.5; ctx.stroke(); }
   ctx.globalAlpha = 1;
@@ -1100,13 +1208,14 @@ function drawFrame() {
     ctx.globalAlpha = clamp(p.life / p.max * 2, 0, 1);
     const big = p.size >= 1.3, sz = Math.round((big ? 26 : 21) * p.size * (1 + Math.max(0, p.life - p.max + 0.15) * 3));
     ctx.font = big ? `${sz}px "Saira Stencil One", Impact, sans-serif` : `700 ${Math.round(sz * 0.9)}px "Spline Sans Mono", ui-monospace, monospace`;
-    ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(11,13,17,0.9)'; ctx.strokeText(p.t, p.x, p.y); ctx.fillStyle = p.c; ctx.fillText(p.t, p.x, p.y);
+    const hw = (ctx.measureText(p.t).width || 0) / 2 + 6, px = hw * 2 > L.PW ? L.PW / 2 : clamp(p.x, hw, L.PW - hw);   // never cut off at the edge
+    ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(11,13,17,0.9)'; ctx.strokeText(p.t, px, p.y); ctx.fillStyle = p.c; ctx.fillText(p.t, px, p.y);
   }
   ctx.globalAlpha = 1;
   ctx.restore();
   // combo meter (screen space): the multiplier as the hero number, the count small, the timer as a thin bar
   if (game.running && game.combo >= 2) {
-    const k = clamp(game.comboT / COMBO_T, 0, 1), x = W / 2, y = Math.max(122, H * 0.15), bump = 1 + Math.max(0, game.comboT - COMBO_T + 0.15) * 2;
+    const k = clamp(game.comboT / COMBO_T, 0, 1), x = W / 2, y = Math.max(140, H * 0.165), bump = 1 + Math.max(0, game.comboT - COMBO_T + 0.15) * 2;
     ctx.save(); ctx.translate(x, y); ctx.scale(bump, bump); ctx.lineJoin = 'round';
     ctx.font = '36px "Saira Stencil One", Impact, sans-serif'; ctx.textAlign = 'right'; ctx.lineWidth = 5; ctx.strokeStyle = 'rgba(11,13,17,0.85)';
     const mt = `×${mult()}`; ctx.strokeText(mt, -4, 0); ctx.fillStyle = mult() >= 5 ? '#e8a317' : '#5ec8dc'; ctx.fillText(mt, -4, 0);
@@ -1248,9 +1357,10 @@ function drawAttract() {
   ctx.globalAlpha = 1; ctx.restore();
 }
 // start screen: suit and trail panels open from the secondary row; "How to play" remembers open/closed
-function togglePanel(btn, panel, other, otherPanel) { const open = panel.hidden; panel.hidden = !open; btn.setAttribute('aria-expanded', String(open)); otherPanel.hidden = true; other.setAttribute('aria-expanded', 'false'); }
-$('btnSuits').addEventListener('click', () => togglePanel($('btnSuits'), $('panelSuit'), $('btnTrails'), $('panelTrail')));
-$('btnTrails').addEventListener('click', () => togglePanel($('btnTrails'), $('panelTrail'), $('btnSuits'), $('panelSuit')));
+const PANELS = [['btnSuits', 'panelSuit'], ['btnTrails', 'panelTrail'], ['btnStars', 'panelStars']];
+function showPanel(btn, open) { for (const [b, p] of PANELS) { const on = b === btn && open; $(p).hidden = !on; $(b).setAttribute('aria-expanded', String(on)); } }
+for (const [b, p] of PANELS) $(b).addEventListener('click', () => showPanel(b, $(p).hidden));
+if (profile.runs) showPanel('btnStars', true);
 const HOWTO_KEY = 'skybreaker-howto';
 (() => {
   const d = $('howto'); let v = null; try { v = localStorage.getItem(HOWTO_KEY); } catch (e) { /* blocked */ }
@@ -1270,7 +1380,7 @@ function frame(now) {
 cv.addEventListener('pointerdown', (e) => { e.preventDefault(); Sound.init(); const rc = cv.getBoundingClientRect(); tapAt(e.clientX - rc.left, e.clientY - rc.top); });
 $('btnPause').addEventListener('click', () => pause(true));
 $('btnResume').addEventListener('click', () => { pause(false); last = 0; });
-$('btnQuit').addEventListener('click', () => { $('screenPause').hidden = true; game.paused = false; endRun(); });
+$('btnQuit').addEventListener('click', () => { $('screenPause').hidden = true; game.paused = false; game.cause = 'quit'; endRun(); });
 document.addEventListener('visibilitychange', () => { if (document.hidden) pause(true); });
 document.addEventListener('gesturestart', (e) => e.preventDefault());
 // suit and trail pickers on the start screen
@@ -1291,10 +1401,12 @@ function renderPicks() {
     }
   }
 }
-function showStart() { renderPicks(); ['screenOver', 'screenPause'].forEach((id) => { $(id).hidden = true; }); bestChip($('bestStart'), profile.best, `${fmt(profile.bestHeight)} m`); $('screenStart').hidden = false; renderLeaderboard(); layout(); ATT.on = true; if (!ATT.hero) attractReset(); }
+function showStart() { renderPicks(); renderSky($('skyRow'), $('skyLine')); ['screenOver', 'screenPause'].forEach((id) => { $(id).hidden = true; }); bestChip($('bestStart'), profile.best, `${fmt(profile.bestHeight)} m`); $('screenStart').hidden = false; renderLeaderboard(); layout(); ATT.on = true; if (!ATT.hero) attractReset(); }
 $('btnPlay').addEventListener('click', startRun);
-$('btnAgain').addEventListener('click', startRun);
-$('btnMenu').addEventListener('click', showStart);
+// a player who is still tapping when the run ends must not hit a button by accident
+const settled = (fn) => () => { if (performance.now() - game.overAt > 450) fn(); };
+$('btnAgain').addEventListener('click', settled(startRun));
+$('btnMenu').addEventListener('click', settled(showStart));
 
 // ---------- world leaderboard (the shared Cloudflare Worker; only the public GitHub version can reach it)
 const LEADERBOARD_URL = 'https://rooftop-leaderboard.rooftop-b71afd.workers.dev';
@@ -1346,7 +1458,7 @@ $('lbName').addEventListener('keydown', (e) => { e.stopPropagation(); if (e.key 
 // the game browser link opens in the same tab on the public site (keeps a home-screen app in one window)
 document.querySelectorAll('a[data-hub]').forEach((a) => { if (location.hostname === 'lennify44.github.io') a.removeAttribute('target'); });
 // test hook for the screenshot tool (#bot in the address): exposes the state, changes nothing
-if (location.hash === '#bot') window.__game = { game, tapAt, L, KINDS, addFoe, spawnBoss, profile, renderPicks, popBubble };
+if (location.hash === '#bot') window.__game = { game, tapAt, L, KINDS, addFoe, spawnBoss, profile, renderPicks, popBubble, stars, ZONES };
 renderMute(); showStart();
 requestAnimationFrame(frame);
 })();
