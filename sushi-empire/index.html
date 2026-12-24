@@ -256,6 +256,19 @@ button:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid 
   .pop { animation-duration: 0.6s; } .shake, .flashf, .glint, .store .ico.lift { animation: none; }
   #app > section:not([hidden]), .toast { animation: none; } .t-scr, .t-col { transition-duration: 0.01s; }
 }
+/* computer: the street over the full width, stores and upgrades side by side */
+@media (min-width: 1000px) and (min-height: 560px) {
+  #app { max-width: 1180px; }
+  .counter { height: clamp(230px, 36vh, 360px); }
+  .coach { top: 98px; }
+  .store, .up { scroll-margin-top: calc(clamp(230px, 36vh, 360px) + 50px); }
+  #tabStores .list, #tabUpgrades .list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; align-items: stretch; }
+  #tabStores .list > *, #tabUpgrades .list > * { margin: 0; }
+  #tabStores .list > .store { align-content: start; }
+  #tabOrders:not([hidden]) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 12px; align-items: start; }
+  #tabOrders > .market { grid-column: 1 / -1; }
+}
+@media (min-width: 1600px) and (min-height: 800px) { #app { max-width: 1480px; } .counter { height: 40vh; } .store, .up { scroll-margin-top: calc(40vh + 50px); } }
 @media (max-height: 500px) and (orientation: landscape) {
   #app { max-width: none; display: grid; grid-template-columns: minmax(0, 47%) minmax(0, 1fr); gap: 0 14px; align-items: start; }
   .hud { grid-row: 1 / span 5; margin-right: 0; border-right: 1px solid var(--line); }
