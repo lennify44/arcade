@@ -539,7 +539,7 @@ function renderBand() {
     const box = $(id); box.hidden = !profile.best; if (box.hidden) continue;
     const t = box.querySelector('.band-row span'); t.textContent = '';
     if (n) { const b = mk('b'); b.textContent = `Night band ${n} of ${BAND.length}. `; t.appendChild(b); }
-    t.appendChild(document.createTextNode(next ? `Next door: ${districtAt(next.at).name}, ${fmt(next.at)} m. Clap ${TIMES[next.k]}.` : 'Everybody plays. The city is awake.'));
+    t.appendChild(document.createTextNode(next ? `Next door: ${districtAt(next.at).name}, ${fmt(next.at).replace(' ', '\u00a0')} m. Clap ${TIMES[next.k]}.` : 'Everybody plays. The city is awake.'));
     box.querySelector('button').hidden = !n;
     const c = box.querySelector('canvas'), W = 360, H = 74, k = Math.min(2, window.devicePixelRatio || 1); c.width = W * k; c.height = H * k;
     const g = c.getContext('2d'); if (!g) continue; g.setTransform(k, 0, 0, k, 0, 0); g.imageSmoothingEnabled = false;
@@ -1153,8 +1153,10 @@ function drawFrame() {
     ctx.fillStyle = game.streak >= 10 ? '#e8b64a' : '#63dfe9'; ctx.fillText(t, 0, 1); ctx.restore();
   }
   if (game.call) {
-    const c = game.call, a = Math.max(0, Math.min(1, 1.5 - c.t)), sc = 1 + Math.max(0, 0.2 - c.t) * 1.5, sz = Math.round(Math.min(c.big ? 64 : 50, W / (c.big ? 7 : 8)));
+    const c = game.call, a = Math.max(0, Math.min(1, 1.5 - c.t)), sc = 1 + Math.max(0, 0.2 - c.t) * 1.5, sz0 = Math.round(Math.min(c.big ? 64 : 50, W / (c.big ? 7 : 8)));
     ctx.save(); ctx.translate(W / 2, H * (H < 520 ? 0.42 : 0.36)); ctx.scale(sc, sc); ctx.globalAlpha = a;
+    ctx.font = `${sz0}px "Saira Stencil One", Impact, sans-serif`;
+    const sz = Math.floor(sz0 * Math.min(1, (W - 24) / ctx.measureText(c.text).width)); // long names must fit a narrow phone
     ctx.font = `${sz}px "Saira Stencil One", Impact, sans-serif`;
     ctx.fillStyle = 'rgba(0,0,0,0.6)'; ctx.fillText(c.text, 0, 4); ctx.fillStyle = c.big ? '#63dfe9' : '#ebe7df'; ctx.fillText(c.text, 0, 0);
     ctx.font = '600 12px "Saira Semi Condensed", sans-serif'; ctx.fillStyle = '#b9bfc8';

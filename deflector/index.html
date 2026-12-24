@@ -547,13 +547,13 @@ function fire(f, speedMul = 1, spread = 0, big = false) {
   game.orbs.push({ x: f.x + Math.cos(a) * (f.r + 6), y: f.y + Math.sin(a) * (f.r + 6), vx: Math.cos(a) * v, vy: Math.sin(a) * v, friendly: false, owner: f, big, trail: [], pierce: 0, dmg: 1 });
   Sound.shoot();
 }
-function endRun() {
+function endRun(quit) {
   if (game.ended) return;
   game.ended = true; game.running = false; Sound.stopBeat();
   const outs = game.outs, was = yard.i; if (!platesLeft()) nextYard(); else saveYard();
   const sc = Math.floor(game.score), isBest = sc > profile.best;
   profile.best = Math.max(profile.best, sc); profile.bestWave = Math.max(profile.bestWave, game.wave); profile.runs++; saveProfile();
-  $('overEyebrow').textContent = isBest && sc > 0 ? 'New best score' : 'Core destroyed';
+  $('overEyebrow').textContent = isBest && sc > 0 ? 'New best score' : quit === true ? 'You ended the run' : 'Core destroyed';
   $('overTitle').textContent = fmt(sc); countUp($('overTitle'), sc); $('overStamp').hidden = !(isBest && sc > 0);
   $('overWave').textContent = game.wave; $('overKills').textContent = game.kills; $('overPerfect').textContent = game.perfects; $('overBest').textContent = fmt(profile.best);
   $('overTip').textContent = game.perfects < 3 ? 'Catch shots with the middle of the shield: perfect parries fire them straight back.' : game.wave < 6 ? 'Drones fly in: bash them with the shield before they reach the core.' : 'Bombs are slow: deflect them into a group of bots.';
@@ -1187,7 +1187,7 @@ addEventListener('pointerup', lift); addEventListener('pointercancel', lift);
 addEventListener('keydown', (e) => { if (e.target.tagName === 'INPUT') return; if (e.key === 'ArrowLeft' || e.key === 'a') game.aimTarget -= 0.35; if (e.key === 'ArrowRight' || e.key === 'd') game.aimTarget += 0.35; });
 $('btnPause').addEventListener('click', () => pause(true));
 $('btnResume').addEventListener('click', () => { pause(false); last = 0; });
-$('btnQuit').addEventListener('click', () => { $('screenPause').hidden = true; game.paused = false; endRun(); });
+$('btnQuit').addEventListener('click', () => { $('screenPause').hidden = true; game.paused = false; endRun(true); });
 document.addEventListener('visibilitychange', () => { if (document.hidden) { pause(true); Sound.stopBeat(); saveYard(); } else if (game.running && !game.paused && !game.dying) Sound.startBeat(); });
 addEventListener('pagehide', saveYard);
 document.addEventListener('gesturestart', (e) => e.preventDefault());

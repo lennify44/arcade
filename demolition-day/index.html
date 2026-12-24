@@ -660,11 +660,11 @@ function siteCleared() {
   const rest = []; for (const b of game.builds) for (let r = 0; r < b.rows; r += 3) for (let c = 0; c < b.cols; c += 3) if (b.cells[r][c]) rest.push([cellX(b, c), cellY(r)]);
   rest.sort((a, b) => a[0] - b[0]).slice(0, 12).forEach((p, i) => game.fuses.push({ x: p[0], y: p[1], t: 0.25 + i * 0.09, rad: 58 }));
 }
-function endRun() {
+function endRun(quit) {
   if (game.ended || game.mode !== 'run') return; game.ended = true; game.running = false; Sound.stopBeat(); Sound.over();
   const sc = Math.floor(game.score), sites = game.site - (game.phase === 'clear' ? 0 : 1), isBest = sc > profile.best, before = profile.bestSite;
   profile.best = Math.max(profile.best, sc); profile.bestSite = Math.max(profile.bestSite, sites); profile.bestFall = Math.max(profile.bestFall, game.bestFall); profile.runs++; saveProfile();
-  $('overEyebrow').textContent = sites ? `Out of time at ${game.siteInfo.title}` : 'Out of time at the first site';
+  $('overEyebrow').textContent = quit === true ? `You stopped at ${game.siteInfo.title}` : sites ? `Out of time at ${game.siteInfo.title}` : 'Out of time at the first site';
   countUp($('overTitle'), sc); $('overStamp').hidden = !(isBest && sc > 0); $('overSites').textContent = sites; $('overClean').textContent = `${game.jobs.filter((j) => j[1] <= j[2]).length}`; $('overFall').textContent = game.bestFall; $('overBest').textContent = fmt(profile.best);
   const won = BALLS.find((b) => b.need > before && b.need <= profile.bestSite); $('overUnlock').textContent = [won ? `New ball unlocked: ${won.name}` : '', game.cleaned ? `${game.cleaned} new clean job${game.cleaned > 1 ? 's' : ''} in the book` : game.better ? 'Fewer swings than ever, it is in the book' : ''].filter(Boolean).join('. ');
   const near = game.jobs.filter((j) => j[1] > j[2] && j[0] <= BOOK_N).sort((a, b) => a[1] - a[2] - b[1] + b[2])[0];
@@ -1016,7 +1016,7 @@ addEventListener('keydown', (e) => { if (e.target.tagName === 'INPUT') return; i
 addEventListener('keyup', (e) => { if (KEY[e.key]) keys[KEY[e.key]] = false; });
 $('btnPause').addEventListener('click', () => pause(true));
 $('btnResume').addEventListener('click', () => { pause(false); last = 0; });
-$('btnQuit').addEventListener('click', () => { $('screenPause').hidden = true; game.paused = false; endRun(); });
+$('btnQuit').addEventListener('click', () => { $('screenPause').hidden = true; game.paused = false; endRun(true); });
 document.addEventListener('visibilitychange', () => { if (document.hidden) { pause(true); dragging = null; for (const k in keys) keys[k] = false; } });
 document.addEventListener('gesturestart', (e) => e.preventDefault());
 function showStart() { ['screenOver', 'screenPause'].forEach((id) => { $(id).hidden = true; }); $('hud').hidden = true; bestChip($('bestStart'), profile.best, sitesWord(profile.bestSite)); renderBalls(); renderBook(); $('screenStart').hidden = false; renderLeaderboard(); startDemo(); }
@@ -1041,7 +1041,7 @@ async function lbFetch(force) {
 function lbNote(list, text, link) { list.textContent = ''; const li = mk('li', 'none'); li.textContent = text; if (link) { const a = document.createElement('a'); a.href = PUBLIC_URL; a.target = '_blank'; a.rel = 'noopener'; a.textContent = ' Open it'; li.appendChild(a); } list.appendChild(li); }
 async function renderLeaderboard(force) {
   const list = $('lbList');
-  $('lbWho').textContent = profile.name ? `, you are ${profile.name}` : '';
+  $('lbWho').textContent = profile.name ? `· you are ${profile.name}` : '';
   $('lbTabs').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.getAttribute('data-lb') === LB.tab)));
   if (!lbReachable()) { lbNote(list, 'The world leaderboard lives on the public version of the game.', true); return; }
   const data = await lbFetch(force);

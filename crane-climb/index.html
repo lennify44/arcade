@@ -424,7 +424,7 @@ function layout() {
   const mid = attract.on && wide ? Math.min(W * 0.7, W - shaftW / 2 - 24) : aside ? shaftW / 2 + W * 0.05 : W / 2;
   Object.assign(L, { W, H, dpr, fh: clamp(H / 13, 34, 70), wallL: mid - shaftW / 2, wallR: mid + shaftW / 2, camY: attract.on && !wide ? 0.3 : 0.62 });
 }
-addEventListener('resize', layout);
+addEventListener('resize', () => { layout(); for (const [scr, id] of [['screenOver', 'overSky'], ['screenShop', 'shopSky']]) if (!$(scr).hidden && $(id).clientWidth) showTower(id, tower.n, tower.n); });
 
 // ---------- state: floors are whole numbers; each floor has a beam on the left (0) and right (1) wall
 const MOVE_T = 0.2;
@@ -446,7 +446,7 @@ function genFloor(f) {
 
 // ---------- flow
 function startRun() {
-  Sound.init(); attract.on = false; camF = 0;
+  Sound.init(); attract.on = false; camF = 0; sky.tok++; // storeys still coming down on the results sheet must not clang into the new climb
   Object.assign(vis, { land: 0, hit: 0, fade: RM ? 0 : 0.22, rise: 0, dying: 0, pops: [], homers: [], gone: [], streakShown: 0, pulse: 0 }); clearTimeout(overTimer);
   Object.assign(game, { id: game.id + 1, running: true, paused: false, t: 0, floor: 0, side: 0, from: null, moveT: 0, queued: null, beams: [], storm: -6, coins: 0, helmet: has('helmet') ? 1 : 0, hazards: [], hooks: [], riding: null, clingT: 0, maxFloor: 0, nextHazard: 2, nextHook: rnd(10, 16), stage: STAGES[0], parts: [], floats: [], ended: false, shake: 0, spring: 0, lastStage: 0, streak: 0, lastStreakFloor: 0, call: null, flash: 0, loads: 0, bootsAt: 0 });
   ['screenStart', 'screenOver', 'screenPause', 'screenShop'].forEach((id) => { $(id).hidden = true; });
@@ -1216,7 +1216,7 @@ function showTower(id, from, to) {
   const c = $(id), tok = ++sky.tok, W = c.clientWidth || 340, H = c.clientHeight || 190, dpr = Math.min(2, window.devicePixelRatio || 1);
   c.width = Math.round(W * dpr); c.height = Math.round(H * dpr);
   const nb = nextNeighbour(to), ni = nb ? NEIGHBOURS.indexOf(nb) : NEIGHBOURS.length, goal = nb ? nb[0] : to + 4, prev = ni > 0 ? NEIGHBOURS[ni - 1][0] : 0;
-  const ground = 14, head = 48, topN = Math.max(goal, to), low = Math.max(0, Math.min(prev, to) - 4);
+  const ground = 14, head = 48, shop = id === 'shopSky', low = Math.max(0, Math.min(prev, to, shop ? tower.walls : to) - 4), topN = shop ? Math.min(Math.max(goal, to), low + 24) : Math.max(goal, to); // in the shop you see the storey you pay for
   const sh = clamp((H - ground - head) / (topN - low), 2.5, 13), u = clamp(sh / 11, 0.42, 1.1), cam = Math.max(0, topN * sh - (H - ground - head)), base = H - ground + cam;
   const cx = Math.round(W * 0.42), nx = Math.round(W * 0.8), px = Math.round(W * 0.1);
   // everything that stands still is painted once
@@ -1322,7 +1322,7 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) pause
 document.addEventListener('gesturestart', (e) => e.preventDefault());
 
 // ---------- menus
-function showStart() { ['screenOver', 'screenShop', 'screenPause'].forEach((id) => { $(id).hidden = true; }); clearTimeout(overTimer); $('bankStart').textContent = fmt(profile.bank); $('bestStart').textContent = profile.best ? `Best: floor ${profile.best} · ${STAGES[Math.max(0, profile.bestStage - 1)].name}${tower.n ? ` · tower ${tower.n}` : ''}` : ''; $('screenStart').hidden = false; renderLeaderboard(); if (!attract.on) startAttract(); layout(); }
+function showStart() { sky.tok++; ['screenOver', 'screenShop', 'screenPause'].forEach((id) => { $(id).hidden = true; }); clearTimeout(overTimer); $('bankStart').textContent = fmt(profile.bank); $('bestStart').textContent = profile.best ? `Best: floor ${profile.best} · ${STAGES[Math.max(0, profile.bestStage - 1)].name}${tower.n ? ` · tower ${tower.n}` : ''}` : ''; $('screenStart').hidden = false; renderLeaderboard(); if (!attract.on) startAttract(); layout(); }
 // "How to play": open on the very first visit, then it remembers whether you closed it
 const HOWTO_KEY = 'crane-climb-howto', howto = $('howto');
 howto.open = (() => { try { const v = localStorage.getItem(HOWTO_KEY); return v === null ? !profile.best : v === '1'; } catch (e) { return false; } })();
@@ -1354,7 +1354,7 @@ function showShop(from) {
 $('btnPlay').addEventListener('click', startRun);
 $('btnShop').addEventListener('click', () => showShop('screenStart'));
 $('btnShop3').addEventListener('click', () => showShop('screenOver'));
-$('btnShopBack').addEventListener('click', () => { $('screenShop').hidden = true; if (shopFrom === 'screenOver') $('screenOver').hidden = false; else showStart(); });
+$('btnShopBack').addEventListener('click', () => { $('screenShop').hidden = true; if (shopFrom === 'screenOver') { $('screenOver').hidden = false; showTower('overSky', tower.n, tower.n); } else showStart(); }); // the shop may have cut the picture off half way, or walls were bought
 $('btnAgain').addEventListener('click', startRun);
 $('btnMenu').addEventListener('click', showStart);
 
