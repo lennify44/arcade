@@ -713,6 +713,9 @@ const CATCH = [
 const SAVE = 'sushi-empire-save';
 const fresh = () => ({ cat: [], catDay: '', fleet: [{ route: null, end: 0, pay: 0 }], deals: [], active: [], dealT: 0, rep: 0, money: 5, earned: 0, lifetime: 0, stars: 0, taps: 0, stores: Object.fromEntries(STORES.map((s, i) => [s.id, { lvl: i === 0 ? 1 : 0, prog: 0, mgr: false, running: i === 0 }])), ups: {}, last: Date.now(), muted: false, name: '', deviceId: '', qty: '1', posted: 0 });
 let S = Object.assign(fresh(), store.get(SAVE, {}));
+// a damaged save must not stop the page: missing parts start empty
+for (const k of ['stores', 'ups']) if (!S[k] || typeof S[k] !== 'object') S[k] = fresh()[k];
+for (const k of ['money', 'earned', 'lifetime', 'stars', 'rep', 'dealT', 'posted']) if (!Number.isFinite(S[k])) S[k] = Number(S[k]) || 0;
 for (const st of STORES) if (!S.stores[st.id]) S.stores[st.id] = { lvl: 0, prog: 0, mgr: false, running: false };
 // stores cook by themselves now (no tapping): every open store runs
 for (const st of STORES) if (S.stores[st.id].lvl > 0) S.stores[st.id].running = true;

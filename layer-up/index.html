@@ -746,7 +746,7 @@ const RECIPES = [
 ];
 const AETHER = { id: 'aether', icon: I('bubbles'), name: 'Aether' };
 const bookOf = () => RECIPES.filter((r) => !r.ae || S.aether);
-const REQ = { gem: 3e14, volt: 1e8, elem: 2000, star: 1e6, dm: 2e8, sap: 1e12 }, GAIN = { gem: 10, volt: 25, elem: 250, star: 30, dm: 20, sap: 20, robo: 0.05 }, GCAP = { gem: 1000, volt: 200, elem: 1250, star: 300, dm: 300, sap: 300 }, FORM = 300, GEXP = { gem: 0.35, volt: 0.25, elem: 0.25, star: 0.25, dm: 0.25, sap: 0.25 };
+const REQ = { gem: 3e14, volt: 1e8, elem: 2000, star: 1e6, dm: 2e8, sap: 4e11 }, GAIN = { gem: 10, volt: 25, elem: 250, star: 30, dm: 20, sap: 20, robo: 0.05 }, GCAP = { gem: 1000, volt: 200, elem: 1250, star: 300, dm: 300, sap: 300 }, FORM = 300, GEXP = { gem: 0.35, volt: 0.25, elem: 0.25, star: 0.25, dm: 0.25, sap: 0.25 };
 starReq();
 const KTXT = { coin: 'coins', gem: 'gems from a layer up', ore: 'ore', volt: 'volts from a layer up', charge: 'capacitor charge', burst: 'bursts', elem: 'elements from a layer up', star: 'stars from a layer up', deal: 'deals', vein: 'rich veins', all: 'coins, ore and all layer-up gains' };
 const recipeOf = (a, b) => RECIPES.find((r) => (r.in[0] === a && r.in[1] === b) || (r.in[0] === b && r.in[1] === a));
@@ -1315,7 +1315,7 @@ const ACH = [
   ['Motherlode', 'Drills on every rich vein of a 5×5 mine', () => side() === 5 && S.veins.length > 0 && S.veins.every((i) => S.grid[i] === 'drill')],
   ['Overcharged', 'Discharge an overcharged burst', () => S.st.ocb >= 1], ['Thunderstruck', 'Discharge at 300 %', () => S.st.ocTop >= 2.999],
   ['Fifth element', 'Unlock Aether', () => !!S.aether], ['Refined', 'Refine a recipe', () => Object.keys(S.ref).length >= 1], ['Master chemist', 'Refine a recipe to ★★★', () => Object.values(S.ref).some((v) => v >= 3)], ['Grand creator', 'Discover all 32 recipes', () => foundN() >= 32],
-  ['Comet rider', 'Catch a comet', () => S.st.dust >= 1], ['Curator', 'Find an artifact', () => artN() >= 1], ['Museum', 'Find all 8 artifacts', () => artN() >= 8], ['Event horizon', 'Bring a relic back from the black hole', () => S.st.hole >= 1],
+  ['Comet rider', 'Catch a comet', () => S.st.dust >= 1], ['Curator', 'Find an artifact', () => artN() >= 1], ['Museum', 'Find all 8 artifacts', () => artN() >= 8], ['Out of the dark', 'Bring a relic back from the black hole', () => S.st.hole >= 1],
   ['Open for business', 'Expand your business', () => S.rankBest >= 1], ['Shopkeeper', 'Reach the Corner shop', () => S.rankBest >= 2], ['Tycoon', 'Reach the Trade empire', () => S.rankBest >= 5], ['Monopoly', 'Reach Trade empire +5', () => S.rankBest >= 10],
   ['Robot friend', 'Own 3 robots', () => robN() >= 3], ['Factory', 'Own 10 robots at once', () => robN() >= 10],
 ];
@@ -1821,12 +1821,12 @@ const score = () => Math.floor(S.top * 1000 + log10(S.life + 1) * 10 + achCount(
 function deviceId() { if (!S.deviceId) { S.deviceId = (Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2)).replace(/[^a-z0-9]/g, '').slice(0, 20); save(); } return S.deviceId; }
 function openMenu() {
   const o = document.createElement('div'); o.className = 'over'; o.id = 'over';
-  const tot = WEB.coin.length + WEB.gem.length + WEB.volt.length + WEB.lab.length + WEB.star.length + WEB.void.length, own = owned('coin').length + owned('gem').length + owned('volt').length + owned('lab').length + owned('star').length + owned('void').length;
+  const tot = WEB.coin.length + WEB.gem.length + WEB.volt.length + WEB.lab.length + WEB.star.length + WEB.void.length, own = Object.keys(WEB).reduce((n, k) => n + owned(k).length, 0);
   const h = Math.floor(S.st.played / 3600), mi = Math.floor(S.st.played % 3600 / 60);
   o.innerHTML = `<div class="box"><div class="opt"><button type="button" id="mClose">${I('close')} Close</button></div>
     <h2 id="mStats">${I('bars')} Stats</h2><dl class="stats">
       <div><dt>Time played</dt><dd>${h} h ${mi} min</dd></div><div><dt>Coins ever</dt><dd>${fmt(S.life)}</dd></div><div><dt>Best coins / s</dt><dd>${fmt(S.st.bestRate || 0)}</dd></div>
-      <div><dt>Gems ever</dt><dd>${fmt(S.gemsLife)}</dd></div><div><dt>Volts ever</dt><dd>${fmt(S.voltsLife)}</dd></div><div><dt>Layer ups</dt><dd>${I('gem')} ${S.st.ups[1]} · ${I('bolt')} ${S.st.ups[2]} · ${I('flask')} ${S.st.ups[3]} · ${I('stars')} ${S.st.ups[4]}</dd></div>
+      <div><dt>Gems ever</dt><dd>${fmt(S.gemsLife)}</dd></div><div><dt>Volts ever</dt><dd>${fmt(S.voltsLife)}</dd></div><div><dt>Layer ups</dt><dd>${I('gem')} ${S.st.ups[1]} · ${I('bolt')} ${S.st.ups[2]} · ${I('flask')} ${S.st.ups[3]} · ${I('stars')} ${S.st.ups[4]}${S.st.ups[5] ? ` · ${I('orb')} ${S.st.ups[5]}` : ''}${S.st.ups[6] ? ` · ${I('leaf')} ${S.st.ups[6]}` : ''}</dd></div>
       <div><dt>Elements ever</dt><dd>${fmt(S.elemsLife)}</dd></div><div><dt>Recipes</dt><dd>${foundN()}/${bookOf().length}</dd></div><div><dt>Stars ever</dt><dd>${fmt(S.starsLife)}</dd></div><div><dt>Relics</dt><dd>${S.relicN || 0}</dd></div>
       <div><dt>Nodes owned</dt><dd>${own}</dd></div><div><dt>Bursts</dt><dd>${S.st.bursts}</dd></div><div><dt>Deals taken</dt><dd>${S.st.deals}</dd></div><div><dt>Artifacts</dt><dd>${artN()}/8</dd></div><div><dt>Robots</dt><dd>${robN()}</dd></div><div><dt>Score</dt><dd>${fmt(score())}</dd></div></dl>
     <h2>${I('trophy')} Achievements ${achCount()}/${ACH.length} <small style="font-size:14px">coins ×${fmt(achMult())}</small></h2><div class="achs">${ACH.map(([n, d]) => `<div class="ach${S.ach[n] ? ' on' : ''}"><b>${S.ach[n] ? I('trophy') : I('lock')} ${n}</b><span>${d}</span></div>`).join('')}</div>

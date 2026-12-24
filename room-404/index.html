@@ -1665,7 +1665,7 @@ Object.assign(TXT.en.items, {
   diary12: ['Diary', '', 'The last page has a number sequence. Read it at the window.'],
 });
 Object.assign(TXT.en.notes, {
-  note12n: ['Back of the door note', 'Same code as the motto upstairs and downstairs. Every letter moved by the same number of places.'],
+  note12n: ['Back of the door note', 'Same code as the motto. Every letter moved by the same number of places.'],
   motto12n: ['Behind the frame', '“GRAND PARADOX” is the only phrase every porter knows by heart. That is why it is the key.'],
   beam12n: ['Scratched into the wardrobe', 'Light goes straight until a mirror turns it. / and \\ turn it differently. Follow it with your finger.'],
   attic12n: ['Chalk on a rafter', 'Push, never pull. A trunk in a corner stays in the corner forever.'],
@@ -1760,7 +1760,7 @@ Object.assign(TXT.en.hints, {
   c13_mosaic: ['The mosaic in the paving is a picture puzzle. The numbers count the gold tiles in each row and column.', 'Start with rows or columns whose numbers almost fill the line (like 7, or 3 1 2). Mark tiles you are sure are empty with ✕.', (s) => `The picture is a ${s}.`],
   c13_door: ['The tower door has six symbols.', 'Press the symbol the mosaic shows.', (s) => `Press the ${s}.`],
   c13_gears: ['Inside the tower, the clockwork needs four gears.', 'You need B ÷ A times D ÷ C to be exactly 12, e.g. 3 × 4 or 2 × 6. Check the readout.', (s) => `For example: ${s}.`],
-  c13_rings: ['The porter’s card fell out of the clockwork. It belongs to the brass rings behind the dial.', 'Set ring 1 first (it drags ring 2), then ring 2 (it drags ring 3), then ring 3.', (s) => `Next moves: ${s}.`],
+  c13_rings: ['The porter’s card fell out of the clockwork. It belongs to the brass rings behind the dial.', 'Set ring 1 first (it drags ring 2), then ring 2 (it drags ring 3), and so on. Only the last ring turns alone.', (s) => `Next moves: ${s}.`],
   c13_clock: ['The pocket watch has the time, but the tower is behind the station clock.', 'Compare the tower clock and the station clock in the courtyard: the gap is the correction. Add it to the watch time.', (s) => `Set the great clock to ${s}, then ring.`],
 });
 Object.assign(TXT.de, {
@@ -1803,7 +1803,7 @@ Object.assign(TXT.de.hints, {
   c13_mosaic: ['Das Mosaik im Pflaster ist ein Bilderrätsel. Die Zahlen zählen die goldenen Steine in jeder Zeile und Spalte.', 'Fang mit Zeilen oder Spalten an, deren Zahlen die Reihe fast füllen (wie 7 oder 3 1 2). Markier sichere leere Steine mit ✕.', (s) => `Das Bild ist: ${s}.`],
   c13_door: ['Die Turmtür hat sechs Zeichen.', 'Drück das Zeichen, das das Mosaik zeigt.', (s) => `Drück: ${s}.`],
   c13_gears: ['Im Turm braucht das Uhrwerk vier Zahnräder.', 'B ÷ A mal D ÷ C muss genau 12 sein, z. B. 3 × 4 oder 2 × 6. Schau auf die Anzeige.', (s) => `Zum Beispiel: ${s}.`],
-  c13_rings: ['Die Karte des Portiers fiel aus dem Uhrwerk. Sie gehört zu den Messingringen hinter dem Zifferblatt.', 'Stell zuerst Ring 1 (er zieht Ring 2 mit), dann Ring 2 (zieht Ring 3 mit), dann Ring 3.', (s) => `Nächste Züge: ${s}.`],
+  c13_rings: ['Die Karte des Portiers fiel aus dem Uhrwerk. Sie gehört zu den Messingringen hinter dem Zifferblatt.', 'Stell zuerst Ring 1 (er zieht Ring 2 mit), dann Ring 2 (zieht Ring 3 mit) und so weiter. Nur der letzte Ring dreht sich allein.', (s) => `Nächste Züge: ${s}.`],
   c13_clock: ['Die Taschenuhr kennt die Zeit, aber der Turm geht hinter der Bahnhofsuhr nach.', 'Vergleich Turmuhr und Bahnhofsuhr im Hof: Der Abstand ist die Korrektur. Zähl ihn zur Taschenuhr-Zeit dazu.', (s) => `Stell die große Uhr auf ${s} und läute.`],
 });
 // ---------- sound
@@ -2015,6 +2015,8 @@ const code = () => S.points.slice();   // star i has size rank i (0 = faintest),
 const breakfastText = () => `${S.breakfast[0]}:${String(S.breakfast[1]).padStart(2, '0')}`;
 
 function say(text) { $('say').innerHTML = text; }
+// a chapter's opening line names the start time; expert mode starts the clock later, so the line names that time instead
+const intro = (k, at) => (S.expert ? t(k).replace(at, hotel()) : t(k));
 function hotel(left = S.left) {
   if (S.ch >= 2) { const m2 = (S.ch === 13 ? 155 : S.ch === 12 ? 75 : S.ch === 11 ? 1380 : S.ch === 10 ? 720 : S.ch === 9 ? 600 : S.ch === 8 ? 555 : S.ch === 7 ? 510 : S.ch === 6 ? 465 : S.ch === 5 ? 420 : S.ch === 4 ? 360 : S.ch === 3 ? 240 : 180) - Math.ceil(left / 60); return `${String(Math.floor(m2 / 60)).padStart(2, '0')}:${String(m2 % 60).padStart(2, '0')}`; }
   const m = 12 * 60 - Math.ceil(left / 60); return `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`; }
@@ -3272,7 +3274,7 @@ function escape5() {
   $('lbPost').hidden = true; $('lbResult').textContent = '';
   showEnd(S.overtime ? t('win5EyebrowOver') : t('win5Eyebrow'), t('win5Title'), t('win5Text', mmss(left), S.hints, noteCount5()), left, false);
 }
-function newGame5() { S = freshState5(); if (XP()) { S.expert = true; S.left = XP_TOTAL; } save(); begin(); say(t('start5')); }
+function newGame5() { S = freshState5(); if (XP()) { S.expert = true; S.left = XP_TOTAL; } save(); begin(); say(intro('start5', '06:20')); }
 // ---------- chapter 6: room 405 (mirror room, bathroom)
 const TOTAL6 = 40 * 60;
 Object.assign(ICONS, { batt6: 'battery', case6: 'case', pass6: 'keycard' });
@@ -3504,7 +3506,7 @@ function escape7() {
   $('lbPost').hidden = true; $('lbResult').textContent = '';
   showEnd(S.overtime ? t('win7EyebrowOver') : t('win7Eyebrow'), t('win7Title'), t('win7Text', mmss(left), S.hints, noteCount7()), left, false);
 }
-function newGame7() { S = freshState7(); if (XP()) { S.expert = true; S.left = XP_TOTAL; } save(); begin(); say(t('start7')); }
+function newGame7() { S = freshState7(); if (XP()) { S.expert = true; S.left = XP_TOTAL; } save(); begin(); say(intro('start7', '07:50')); }
 // ---------- chapter 8: check-in (lobby by day, lounge)
 const TOTAL8 = 40 * 60;
 Object.assign(ICONS, { ticket8: 'ticket', fkey8: 'skeleton', button8: 'button' });
@@ -3777,7 +3779,7 @@ function escape10() {
   $('lbPost').hidden = true; $('lbResult').textContent = '';
   showEnd(S.overtime ? t('win10EyebrowOver') : t('win10Eyebrow'), t('win10Title'), t('win10Text', mmss(left), S.hints, noteCount10()), left, false);
 }
-function newGame10() { S = freshState10(); if (XP()) { S.expert = true; S.left = XP_TOTAL; } save(); begin(); say(t('start10')); }
+function newGame10() { S = freshState10(); if (XP()) { S.expert = true; S.left = XP_TOTAL; } save(); begin(); say(intro('start10', '11:20')); }
 // ---------- chapter 11: night shift (logic grid → switchboard → balance scale → safe, each step needs the one before)
 const TOTAL11 = 60 * 60, XP_TOTAL11 = 45 * 60;
 Object.assign(ICONS, { bkey11: 'skeleton', ticket11: 'receipt', book11: 'redbook' });
@@ -3935,7 +3937,7 @@ function escape11() {
   if (!$('modal').hidden) closeModal();
   showEnd(S.overtime ? t('win11EyebrowOver') : t('win11Eyebrow'), t('win11Title'), t('win11Text', mmss(left), S.hints, noteCount11()), left, false);
 }
-function newGame11() { S = freshState11(); if (XP()) { S.expert = true; S.left = XP_TOTAL11; } save(); begin(); say(t('start11')); }
+function newGame11() { S = freshState11(); if (XP()) { S.expert = true; S.left = XP_TOTAL11; } save(); begin(); say(intro('start11', '22:00')); }
 // ---------- chapter 12: room 13 (cipher → mirror beam → dumbwaiter → trunk pushing → number sequence, each needs the one before)
 const TOTAL12 = 75 * 60, XP_TOTAL12 = 55 * 60;
 Object.assign(ICONS, { crank12: 'crank', diary12: 'diary' });
@@ -4141,7 +4143,7 @@ function escape12() {
   if (!$('modal').hidden) closeModal();
   showEnd(S.overtime ? t('win12EyebrowOver') : t('win12Eyebrow'), t('win12Title'), t('win12Text', mmss(left), S.hints, noteCount12()), left, false);
 }
-function newGame12() { S = freshState12(); if (XP()) { S.expert = true; S.left = XP_TOTAL12; } save(); begin(); say(t('start12')); }
+function newGame12() { S = freshState12(); if (XP()) { S.expert = true; S.left = XP_TOTAL12; } save(); begin(); say(intro('start12', /^(Midnight|Mitternacht)/)); }
 // ---------- chapter 13: the clock tower (mosaic → door symbol → gear train → coupled rings → set the great clock, each needs the one before)
 const TOTAL13 = 80 * 60, XP_TOTAL13 = 60 * 60;
 Object.assign(ICONS, { card13t: 'card', watch13t: 'watch' });
@@ -4377,7 +4379,7 @@ function escape13() {
   if (!$('modal').hidden) closeModal();
   showEnd(S.overtime ? t('win13EyebrowOver') : t('win13Eyebrow'), t('win13Title'), t('win13Text', mmss(left), S.hints, noteCount13()), left, false);
 }
-function newGame13() { S = freshState13(); if (XP()) { S.expert = true; S.left = XP_TOTAL13; } save(); begin(); say(t('start13t')); }
+function newGame13() { S = freshState13(); if (XP()) { S.expert = true; S.left = XP_TOTAL13; } save(); begin(); say(intro('start13t', '01:15')); }
 
 // ---------- hints: the first unfinished goal decides which hints are offered
 const GOALS = [
@@ -4425,7 +4427,7 @@ const GOALS12 = [
 const GOALS11 = [
   ['c11_rack', () => S.f.rack], ['c11_board', () => S.f.board], ['c11_door', () => S.f.lugOpen], ['c11_case', () => S.f.case], ['c11_safe', () => S.done],
 ].map(([id, done]) => ({ id, done, get hints() { return T().hints[id]; } }));
-const HINT_ARG = { c13_mosaic: () => symName13(), c13_door: () => symName13(), c13_gears: () => (S.expert ? 'A 10, B 45, C 15, D 40' : 'A 8, B 24, C 10, D 40'), c13_rings: () => (ringSolve13(S.rp, S.rt) || []).slice(0, 6).map(([k, d]) => `${t('ringLbl13t', k + 1)} ${d > 0 ? '⟳' : '⟲'}`).join(', '), c13_clock: () => fmt13(S.ans), c12_door: () => [S.shift12, S.dcode12], c12_beam: () => Object.keys(S.beam.sol).map((k) => cellName12(k) + ' ' + (S.beam.sol[k] ? '╲' : '╱')).join(', '), c12_trunks: () => { const L = level12(S.lv); const p = skSolve12(L, S.sk) || []; return p.slice(0, 8).map((d) => ARROW12[d]).join(' ') + (p.length > 8 ? ' …' : ''); }, c12_window: () => S.seq.ans, c11_rack: () => S.names.map((n, g) => `${n} ${ROOMS11[S.sol[g]]}`).join(', '), c11_board: () => ROOMS11.map((R, r) => `${R} ${TIMES11[S.times[guestIn11(r)]]}`).join(', '), c11_case: () => S.heavy, c11_safe: () => S.code, c10_code: () => S.example, c10_safe: () => S.myCode || S.example, c9_cart: () => pairs9(), c9_closet: () => S.door, c9_lock: () => S.code.map((x) => SYM9[x]).join(' '), c8_piano: () => S.melody.map((m) => NOTES8[m]).join(' '), c8_plan: () => slide8(S.board).slice(0, 4).join(', '), c7_box: () => S.bcode, c7_wires: () => wireTaps7(), c6_safe: () => S.code, c6_lights: () => lights6(), c6_case: () => S.w, c5_shed: () => S.scode, c5_oven: () => S.ocode, c5_scale: () => S.grams, c4_bin: () => S.bcode, c4_valves: () => S.target, c4_year: () => S.year, c4_book: () => S.year, c2_post: () => S.word, c2_bin: () => String(S.val), c3_door: () => S.dcode, c3_pass: () => S.pw, c3_arch: () => S.acode };
+const HINT_ARG = { c13_mosaic: () => symName13(), c13_door: () => symName13(), c13_gears: () => (S.expert ? 'A 10, B 45, C 15, D 40' : 'A 8, B 24, C 10, D 40'), c13_rings: () => (ringSolve13(S.rp, S.rt) || []).slice(0, 6).map(([k, d]) => `${t('ringLbl13t', k + 1)} ${d > 0 ? '⟳' : '⟲'}`).join(', '), c13_clock: () => fmt13(S.ans), c12_door: () => [S.shift12, S.dcode12], c12_beam: () => Object.keys(S.beam.sol).map((k) => cellName12(k) + ' ' + (S.beam.sol[k] ? '╲' : '╱')).join(', '), c12_trunks: () => { const L = level12(S.lv); let p = skSolve12(L, S.sk), first = ''; if (!p) { p = skSolve12(L, level12(S.lv)) || []; first = t('reset12') + ', '; } return first + p.slice(0, 8).map((d) => ARROW12[d]).join(' ') + (p.length > 8 ? ' …' : ''); }, c12_window: () => S.seq.ans, c11_rack: () => S.names.map((n, g) => `${n} ${ROOMS11[S.sol[g]]}`).join(', '), c11_board: () => ROOMS11.map((R, r) => `${R} ${TIMES11[S.times[guestIn11(r)]]}`).join(', '), c11_case: () => S.heavy, c11_safe: () => S.code, c10_code: () => S.example, c10_safe: () => S.myCode || S.example, c9_cart: () => pairs9(), c9_closet: () => S.door, c9_lock: () => S.code.map((x) => SYM9[x]).join(' '), c8_piano: () => S.melody.map((m) => NOTES8[m]).join(' '), c8_plan: () => slide8(S.board).slice(0, 4).join(', '), c7_box: () => S.bcode, c7_wires: () => wireTaps7(), c6_safe: () => S.code, c6_lights: () => lights6(), c6_case: () => S.w, c5_shed: () => S.scode, c5_oven: () => S.ocode, c5_scale: () => S.grams, c4_bin: () => S.bcode, c4_valves: () => S.target, c4_year: () => S.year, c4_book: () => S.year, c2_post: () => S.word, c2_bin: () => String(S.val), c3_door: () => S.dcode, c3_pass: () => S.pw, c3_arch: () => S.acode };
 function openHints() {
   const g = (S.ch === 13 ? GOALS13 : S.ch === 12 ? GOALS12 : S.ch === 11 ? GOALS11 : S.ch === 10 ? GOALS10 : S.ch === 9 ? GOALS9 : S.ch === 8 ? GOALS8 : S.ch === 7 ? GOALS7 : S.ch === 6 ? GOALS6 : S.ch === 5 ? GOALS5 : S.ch === 4 ? GOALS4 : S.ch === 3 ? GOALS3 : S.ch === 2 ? GOALS2 : GOALS).find((x) => !x.done());
   if (!g) return;
