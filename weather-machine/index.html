@@ -233,7 +233,7 @@ kbd { font: 500 12px var(--font-mono); color: var(--paper); border: 1px solid #4
   .start .pitch { font-size: 14px; margin-bottom: 12px; }
   .start .side { margin-top: 18px; padding: 12px 14px; background: rgba(11, 13, 17, 0.9); border: 1px solid var(--line); border-radius: 4px; }
 }
-@media (max-height: 520px) { #screenSeasons .menu, #screenShop .menu, .menu.cellar { align-items: start; } #screenOver .over-jars { order: 2; margin-top: 12px; } }
+@media (max-height: 520px) { #screenSeasons .menu, #screenShop .menu, .menu.cellar { align-items: start; } #screenOver .over-jars { order: 2; margin-top: 12px; } #screenOver .logo.small { font-size: 36px; margin: 0 0 4px; } #screenOver .bigstars { margin: 0 0 6px; } #screenOver .over-stats { margin-bottom: 8px; } #screenOver .lede { margin-bottom: 10px; font-size: 14px; } }
 @media (prefers-reduced-motion: reduce) {
   .screen:not([hidden]) { animation-duration: 0.08s; }
   .tool.want { animation: none; border-color: var(--sun); }
@@ -332,7 +332,8 @@ kbd { font: 500 12px var(--font-mono); color: var(--paper); border: 1px solid #4
       <div>
         <p class="eyebrow">Strange weather, bottled</p>
         <h1 class="logo small">The<br><span>cellar</span></h1>
-        <p class="lede">Put two weathers over the same spot, quickly. They make a third one, and it ends up in a jar under the town. Pick a spot where nobody minds. A first catch pays <b>100</b> <svg class="ic sunc" aria-label="sunshine"><use href="#i-sun"/></svg>.</p>
+        <p class="lede" id="cellarFull" hidden>All ten jars are full. This sky has nothing left that you haven’t caught.</p>
+        <p class="lede" id="cellarHow">Put two weathers over the same spot, quickly. They make a third one, and it ends up in a jar under the town. Pick a spot where nobody minds. A first catch pays <b>100</b> <svg class="ic sunc" aria-label="sunshine"><use href="#i-sun"/></svg>.</p>
         <button class="btn ghost" id="btnCellarBack" type="button"><span>Back</span></button>
       </div>
       <div class="jars" id="jarList"></div>
@@ -1462,6 +1463,7 @@ function jarCanvas(o, open) { const c = mkCanvas(104, 128), g = c.getContext('2d
 let cellarFrom = 'screenStart';
 function showCellar(from) {
   cellarFrom = from; ['screenStart', 'screenSeasons', 'screenOver'].forEach((id) => { $(id).hidden = true; });
+  const all = ODD.every((o) => jarred(o.id)); $('cellarFull').hidden = !all; $('cellarHow').hidden = all;
   const box = $('jarList'); box.innerHTML = '';
   for (const o of ODD) {
     const n = jarred(o.id), el = mk('div', n ? 'jarc' : 'jarc empty'), names = SEASONS.filter((s) => oddIn(o, s)).map((s) => (s.endless ? 'Chaos' : s.name));
