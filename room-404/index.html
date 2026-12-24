@@ -4668,7 +4668,16 @@ $('btnContinue').addEventListener('click', () => { S = store.get(SAVE_KEY, null)
 $('btnMenu').addEventListener('click', () => { paused = true; save(); showStart(); });
 $('navL').addEventListener('click', () => go(S.view === 'bed' ? 'desk' : 'bed'));
 $('navR').addEventListener('click', () => go(S.view === 'bed' ? 'desk' : 'bed'));
-$('scene').addEventListener('click', (e) => { const h = e.target.closest('[data-hot]'); if (h) tapHot(h.getAttribute('data-hot')); });
+// small things are hard to hit on a phone: a tap that hits nothing counts for the nearest thing whose box, grown to at least 44 px, holds it
+function hotNear(x, y) {
+  let best = null, bd = 1e9;
+  for (const h of $('scene').querySelectorAll('[data-hot]')) {
+    const r = h.getBoundingClientRect(), dx = Math.abs(x - r.left - r.width / 2), dy = Math.abs(y - r.top - r.height / 2);
+    if (r.width && dx <= Math.max(22, r.width / 2) && dy <= Math.max(22, r.height / 2) && (r.width < 44 || r.height < 44) && dx + dy < bd) { best = h; bd = dx + dy; }
+  }
+  return best;
+}
+$('scene').addEventListener('click', (e) => { const h = e.target.closest('[data-hot]') || hotNear(e.clientX, e.clientY); if (h) tapHot(h.getAttribute('data-hot')); });
 $('scene').addEventListener('keydown', (e) => { if (e.key !== 'Enter' && e.key !== ' ') return; const h = e.target.closest('[data-hot]'); if (h) { e.preventDefault(); tapHot(h.getAttribute('data-hot')); } });
 document.addEventListener('visibilitychange', () => { if (document.hidden) { paused = true; if ($('screenStart').hidden) save(); } else if (S && $('screenStart').hidden && $('screenEnd').hidden) { paused = false; lastTick = 0; } });
 document.addEventListener('gesturestart', (e) => e.preventDefault());
