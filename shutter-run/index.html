@@ -581,7 +581,8 @@ function spawnSub() {
   const y = kind === 'balloon' ? roofY - rnd(250, 360) : kind === 'firework' ? roofY - rnd(200, 330) : kind === 'kite' ? roofY - rnd(200, 300) : roofY - rnd(130, 320);
   const s = makeSub(kind, 0, y);
   // things flying our way start ahead; things flying with us start a little ahead too, we catch up
-  s.x = r.x + viewW * (kind === 'firework' ? rnd(0.75, 1.1) : rnd(0.95, 1.25));
+  // a firework climbs for about a second: it starts that much further ahead, so it bursts inside the viewfinder on every screen (it used to burst behind it on a phone held upright)
+  s.x = r.x + (kind === 'firework' ? r.vx + rnd(150, 420) : viewW * rnd(0.95, 1.25));
   game.subs.push(s);
 }
 

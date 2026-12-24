@@ -4873,7 +4873,7 @@ function gameOver() {
 }
 function pause() {
   if (game.state !== 'play') return;
-  game.state = 'paused';
+  game.state = 'paused'; saveProfile();   // the furthest metre and mission progress survive a closed tab or End run
   $('pauseInfo').textContent = `${fmt(Math.max(0, P.x) / UNITS_PER_M)} m so far, $${fmt(game.score)}`;
   show('screenPause'); releaseWake(); Music.stop(); betBtn.hidden = true; tableBox.hidden = true;
 }
