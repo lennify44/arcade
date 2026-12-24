@@ -141,7 +141,7 @@ kbd { font: 500 12px var(--font-mono); color: var(--paper); border: 1px solid #4
 .suit { position: relative; width: 56px; height: 68px; padding: 0 0 13px; border: 1px solid var(--line); border-radius: 4px; background: #171a20; cursor: pointer; color: var(--paper); display: grid; place-items: center; }
 .suit canvas { width: 48px; height: 48px; display: block; }
 .suit[aria-pressed="true"] { border-color: var(--pink); background: #22181e; }
-.suit.locked canvas { filter: brightness(0) opacity(0.55); }
+.suit.locked canvas { filter: brightness(0) invert(0.3); }
 .suit .need { position: absolute; left: 0; right: 0; bottom: 2px; text-align: center; font: 500 12px var(--font-mono); color: var(--dim); }
 .suit:focus-visible { outline: 2px solid var(--paper); outline-offset: 2px; }
 .unlock { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: 24px; line-height: 1.1; color: var(--mint); }
@@ -223,6 +223,15 @@ kbd { font: 500 12px var(--font-mono); color: var(--paper); border: 1px solid #4
 .pad:not([hidden]) { animation: hud-in 0.25s ease-out; }
 .over-main .unlock { margin-top: -4px; }
 .pitch strong { white-space: nowrap; }
+/* the kite's tail as a progress line */
+.tail-box { display: grid; gap: 2px; max-width: 360px; min-width: 0; }
+.tail-strip { width: 100%; height: 48px; display: block; }
+.tail-cap { margin: 0; font-size: 14px; line-height: 1.35; color: var(--dim); }
+.stats { gap: 10px 16px; } .stats dd { font-size: 24px; } /* four numbers on one line */
+@media (max-height: 520px) { .over-main { gap: 9px; } .over-main .stamp { position: absolute; right: 8px; top: 14px; } .over-main .tail-box, .over-main .over-sec, .over-main .sub-row { order: 1; } } /* a low screen shows Fly again first */
+.tail-cap.new { color: var(--mint); font-weight: 600; }
+.start-card .tail-box { margin-top: 2px; }
+.start-card .play-block { margin-top: 4px; }
 /* one word on one line: sized to the column so it fits 375 px portrait with margin */
 .start-card .logo.one { white-space: nowrap; font-size: clamp(44px, calc((min(100vw, 460px) - 64px) / 4.1), 96px); }
 @media (min-aspect-ratio: 11/10) { .start-card .logo.one { font-size: clamp(40px, min(15vh, 6.4vw), 88px); } }
@@ -256,10 +265,11 @@ kbd { font: 500 12px var(--font-mono); color: var(--paper); border: 1px solid #4
         <div class="start-card">
           <h1 class="logo one">Air<span>borne</span></h1>
           <p class="pitch">Jump island to island, stomp the drones and stay ahead of the storm that eats the sky. <strong>It never stops.</strong></p>
+          <div class="tail-box"><canvas class="tail-strip" id="stripStart" aria-hidden="true"></canvas><p class="tail-cap" id="capStart"></p></div>
           <div class="play-block">
             <p class="best-chip" id="bestStart"></p>
             <button class="btn play" id="btnPlay" type="button"><span>Play</span></button>
-            <div class="sec-row"><button class="btn out" id="btnSuit" type="button"><span class="swatch" id="suitSwatch"></span>Suits</button><button class="btn out" id="btnHowto" type="button">How to play</button></div>
+            <div class="sec-row"><button class="btn out" id="btnSuit" type="button"><span class="swatch" id="suitSwatch"></span>Suit + kite</button><button class="btn out" id="btnHowto" type="button">How to play</button></div>
           </div>
         </div>
       </div>
@@ -275,13 +285,15 @@ kbd { font: 500 12px var(--font-mono); color: var(--paper); border: 1px solid #4
         <dl class="rules">
           <dt class="p">Stomp</dt><dd>Land on a drone from above. It bounces you up and gives the double jump back.</dd>
           <dt class="m">Chain</dt><dd>Stomps without touching an island score ×2, ×3, ×4. Springs keep a chain alive.</dd>
+          <dt class="m">Kite</dt><dd>Every stomp ties a ribbon to its tail, touching an island cuts them off. Your longest tail is kept and earns new kites.</dd>
           <dt class="r">Red</dt><dd>Spiked balls and bolts always hurt. Divers flash before they charge.</dd>
           <dt class="c">Coins</dt><dd>Every 30 give a heart back, or 200 points when you are full.</dd>
           <dt>Storm</dt><dd>It speeds up for three minutes. Fall out of the sky and a bubble saves you, for a heart.</dd>
         </dl>
           </div>
         </details>
-        <div class="suits-wrap" id="suitsWrap"><p class="label" id="suitLabel">Suit</p><div class="suits" id="suits"></div></div>
+        <div class="suits-wrap" id="suitsWrap"><p class="label" id="suitLabel">Suit</p><div class="suits" id="suits"></div>
+          <p class="label" id="kiteLabel" style="margin-top:16px">Kite</p><div class="suits" id="kites"></div></div>
         <h2 class="label" style="margin-top:6px">World leaderboard <span id="lbWho"></span></h2>
         <div class="lb-tabs" id="lbTabs"><button type="button" data-lb="alltime" aria-pressed="true">All time</button><button type="button" data-lb="daily" aria-pressed="false">Today</button></div>
         <ol class="toplist" id="lbList"><li class="none">Loading…</li></ol>
@@ -313,6 +325,7 @@ kbd { font: 500 12px var(--font-mono); color: var(--paper); border: 1px solid #4
             <div><dt>Best</dt><dd id="overBest">0</dd></div>
           </dl>
         </div>
+        <div class="tail-box"><canvas class="tail-strip" id="stripOver" aria-hidden="true"></canvas><p class="tail-cap" id="capOver"></p></div>
         <button class="btn play" id="btnAgain" type="button"><span>Fly again</span></button>
         <div class="over-sec"><button class="btn out" id="btnMenu" type="button">Menu</button></div>
         <div class="sub-row"><button class="link-btn" type="button" data-feedback data-feedback-btn>Feedback</button></div>
@@ -381,14 +394,14 @@ const vis = { rings: [], homers: [], hit: 0, fade: 0, chainK: 0, chain: 0, heart
 function layout() {
   const W = cv.clientWidth || innerWidth, H = cv.clientHeight || innerHeight, dpr = Math.min(2, window.devicePixelRatio || 1);
   cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
-  Object.assign(L, { W, H, dpr, s: clamp(Math.min(W / (W < H ? 430 : 560), H / 620), 0.5, 1.6) }); // portrait zooms in so the hero is big
+  Object.assign(L, { W, H, dpr, s: clamp(Math.min(W / (W < H ? 460 : 560), H / 620), 0.5, 1.6) }); // portrait zooms in so the hero is big
 }
-addEventListener('resize', layout);
+addEventListener('resize', () => { layout(); if (!$('screenStart').hidden) tailStrip('stripStart', 'capStart'); if (!$('screenOver').hidden) tailStrip('stripOver', 'capOver'); });
 
 // ---------- sound
 const Sound = {
   ctx: null, master: null,
-  init() { if (this.ctx) { if (this.ctx.state === 'suspended') this.ctx.resume(); return; } try { const AC = window.AudioContext || window.webkitAudioContext; this.ctx = new AC(); this.master = this.ctx.createGain(); this.master.gain.value = profile.muted ? 0 : 0.55; this.master.connect(this.ctx.destination); } catch (e) { this.ctx = null; } },
+  init() { if (this.ctx) { if (this.ctx.state !== 'running') this.ctx.resume(); return; } try { const AC = window.AudioContext || window.webkitAudioContext; this.ctx = new AC(); this.master = this.ctx.createGain(); this.master.gain.value = profile.muted ? 0 : 0.55; this.master.connect(this.ctx.destination); } catch (e) { this.ctx = null; } },
   setMuted(m) { if (this.master) this.master.gain.value = m ? 0 : 0.55; },
   tone(f, dur, type = 'sine', vol = 0.1, slide = 0, delay = 0) {
     if (!this.ctx) return; const t0 = this.ctx.currentTime + delay, o = this.ctx.createOscillator(), g = this.ctx.createGain();
@@ -406,6 +419,7 @@ const Sound = {
   zone() { [523, 659, 784, 1047].forEach((f, i) => this.tone(f, 0.22, 'triangle', 0.08, 0, i * 0.08)); },
   over() { this.tone(420, 0.9, 'sawtooth', 0.08, -340); this.noise(0.8, 0.3, 400); },
   zap() { this.tone(700, 0.1, 'sawtooth', 0.035, -400); },
+  snip() { this.noise(0.05, 0.16, 5200); this.tone(1900, 0.05, 'triangle', 0.03, -900, 0.05); },
   bonk() { this.tone(260, 0.08, 'square', 0.05, -80); },
 };
 function renderMute() {
@@ -459,7 +473,8 @@ function grabPower(p) {
 function startRun() {
   Sound.init(); layout(); attract.on = false;
   Object.assign(vis, { rings: [], homers: [], hit: 0, fade: RM ? 0 : 0.22, chainK: 0, chain: 0, hearts: 3, dead: false });
-  Object.assign(game, { running: true, paused: false, ended: false, dying: 0, t: 0, hero: newHero(), isles: [], foes: [], coins: [], parts: [], pops: [], scroll: 0, camY: 0, genX: 0, genY: 360, score: 0, stomps: 0, chain: 0, bestChain: 0, hearts: 3, coinN: 0, zone: 0, shake: 0, freeze: 0, slow: 0, flash: 0, camX: 0, powers: [], nextPower: 1600 });
+  Object.assign(game, { running: true, paused: false, ended: false, dying: 0, t: 0, hero: newHero(), isles: [], foes: [], coins: [], parts: [], pops: [], scroll: 0, camY: 0, genX: 0, genY: 360, score: 0, stomps: 0, chain: 0, bestChain: 0, hearts: 3, coinN: 0, zone: 0, shake: 0, freeze: 0, slow: 0, flash: 0, camX: 0, powers: [], nextPower: 1600, tail: [], tailAtStart: profile.tail.best, newKite: null, banner: 0, moved: false, wait: 0 });
+  Object.assign(kite, { snap: true, n: 0, cols: [], loose: [], pulse: 0, tilt: 0, noteT: 0 });
   game.isles.push({ x: -200, y: 360, w: 760, h: 34, kind: 'isle', y0: 360, x0: -200, ph: 0, amp: 0, crumbleT: -1, gone: false, c: 0, seed: 7 }); game.genX = 560;
   game.bestAtStart = profile.best; game.nextUnlock = SKINS.find((k) => k.need > profile.best) || null; game.rescueT = 0;
   gen(3000); game.camY = 360 - (L.H / L.s) * 0.6;
@@ -472,7 +487,7 @@ function endRun(why) {
   const sc = Math.floor(game.score), m = metres(), isBest = sc > profile.best;
   const fresh = SKINS.filter((k) => k.need > profile.best && k.need <= sc);
   profile.best = Math.max(profile.best, sc); profile.bestDist = Math.max(profile.bestDist, m); profile.runs++; saveProfile();
-  $('overEyebrow').textContent = isBest && sc > 0 ? 'New best score' : why === 'storm' ? 'The storm caught you' : why === 'fall' ? 'You fell out of the sky' : 'Out of hearts';
+  $('overEyebrow').textContent = isBest && sc > 0 ? 'New best score' : why === 'storm' ? 'The storm caught you' : why === 'fall' ? 'You fell out of the sky' : why === 'quit' ? 'You let go' : 'Out of hearts';
   $('overTitle').textContent = fmt(sc);
   const nextSkin = SKINS.find((k) => k.need > Math.max(profile.best, sc));
   if (fresh.length) { const k = fresh[fresh.length - 1]; profile.skin = k.id; saveProfile(); $('overUnlock').textContent = `New suit: ${k.name}. You are wearing it now.`; }
@@ -481,6 +496,7 @@ function endRun(why) {
   $('overDist').textContent = `${fmt(m)} m`; $('overStomps').textContent = game.stomps; $('overChain').textContent = `×${game.bestChain}`; $('overBest').textContent = fmt(profile.best);
   $('overTip').textContent = game.stomps < 3 ? 'Land on drones from above: they bounce you up and give your double jump back.' : game.bestChain < 4 ? 'Chain stomps without touching an island: ×2, ×3, ×4 …' : 'Springs keep a chain alive. Stay near the right edge, the storm gets faster.';
   $('hud').hidden = true; $('pad').hidden = true; $('screenOver').hidden = false;
+  tailStrip('stripOver', 'capOver'); $('capOver').classList.toggle('new', !!game.newKite); if (game.newKite) $('capOver').textContent = `New kite: ${game.newKite.name}. ` + $('capOver').textContent;
   // results: numbers count up, stats stagger in, a NEW BEST stamp lands (all visual; the values above are final)
   countUp($('overTitle'), sc, fmt); countUp($('overDist'), m, (v) => `${fmt(v)} m`); countUp($('overStomps'), game.stomps, String);
   const st = $('overStats'); st.classList.remove('show'); void st.offsetWidth; st.classList.add('show');
@@ -518,9 +534,11 @@ function update(dtReal) {
   game.slow = Math.max(0, game.slow - dtReal);
   const dt = dtReal * (game.slow > 0 ? 0.4 : 1), h = game.hero;
   if (game.dying) { game.dying -= dtReal; tickFx(dt * 0.4); if (game.dying <= 0) endRun(game.dyingWhy); return; }
-  game.t += dt; if (game.t > 1.5) game.scroll += scrollAt(game.t - 1.5) * dt; // a moment to get going
+  if (input.left || input.right || input.jump || h.buffer > 0) game.moved = true;
+  game.t += dt; if (!game.moved && game.t > 1.5) game.wait += dt; // the storm waits for the first touch, then for nobody
+  const st = game.t - 1.5 - game.wait; if (st > 0 && game.moved) game.scroll += scrollAt(st) * dt;
   for (const i of game.isles) { const ny = isleY(i); i.dy = ny - i.y; i.y = ny; if (i.kind === 'crumble' && i.crumbleT > 0) { i.crumbleT -= dt; if (i.crumbleT <= 0) { i.gone = true; puff(i.x + i.w / 2, i.y, 14, '#d8d4e4'); } } }
-  for (const s of game.isles) if (s.kind === 'spring' && s.parent) { s.y = s.parent.y - 18; }
+  for (const s of game.isles) if (s.kind === 'spring' && s.parent) { s.y = s.parent.y - 18; s.gone = s.parent.gone; }
   // input
   const want = (input.right ? 1 : 0) - (input.left ? 1 : 0);
   if (want) h.face = want;
@@ -535,7 +553,7 @@ function update(dtReal) {
   if (!input.jump) h.holdT = 0;
   let g = GRAV; if (h.holdT > 0 && h.vy < 0) { g *= 0.5; h.holdT -= dt; }
   if (h.power) { h.powerT -= dt; if (h.powerT <= 0) { h.power = null; } }
-  if (h.power === 'rocket') { g = 0; h.vy = lerp(h.vy, input.jump ? -380 : 160, 0.12); if (Math.random() < 0.7) game.parts.push({ x: h.x - h.face * 6, y: h.y, vx: rnd(-40, 40), vy: rnd(120, 260), life: 0.3, max: 0.3, c: Math.random() < 0.5 ? '#e8a040' : '#d2483a', r: rnd(3, 6) }); }
+  if (h.power === 'rocket') { g = 0; h.vy = lerp(h.vy, input.jump ? (h.y < -300 ? 0 : -380) : 160, 0.12); if (Math.random() < 0.7) game.parts.push({ x: h.x - h.face * 6, y: h.y, vx: rnd(-40, 40), vy: rnd(120, 260), life: 0.3, max: 0.3, c: Math.random() < 0.5 ? '#e8a040' : '#d2483a', r: rnd(3, 6) }); }
   // ride moving islands
   if (h.ground && !h.ground.gone) h.y += h.ground.dy || 0;
   h.vy = Math.min(1100, h.vy + g * dt);
@@ -549,7 +567,7 @@ function update(dtReal) {
   if (landed) {
     if (landed.kind === 'spring') { ny = landed.y; h.vy = -1250; h.jumps = 1; h.ground = null; Sound.jump2(); pop('BOING', landed.x + 30, landed.y - 30, '#5fd6a6', 0.6); puff(h.x, ny, 8, '#5fd6a6'); h.squash = -0.5; }
     else {
-      if (!h.ground) { if (h.vy > 600) { Sound.land(); puff(h.x, landed.y, 6); h.squash = 0.4; } if (game.chain >= 2) pop(`chain ×${game.chain} banked`, h.x, landed.y - 70, '#e4c86a', 0.8); game.chain = 0; }
+      if (!h.ground) { if (h.vy > 600) { Sound.land(); puff(h.x, landed.y, 6); h.squash = 0.4; } if (game.chain >= 2) { pop(`${game.chain} RIBBONS CUT`, h.x, landed.y - 84, '#e4c86a', 0.8, 0.85); Sound.snip(); } game.chain = 0; game.tail = []; }
       ny = landed.y; h.vy = 0; h.ground = landed; h.jumps = h.power === 'triple' ? 2 : 1;
       if (landed.kind === 'crumble' && landed.crumbleT < 0) landed.crumbleT = 0.6;
     }
@@ -590,10 +608,10 @@ function update(dtReal) {
   // the camera leads the hero; the storm never falls more than about a screen behind
   const viewW = L.W / L.s;
   game.scroll = Math.max(game.scroll, h.x - viewW * 1.15);
-  game.camX = lerp(game.camX || 0, Math.max(game.scroll, h.x - viewW * (L.W < L.H ? 0.3 : 0.38)), 0.12);
+  game.camX = lerp(game.camX || 0, Math.max(game.scroll, h.x - viewW * (L.W < L.H ? 0.24 : 0.38)), 0.12); // portrait sees less, so it looks further ahead
   // camera follows height smoothly; distance score
-  const hy = (h.y - game.camY) / viewH; game.camY = lerp(game.camY, clamp(h.y - viewH * (L.W > L.H ? 0.5 : 0.58), -480, 860 - viewH), hy < 0.3 || hy > 0.85 ? 0.16 : 0.06); // catch up fast near the edges
-  if (game.t > 1.5) game.score += scrollAt(game.t - 1.5) * dt / PX_PER_M / 3;
+  const hy = (h.y - game.camY) / viewH; game.camY = lerp(game.camY, clamp(h.y - viewH * (L.W > L.H ? 0.5 : 0.58), -900, 860 - viewH), hy < 0.3 || hy > 0.85 ? 0.16 : 0.06); // catch up fast near the edges
+  if (st > 0 && game.moved) game.score += scrollAt(st) * dt / PX_PER_M / 3;
   const zi = Math.min(ZONES.length - 1, Math.floor(metres() / ZONE_M)); if (zi > game.zone) { game.zone = zi; Sound.zone(); game.banner = 2.2; game.flash = 0.35; game.shake = 10; for (let k = 0; k < 40; k++) { const a = rnd(0, Math.PI * 2), v = rnd(200, 520); game.parts.push({ x: h.x, y: h.y - 30, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: rnd(0.6, 1.1), max: 1.1, c: ZONES[zi].isles[k % 3], r: rnd(4, 8), g: 200 }); } }
   game.banner = Math.max(0, (game.banner || 0) - dt); game.rescueT = Math.max(0, game.rescueT - dt);
   if (game.nextUnlock && game.score >= game.nextUnlock.need) { const k = game.nextUnlock; pop(`NEW SUIT: ${k.name.toUpperCase()}`, h.x + 40, h.y - 130, '#5fd6a6', 1.6, 1.4); Sound.power(); game.flash = 0.2; game.nextUnlock = SKINS.find((x) => x.need > k.need) || null; }
@@ -609,7 +627,7 @@ function tickFx(dt) {
 }
 function stomp(f) {
   const h = game.hero; f.dead = true; game.stomps++;
-  game.chain++; game.bestChain = Math.max(game.bestChain, game.chain);
+  game.chain++; game.bestChain = Math.max(game.bestChain, game.chain); tieRibbon(f);
   const pts = (f.kind === 'shooter' ? 120 : f.kind === 'bird' ? 90 : 60) * game.chain; game.score += pts;
   h.vy = -980; h.jumps = h.power === 'triple' ? 2 : 1; h.squash = -0.4; game.freeze = 0.045; game.shake = Math.min(16, 6 + game.chain * 1.5);
   Sound.stomp(game.chain);
@@ -621,7 +639,7 @@ function stomp(f) {
 function hurt(f) {
   const h = game.hero; game.lastHurt = f.kind + (f.diving ? '*' : '');
   if (h.shield) { h.shield = false; h.inv = 1; game.shake = 12; Sound.bonk(); pop('SHIELD', h.x, h.y - 70, '#5ab0d6', 0.8, 1.2); if (f.kind === 'bolt') f.dead = true; return; }
-  game.hearts--; h.inv = 1.5; h.vy = -520; h.vx = -260; game.chain = 0; game.shake = 18; game.flash = 0.25; Sound.hurt();
+  game.hearts--; h.inv = 1.5; h.vy = -520; h.vx = -260; game.chain = 0; game.tail = []; game.shake = 18; game.flash = 0.25; Sound.hurt();
   pop('OUCH', h.x, h.y - 70, '#e0592c', 0.8, 1.2);
   if (game.hearts <= 0) die('hearts');
 }
@@ -632,7 +650,7 @@ function coinBonus() {
   for (let i = 0; i < 16; i++) { const a = rnd(0, Math.PI * 2), v = rnd(140, 320); game.parts.push({ x: h.x, y: h.y - 30, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 0.6, max: 0.6, c: i % 2 ? '#e4c86a' : '#ec6a9e', r: rnd(3, 6) }); }
 }
 function rescue() {
-  const h = game.hero; game.hearts--; game.chain = 0; game.shake = 16; game.flash = 0.3; Sound.hurt();
+  const h = game.hero; game.hearts--; game.chain = 0; game.tail = []; game.shake = 16; game.flash = 0.3; Sound.hurt();
   if (game.hearts <= 0) { die('fall'); return; }
   const minX = Math.max(game.scroll + 180, h.x - 120);
   const t = game.isles.find((i) => !i.gone && i.kind === 'isle' && i.w >= 120 && i.x + i.w - 50 > minX);
@@ -943,16 +961,18 @@ function drawFrame() {
   ctx.setTransform(L.dpr, 0, 0, L.dpr, 0, 0);
   drawSky(Z, W, H, s);
   if (!game.hero) return;
-  const sh = game.shake;
+  const sh = RM || !game.running && !attract.on || game.paused ? 0 : game.shake; // no shaking behind a menu
   const cx = game.camX || game.scroll;
   ctx.save(); if (sh) ctx.translate(rnd(-sh, sh) * 0.5, rnd(-sh, sh) * 0.5); ctx.scale(s, s); ctx.translate(-cx, -game.camY);
   const x0 = cx - 60, x1 = cx + W / s + 60;
+  drawKite();
   for (const i of game.isles) if (i.x + i.w > x0 && i.x < x1) drawIsle(i, Z);
   for (const c of game.coins) if (!c.got && c.x > x0 && c.x < x1) { const k = Math.abs(Math.cos(game.t * 5 + c.x * 0.02)), w = 26 * (0.3 + 0.7 * k); ctx.drawImage(ART.coin.c, c.x - w / 2, c.y - 13, w, 26); }
   for (const f of game.foes) if (!f.dead && f.x > x0 && f.x < x1) drawFoe(f);
   for (const p of game.powers) if (!p.got && p.x > x0 && p.x < x1) { const bob = Math.sin(game.t * 4 + p.x) * 6; ctx.strokeStyle = 'rgba(235,231,223,0.45)'; ctx.lineWidth = 2; ctx.strokeRect(p.x - 30, p.y - 30 + bob, 60, 60); ctx.drawImage(ART.power[p.kind].c, p.x - 26, p.y - 26 + bob, 52, 52); }
   if (!game.dying) { drawHero(game.hero); const hh = game.hero; if (hh.shield) { ctx.strokeStyle = `rgba(90,176,214,${0.6 + Math.sin(game.t * 8) * 0.25})`; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(hh.x, hh.y - 34, 46, 0, Math.PI * 2); ctx.stroke(); ctx.strokeStyle = 'rgba(20,16,32,0.5)'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(hh.x, hh.y - 34, 48.5, 0, Math.PI * 2); ctx.stroke(); } }
   if (!game.dying && game.rescueT > 0) { const hh = game.hero, r = 52 + Math.sin(game.t * 12) * 3; ctx.globalAlpha = Math.min(1, game.rescueT * 2); ctx.fillStyle = 'rgba(160,210,235,0.25)'; ctx.strokeStyle = 'rgba(235,231,223,0.9)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(hh.x, hh.y - 36, r, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#ebe7df'; ctx.fillRect(hh.x - r * 0.55, hh.y - 36 - r * 0.6, 8, 4); ctx.fillRect(hh.x - r * 0.65, hh.y - 36 - r * 0.45, 4, 6); ctx.globalAlpha = 1; }
+  drawLoose();
   // pickups and stomps pop: 1.0 -> 1.3 -> 0
   for (const r of vis.rings) { const q = r.t / 0.3, sc = q < 0.35 ? 1 + 0.3 * q / 0.35 : 1.3 * (1 - (q - 0.35) / 0.65); if (sc <= 0) continue; if (r.coin) { const w = 26 * sc; ctx.drawImage(ART.coin.c, r.x - w / 2, r.y - w / 2, w, w); } else { ctx.globalAlpha = 1 - q; ctx.strokeStyle = r.c; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(r.x, r.y, r.r * sc * 1.3, 0, Math.PI * 2); ctx.stroke(); ctx.globalAlpha = 1; } }
   for (const p of game.parts) { ctx.globalAlpha = clamp(p.life / p.max * 1.5, 0, 1); PIX(p.c, p); }
@@ -961,7 +981,8 @@ function drawFrame() {
   for (const p of game.pops) {
     const age = p.max - p.life, k = RM ? 1 : age < 0.08 ? 0.6 + 0.7 * age / 0.08 : age < 0.18 ? 1.3 - 0.3 * (age - 0.08) / 0.1 : 1; // pops in big, settles
     ctx.globalAlpha = clamp(p.life / p.max * 2, 0, 1); ctx.font = p.mono ? `700 ${Math.round(20 * p.size)}px "Spline Sans Mono", monospace` : `${Math.round(22 * p.size)}px "Saira Stencil One", Impact, sans-serif`;
-    ctx.save(); ctx.translate(p.x, p.y); ctx.scale(k, k); ctx.lineWidth = 5; ctx.strokeStyle = 'rgba(16,12,28,0.85)'; ctx.strokeText(p.t, 0, 0); ctx.fillStyle = p.c; ctx.fillText(p.t, 0, 0); ctx.restore();
+    const hw = ctx.measureText(p.t).width / 2 + 8, vw = W / s, px = p.mono ? p.x : hw * 2 > vw ? cx + vw / 2 : clamp(p.x, cx + hw, cx + vw - hw); // never cut off at the screen edge
+    ctx.save(); ctx.translate(px, p.y); ctx.scale(k, k); ctx.lineWidth = 5; ctx.strokeStyle = 'rgba(16,12,28,0.85)'; ctx.strokeText(p.t, 0, 0); ctx.fillStyle = p.c; ctx.fillText(p.t, 0, 0); ctx.restore();
   }
   ctx.globalAlpha = 1;
   // the storm wall on the left edge: a baked cloud column that rolls slowly, with lightning now and then
@@ -970,19 +991,166 @@ function drawFrame() {
   if (Math.sin(game.t * 7) > 0.55) { ctx.strokeStyle = 'rgba(220,200,255,0.75)'; ctx.lineWidth = 2.5; ctx.beginPath(); let yy = top; ctx.moveTo(wx, yy); let k = 0; while (yy < top + hgt) { yy += 30; k++; ctx.lineTo(wx + ((k * 37 + Math.floor(game.t * 7)) % 20) - 10, yy); } ctx.stroke(); }
   ctx.restore();
   // where the storm is when it is off screen
-  if (game.running && game.hero) { const behind = (cx - (game.scroll + 26)) / PX_PER_M; if (behind > 1) { const y = H * 0.5; ctx.fillStyle = 'rgba(11,13,17,0.75)'; ctx.fillRect(4, y - 14, 104, 28); ctx.fillStyle = '#a080d0'; ctx.beginPath(); ctx.moveTo(10, y); ctx.lineTo(20, y - 8); ctx.lineTo(20, y + 8); ctx.fill(); ctx.font = '700 12px "Spline Sans Mono", monospace'; ctx.textAlign = 'left'; ctx.fillStyle = '#ebe7df'; ctx.fillText(`STORM ${Math.ceil(behind)} M`, 26, y + 4); } }
+  if (game.running && game.hero) { const behind = (cx - (game.scroll + 26)) / PX_PER_M; if (behind > 1) { const y = W < H ? 88 : H * 0.5; // upright the hero flies where the sign used to be
+      ctx.fillStyle = 'rgba(11,13,17,0.75)'; ctx.fillRect(4, y - 14, 104, 28); ctx.fillStyle = '#a080d0'; ctx.beginPath(); ctx.moveTo(10, y); ctx.lineTo(20, y - 8); ctx.lineTo(20, y + 8); ctx.fill(); ctx.font = '700 12px "Spline Sans Mono", monospace'; ctx.textAlign = 'left'; ctx.fillStyle = '#ebe7df'; ctx.fillText(`STORM ${Math.ceil(behind)} M`, 26, y + 4); } }
   if (game.running && game.chain >= 2) { const y = Math.max(70, H * 0.12); ctx.font = `${Math.round(32 * (1 + 0.35 * vis.chainK))}px "Saira Stencil One", Impact, sans-serif`; ctx.textAlign = 'center'; ctx.lineWidth = 6; ctx.strokeStyle = 'rgba(16,12,28,0.75)'; const t = `CHAIN ×${game.chain}`; ctx.strokeText(t, W / 2, y); ctx.fillStyle = game.chain >= 5 ? '#ec6a9e' : '#ebe7df'; ctx.fillText(t, W / 2, y); }
+  if (game.running && kite.noteT > 0) { const y = Math.max(70, H * 0.12) + (game.hero.power ? 74 : 32); ctx.globalAlpha = Math.min(1, kite.noteT * 3); ctx.font = '22px "Saira Stencil One", Impact, sans-serif'; ctx.textAlign = 'center'; ctx.lineWidth = 5; ctx.strokeStyle = 'rgba(16,12,28,0.85)'; ctx.strokeText(kite.note, W / 2, y); ctx.fillStyle = kite.noteC; ctx.fillText(kite.note, W / 2, y); ctx.globalAlpha = 1; }
   if (game.running && game.hero && game.hero.power) { const P = POWERS[game.hero.power], k = clamp(game.hero.powerT / P.t, 0, 1), y = Math.max(108, H * 0.12 + 30); ctx.drawImage(ART.power[game.hero.power].c, W / 2 - 96, y - 9, 28, 28); ctx.fillStyle = 'rgba(11,13,17,0.6)'; ctx.fillRect(W / 2 - 61, y - 1, 142, 10); ctx.strokeStyle = 'rgba(235,231,223,0.35)'; ctx.lineWidth = 1; ctx.strokeRect(W / 2 - 61.5, y - 1.5, 143, 11); ctx.fillStyle = P.col; ctx.fillRect(W / 2 - 60, y, 140 * k, 8); }
   // warnings for birds and bolts that are about to fly in from the right
   if (game.running) { const xr = cx + W / s; for (const f of game.foes) if (!f.dead && (f.kind === 'bird' || f.kind === 'bolt') && f.x > xr - 10 && f.x < xr + 520) { const y = clamp((f.y - game.camY) * s, 80, H - 140), a = 0.5 + 0.5 * Math.sin(game.t * 20); ctx.fillStyle = INK; ctx.beginPath(); ctx.moveTo(W - 4, y); ctx.lineTo(W - 37, y - 20); ctx.lineTo(W - 37, y + 20); ctx.closePath(); ctx.fill(); ctx.fillStyle = `rgba(224,89,44,${0.65 + 0.35 * a})`; ctx.beginPath(); ctx.moveTo(W - 8, y); ctx.lineTo(W - 34, y - 16); ctx.lineTo(W - 34, y + 16); ctx.closePath(); ctx.fill(); ctx.fillStyle = INK; ctx.fillRect(W - 27, y - 7, 3, 9); ctx.fillRect(W - 27, y + 4, 3, 3); } }
+  // one line of help until the very first stomp
+  if (game.running && !game.dying && !game.stomps && !profile.tail.best && (game.moved ? game.t > 2.2 : game.t > 0.6) && profile.runs < 4) { const y = W < H ? H - 168 : H - 44, m = !game.moved ? 'Hold the arrow to run, jump the gaps' : 'Land on a drone: it throws you back up'; ctx.font = '600 15px "Saira Semi Condensed", sans-serif'; ctx.textAlign = 'center'; const w = ctx.measureText(m).width + 28; ctx.fillStyle = 'rgba(11,13,17,0.8)'; ctx.fillRect(W / 2 - w / 2, y - 21, w, 32); ctx.fillStyle = '#5fd6a6'; ctx.fillRect(W / 2 - w / 2, y - 21, 3, 32); ctx.fillStyle = '#ebe7df'; ctx.fillText(m, W / 2, y); }
   // zone banner
   if (game.banner > 0) { const Zb = ZONES[game.zone], acc = ZART[game.zone].accent, k = clamp(game.banner / 2.2, 0, 1), sl = k > 0.85 ? (k - 0.85) / 0.15 : k < 0.15 ? (0.15 - k) / 0.15 : 0, y = H * 0.32; ctx.save(); ctx.globalAlpha = 1 - sl; ctx.translate((k > 0.5 ? 1 : -1) * sl * W * 0.6, 0); ctx.fillStyle = 'rgba(11,13,17,0.8)'; ctx.fillRect(0, y - 46, W, 92); ctx.fillStyle = acc; ctx.fillRect(0, y - 46, W, 2); ctx.fillRect(0, y + 44, W, 2); ctx.textAlign = 'center'; ctx.fillStyle = '#8f939c'; ctx.font = '600 12px "Saira Semi Condensed", sans-serif'; ctx.fillText(`${Zb.name.toUpperCase()} REACHED`.split('').join(String.fromCharCode(8202)), W / 2, y - 18); ctx.font = `${Math.round(Math.min(46, W * 0.1))}px "Saira Stencil One", Impact, sans-serif`; ctx.fillStyle = acc; ctx.fillText(Zb.title, W / 2, y + 26); ctx.restore(); }
   if (game.slow > 0) { ctx.fillStyle = `rgba(236,106,158,${0.1 * game.slow})`; ctx.fillRect(0, 0, W, H); }
-  if (game.flash > 0) { ctx.fillStyle = `rgba(255,250,240,${game.flash})`; ctx.fillRect(0, 0, W, H); }
+  if (game.flash > 0 && !RM) { ctx.fillStyle = `rgba(255,250,240,${game.flash})`; ctx.fillRect(0, 0, W, H); }
   for (const hm of vis.homers) { if (hm.t < 0) continue; const q = Math.min(1, hm.t / hm.d), e = q * q, x = hm.x + (hm.tx - hm.x) * e + hm.ox * Math.sin(q * Math.PI), y = hm.y + (hm.ty - hm.y) * e; ctx.fillStyle = INK; ctx.fillRect(Math.round(x) - 3, Math.round(y) - 3, 6, 6); ctx.fillStyle = q > 0.8 ? '#fff1c8' : hm.col; ctx.fillRect(Math.round(x) - 2, Math.round(y) - 2, 4, 4); }
   if (vis.hit > 0) { ctx.fillStyle = `rgba(224,89,44,${vis.hit * 1.3})`; ctx.fillRect(0, 0, W, H); }
   if (game.dying > 0) { ctx.fillStyle = `rgba(16,12,28,${(1 - game.dying) * 0.45})`; ctx.fillRect(0, 0, W, H); }
   if (vis.fade > 0) { ctx.fillStyle = `rgba(16,18,23,${vis.fade / 0.22})`; ctx.fillRect(0, 0, W, H); }
+}
+
+// ---------- the kite: every stomp in one flight ties a ribbon in that enemy's colour to its tail, touching ground cuts them off.
+// The longest tail ever stays in the profile and earns the next kite. Looks only: no points, no effect on the physics.
+const KITES = [
+  { id: 'news', name: 'Newspaper', need: 0 }, { id: 'diamond', name: 'Diamond', need: 2 }, { id: 'swallow', name: 'Swallow', need: 4 }, { id: 'carp', name: 'Carp', need: 6 },
+  { id: 'ray', name: 'Manta', need: 9 }, { id: 'box', name: 'Box', need: 13 }, { id: 'owl', name: 'Owl', need: 18 }, { id: 'dragon', name: 'Dragon', need: 25 },
+];
+const TAIL_MAX = 30, TAIL_SEG = 16;
+if (!profile.tail || !(profile.tail.best >= 0) || !Array.isArray(profile.tail.cols)) profile.tail = { best: 0, cols: [] };
+const kiteOf = () => { const k = KITES.find((x) => x.id === profile.kite); return k && k.need <= profile.tail.best ? k : KITES[0]; };
+const nextKite = () => KITES.find((k) => k.need > profile.tail.best) || null;
+const ribbonOf = (f) => (f.kind === 'shooter' ? '#7a64c0' : f.kind === 'bird' ? '#c8822e' : f.dive ? '#e07a36' : ['#5ab0d6', '#dc6a9a', '#88c456'][((Math.floor(f.x0) % 3) + 3) % 3]);
+const kite = { x: 0, y: 0, tilt: 0, t: 0, pts: [], loose: [], n: 0, pulse: 0, snap: true, note: '', noteT: 0 };
+function tieRibbon(f) {
+  const T = profile.tail; game.tail.push(ribbonOf(f));
+  if (game.chain <= T.best) return;
+  const next = nextKite(); T.best = game.chain; T.cols = game.tail.slice(0, TAIL_MAX);
+  if (next && T.best >= next.need) { profile.kite = next.id; game.newKite = next; kite.pulse = 1; Object.assign(kite, { note: `NEW KITE: ${next.name.toUpperCase()}`, noteT: 1.8, noteC: '#5fd6a6' }); Sound.power(); }
+  else if (game.chain === game.tailAtStart + 1 && game.chain % 5) Object.assign(kite, { note: 'YOUR LONGEST TAIL', noteT: 1.4, noteC: '#e4c86a' });
+  saveProfile();
+}
+function stepKite(dt) {
+  const h = game.hero; if (!h || game.paused) return;
+  kite.t += dt; kite.pulse = Math.max(0, kite.pulse - dt * 3); kite.noteT = Math.max(0, kite.noteT - dt);
+  if (game.dying) { kite.x += 90 * dt; kite.y -= 150 * dt; kite.tilt += dt * 1.4; } // the string is gone, the wind takes it
+  else {
+    const tx = h.x - 34, ty = h.y - 172 + Math.sin(kite.t * 2.2) * 5;
+    if (kite.snap || Math.hypot(tx - kite.x, ty - kite.y) > 420) { kite.x = tx; kite.y = ty; kite.pts = []; kite.snap = false; }
+    const k = 1 - Math.exp(-dt * 11), ox = kite.x; kite.x += (tx - kite.x) * k; kite.y += (ty - kite.y) * k;
+    kite.tilt = lerp(kite.tilt, clamp((dt > 0 ? (kite.x - ox) / dt : 0) / 430, -1, 1) * 0.3 + Math.sin(kite.t * 3) * 0.05, 1 - Math.exp(-dt * 8));
+  }
+  // the tail: a string of knots that follows the kite and hangs in the wind
+  const cols = tailCols(), N = clamp(Math.max(cols.length, profile.tail.best, 3) + 1, 4, TAIL_MAX + 1), P = kite.pts;
+  if (P.length > N) P.length = N; while (P.length < N) { const q = P[P.length - 1] || kite; P.push({ x: q.x - 2, y: q.y + TAIL_SEG }); }
+  P[0].x = kite.x - Math.sin(kite.tilt) * 26; P[0].y = kite.y + Math.cos(kite.tilt) * 26;
+  for (let i = 1; i < N; i++) {
+    const p = P[i], q = P[i - 1]; p.x += (-40 + Math.sin(kite.t * 5 - i * 0.7) * 34) * dt; p.y += 620 * dt;
+    const dx = p.x - q.x, dy = p.y - q.y, d = Math.hypot(dx, dy) || 1; p.x = q.x + dx / d * TAIL_SEG; p.y = q.y + dy / d * TAIL_SEG;
+  }
+  if (cols.length > kite.n) kite.pulse = Math.max(kite.pulse, 0.6);
+  else if (cols.length < kite.n && !attract.on) for (let i = 0; i < Math.min(kite.cols.length, RM ? 0 : 16); i++) { const p = P[Math.min(i + 1, N - 1)]; kite.loose.push({ x: p.x, y: p.y, vx: rnd(-150, 30), vy: rnd(-90, 40), a: rnd(0, 6), va: rnd(-6, 6), c: kite.cols[i], life: rnd(0.7, 1.2) }); }
+  kite.n = cols.length; kite.cols = cols.slice(0, TAIL_MAX);
+  for (let i = kite.loose.length - 1; i >= 0; i--) { const b = kite.loose[i]; b.life -= dt; b.vy += 260 * dt; b.vx += Math.sin(kite.t * 7 + i) * 200 * dt; b.x += b.vx * dt; b.y += b.vy * dt; b.a += b.va * dt; if (b.life <= 0) kite.loose.splice(i, 1); }
+}
+// on the title screen the kite carries your record; a new player's demo flyer shows how a tail grows
+const tailCols = () => (attract.on ? (profile.tail.best ? profile.tail.cols : attract.tail || []) : game.tail || []);
+function ribbonSprite(c) {
+  const key = 'rb' + c; if (ART.hero[key]) return ART.hero[key];
+  const s = surface(26, 16), g = s.g; g.translate(13, 8);
+  const wing = (d, p) => { g.beginPath(); g.moveTo(0, 0); g.lineTo(d * (10 + p), -5 - p); g.lineTo(d * (7.5 + p), 0); g.lineTo(d * (10 + p), 5 + p); g.closePath(); g.fill(); };
+  g.fillStyle = INK; wing(-1, 1.8); wing(1, 1.8); g.fillRect(-4, -4, 8, 8);
+  g.fillStyle = c; wing(-1, 0); wing(1, 0); g.fillStyle = shade(c, 0.68); g.beginPath(); g.moveTo(0, 0); g.lineTo(-7.5, 0); g.lineTo(-10, 5); g.fill(); g.beginPath(); g.moveTo(0, 0); g.lineTo(7.5, 0); g.lineTo(10, 5); g.fill();
+  g.fillStyle = '#ebe7df'; g.fillRect(-2.5, -2.5, 5, 5); g.fillStyle = 'rgba(0,0,0,0.25)'; g.fillRect(-2.5, 0.5, 5, 2);
+  ART.hero[key] = s; return s;
+}
+function kiteSprite(id) {
+  const key = 'kt' + id; if (ART.hero[key]) return ART.hero[key];
+  const s = surface(72, 72), g = s.g, rn = mulberry(id.length * 77 + 5); g.translate(36, 36); g.lineJoin = 'round';
+  const path = (pts) => { g.beginPath(); pts.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.closePath(); };
+  const fill = (c, pts) => { g.fillStyle = c; path(pts); g.fill(); };
+  const ink = (pts) => { path(pts); g.lineWidth = 5; g.strokeStyle = INK; g.stroke(); g.fillStyle = INK; g.fill(); };
+  const line = (c, w, ...pts) => { g.strokeStyle = c; g.lineWidth = w; g.beginPath(); pts.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.stroke(); };
+  const dot = (c, x, y, r) => { g.fillStyle = c; g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill(); };
+  const flip = (pts) => pts.map(([x, y]) => [-x, y]);
+  const paper = (pts) => { g.save(); path(pts); g.clip(); speckle(g, -34, -34, 68, 68, 420, rn, 0.12, 0.1); g.restore(); };
+  if (id === 'news' || id === 'diamond') {
+    const D = [[0, -31], [23, -7], [0, 28], [-23, -7]]; ink(D);
+    if (id === 'news') {
+      fill('#d2ccba', D); g.save(); path(D); g.clip();
+      fill('#bdb6a2', [[0, -31], [23, -7], [0, 28]]);
+      g.fillStyle = '#4a4844'; g.fillRect(-11, -15, 19, 3.5); g.fillRect(-14, -9, 13, 9); g.fillStyle = '#8c877a'; g.fillRect(-12, -7, 6, 7); g.fillRect(-4, -5, 2, 5);
+      g.fillStyle = 'rgba(60,56,50,0.55)'; for (let y = -8; y < 24; y += 3) { g.fillRect(2, y, 6 + rn() * 11, 1); if (y > 2) g.fillRect(-13, y, 8 + rn() * 5, 1); }
+      g.restore(); g.save(); g.translate(9, 8); g.rotate(-0.6); g.fillStyle = 'rgba(228,200,106,0.85)'; g.fillRect(-7, -2.5, 14, 5); g.restore();
+    } else { fill('#ec6a9e', D); fill('#ebe7df', [[0, -31], [23, -7], [0, -7]]); fill('#ebe7df', [[-23, -7], [0, -7], [0, 28]]); fill('#b84478', [[0, -7], [23, -7], [0, 28]]); }
+    paper(D); line('rgba(60,34,20,0.8)', 1.5, [0, -31], [0, 28]); line('rgba(60,34,20,0.8)', 1.5, [-23, -7], [23, -7]);
+  } else if (id === 'swallow') {
+    const w = [[0, -14], [14, -20], [33, -12], [20, -4], [9, 4], [5, 12], [13, 30], [0, 17]], all = w.concat(flip(w).reverse());
+    ink(all); fill('#28406e', all); fill('#3c5c96', [[0, -14], [14, -20], [33, -12], [12, -11]]); fill('#3c5c96', flip([[0, -14], [14, -20], [33, -12], [12, -11]]));
+    fill('#e8e0cc', [[-6, -6], [6, -6], [5, 11], [0, 17], [-5, 11]]); paper(all);
+    dot(INK, 0, -17, 9); dot('#28406e', 0, -17, 7.2); fill('#c2502e', [[-5, -14], [5, -14], [3, -8], [-3, -8]]); dot('#ebe7df', -3, -19, 1.6); dot('#ebe7df', 3, -19, 1.6); fill('#e8c86a', [[-2, -24], [2, -24], [0, -29]]);
+    line('rgba(235,231,223,0.45)', 1, [14, -15], [22, -9]); line('rgba(235,231,223,0.45)', 1, [-14, -15], [-22, -9]);
+  } else if (id === 'carp') {
+    const B = [[-13, -31], [13, -31], [16, -8], [10, 10], [18, 30], [0, 21], [-18, 30], [-10, 10], [-16, -8]]; ink(B); fill('#d2483a', B);
+    g.save(); path(B); g.clip(); g.lineWidth = 1.6; for (let y = -12, r = 0; y < 16; y += 6, r++) for (let x = -18 + (r % 2) * 4; x < 20; x += 8) { g.fillStyle = r % 2 ? '#e0644e' : '#b83428'; g.beginPath(); g.arc(x, y, 4.6, 0, Math.PI); g.fill(); g.strokeStyle = '#ebd9c0'; g.lineWidth = 0.8; g.beginPath(); g.arc(x, y, 4.6, 0, Math.PI); g.stroke(); }
+    g.fillStyle = '#ebe7df'; g.fillRect(-20, -34, 40, 5); fill('#8e2a22', [[-10, 12], [10, 12], [18, 30], [0, 21], [-18, 30]]); g.restore(); paper(B);
+    for (const d of [-1, 1]) { dot(INK, d * 7, -21, 5); dot('#ebe7df', d * 7, -21, 3.8); dot(INK, d * 7, -20, 1.8); fill('#e8a040', [[d * 15, -8], [d * 24, 0], [d * 13, 0]]); }
+  } else if (id === 'ray') {
+    const w = [[0, -22], [7, -27], [9, -19], [34, 2], [14, 7], [4, 16], [0, 31]], all = w.concat(flip(w).reverse()); ink(all); fill('#2c6a74', all);
+    fill('#429aa0', [[0, -20], [9, -19], [34, 2], [8, -4], [0, 4]]); fill('#38828a', flip([[0, -20], [9, -19], [34, 2], [8, -4], [0, 4]])); paper(all);
+    for (const [x, y, r] of [[16, -4, 2], [22, -1, 1.5], [11, 2, 2.2], [6, 8, 1.4], [-15, -5, 1.6], [-21, 0, 2], [-10, 1, 1.5], [-5, 8, 2]]) dot('#d8ece0', x, y, r);
+    dot(INK, 6, -15, 2.4); dot(INK, -6, -15, 2.4); dot('#ebe7df', 6.6, -15.6, 0.9); dot('#ebe7df', -5.4, -15.6, 0.9); line('rgba(10,24,30,0.6)', 1.5, [0, -20], [0, 28]);
+  } else if (id === 'box') {
+    for (const y of [-29, 7]) { const F = [[-22, y + 5], [4, y + 5], [4, y + 22], [-22, y + 22]], S = [[4, y + 5], [22, y], [22, y + 17], [4, y + 22]], T = [[-22, y + 5], [-4, y], [22, y], [4, y + 5]]; ink([[-22, y + 5], [-4, y], [22, y], [22, y + 17], [4, y + 22], [-22, y + 22]]); fill('#e07a36', F); fill('#a84e20', S); fill('#3a2018', T); g.fillStyle = '#ebe7df'; g.fillRect(-13, y + 5, 8, 17); fill('#c2bba8', [[10, y + 3.3], [16, y + 1.7], [16, y + 18.7], [10, y + 20.3]]); paper(F); paper(S); }
+    g.fillStyle = INK; for (const x of [-22, 4]) g.fillRect(x - 1.6, -8, 3.2, 21); g.fillRect(20.4, -13, 3.2, 21); g.fillStyle = '#c8a060'; for (const x of [-22, 4]) g.fillRect(x - 0.6, -7, 1.4, 19); g.fillRect(21.4, -12, 1.4, 19);
+  } else if (id === 'owl') {
+    const w = [[0, -24], [12, -31], [16, -20], [33, -14], [29, 6], [17, 12], [11, 28], [0, 22]], all = w.concat(flip(w).reverse()); ink(all); fill('#7a5230', all);
+    for (const d of [-1, 1]) { fill('#5c3a22', [[d * 16, -18], [d * 33, -14], [d * 29, 6], [d * 17, 12]]); for (let k = 0; k < 4; k++) line('#c89a5e', 1.4, [d * (18 + k * 3.4), -13 + k], [d * (18 + k * 3), 8 - k * 1.5]); }
+    fill('#d8bc88', [[-11, -4], [11, -4], [8, 18], [0, 22], [-8, 18]]); g.strokeStyle = '#7a5230'; g.lineWidth = 1.4; for (let y = 1; y < 18; y += 5) for (let x = -6; x <= 6; x += 6) { g.beginPath(); g.moveTo(x - 2, y); g.lineTo(x, y + 2.4); g.lineTo(x + 2, y); g.stroke(); } paper(all);
+    for (const d of [-1, 1]) { dot(INK, d * 7, -13, 8); dot('#ecd9ac', d * 7, -13, 6.6); dot('#e8a040', d * 7, -13, 4.4); dot(INK, d * 7, -13, 2.4); dot('#fff', d * 7 + 1, -14, 0.9); } fill('#e8a040', [[-3, -8], [3, -8], [0, -2]]);
+  } else {
+    for (const d of [-1, 1]) { const H = [[d * 7, -18], [d * 13, -33], [d * 17, -30], [d * 16, -14]]; ink(H); fill('#e4c86a', H); const F = [[d * 18, -12], [d * 34, -20], [d * 29, -8], [d * 35, 2], [d * 27, 6], [d * 31, 18], [d * 16, 12]]; ink(F); fill('#c23a2e', F); fill('#e8a040', [[d * 18, -8], [d * 28, -13], [d * 24, -4], [d * 28, 2], [d * 18, 4]]); }
+    const B = [[-15, -20], [15, -20], [21, -4], [15, 12], [10, 26], [-10, 26], [-15, 12], [-21, -4]]; ink(B); fill('#3a8a5a', B); fill('#2a6644', [[4, -20], [15, -20], [21, -4], [15, 12], [10, 26], [2, 26]]); fill('#58b478', [[-15, -20], [15, -20], [11, -13], [-11, -13]]); paper(B);
+    for (const d of [-1, 1]) { dot(INK, d * 9, -5, 7); dot('#ebe7df', d * 9, -5, 5.4); dot('#c23a2e', d * 8, -4, 3); dot(INK, d * 8, -4, 1.4); line(INK, 3, [d * 2, -11], [d * 16, -16]); line('#e4c86a', 1.6, [d * 8, 9], [d * 20, 14], [d * 25, 26]); dot(INK, d * 4, 6, 1.6); }
+    fill(INK, [[-11, 12], [11, 12], [8, 23], [-8, 23]]); fill('#a02a24', [[-8, 15], [8, 15], [6, 21], [-6, 21]]); for (const x of [-9, -4, 1, 6]) fill('#ebe7df', [[x, 12], [x + 4, 12], [x + 2, 17]]);
+  }
+  ART.hero[key] = rimmed(s, 'rgba(255,250,240,0.55)', 1); return ART.hero[key];
+}
+function drawKite() {
+  const h = game.hero, P = kite.pts; if (!h || P.length < 2) return;
+  const cols = kite.cols || [], best = profile.tail.best;
+  if (!game.dying) { const hx = h.x + 12 * h.face, hy = h.y - 40; ctx.strokeStyle = 'rgba(20,16,32,0.55)'; ctx.lineWidth = 2.4; for (let k = 0; k < 2; k++) { ctx.beginPath(); ctx.moveTo(hx, hy); ctx.quadraticCurveTo((hx + kite.x) / 2 + 8, (hy + kite.y) / 2 + 16, kite.x, kite.y + 4); ctx.stroke(); ctx.strokeStyle = 'rgba(235,231,223,0.85)'; ctx.lineWidth = 1.2; } }
+  for (const [c, w] of [['rgba(20,16,32,0.6)', 3], ['#d8d2c2', 1.4]]) { ctx.strokeStyle = c; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(P[0].x, P[0].y); for (let i = 1; i < P.length; i++) ctx.lineTo(P[i].x, P[i].y); ctx.stroke(); }
+  for (let i = P.length - 1; i >= 1; i--) {
+    const p = P[i], q = P[i - 1], c = cols[i - 1];
+    if (!c) { ctx.fillStyle = INK; ctx.fillRect(p.x - 3, p.y - 3, 6, 6); ctx.fillStyle = i === best ? '#e4c86a' : '#d8d2c2'; ctx.fillRect(p.x - 1.8, p.y - 1.8, 3.6, 3.6); continue; } // an empty knot; the gold one is your record
+    const sp = ribbonSprite(c), k = 1 + (i === cols.length ? kite.pulse * 0.9 : 0);
+    ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(Math.atan2(p.y - q.y, p.x - q.x) + Math.PI / 2); ctx.drawImage(sp.c, -13 * k, -8 * k, 26 * k, 16 * k); ctx.restore();
+  }
+  const sp = kiteSprite(kiteOf().id), k = 1 + (game.newKite && kite.pulse ? kite.pulse * 0.4 : 0); ctx.save(); ctx.translate(kite.x, kite.y); ctx.rotate(kite.tilt); ctx.drawImage(sp.c, -sp.w / 2 * k, -sp.h / 2 * k, sp.w * k, sp.h * k); ctx.restore();
+}
+function drawLoose() { for (const b of kite.loose) { const sp = ribbonSprite(b.c); ctx.globalAlpha = clamp(b.life * 2, 0, 1); ctx.save(); ctx.translate(b.x, b.y); ctx.rotate(b.a); ctx.drawImage(sp.c, -13, -8, 26, 16); ctx.restore(); } ctx.globalAlpha = 1; }
+// your kite, its longest tail and the empty knots up to the next kite, laid out on a line
+function tailStrip(id, cap) {
+  const c = $(id), T = profile.tail, next = nextKite(), n = Math.min(TAIL_MAX, next ? next.need : T.best), W = c.clientWidth || 340, H = 48, d = Math.min(2, window.devicePixelRatio || 1);
+  c.width = Math.round(W * d); c.height = Math.round(H * d); const g = c.getContext('2d'); g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, W, H);
+  const a = kiteSprite(kiteOf().id); g.drawImage(a.c, 0, 0, H, H);
+  const x0 = H + 2, x1 = W - (next ? H + 2 : 14), gap = Math.min(26, (x1 - x0) / n), X = (i) => x0 + gap * (i + 0.5), Y = (i) => H / 2 + Math.sin(i * 0.9 + 0.6) * 5, end = next ? X(n - 1) + gap * 0.5 + 2 : X(n - 1);
+  g.strokeStyle = '#8f939c'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(H * 0.8, H / 2 + 4); for (let i = 0; i < n; i++) g.lineTo(X(i), Y(i)); if (next) g.lineTo(end, H / 2); g.stroke();
+  for (let i = 0; i < n; i++) { const col = T.cols[i]; if (col) { const sp = ribbonSprite(col), k = Math.min(1, gap / 17); g.save(); g.translate(X(i), Y(i)); g.rotate(Math.PI / 2 + 0.15); g.drawImage(sp.c, -13 * k, -8 * k, 26 * k, 16 * k); g.restore(); } else { g.fillStyle = '#101217'; g.fillRect(X(i) - 3.5, Y(i) - 3.5, 7, 7); g.strokeStyle = '#8f939c'; g.lineWidth = 1; g.strokeRect(X(i) - 3, Y(i) - 3, 6, 6); } }
+  if (next) { const s = surface(72, 72), k = kiteSprite(next.id); s.g.drawImage(k.c, 0, 0, 72, 72); s.g.globalCompositeOperation = 'source-in'; s.g.fillStyle = '#4a505c'; s.g.fillRect(0, 0, 72, 72); g.drawImage(s.c, Math.min(end, W - H), 0, H, H); }
+  $(cap).textContent = !next ? `Longest tail: ${T.best} ribbons. You have every kite.` : T.best ? `Longest tail: ${T.best}. ${next.name} kite at ${next.need} stomps in one flight.` : `Stomp ${next.need} drones without touching ground to earn the ${next.name} kite.`;
+}
+function renderKites() {
+  const box = $('kites'), cur = kiteOf(); box.textContent = '';
+  for (const k of KITES) {
+    const open = k.need <= profile.tail.best, b = mk('button', 'suit'), c = document.createElement('canvas'), sp = kiteSprite(k.id); c.width = 96; c.height = 96; c.getContext('2d').drawImage(sp.c, 4, 4, 88, 88); b.appendChild(c);
+    if (!open) { b.classList.add('locked'); const n = mk('span', 'need'); n.textContent = `×${k.need}`; b.appendChild(n); }
+    b.setAttribute('aria-pressed', String(k.id === cur.id)); b.setAttribute('aria-label', open ? `${k.name} kite` : `${k.name} kite, earned with ${k.need} stomps in one flight`);
+    b.addEventListener('click', () => { Sound.init(); if (!open) { $('kiteLabel').textContent = `Kite · ${k.name}: ${k.need} stomps without touching ground`; Sound.bonk(); return; } profile.kite = k.id; saveProfile(); Sound.coin(3); renderKites(); tailStrip('stripStart', 'capStart'); });
+    box.appendChild(b);
+  }
+  $('kiteLabel').textContent = `Kite · ${cur.name}`;
 }
 
 // ---------- loop and input
@@ -992,7 +1160,8 @@ function frame(now) {
   const dt = Math.min(0.1, (now - (last || now)) / 1000); last = now;
   acc += dt; while (acc >= STEP) { update(STEP); acc -= STEP; }
   stepVis(dt);
-  if (attract.on && !document.hidden) stepAttract(dt);
+  if (attract.on && !document.hidden) { if (!RM) stepAttract(dt); else if (!attract.still) { attract.still = true; for (let i = 0; i < 150; i++) { stepAttract(1 / 60); stepKite(1 / 60); stepVis(1 / 60); } game.shake = 0; } } // reduced motion: one still picture
+  if (!(attract.on && RM)) stepKite(dt);
   drawFrame();
 }
 function stepVis(dt) {
@@ -1009,7 +1178,7 @@ function stepVis(dt) {
 // ---------- attract scene: a demo flyer hops the islands of a different sky each time, stomps drones, grabs coins (no sim, no sound, no score)
 function startAttract() {
   attract.zi = (attract.zi + 1) % ZONES.length;
-  Object.assign(attract, { on: true, hold: 0, chain: 0, snap: true });
+  Object.assign(attract, { on: true, hold: 0, chain: 0, snap: true, tail: [], still: false }); Object.assign(kite, { snap: true, n: 0, cols: [], loose: [], pulse: 0, tilt: 0, noteT: 0 }); game.newKite = null;
   Object.assign(game, { running: false, paused: false, dying: 0, t: 0, hero: newHero(), isles: [], foes: [], coins: [], parts: [], pops: [], scroll: -1000, camY: 0, camX: 0, genX: 0, genY: 360, zone: attract.zi, shake: 0, freeze: 0, slow: 0, flash: 0, powers: [], nextPower: 1e12, chain: 0, banner: 0, rescueT: 0 });
   game.isles.push({ x: -200, y: 360, w: 760, h: 34, kind: 'isle', y0: 360, x0: -200, ph: 0, amp: 0, crumbleT: -1, gone: false, c: 0, seed: 7 }); game.genX = 560;
   gen(3000);
@@ -1035,7 +1204,7 @@ function stepAttract(dt) {
   let ny = h.y + h.vy * dt, landed = null;
   if (h.vy >= 0) for (const i of game.isles) { if (i.gone) continue; if (h.x + HW > i.x && h.x - HW < i.x + i.w && h.y <= i.y + 6 && ny >= i.y && (!landed || i.y < landed.y)) landed = i; }
   if (landed && landed.kind === 'spring') { ny = landed.y; h.vy = -1250; h.jumps = 1; h.ground = null; h.squash = -0.5; puff(h.x, ny, 8, '#5fd6a6'); }
-  else if (landed) { if (!h.ground && h.vy > 600) { puff(h.x, landed.y, 6); h.squash = 0.4; } if (!h.ground) attract.chain = 0; ny = landed.y; h.vy = 0; h.ground = landed; h.jumps = 2; } // the demo flyer has the triple jump, so it rarely falls
+  else if (landed) { if (!h.ground && h.vy > 600) { puff(h.x, landed.y, 6); h.squash = 0.4; } if (!h.ground) { attract.chain = 0; attract.tail = []; } ny = landed.y; h.vy = 0; h.ground = landed; h.jumps = 2; } // the demo flyer has the triple jump, so it rarely falls
   else h.ground = null;
   h.y = ny; h.squash = lerp(h.squash, 0, 0.3);
   for (const f of game.foes) {
@@ -1045,7 +1214,7 @@ function stepAttract(dt) {
     else { f.x = f.x0 + Math.sin(f.ph * 1.4) * f.range; if (f.isle) f.y = f.isle.y - f.r; }
     const dx = f.x - h.x, dy = f.y - (h.y - HH / 2);
     if ((f.kind === 'drone' || f.kind === 'shooter' || f.kind === 'bird') && Math.abs(dx) < f.r + HW && Math.abs(dy) < f.r + HH / 2 && h.vy > -150 && h.y < f.y + f.r * 0.7) {
-      f.dead = true; attract.chain++; h.vy = -980; h.jumps = 1; h.squash = -0.4; h.ground = null; game.shake = RM ? 0 : 6;
+      f.dead = true; attract.chain++; attract.tail.push(ribbonOf(f)); h.vy = -980; h.jumps = 1; h.squash = -0.4; h.ground = null; game.shake = RM ? 0 : 6;
       const pts = (f.kind === 'shooter' ? 120 : f.kind === 'bird' ? 90 : 60) * attract.chain;
       for (let i = 0; i < 14; i++) { const a = rnd(0, Math.PI * 2), v = rnd(120, 380); game.parts.push({ x: f.x, y: f.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: rnd(0.3, 0.6), max: 0.6, c: i % 2 ? '#ec6a9e' : '#ebe7df', r: rnd(3, 6), g: 600 }); }
       pop(attract.chain > 1 ? `+${pts}  ×${attract.chain}` : `+${pts}`, f.x, f.y - 36, attract.chain >= 5 ? '#ec6a9e' : '#ebe7df', 0.8, 1, true); stompFx(f, pts);
@@ -1070,8 +1239,18 @@ function bindHold(id, key) {
   for (const ev of ['pointerup', 'pointercancel', 'lostpointercapture']) el.addEventListener(ev, () => set(false));
 }
 bindHold('bLeft', 'left'); bindHold('bRight', 'right'); bindHold('bJump', 'jump');
-addEventListener('keydown', (e) => { if (e.target.tagName === 'INPUT' || e.repeat) return; if (e.key === 'ArrowLeft' || e.key === 'a') input.left = true; if (e.key === 'ArrowRight' || e.key === 'd') input.right = true; if (e.key === ' ' || e.key === 'ArrowUp' || e.key === 'w') { input.jump = true; pressJump(); e.preventDefault(); } });
-addEventListener('keyup', (e) => { if (e.key === 'ArrowLeft' || e.key === 'a') input.left = false; if (e.key === 'ArrowRight' || e.key === 'd') input.right = false; if (e.key === ' ' || e.key === 'ArrowUp' || e.key === 'w') input.jump = false; });
+const KEYS = { ArrowLeft: 'left', a: 'left', ArrowRight: 'right', d: 'right', ' ': 'jump', ArrowUp: 'jump', w: 'jump' };
+const keyOf = (e) => KEYS[e.key.length === 1 ? e.key.toLowerCase() : e.key]; // caps lock must not change the keys
+addEventListener('keydown', (e) => {
+  if (e.target.tagName === 'INPUT') return;
+  if (!game.running || game.paused) { if (e.key === 'Escape' && game.paused) $('btnResume').click(); return; } // menus keep their normal keys
+  if (e.key === 'Escape') { pause(true); return; }
+  const k = keyOf(e); if (!k) return;
+  if (k === 'jump') { e.preventDefault(); if (e.repeat) return; pressJump(); }
+  input[k] = true;
+});
+addEventListener('keyup', (e) => { const k = keyOf(e); if (k) input[k] = false; });
+addEventListener('blur', () => { input.left = input.right = input.jump = false; }); // a key let go in another window never reports back
 $('btnPause').addEventListener('click', () => pause(true));
 $('btnResume').addEventListener('click', () => { pause(false); last = 0; });
 $('btnQuit').addEventListener('click', () => { $('screenPause').hidden = true; game.paused = false; endRun('quit'); });
@@ -1090,7 +1269,7 @@ function renderSuits() {
   ctx = saved;
   const sk = skinOf(); $('suitSwatch').style.background = sk.body === 'rainbow' ? RAINBOW[2] : sk.body;
 }
-function showStart() { renderSuits(); $('suitLabel').textContent = `Suit · ${skinOf().name}`; ['screenOver', 'screenPause'].forEach((id) => { $(id).hidden = true; }); $('bestStart').textContent = profile.best ? `Best: ${fmt(profile.best)} pts · ${fmt(profile.bestDist)} m` : ''; $('screenStart').hidden = false; renderLeaderboard(); layout(); if (!attract.on) startAttract(); }
+function showStart() { renderSuits(); renderKites(); $('suitLabel').textContent = `Suit · ${skinOf().name}`; ['screenOver', 'screenPause'].forEach((id) => { $(id).hidden = true; }); $('bestStart').textContent = profile.best ? `Best: ${fmt(profile.best)} pts · ${fmt(profile.bestDist)} m` : ''; $('screenStart').hidden = false; tailStrip('stripStart', 'capStart'); renderLeaderboard(); layout(); if (!attract.on) startAttract(); }
 // "How to play": open on the very first visit, then it remembers whether you closed it
 const HOWTO_KEY = 'airborne-howto', howto = $('howto');
 howto.open = (() => { try { const v = localStorage.getItem(HOWTO_KEY); return v === null ? !profile.best : v === '1'; } catch (e) { return false; } })();
@@ -1150,7 +1329,7 @@ $('lbName').addEventListener('keydown', (e) => { e.stopPropagation(); if (e.key 
 
 document.querySelectorAll('a[data-hub]').forEach((a) => { if (location.hostname === 'lennify44.github.io') a.removeAttribute('target'); });
 // test hook for the screenshot tool (#bot in the address): exposes the state, changes nothing
-if (location.hash === '#bot') window.__game = { game, input, pressJump, L };
+if (location.hash === '#bot') window.__game = { game, input, pressJump, L, profile, kite, stomp, KITES };
 renderMute(); showStart();
 requestAnimationFrame(frame);
 })();
