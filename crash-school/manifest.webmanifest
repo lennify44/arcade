@@ -1,0 +1,22 @@
+{
+  "name": "Crash School",
+  "short_name": "Crash School",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "any",
+  "background_color": "#101217",
+  "theme_color": "#101217",
+  "icons": [
+    {
+      "src": "../cards/crash-school-180.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "../cards/crash-school-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

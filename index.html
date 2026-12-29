@@ -109,7 +109,7 @@ footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: s
 <div id="arcade" class="wrap">
   <header>
     <h1 id="sign">Lennify Arcade</h1>
-    <p class="lede">19 games for your phone, made by Lennify. No ads, nothing to buy, and none of the money is real.</p>
+    <p class="lede">20 games for your phone, made by Lennify. No ads, nothing to buy, and none of the money is real.</p>
   </header>
   <nav class="recent" id="recent" aria-labelledby="recentH" hidden><h2 id="recentH">Keep playing</h2><ul id="recentList"></ul></nav>
   <main>
@@ -182,6 +182,10 @@ footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: s
   <section aria-labelledby="s-time">
     <h2 id="s-time">Take your time</h2>
     <div class="shelf">
+      <article class="tile big" id="g-crash" data-game="crash" style="--accent:#f6b90c">
+        <div class="art"><img src="cards/crash-school.webp" width="960" height="640" alt="" loading="lazy" decoding="async"></div>
+        <div class="cap"><h3><a class="go" href="crash-school/">Crash School</a></h3><p>Teach a class of cars to drive. They learn by crashing.</p><p class="score" hidden></p></div>
+      </article>
       <article class="tile wide" id="g-empire" data-game="empire" style="--accent:#f08a5d">
         <div class="art"><img src="cards/sushi-empire.webp" width="960" height="640" alt="" loading="lazy" decoding="async" style="object-position:50% 62%"></div>
         <div class="cap"><h3><a class="go" href="sushi-empire/">Sushi Empire</a></h3><p>Build a sushi chain that runs itself.</p><p class="score" hidden></p></div>
@@ -257,6 +261,7 @@ const GAMES = {
   empire: { board: 'empire', best: () => { const p = read('sushi-empire-save'); return p && p.lifetime ? [`$${p.lifetime >= 1e6 ? (p.lifetime / 1e6).toFixed(1) + 'M' : fmt(p.lifetime)}`, `${p.stars || 0} stars`] : null; }, world: (e) => [`${Math.floor((e.score - e.dist * 5) / 100)} zeros`, `${e.dist} stars`] },
   air: { board: 'air', best: () => { const p = read('airborne-profile'); return p && p.best ? [fmt(p.best), `${fmt(p.bestDist)} m`] : null; }, world: (e) => [fmt(e.score), `${fmt(e.dist)} m`] },
   layer: { board: 'layer', best: () => { const p = read('layer-up-save-v3'); return p && p.life ? [`${p.st && p.st.finale ? 'finished' : `layer ${(p.top || 0) + 1}`}`, `${fmtShort(p.life)} coins ever`] : null; }, world: (e) => [fmtShort(e.score), `layer ${e.dist}`] },
+  crash: { board: null, best: () => { const t = Object.values((read('crash-school-v1') || {}).t || {}); const g = t.filter((x) => x && x.m >= 3).length; return g ? [`${g} gold`, g === 1 ? 'on one track' : 'medals and better'] : null; }, world: () => null },
   fire: { board: null, best: () => { const p = read('fire-escape-progress-v1'); if (!p) return null; const hats = p.hats ? p.hats.filter(Boolean).length : 0; return [`floor ${(p.reached | 0) + 1} of 24`, `${hats} hard hat${hats === 1 ? '' : 's'}`]; }, world: () => null },
   plane: { board: 'plane', best: () => { const p = read('paper-plane-profile'); return p && p.best ? [fmt(p.best), `${p.bestLetters} letters`] : null; }, world: (e) => [fmt(e.score), `${e.dist} letters`] },
   magnet: { board: 'magnet', best: () => { const p = read('magnet-core-profile'); return p && p.best ? [fmt(p.best), `wave ${p.bestWave}`] : null; }, world: (e) => [fmt(e.score), `wave ${e.dist}`] },
@@ -274,10 +279,11 @@ const GAMES = {
   pigeon: { board: 'pigeon', best: () => { const b = read('pigeon-revenge-best'); return b ? [`$${fmt(b)}`, 'best flight'] : null; }, world: (e) => [`$${fmt(e.score)}`, `${fmt(e.dist)} m`] },
 };
 // "New" for ten days after a game is added
-const DATES = { demo: ['2026-12-23', '2026-12-23'], plane: ['2026-11-25', '2026-11-25'], magnet: ['2026-11-23', '2026-11-23'], rooftop: ['2026-09-01', '2026-09-20'], layer: ['2026-11-08', '2026-11-22'], fire: ['2026-11-08', '2026-11-08'], deflect: ['2026-11-06', '2026-11-06'], empire: ['2026-11-02', '2026-11-08'], air: ['2026-11-02', '2026-11-03'], sky: ['2026-11-01', '2026-11-08'], shutter: ['2026-10-31', '2026-11-06'], echo: ['2026-10-31', '2026-11-06'], ghost: ['2026-10-31', '2026-11-06'], crane: ['2026-10-31', '2026-11-07'], bakery: ['2026-10-30', '2026-10-30'], weather: ['2026-10-30', '2026-11-02'], rogue: ['2026-10-28', '2026-11-08'], volcano: ['2026-10-28', '2026-11-02'], room404: ['2026-10-28', '2026-11-23'], elevator: ['2026-10-27', '2026-11-05'], pigeon: ['2026-10-20', '2026-11-02'] };
+const DATES = { crash: ['2026-12-29', '2026-12-29'], demo: ['2026-12-23', '2026-12-23'], plane: ['2026-11-25', '2026-11-25'], magnet: ['2026-11-23', '2026-11-23'], rooftop: ['2026-09-01', '2026-09-20'], layer: ['2026-11-08', '2026-11-22'], fire: ['2026-11-08', '2026-11-08'], deflect: ['2026-11-06', '2026-11-06'], empire: ['2026-11-02', '2026-11-08'], air: ['2026-11-02', '2026-11-03'], sky: ['2026-11-01', '2026-11-08'], shutter: ['2026-10-31', '2026-11-06'], echo: ['2026-10-31', '2026-11-06'], ghost: ['2026-10-31', '2026-11-06'], crane: ['2026-10-31', '2026-11-07'], bakery: ['2026-10-30', '2026-10-30'], weather: ['2026-10-30', '2026-11-02'], rogue: ['2026-10-28', '2026-11-08'], volcano: ['2026-10-28', '2026-11-02'], room404: ['2026-10-28', '2026-11-23'], elevator: ['2026-10-27', '2026-11-05'], pigeon: ['2026-10-20', '2026-11-02'] };
 // what stays for good in each game: [how many, out of, what]. Only shown once there is something
 const len = (v) => (Array.isArray(v) ? v.length : v && typeof v === 'object' ? Object.keys(v).length : 0), num = (v) => Math.max(0, Math.floor(Number(v)) || 0);
 const HAVE = {
+  crash: () => { const t = (read('crash-school-v1') || {}).t || {}; let n = 0; for (let i = 0; i < 42; i++) if (t[i] && t[i].m >= 0) n++; return [n, 42, 'tracks passed']; },
   rooftop: () => { const b = read('rooftop-roulette-best'); return [b ? [50, 100, 200, 300, 400, 500, 650, 800, 1000, 1250, 1500, 1750, 2000, 2250, 2500].filter((m) => b.dist >= m).length : 0, 15, 'stops on the city map']; },
   air: () => { const p = read('airborne-profile'), t = p && p.tail ? num(p.tail.best) : 0; return [t ? [0, 2, 4, 6, 9, 13, 18, 25].filter((n) => t >= n).length : 0, 8, 'kites']; },
   crane: () => { const n = num((read('crane-climb-tower') || {}).n); return [n, [2, 4, 7, 12, 18, 26, 36, 48, 64, 85, 120].find((k) => k >= n) + 1 || n, 'storeys on your tower']; },

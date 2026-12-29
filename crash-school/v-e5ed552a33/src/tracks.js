@@ -1,0 +1,66 @@
+// 42 tracks in 6 chapters. Language: see buildTrack in sim.js
+export const CHAPTERS = [
+  { id: 'yard', name: 'The Yard', line: 'Rails on both sides. Nobody gets hurt much.' },
+  { id: 'quarry', name: 'Quarry Road', line: 'Slopes, humps and the first real drop.' },
+  { id: 'cold', name: 'Cold Store', line: 'Black ice. The wheel is only a suggestion.' },
+  { id: 'night', name: 'Night Shift', line: 'Loops under the street lights.' },
+  { id: 'cloud', name: 'Cloud Works', line: 'Platforms. No rails, no floor, no excuses.' },
+  { id: 'orbit', name: 'Upper Deck', line: 'Everything at once, very high up.' },
+];
+const c = (ch, list) => list.map(([name, t]) => ({ ch, name, t }));
+export const TRACKS = [
+  ...c(0, [
+    ['Pull Away', 's50 r45,50 s50 l45,50 s60'],
+    ['Three-Point Turn', 's50 l35,80 s40 l35,80 s50 r40,70 s50'],
+    ['Cone Alley', 's50 x-3,3 s40 x3,3 s40 r40,60 s30 x-3,3 s45 x3,3 s40'],
+    ['Lunch Break', 's50 r26,100 s30 l26,100 s30 r26,100 s50'],
+    ['Parallel Parking', 's40 w9 c12,50 s20 c-14,50 l30,90 s30 c10,40 s40'],
+    ['The Big U', 'w13 s60 b18 r32,180 b0 s70 l30,90 s40 x-3,3 s40 l30,90 s50'],
+    ['First Exam', 's40 r24,90 s25 l24,90 s30 x-3,3 s30 x3,3 s30 l30,120 s30 c12,46 s40 r28,90 s50'],
+  ]),
+  ...c(1, [
+    ['Loose Gravel', 's50 p5 s40 r35,80 p0 s30 h3,1.0 s30 l35,80 p-5 s40 p0 s40'],
+    ['Conveyor', 's40 > s40 l45,70 s40 > s30 r45,90 s50'],
+    ['Short Hop', 's60 > s30 j12 s50 r40,70 s40 h2,1.2 s40'],
+    ['Switchback', 'p5 s30 b14 r24,165 s50 l24,165 s50 r24,165 b0 p0 s40'],
+    ['Crusher Row', 's50 y3.5,3.4 s45 y3.5,2.8 s40 l35,90 s30 y3,3 s50'],
+    ['Bench Drop', 's50 r40,60 s40 > s25 j18 s50 p-6 l35,90 s30 r35,60 p0 s50'],
+    ['Quarry Exam', 's40 p4 b12 r28,120 b0 s30 > s25 j16 p0 s40 l30,100 x-3,3 s40 h3,1.2 r30,90 s30 y3.2,3 s50'],
+  ]),
+  ...c(2, [
+    ['Thin Ice', 'w14 s50 i1 s20 r60,60 s30 i0 s30 l45,70 s40'],
+    ['Freezer Door', 's50 y3.4,3.2 s30 i1 s60 i0 s20 r35,90 s40 y3.4,2.6 s40'],
+    ['Slide Rule', 'w14 s40 b10 i1 l50,90 r50,90 i0 b0 s40 r30,60 s40'],
+    ['Snow Hop', 's50 > s30 j14 s40 i1 s30 i0 l35,100 s40 h2,1 s40'],
+    ['Cold Shoulder', 'w13 s40 r32,90 i1 s50 i0 r32,90 s40 i1 c12,60 i0 s30 l30,90 s40'],
+    ['Black Glass', 'w14 i1 s60 b16 r55,120 s40 l55,120 b0 i0 s60'],
+    ['Winter Exam', 'w13 s40 i1 r50,70 i0 s30 > s30 j15 s40 l30,110 i1 s40 x-3,3 s40 i0 r28,110 s25 c-12,50 s50'],
+  ]),
+  ...c(3, [
+    ['Round Trip', 's50 > s35 o11 s50 r40,80 s50'],
+    ['Overpass', 's40 p7 s50 p0 r35,110 s30 p-7 s50 p0 l35,90 s40 > s40'],
+    ['Double Loop', 's50 > s35 o11 s20 > s30 o11 s40 l35,90 s50'],
+    ['Taxi Rank', 'w11 s40 x-2.5,3 s34 x2.5,3 s34 l26,90 s26 x-2.5,3 s34 r26,90 s30 y3,2.6 s46'],
+    ['Wall of Light', 'w14 s50 > s20 b48 r34,200 b0 s50 l40,80 s50'],
+    ['Late Delivery', 's40 r24,90 s30 > s30 j20 s40 l26,120 s30 h3,1.3 s20 r26,100 s50'],
+    ['Night Exam', 's40 l30,80 s30 > s35 o12 s40 r26,120 s30 > s30 j18 s40 y3,2.8 s40 l28,100 s50'],
+  ]),
+  ...c(4, [
+    ['No Railing', 'R0 w15 s50 r50,60 s40 l50,60 s60'],
+    ['Stepping Stones', 'R0 w15 s60 > s20 g8 s40 g9 s45 r45,50 s30 g8 s50'],
+    ['Sky Bend', 'R0 w14 s40 b16 l36,150 b0 s40 r40,90 s60'],
+    ['Leap Year', 'R0 w15 s50 > s30 j22 s50 r45,60 > s40 j22 s50'],
+    ['Tightrope', 'R0 w14 s40 w8.5 s60 w14 s20 r40,70 s20 w8.5 c10,60 w14 s50'],
+    ['Halfpipe Dream', 'R0 w15 s50 > s35 R1 o12 R0 s30 g9 s40 b20 r38,120 b0 s50'],
+    ['Cloud Exam', 'R0 w14 s40 r36,90 s30 > s25 j20 s40 l36,110 s30 g9 s40 x-3.5,3 s40 w10 c-12,60 w14 r40,70 s50'],
+  ]),
+  ...c(5, [
+    ['Thin Air', 'R0 w13 s40 b22 r30,140 l30,140 b0 s40 > s30 j22 s60'],
+    ['Loop Garden', 'w13 s45 > s35 o11 r40,60 > s40 o13 l40,60 > s40 o11 s50'],
+    ['Frozen Bridge', 'R0 w15 s50 i1 s50 i0 s20 l40,80 i1 b8 r70,60 b0 i0 s40 w10 s40 w14 s40'],
+    ['Pendulums', 'R0 w14 s50 y4.5,3 s34 y4.5,2.6 s34 y4.5,2.3 s40 r36,110 s30 y4,2.4 s50'],
+    ['Long Way Down', 'R0 w14 s50 p-7 r40,120 l40,120 p0 s30 > s30 j26 s50 l40,90 s50'],
+    ['Everything Road', 'w13 s40 > s35 o12 s30 i1 l50,80 i0 s20 > s30 j20 s40 h3,1.3 R0 r32,120 g9 s50 y3.5,2.6 s50'],
+    ['Final Exam', 'R0 w13 s40 r30,100 s25 > s30 j22 s40 b20 l30,170 b0 s30 R1 > s36 o12 R0 s30 i1 r55,70 i0 s25 x-3.4,3 s36 x3.4,3 s30 g10 s40 w9.5 c12,56 w13 l34,90 s60'],
+  ]),
+];
