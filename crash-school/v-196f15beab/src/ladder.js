@@ -52,8 +52,8 @@ export const powerOf = (c) => c.rays * COST.ray + c.hidden.reduce((a, b) => a + 
 export const XP = { mark: 5, finish: 40, bronze: 30, silver: 60, gold: 120, record: 200, race: 50, drive: 30, exam: 2, daily: 60 };
 // medals are measured against the track record (the best lap of twelve long-trained reference classes)
 export const MEDALS = [['bronze', 1.12], ['silver', 1.05], ['gold', 1.015], ['record', 1]];
-const EASY = 1.01; // the first world is graded kindly (not for the record itself)
-export const target = (m, ref, ch) => ref * (m >= 4 ? 1 : MEDALS[m - 1][1] * (ch === 0 ? EASY : 1));
+const EASY = [1.05, 1.025, 1.02, 1.02, 1.015, 1.01]; // small brains cannot drive like the reference classes, so the early worlds are graded kindly (not for the record itself)
+export const target = (m, ref, ch) => ref * (m >= 4 ? 1 : MEDALS[m - 1][1] * (EASY[ch] || 1));
 export const medalOf = (time, ref, ch) => { if (!time) return 0; for (let m = 4; m > 0; m--) if (m === 4 ? time < ref : time <= target(m, ref, ch)) return m; return 0; };
 export const GATE = [0, 7, 20, 34, 46, 58]; // medal points needed to open each world (bronze 1, silver 2, gold 3, record 4)
 // a sensible setup for a level: what the "Suggest a setup" button does
