@@ -6,8 +6,8 @@ export const LADDER = [
   ['School is open', 'Ten cars, one small brain, normal speed.', {}],
   ['Speed 1.5×', 'Lessons run half as fast again.', { speed: 1.5 }],
   ['14 cars', 'More cars per generation: more chances for a lucky one.', { cars: 14 }],
-  ['Speed 2×', 'Two lessons in the time of one.', { speed: 2 }],
-  ['Take the wheel', 'Drive any track yourself and set a time for your student to beat.', { drive: 1 }],
+  ['Speed 2×, teaching styles', 'Two lessons in the time of one. And you decide what counts as good driving: safe, fast, clean or curious.', { speed: 2, styles: 1 }],
+  ['You drive', 'Drive any track yourself and set a time for your student to beat.', { drive: 1 }],
   ['Gap sensor', 'Tells the brain how far away the next hole in the road is.', { senses: 'drop' }],
   ['Speed 3×', 'Three lessons in the time of one.', { speed: 3 }],
   ['Race day', 'Five trained rivals on every track you have finished.', { race: 1 }],
@@ -21,11 +21,11 @@ export const LADDER = [
   ['Rolling lessons', 'A crashed car is replaced at once by a child of the best. No more waiting for the last one.', { rolling: 1 }],
   ['Speed 8×', 'Eight lessons in the time of one.', { speed: 8 }],
   ['Second brain layer', 'The brain can combine what it already combined.', { layers: 2 }],
-  ['Teaching styles', 'Decide what counts as good driving: safe, fast, clean or curious.', { styles: 1 }],
+  ['21 cars', 'Three more cars per generation.', { cars: 21 }],
   ['Drift sensor', 'The brain feels the car sliding sideways.', { senses: 'slide' }],
   ['Track workshop', 'Build your own tracks from pieces and share them.', { build: 1 }],
   ['Speed 12×', 'Twelve lessons in the time of one.', { speed: 12 }],
-  ['24 cars', 'Six more cars per generation.', { cars: 24 }],
+  ['24 cars', 'Three more cars per generation.', { cars: 24 }],
   ['Nine rays, longer sight', 'Two more rays, and all of them can reach 70 m.', { rays: 9, range: 70 }],
   ['Night school', 'Ten generations while the sun is down. A night takes a few seconds.', { night: 10 }],
   ['Teacher notes', 'Set mutation, mixing and selection yourself.', { notes: 1 }],
@@ -55,7 +55,7 @@ export const MEDALS = [['bronze', 1.12], ['silver', 1.05], ['gold', 1.015], ['re
 const EASY = 1.01; // the first world is graded kindly (not for the record itself)
 export const target = (m, ref, ch) => ref * (m >= 4 ? 1 : MEDALS[m - 1][1] * (ch === 0 ? EASY : 1));
 export const medalOf = (time, ref, ch) => { if (!time) return 0; for (let m = 4; m > 0; m--) if (m === 4 ? time < ref : time <= target(m, ref, ch)) return m; return 0; };
-export const GATE = [0, 10, 22, 34, 46, 58]; // medal points needed to open each world (bronze 1, silver 2, gold 3, record 4)
+export const GATE = [0, 7, 20, 34, 46, 58]; // medal points needed to open each world (bronze 1, silver 2, gold 3, record 4)
 // a sensible setup for a level: what the "Suggest a setup" button does
 export function suggest(p, tr) {
   const c = { rays: 5, fov: 120, range: 45, senses: ['speed'], hidden: [6] }; const has = (s) => p.senses.includes(s), fits = () => powerOf(c) <= p.power;
