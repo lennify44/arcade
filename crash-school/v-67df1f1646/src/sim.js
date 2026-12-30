@@ -185,8 +185,8 @@ export function score(tr, c, st) {
 export class Class { // one training class on one track
   constructor(tr, sp, cfg, seed, brain, size = 16) { this.tr = tr; this.sp = sp; this.cfg = cfg; this.r = rng(seed); this.gen = 0; this.champ = brain ? { w: brain, f: -1 } : null; this.st = { ...STYLES.steady }; this.ln = { ...LEARN }; this.hist = []; this.bestS = tr.start; this.bestTime = 0; this.stale = 0; this.pool = []; this.count = 0; this.wave = []; this.size = size; this.bell = (tr.len - tr.start) / 11 + 4; this.spawn(); }
   ranked() { const { ln, size: n } = this, stuck = Math.max(0, this.stale - 4); return { boost: 1 + Math.min(1.8, stuck * 0.15), fresh: ln.fresh + Math.min(0.22, stuck * 0.03), m: Math.max(2, Math.ceil(Math.min(n, this.pool.length) * (stuck > 4 ? 0.5 : 0.25))) }; }
-  breed({ boost, fresh, m }) { const { r, ln, cfg, pool: P } = this, pick = () => P[Math.floor(Math.pow(r(), 1.8) * Math.min(m, P.length))].w; if (this.pet && r() < 0.3) return this.mutate(this.pet, 0.35 + r() * 0.8); if (r() < fresh) return r() < 0.5 ? randomBrain(cfg, r) : this.mutate(P[0].w, 3); let w = pick(); if (r() < ln.mix) w = this.cross(w, pick()); return this.mutate(w, boost * (0.35 + r() * 1.1)); }
-  car(w, i) { const { r, cfg, tr } = this, c = newCar(tr, i ? (r() - 0.5) * 2 * Math.min(3, tr.w[8] / 2 - 2) : 0); c.w = w; c.inp = new Float32Array(nIn(cfg)); c.act = []; c.rays = new Float32Array(cfg.rays); c.oS = 0; c.oG = 0; c.tick = i % 3; c.id = i; c.no = ++this.count; return c; }
+  breed({ boost, fresh, m }) { const { r, ln, cfg, pool: P } = this, pick = () => P[Math.floor(Math.pow(r(), 1.8) * Math.min(m, P.length))].w; if (this.pet && r() < 0.5) return this.mutate(this.pet, 0.35 + r() * 0.8); if (r() < fresh) return r() < 0.5 ? randomBrain(cfg, r) : this.mutate(P[0].w, 3); let w = pick(); if (r() < ln.mix) w = this.cross(w, pick()); return this.mutate(w, boost * (0.35 + r() * 1.1)); }
+  car(w, i) { const { r, cfg, tr } = this, c = newCar(tr, i ? (r() - 0.5) * 2 * Math.min(3, tr.w[8] / 2 - 2) : 0); c.w = w; c.inp = new Float32Array(nIn(cfg)); c.act = []; c.rays = new Float32Array(cfg.rays); c.oS = 0; c.oG = 0; c.tick = i % 3; c.d0 = c.d; c.k0 = c.tick; c.id = i; c.no = ++this.count; return c; }
   spawn() {
     const { r, ln, cfg } = this, pop = [], n = this.size; this.gen++;
     if (!this.pool.length) { if (this.champ) { pop.push(this.champ.w); while (pop.length < n) pop.push(this.mutate(this.champ.w, 1)); } else while (pop.length < n) pop.push(randomBrain(cfg, r)); }
@@ -219,7 +219,7 @@ export class Class { // one training class on one track
   }
   runGen() { while (!this.step()); const r = this.finish(); this.spawn(); return r; }
 }
-export function solo(tr, sp, cfg, w, d = 0, maxT = 100) { const c = newCar(tr, d); c.inp = new Float32Array(nIn(cfg)); c.act = []; let k = 0, o = [0, 0]; while (!c.dead && !c.done && c.t < maxT) { if (k-- <= 0) { k = 2; o = think(cfg, w, sense(tr, c, cfg, c.inp), c.act); } stepCar(tr, sp, c, o[0], o[1]); } return c; }
+export function solo(tr, sp, cfg, w, d = 0, maxT = 100, k = 0) { const c = newCar(tr, d); c.inp = new Float32Array(nIn(cfg)); c.act = []; let o = [0, 0]; while (!c.dead && !c.done && c.t < maxT) { if (k-- <= 0) { k = 2; o = think(cfg, w, sense(tr, c, cfg, c.inp), c.act); } stepCar(tr, sp, c, o[0], o[1]); } return c; }
 
 /* ---------- learning by watching: gradient descent on what the teacher did ---------- */
 export function imitate(cfg, w0, data, epochs, r) { // data: [{i:Float32Array, s, g}]
