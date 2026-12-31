@@ -12,8 +12,8 @@ const SKY = {
   0: { p: 's0', sun: [0.536, 0.74, 0.407], hor: [0.344, 0.376, 0.455] },
   1: { p: 's4', rot: -0.0088, sun: [0.856, 0.151, -0.494], hor: [0.46, 0.46, 0.45], g: 'float l=dot(c,vec3(.33,.45,.22)),w=(c.r-c.b)/(l+.02),q=smoothstep(.30,1.05,w); vec3 b=mix(vec3(.72,.97,1.22),vec3(.20,.56,1.12),smoothstep(-.04,.46,h)); l=mix(l,pow(l+.001,.6),.45); c=l*mix(b*(1.05+.3*l),vec3(1.26,1.03,.74),q)*1.5;' },
   2: { p: 's2', sun: [0.52, 0.302, -0.799], hor: [0.058, 0.098, 0.164], aur: 1 },
-  3: { p: 's3', sun: [-0.517, 0.625, 0.585], hor: [0.060, 0.066, 0.086], city: 1, g: 'float l=dot(c,vec3(.3,.5,.2)); c=mix(c,l*mix(vec3(1.36,1.04,.78),vec3(.58,.98,1.38),smoothstep(.02,.45,h)),.88);' },
-  4: { p: 's1', rot: -0.4655, sun: [0.891, 0.08, -0.446], hor: [0.62, 0.56, 0.50], g: 'float l=dot(c,vec3(.33,.45,.22)),w=(c.r-c.b)/(l+.02),q=smoothstep(.14,.80,w); vec3 b=mix(vec3(.62,.96,1.28),vec3(.15,.50,1.10),smoothstep(-.04,.44,h)); l=mix(l,pow(l+.001,.6),.4); c=l*mix(b*(1.2+.4*l),vec3(1.26,1.04,.76),q)*1.6;' },
+  3: { p: 's3', sun: [-0.517, 0.625, 0.585], hor: [0.060, 0.066, 0.086], city: 1, g: 'float l=dot(c,vec3(.3,.5,.2)); c=mix(c,l*mix(vec3(1.16,1.0,.90),vec3(.58,.98,1.38),smoothstep(.02,.45,h)),.88);' },
+  4: { p: 's1', rot: -0.4655, sun: [0.891, 0.08, -0.446], hor: [0.62, 0.56, 0.50], g: 'float l=dot(c,vec3(.33,.45,.22)),w=(c.r-c.b)/(l+.02),q=smoothstep(.14,.80,w); vec3 b=mix(vec3(.54,.90,1.34),vec3(.09,.40,1.18),smoothstep(-.03,.40,h)); l=mix(l,pow(l+.001,.6),.4); c=l*mix(b*(1.2+.4*l),vec3(1.26,1.04,.76),q)*1.6;' },
   5: { space: 1, sun: [-0.633, 0.576, -0.518], hor: [0, 0, 0] },
 };
 // what each world needs (ice everywhere: players build their own tracks)

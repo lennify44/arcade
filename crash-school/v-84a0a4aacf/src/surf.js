@@ -11,14 +11,14 @@ const pic = (r, x, o = {}) => { const t = new T.CanvasTexture(x.canvas); t.wrapS
 
 /* ---------- a standard material whose colour, roughness and normal come from one piece of GLSL ---------- */
 // main writes: diffuseColor.rgb, sN normal (view space), sR roughness, sM metal, sA openness to the sky, sE own light, sK how much it mirrors (fx-hd.js)
-const HEAD = `varying vec3 vP; uniform sampler2D hZ; uniform float uQ,uT,uNi; vec3 sN=vec3(0.,0.,1.),sE=vec3(0.); float sR=.8,sA=1.,sM=0.,sK=0.;
+const HEAD = `varying vec3 vP; uniform sampler2D hZ; uniform float uQ,uT,uNi; vec3 sN=vec3(0.,0.,1.),sE=vec3(0.); vec3 sT=vec3(1.); float sR=.8,sA=1.,sM=0.,sK=0.;
 `;
-function surf(m, key, uni, { vary = '', vert = '', decl = '', main, fx = 0 }) {
+function surf(m, key, uni, { vary = '', vert = '', decl = '', main, fx = 0, wet = 0 }) {
   uni = { hZ: u(noiseTex()), ...uni }; m.userData.surf = uni; m.onBeforeCompile = (s) => {
     Object.assign(s.uniforms, uni, SU); s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vP;\n' + vary.replace(/attr (\w+) (\w+)=(\w+);/g, (_, t, v, a) => (a === 'uv' ? '' : `attribute ${t} ${a}; `) + `varying ${t} ${v};`)).replace('#include <project_vertex>', '#include <project_vertex>\n{ vec4 q=vec4(transformed,1.);\n#ifdef USE_INSTANCING\nq=instanceMatrix*q;\n#endif\nvP=(modelMatrix*q).xyz; ' + vert + ' }');
     s.fragmentShader = s.fragmentShader.replace('#include <clipping_planes_pars_fragment>', '#include <clipping_planes_pars_fragment>\n' + HEAD + vary.replace(/attr (\w+) (\w+)=(\w+);/g, 'varying $1 $2;') + '\n' + decl).replace('#include <map_fragment>', '{\n' + main + '\n}')
       .replace('#include <roughnessmap_fragment>', 'float roughnessFactor=clamp(sR,.03,1.);').replace('#include <metalnessmap_fragment>', 'float metalnessFactor=sM;').replace('#include <normal_fragment_maps>', 'normal=sN;')
-      .replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance+=sE;').replace('#include <aomap_fragment>', 'reflectedLight.indirectDiffuse*=sA; reflectedLight.indirectSpecular*=mix(1.,sA,.7);');
+      .replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance+=sE;').replace('#include <aomap_fragment>', (wet ? '{ vec3 q=reflectedLight.directDiffuse; reflectedLight.directDiffuse=q/(1.+6.*max(q.r,max(q.g,q.b))); q=reflectedLight.directSpecular; reflectedLight.directSpecular=q/(1.+7.*max(q.r,max(q.g,q.b))); } ' : '') + 'reflectedLight.indirectDiffuse*=sA; reflectedLight.indirectSpecular*=mix(1.,sA,.7)*sT;');
   }; m.customProgramCacheKey = () => 'surf' + key; if (fx) mirror(m, 'sK'); return m;
 }
 const std = (o) => new T.MeshStandardMaterial(o);
@@ -30,13 +30,22 @@ void main(){ float e=1./512.,h=dm(u); vec2 n=vec2(dm(u-vec2(e,0.))-dm(u+vec2(e,0
 const grain = (w, set, con = 1, size = 512) => keep(w.look, 'grain' + set.name, () => { const q = bake(w.r, size, size, PACK.replace('CON', con.toFixed(2)), { C: set.map, N: set.normalMap }, { an: 4 }); return q; });
 
 /* ---------- the road ---------- */
+// light of the street lamps and shop windows: a map from above, rgb = light, a = height of the lit place (32 m). It lights the surface itself, so stones, lines and puddles stay visible in it
+const LAMP = `uniform sampler2D gL; uniform vec3 gE; uniform float gY,uLp; vec3 lampAt(float gnd){ vec4 l=texture2D(gL,(vP.xz-gE.xy)*gE.z); return l.rgb*uLp*12.*(1.-smoothstep(1.5,4.,abs(gnd>.5?l.a*32.:vP.y-gY-l.a*32.))); }\n`;
+function lampMap(w) {
+  const B = w.box, S = w.q ? 512 : 256, E = (B.r + (w.tr.apron || 0)) * 2 + 64, k = S / E, x0 = B.cx - E / 2, z0 = B.cz - E / 2, gy = w.edgeY - w.L.drop, d = new Uint16Array(S * S * 4), F = new Float32Array(S * S * 4), t = new T.DataTexture(d, S, S, T.RGBAFormat, T.HalfFloatType); t.minFilter = t.magFilter = T.LinearFilter; t.needsUpdate = true; w.lamps = { uni: { gL: u(t), gE: u(V(x0, z0, 1 / E)), gY: u(gy), uLp: u(0) }, lv: null };
+  w.pools = (list, tint, dim, lv) => { // round patches from the scenery: place and size in a matrix, colour from tint(i)
+    w.lamps.lv = lv; list.forEach((m, i) => { const e = m.elements, c = tint(i), g = (c[0] * 0.3 + c[1] * 0.5 + c[2] * 0.2) * 0.3, y = clamp((e[13] - gy) / 32, 0, 1), D = e[0] * e[10] - e[8] * e[2], hx = Math.abs(e[0]) + Math.abs(e[8]), hz = Math.abs(e[2]) + Math.abs(e[10]); if (!D) return; const a = Math.max(0, Math.floor((e[12] - hx - x0) * k)), b = Math.min(S - 1, Math.ceil((e[12] + hx - x0) * k)), n = Math.max(0, Math.floor((e[14] - hz - z0) * k)), o = Math.min(S - 1, Math.ceil((e[14] + hz - z0) * k));
+      for (let q = n; q <= o; q++) for (let p = a; p <= b; p++) { const X = x0 + (p + 0.5) / k - e[12], Z = z0 + (q + 0.5) / k - e[14], s = (X * e[10] - Z * e[8]) / D, v = (Z * e[0] - X * e[2]) / D, r = 1 - s * s - v * v; if (r <= 0) continue; const f = (0.3 * r * r + 0.7 * r * r * r * r * r) * dim, j = (q * S + p) * 4; for (let z = 0; z < 3; z++) F[j + z] += (c[z] * 0.7 + g) * f; F[j + 3] = Math.max(F[j + 3], y); } });
+    for (let i = 0; i < d.length; i++) d[i] = F[i] ? T.DataUtils.toHalfFloat(F[i]) : 0; t.needsUpdate = true; };
+}
 // rub: dark racing line, wear: how worn the white lines are, dust: colour and amount along the edges; the rest counts strokes on a piece of 64 m
 const ROAD = {
   race: { col: [0.086, 0.088, 0.093], set: 'road', tile: 2.4, n: 0.8, rub: 1, wear: 0.2, dust: ['#6f6a5c', 0.12], tar: 1, crack: 0, patch: 1, skid: 22 },
   coast: { col: [0.105, 0.106, 0.108], set: 'road', tile: 2.4, n: 0.8, rub: 0.8, wear: 0.4, dust: ['#b8a585', 0.4], tar: 2, crack: 1, patch: 1, skid: 16 },
   cold: { col: [0.078, 0.083, 0.092], set: 'road', tile: 2.4, n: 0.8, rub: 0.6, wear: 0.35, dust: ['#6f747a', 0.1], snow: 1, tar: 3, crack: 3, patch: 1, skid: 9 },
   wet: { col: [0.062, 0.064, 0.072], set: 'road', tile: 2.4, n: 0.8, rub: 0.45, wear: 0.3, dust: ['#1d1b1c', 0.25], wet: 1, tar: 4, crack: 2, patch: 3, skid: 8 },
-  deck: { col: [0.25, 0.242, 0.23], set: 'road', tile: 3, n: 0.6, rub: 0.7, wear: 0.15, dust: ['#8a7f70', 0.12], panel: [4, 8], tar: 0, crack: 0, patch: 0, skid: 15 },
+  deck: { col: [0.098, 0.104, 0.118], set: 'road', tile: 2.4, n: 0.8, rub: 0.7, wear: 0.15, dust: ['#8a8f98', 0.14], tar: 1, crack: 0, patch: 1, skid: 15 },
   plate: { col: [0.155, 0.162, 0.175], set: 0, tile: 1.28, n: 0.7, rub: 0.7, wear: 0.15, dust: ['#4a4a50', 0.05], panel: [2, 4], metal: 0.35, tar: 0, crack: 0, patch: 0, skid: 13 },
 };
 export const KINDS = ['race', 'coast', 'cold', 'wet', 'deck', 'plate'];
@@ -74,7 +83,7 @@ const roadMain = (K, ice) => `
   c*=mix(.72,1.,smoothstep(-.05,.45,e));
   vec2 n=(D.xy*2.-1.)*kp;${K.snow ? `
   { float sn=smoothstep(1.5,.1,e+(Z.b-.5)*2.4-(D.a-.5)*.3)+.6*smoothstep(.62,.9,M.a+(D.a-.5)*.2)*(1.-.7*ru); sn=clamp(sn,0.,1.); sn=smoothstep(.18,.88,sn+(D.a-.5)*.26*nr); c=mix(c,vec3(.80,.84,.89),sn*.93); ro=mix(ro,.82,sn); n*=1.-.6*sn; sE*=1.-sn; }` : ''}${K.wet ? `
-  { float rut=exp(-w1*w1),lv=M.a+.10*rut+.22*smoothstep(2.,.3,e)-(D.a-.5)*.07,da=smoothstep(.42,.66,lv),pu=smoothstep(.72,.78,lv)*(1.-.8*l); c*=mix(.72,.42,da); ro=mix(mix(.46,.27,da),.035,pu); n*=mix(.7,.35,da)*(1.-pu); if(uQ>1.5) n+=pu*(texture2D(hZ,p*.23+uT*.02).ga-.5)*.02; sK=mix(.10*da,.85,pu); }` : ''}${ice ? `
+  { float rut=exp(-w1*w1),lv=M.a+.10*rut+.22*smoothstep(2.,.3,e)-(D.a-.5)*.07,da=smoothstep(.42,.66,lv),pu=smoothstep(.72,.78,lv)*(1.-.8*l); c*=mix(.72,.42,da); ro=mix(mix(.50,.36,da),.035,pu); n*=mix(.7,.5,da)*(1.-pu); sA=mix(1.,.72,da*(1.-pu)); if(uQ>1.5) n+=pu*(texture2D(hZ,p*.23+uT*.02).ga-.5)*.02; sK=mix(.30*da,.88,pu); sE+=c*lampAt(.0)*(1.-.92*pu); sT=vec3(.62,.80,1.12); }` : ''}${ice ? `
   float ic=smoothstep(.36,.60,vI+(Z.b-.5)*.30+(D.a-.5)*.12),ed=smoothstep(.10,.45,vI+(Z.b-.5)*.3)*(1.-ic); c=mix(c,vec3(.78,.85,.91),ed*.75); ro=mix(ro,.75,ed);
   if(ic>0.){ vec2 dx=dFdx(p)*.2,dy=dFdy(p)*.2; vec4 I=textureGrad(rI,p*.2,dx,dy); float dp=smoothstep(.25,.75,textureLod(rI,p.yx*.053+.3,1.).a),fr=I.b*mix(1.,.8,dp),lo=0.; if(uQ>1.5&&nr>0.){ vec3 E=normalize(vViewPosition),Ng=normalize(vNormal),a=normalize(vX); vec2 of=vec2(dot(E,a),dot(E,cross(Ng,a)))/max(dot(E,Ng),.3)*.16; lo=textureGrad(rI,(p-of)*.13+.41,dx*.65,dy*.65).b*nr; } // a second layer of cracks a hand below the surface
     float sn=smoothstep(1.7,.2,e+(Z.b-.5)*2.4)*rS; sn=clamp(sn+.5*rS*smoothstep(.72,.88,Z.b*.55+D.a*.2+I.a*.35),0.,1.);
@@ -83,10 +92,11 @@ const roadMain = (K, ice) => `
   vec3 N=normalize(vNormal); if(uQ>.5&&nr>0.){ n*=rN*nr; vec3 a=normalize(vX); N=normalize(N+a*n.x+cross(N,a)*n.y); } sN=N; sR=clamp(ro+.05*(1.-nr),.03,1.); sM=${(K.metal || 0).toFixed(2)}*(1.-l)*(1.-st); diffuseColor.rgb=c;`;
 export function roadMat(w, kind, o = {}) {
   const K = ROAD[kind], set = K.set && w.hd[K.set], r = w.r, m = std({}), S = () => { const t = pic(r, strokes(kind), { data: 1, an: 1 }); const q = bake(r, 1024, 2048, (K.panel ? `#define PANEL ${K.panel[0]}.,${K.panel[1]}.\n` : '') + MACRO, { S: t }, { an: 8 }); t.dispose(); return q; };
-  const D = set ? grain(w, set, kind === 'deck' ? 0.6 : 1.15) : keep(w.look, 'grip', () => bake(r, 512, 512, GRIP, {}, { an: 4 })), dk = w.L.dark;
+  const D = set ? grain(w, set, 1.15) : keep(w.look, 'grip', () => bake(r, 512, 512, GRIP, {}, { an: 4 })), dk = w.L.dark;
   const uni = { rM: u(keep(w.look, 'macro' + kind, S).texture), rD: u(D.texture), rT: u(1 / K.tile), rN: u(K.n), rC: u(V(...K.col)), rK: u(V(K.rub, K.wear, K.dust[1])), rU: u(lin(K.dust[0])), rA: u(lin(w.L.acc)), rG: u(0.02 + 0.9 * dk) };
+  if (K.wet) Object.assign(uni, w.lamps.uni);
   if (o.ice) { const q = w.hd.ice; uni.rI = u(keep(w.look, 'ice', () => bake(r, 1024, 1024, ICE, { C: q.map, N: q.normalMap }, { an: 8 })).texture); uni.rS = u(kind === 'cold' ? 1 : kind === 'plate' ? 0 : 0.25); }
-  return surf(m, 'road' + kind + (o.ice ? 'I' : ''), uni, { vary: 'attr vec4 vD=rd; attr vec2 vR=ruv; attr vec3 vX=rx;' + (o.ice ? 'attr float vI=ric;' : ''), vert: 'vD=rd; vR=ruv; vX=normalMatrix*rx;' + (o.ice ? 'vI=ric;' : ''), decl: `uniform sampler2D rM,rD${o.ice ? ',rI' : ''}; uniform float rT,rN,rG,rS; uniform vec3 rC,rK,rU,rA;\n`, main: roadMain(K, o.ice), fx: w.real.fx && (K.wet || o.ice) });
+  return surf(m, 'road' + kind + (o.ice ? 'I' : ''), uni, { vary: 'attr vec4 vD=rd; attr vec2 vR=ruv; attr vec3 vX=rx;' + (o.ice ? 'attr float vI=ric;' : ''), vert: 'vD=rd; vR=ruv; vX=normalMatrix*rx;' + (o.ice ? 'vI=ric;' : ''), decl: `uniform sampler2D rM,rD${o.ice ? ',rI' : ''}; uniform float rT,rN,rG,rS; uniform vec3 rC,rK,rU,rA;\n${K.wet ? LAMP : ''}`, main: roadMain(K, o.ice), fx: w.real.fx && (K.wet || o.ice), wet: K.wet });
 }
 /* the way with the widest bends: where the rubber lies */
 export function raceLine(tr) {
@@ -192,12 +202,12 @@ const GROUND = {
   vec3 px=dFdx(vP)*gT,py=dFdy(vP)*gT; if(rk>0.){ bool sx=abs(W.x)>abs(W.z); vec2 h=(sx?vP.zy:vP.xy)*gT,dx=sx?px.zy:px.xy,dy=sx?py.zy:py.xy; vec3 rc=textureGrad(gC,h,dx,dy).rgb*vec3(.62,.66,.74); vec2 rn=textureGrad(gN,h,dx,dy).xy*2.-1.; c=mix(c,rc,rk); n=mix(n,rn*.9,rk); sR=mix(sR,.8,rk); }
   if(uQ>.5) N=normalize(N+(viewMatrix*vec4(n.x,0.,n.y,0.)).xyz); sN=N; diffuseColor.rgb=c;
   if(uQ>1.5&&d<22.&&rk<.1){ vec2 g=mod(p*46.,1024.),i=floor(g); float h=fract(sin(dot(i,vec2(12.9898,78.233)))*43758.5453); vec3 E=normalize(vViewPosition); sE=vec3(1.,1.05,1.15)*step(.975,h)*pow(.5+.5*sin(h*6283.+dot(E.xy,vec2(95.,71.))),18.)*(1.-d/22.)*smoothstep(.5,.1,length(fract(g)-.5))*1.3*(1.-.8*uNi); }` },
-  city: { decl: 'uniform sampler2D rM,gA;', main: `
+  city: { decl: 'uniform sampler2D rM,gA;' + LAMP, main: `
   vec2 p=vP.xz; float d=length(vViewPosition),nr=1.-smoothstep(12.,70.,d),fa=smoothstep(60.,420.,d); vec4 M=texture2D(rM,p*.015625),A=texture2D(gA,p*.36),Z=texture2D(hZ,p*.0083); float g=mix(1.,A.b*2.,.3+.7*nr); float rd=texture2D(gD,(p-gB.xy)*gB.z).r*24.; 
   vec3 c=mix(vec3(.066,.068,.076)*M.r*2.,vec3(.40,.39,.37),smoothstep(.85,1.,M.r))*g*mix(.75,1.2,Z.r); float lv=M.a*.62+Z.b*.30+.10-(A.a-.5)*.06; vec2 q=abs(fract(p*.8)-.5),f=max(fwidth(p*.8),.001); float cu=abs(rd-3.3),w1=max(fwidth(rd),.01),sw=clamp((3.45-rd)/w1+.5,0.,1.),j=max(clamp((q.x-.485)/f.x+.5,0.,1.),clamp((q.y-.485)/f.y+.5,0.,1.))*clamp(1.4-f.x*3.,0.,1.),cs=clamp((.15-cu)/w1+.5,0.,1.); // pavement of slabs with a kerbstone along the road
   vec2 id=floor(p*.8); vec3 pv=vec3(.135,.132,.130)*(.85+.3*fract(sin(dot(id,vec2(12.9,78.2)))*43758.5))*g*(1.-.55*j); pv=mix(pv,vec3(.20,.195,.19)*g,cs); c=mix(c,pv,sw); lv-=sw*.10; lv+=.16*smoothstep(1.1,.0,rd-3.45)*(1.-sw)-cs*.2;
   float da=mix(smoothstep(.40,.60,lv),.6,fa),pu=mix(smoothstep(.655,.70,lv),.12,fa); c*=mix(.8,.45,da)*mix(.5,1.,smoothstep(-.3,1.2,rd)); sR=mix(mix(mix(.55,.30,da),.04,pu),.62,fa); sK=mix(.08*da,.8,pu)*(1.-.6*fa);
-  vec3 N=normalize(vNormal); if(uQ>.5){ vec2 n=(A.xy*2.-1.)*.7*M.b*nr*(1.-pu)+pu*(texture2D(hZ,p*.21+uT*.02).ga-.5)*.02; N=normalize(N+(viewMatrix*vec4(n.x,0.,n.y,0.)).xyz); } sN=N; diffuseColor.rgb=c;` },
+  vec3 N=normalize(vNormal); if(uQ>.5){ vec2 n=(A.xy*2.-1.)*.7*M.b*nr*(1.-pu)+pu*(texture2D(hZ,p*.21+uT*.02).ga-.5)*.02; N=normalize(N+(viewMatrix*vec4(n.x,0.,n.y,0.)).xyz); } sN=N; diffuseColor.rgb=c; sE+=c*lampAt(1.)*(1.-.9*pu);` },
 };
 // how far it is to the edge of the road (metres / 24), seen from above: shoulder, pavement, shade at the foot of the walls
 function roadPic(w) {
@@ -206,11 +216,12 @@ function roadPic(w) {
 }
 function groundMat(w, kind) {
   const r = w.r, hd = w.hd, G = GROUND[kind], uni = {}; if (kind === 'turf') uni.gA = u(keep(w.look, 'turf', () => bake(r, 1024, 1024, TURF, { C: hd.ground.map }, { an: 4, srgb: 1 })).texture); else if (kind === 'snow') { uni.gA = u(grain(w, hd.ground, 1.5, 1024).texture); uni.gC = u(hd.ground2.map); uni.gN = u(hd.ground2.normalMap); uni.gT = u(1 / 14); } else { uni.gA = u(grain(w, hd.ground, 1.1).texture); uni.rM = u(keep(w.look, 'street', () => bake(r, 1024, 1024, STREET, {}, { an: 8 })).texture); }
-  const rd = roadPic(w); uni.gD = u(rd.t); uni.gB = u(rd.box); const m = surf(std({}), 'gnd' + kind, uni, { ...G, decl: 'uniform sampler2D gD; uniform vec3 gB; ' + G.decl, fx: w.real.fx && kind === 'city' }); m.addEventListener('dispose', () => rd.t.dispose()); return m;
+  if (kind === 'city') Object.assign(uni, w.lamps.uni); const rd = roadPic(w); uni.gD = u(rd.t); uni.gB = u(rd.box); const m = surf(std({}), 'gnd' + kind, uni, { ...G, decl: 'uniform sampler2D gD; uniform vec3 gB; ' + G.decl, fx: w.real.fx && kind === 'city', wet: kind === 'city' }); m.addEventListener('dispose', () => { rd.t.dispose(); if (kind === 'city') uni.gL.value.dispose(); }); return m;
 }
 export function groundwork(w, lk, add) { // called by buildGround in world.js
+  w.mist = w.pools = w.lamps = null;
   const sk = w.root.children.find((o) => o.material === w.skyM); sk.renderOrder = 3; sk.name = 'sky'; w.stars = lk === 1 || lk === 4 ? null : add(w.hd.sky.stars()); // the sky is drawn last, where nothing else is
-  const B = w.box, m = w.edgeY - w.L.drop; w.anim = [(t) => { SU.uT.value = t % 3600; SU.uQ.value = w.q; SU.uNi.value = w.nightV; }]; if (lk === 1) return bayWater(w, add, m); if (lk === 4) return cloudSea(w, add); if (lk === 5) return;
+  const B = w.box, m = w.edgeY - w.L.drop; w.anim = [(t) => { SU.uT.value = t % 3600; SU.uQ.value = w.q; SU.uNi.value = w.nightV; if (w.lamps && w.lamps.lv) w.lamps.uni.uLp.value = w.lamps.lv.value; }]; if (lk === 3) lampMap(w); if (lk === 1) return bayWater(w, add, m); if (lk === 4) return cloudSea(w, add); if (lk === 5) return;
   const R = B.r + (lk === 0 ? 2600 : lk === 3 ? 900 : 420), n = lk !== 2 ? 8 : w.q ? 150 : 100, g = new T.PlaneGeometry(2, 2, n, n).rotateX(-Math.PI / 2), p = g.attributes.position, warp = (v) => Math.sign(v) * (0.45 * Math.abs(v) + 0.55 * v * v); for (let i = 0; i < p.count; i++) { const x = B.cx + warp(p.getX(i)) * R, z = B.cz + warp(p.getZ(i)) * R; p.setXYZ(i, x, w.groundY(x, z), z); } g.computeVertexNormals();
   const mt = groundMat(w, ['turf', 0, 'snow', 'city'][lk]); if (lk === 0) { mt.polygonOffset = true; mt.polygonOffsetFactor = 3; mt.polygonOffsetUnits = 60; } const q = w.groundMesh = add(new T.Mesh(g, mt)); q.receiveShadow = true; q.renderOrder = 2; q.name = 'ground';
 }
@@ -240,18 +251,28 @@ function bayWater(w, add, y) {
 }
 
 /* ---------- a sea of clouds: a real surface with hills, seen from above ---------- */
-const PUFF = `float dome(float d){ return sqrt(max(0.,1.-d*d)); } void main(){ vec2 w=u+(vec2(pf(u,vec2(5.),4,1U),pf(u,vec2(5.),4,2U))-.5)*.075; float big=smoothstep(.22,.78,pf(u,vec2(3.),3,3U)); float h=.40*big+.34*dome(wo(w*5.,vec2(5.),4U))*(.45+.75*big)+.17*dome(wo(w*12.,vec2(12.),5U))*(.4+.8*big)+.085*dome(wo(w*27.,vec2(27.),6U))+.045*dome(wo(w*58.,vec2(58.),7U)); gl_FragColor=vec4(h,h,h,1.); }`;
+const PUFF = `float dome(float d){ d=min(1.,d*1.28); return sqrt(max(0.,1.-d*d)); } void main(){ vec2 w=u+(vec2(pf(u,vec2(5.),4,1U),pf(u,vec2(5.),4,2U))-.5)*.05; float big=smoothstep(.22,.78,pf(u,vec2(3.),3,3U)),a=dome(wo(w*5.,vec2(5.),4U)),b=dome(wo(w*12.,vec2(12.),5U)); float h=.30*big+.30*a*(.45+.75*big)+.20*b*(.35+.65*a)+.12*dome(wo(w*27.,vec2(27.),6U))*(.4+.6*b)+.055*dome(wo(w*58.,vec2(58.),7U)); gl_FragColor=vec4(h,h,h,1.); }`;
 const PUFF2 = `uniform sampler2D H; void main(){ float e=1./1024.,h=texture2D(H,u).r; vec2 a=vec2(textureLod(H,u-vec2(e,0.),0.).r-textureLod(H,u+vec2(e,0.),0.).r,textureLod(H,u-vec2(0.,e),0.).r-textureLod(H,u+vec2(0.,e),0.).r),b=vec2(textureLod(H,u-vec2(e*6.,0.),2.).r-textureLod(H,u+vec2(e*6.,0.),2.).r,textureLod(H,u-vec2(0.,e*6.),2.).r-textureLod(H,u+vec2(0.,e*6.),2.).r); float ao=(h-textureLod(H,u,4.).r)*2.2+(textureLod(H,u,3.).r-textureLod(H,u,6.).r)*1.4; gl_FragColor=vec4(clamp((a*7.+b*2.6)*.5+.5,0.,1.),clamp(h,0.,1.),clamp(ao+.5,0.,1.)); }`;
+// colour of the clouds at a place, seen from E (to the eye) at distance d. The sea uses it, and everything that stands in the clouds fades into the same colour (matter() in props-kit.js)
+// (its names start with cl: the shader of the crowd has its own cS)
+const CLOUD = `uniform sampler2D clA; uniform vec3 clS,clD; uniform float clT,clN,clY,clQ;
+const vec2 clW1=vec2(.0018,.0012),clW2=vec2(-.0036,.0052),clW3=vec2(.013,.004); // the wind moves the small puffs faster than the big ones
+float cloudY(vec2 p,float l){ return (textureLod(clA,p*.0021+clT*clW1,l).b-.45)*46.; } // height of the billows in metres
+vec3 cloudC(vec2 p,vec3 E,float d){
+  vec2 v=p*.0021+clT*clW1,D=normalize(clD.xz)*.0021; vec4 a=texture2D(clA,v); float m1=(1.-smoothstep(300.,1500.,d))*step(.5,clQ),m2=(1.-smoothstep(90.,420.,d))*step(1.5,clQ),h=a.b,o=(a.a-.5)*1.5; vec2 s=(a.xy*2.-1.)*1.1;
+  if(m1>0.){ mat2 R=mat2(.8,.6,-.6,.8); vec2 k=R*(E.xz/max(E.y,.35)),q=R*p*.0094+clT*clW2; q+=k*.075*m1*(textureLod(clA,q,1.).b-.4); vec4 b=texture2D(clA,q); s+=(b.xy*2.-1.)*R*.9*m1; h+=(b.b-.42)*.24*m1; o+=(b.a-.5)*2.1*m1; // puffs that stand out towards the eye
+    if(m2>0.){ vec4 e=texture2D(clA,p.yx*.029+clT*clW3); s+=(e.yx*2.-1.)*.35*m2; o+=(e.a-.5)*1.1*m2; } }
+  float sd=1.-clamp(((textureLod(clA,v+D*38.,2.5).b-h)*46.-8.)*.10,0.,1.); // big billows throw their shade on the next ones
+  float t=clamp(.40+o*.5+(h-.42)*1.5,0.,1.),l=(.15+.85*smoothstep(-.15,.75,dot(normalize(vec3(s.x,1.,s.y)),normalize(clD+vec3(0.,.08,0.)))))*(.2+.8*sd)*t*t*(3.-2.*t); // lit by how far they stick out and by their slope
+  vec3 c=mix(vec3(.07,.135,.36),vec3(.25,.38,.68),smoothstep(0.,.7,t))+clS*l*.95; float bk=pow(max(dot(-E,clD),0.),6.); return (c+clS*bk*.35*(1.-t*.5))*mix(vec3(1.),vec3(.055,.068,.10),clN); }`;
 function cloudSea(w, add) {
-  const S = w.hd.sky, tr = w.tr, L = w.L, tx = keep(w.look, 'puff', () => { const h = bake(w.r, 1024, 1024, PUFF, {}, { type: T.HalfFloatType }), q = bake(w.r, 1024, 1024, PUFF2, { H: h.texture }, { an: 4 }); h.dispose(); return q; });
+  const S = w.hd.sky, tr = w.tr, L = w.L, tx = keep(w.look, 'puff', () => { const h = bake(w.r, 1024, 1024, PUFF, {}, { type: T.HalfFloatType }), q = bake(w.r, 1024, 1024, PUFF2, { H: h.texture }, { an: 2 }); h.dispose(); return q; });
   const nr = 96, ns = 144, P = new Float32Array((nr + 1) * (ns + 1) * 3), I = []; for (let i = 0; i <= nr; i++) { const r = i ? 26 * Math.pow(6600 / 26, (i - 1) / (nr - 1)) : 0; for (let j = 0; j <= ns; j++) { const a = j / ns * Math.PI * 2, k = (i * (ns + 1) + j) * 3; P[k] = Math.cos(a) * r; P[k + 2] = Math.sin(a) * r; if (i && j) { const c = i * (ns + 1) + j, b = c - ns - 1; I.push(b - 1, c, c - 1, b - 1, b, c); } } } const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(P, 3)); g.setIndex(I);
-  const m = new T.ShaderMaterial({ uniforms: { ...S.uniforms(0), ...SU, cA: u(tx.texture), sunC: u(lin(L.sunC)), sunD: u(w.sunD), night: u(0) }, side: T.DoubleSide, vertexShader: 'varying vec3 w; uniform sampler2D cA; uniform float uT; void main(){ vec4 p=modelMatrix*vec4(position,1.); float d=length(position.xz),h=textureLod(cA,p.xz*.00137+uT*vec2(.00035,.0002),d<900.?1.5:3.).b; p.y+=(h-.45)*62.*smoothstep(5200.,1200.,d); w=p.xyz; gl_Position=projectionMatrix*viewMatrix*p; }', fragmentShader: `varying vec3 w; uniform sampler2D cA; uniform vec3 sunC,sunD; uniform float uQ,uT,uNi,night; ${S.glsl}
-  void main(){ vec3 E=cameraPosition-w; float d=length(E); E/=d; vec2 p=w.xz; vec4 a=texture2D(cA,p*.00137+uT*vec2(.00035,.0002)); vec2 s=(a.xy*2.-1.)*1.9; float ao=a.a,h=a.b,mi=1.-smoothstep(150.,900.,d);
-    if(uQ>.5&&mi>0.){ vec4 b=texture2D(cA,mat2(.8,.6,-.6,.8)*p*.0061+uT*vec2(.0011,.0007)); s+=(b.xy*2.-1.)*.75*mi; ao=mix(ao,ao*.6+b.a*.4,mi); }
-    vec3 n=normalize(vec3(s.x,1.,s.y)); float l=clamp(dot(n,sunD)*.62+.38,0.,1.); l=l*l*1.25; float o=smoothstep(.12,.72,ao)*smoothstep(.0,.55,h+.12); vec3 sh=mix(vec3(.24,.36,.60),vec3(.60,.74,.95),o),li=sunC*vec3(1.02,1.,.97); vec3 c=sh*(.55+.45*o)+li*l*(.30+.70*o)*1.25;
-    float bk=pow(max(dot(-E,sunD),0.),5.); c+=sunC*bk*.45*(1.-o*.5); // edges glow towards the sun
-    vec3 hz=skyLod(normalize(vec3(-E.x,.02,-E.z)),4.5); c=mix(c,hz,smoothstep(350.,4300.,d)); c*=1.-.93*uNi; gl_FragColor=vec4(c,1.);
+  const U = { clA: u(tx.texture), clS: u(lin(L.sunC)), clD: u(w.sunD), clT: SU.uT, clN: SU.uNi, clQ: SU.uQ, clY: u(tr.minY - 46) };
+  w.mist = { u: U, head: CLOUD, frag: '{ float y=vMi.y-clY; if(y<40.){ float h=textureLod(clA,vMi.xz*.0021+clT*clW1,1.5).b,t=(h-.45)*46.,k=1.-smoothstep(t-3.,t+17.,y+(texture2D(tG,vMi.xz*.021+vMi.y*.017).r-.5)*13.); outgoingLight=mix(outgoingLight,(mix(vec3(.13,.21,.46),vec3(.24,.36,.65),h)+clS*(.10+.62*h))*mix(vec3(1.),vec3(.055,.068,.10),clN),k*k*(3.-2.*k)); } }' };
+  const m = new T.ShaderMaterial({ uniforms: { ...S.uniforms(0), hZ: u(noiseTex()), ...U }, side: T.DoubleSide, vertexShader: `varying vec3 w; ${CLOUD.split('vec3 cloudC')[0]} void main(){ vec4 p=modelMatrix*vec4(position,1.); float d=length(position.xz); p.y+=cloudY(p.xz,d<900.?1.5:3.)*smoothstep(5200.,1200.,d); w=p.xyz; gl_Position=projectionMatrix*viewMatrix*p; }`, fragmentShader: `varying vec3 w; ${CLOUD} ${S.glsl}
+  void main(){ vec3 E=cameraPosition-w; float d=length(E); E/=d; vec3 c=cloudC(w.xz,E,d); if(d>700.) c=mix(c,skyLod(normalize(vec3(-E.x,.02,-E.z)),4.5)*(1.-.93*clN),smoothstep(700.,4600.,d)); gl_FragColor=vec4(c,1.);
 #include <tonemapping_fragment>
 #include <colorspace_fragment>
-  }` }); const q = add(new T.Mesh(g, m)); q.position.set(w.box.cx, tr.minY - 72, w.box.cz); q.frustumCulled = false; q.renderOrder = 2; q.name = 'sea';
+  }` }); const q = add(new T.Mesh(g, m)); q.position.set(w.box.cx, tr.minY - 46, w.box.cz); q.frustumCulled = false; q.renderOrder = 2; q.name = 'sea';
 }

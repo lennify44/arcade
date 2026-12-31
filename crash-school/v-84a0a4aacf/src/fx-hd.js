@@ -26,7 +26,7 @@ void main(){ ivec2 h=ivec2(gl_FragCoord.xy),Q=h*2; float z=texelFetch(tD,min(Q,t
 const AOB = `varying vec2 vUv; uniform sampler2D tA; ${POS}
 void main(){ vec2 c=texture2D(tA,vUv).xy; if(c.y<=0.){ gl_FragColor=vec4(1.,0.,0.,1.); return; } vec2 g=vec2(dFdx(c.y),dFdy(c.y)); g=clamp(g,-c.y*.12,c.y*.12); float s=c.x*.2,w=.2,tol=1./(c.y*.045+length(g)*.8); for(int i=0;i<4;i++){ vec2 o=vec2((i&1)==0?-1.5:.5,i<2?-1.5:.5),q=texture2D(tA,vUv+o*hx).xy; float k=max(0.,1.-abs(q.y-c.y-dot(g,o))*tol); s+=q.x*k; w+=k; } gl_FragColor=vec4(pow(s/w,1.35),c.y,0.,1.); }`;
 // what a wet or polished surface mirrors: a ray through the half size copy
-const MIRROR = `varying vec2 vUv; uniform sampler2D tC,tH; uniform mat4 P,iV; uniform float time,mir,rip; ${POS} ${NOR}
+const MIRROR = `varying vec2 vUv; uniform sampler2D tC,tH; uniform mat4 P,iV; uniform float time,mir,rip,streak; ${POS} ${NOR}
 float h2(vec2 p){ p=fract(p*vec2(123.34,456.21)); p+=dot(p,p+45.32); return fract(p.x*p.y); } float vn(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(h2(i),h2(i+vec2(1.,0.)),f.x),mix(h2(i+vec2(0.,1.)),h2(i+1.),f.x),f.y); }
 void main(){
   ivec2 Q=min(ivec2(gl_FragCoord.xy)*2,textureSize(tD,0)-1); float z=texelFetch(tD,Q,0).x,m=clamp(1.-texelFetch(tC,Q,0).a,0.,1.); vec4 o=vec4(0.,0.,0.,-1.); if(m>.03&&z<.99999){ o.a=0.; vec3 p=vd((vec2(Q)+.5)*px,lz(z)); float d=length(p); vec3 n=nrm(Q,p);
@@ -35,11 +35,12 @@ void main(){
     #endif
     vec3 v=p/d,R=reflect(v,n); float F=.06+.94*pow(1.-max(dot(-v,n),0.),4.); if(R.z<.2){ float t=.25+d*.02,st=t,hit=0.; vec2 hu=vec2(0.); t*=.6+.8*ign(gl_FragCoord.xy); vec4 A=P*vec4(p,1.),B=P*vec4(R,0.);
       for(int i=0;i<SN;i++){ vec4 cl=A+B*t; if(cl.w<=.05) break; vec2 u=cl.xy/cl.w*.5+.5; if(u.x<0.||u.x>1.||u.y<0.||u.y>1.) break; float df=cl.w-textureLod(tH,u,0.).a; if(df>0.&&df<st*2.2+.6){ float a=t-st,b=t; for(int k=0;k<4;k++){ float mm=(a+b)*.5; vec4 c4=A+B*mm; vec2 u4=c4.xy/c4.w*.5+.5; if(textureLod(tH,u4,0.).a<c4.w) b=mm; else a=mm; hu=u4; } hit=1.; break; } st*=GR; t+=st; }
-      if(hit>0.){ vec2 e=smoothstep(vec2(0.),vec2(.08),hu)*smoothstep(vec2(0.),vec2(.08),1.-hu); float w=min(F*1.2*m*mir,.92)*e.x*e.y; o=vec4(min(textureLod(tH,hu,0.).rgb,vec3(10.))*w,w); } } }
+      if(hit>0.){ vec2 e=smoothstep(vec2(0.),vec2(.08),hu)*smoothstep(vec2(0.),vec2(.08),1.-hu); float w=min(F*1.2*m*mir,.92)*e.x*e.y; vec3 mc=textureLod(tH,hu,0.).rgb; o=vec4(mc*min(1.,mix(3.,30.,streak*smoothstep(.70,.40,m))/max(max(mc.r,mc.g),max(mc.b,.001)))*w,w); } } }
   gl_FragColor=o; }`;
-// wet asphalt draws its mirror pictures out in height
-const SOFT = `varying vec2 vUv; uniform sampler2D tA,tH; uniform float soft; ${POS}
-void main(){ vec4 c=texture2D(tA,vUv); if(c.a<-.5){ gl_FragColor=vec4(0.); return; } float d=texture2D(tH,vUv).a,w=1.,j=ign(gl_FragCoord.yx)-.5; vec4 s=c; for(int i=0;i<8;i++){ float f=(float(i)-3.5+j*.3)*.5; vec2 u=vUv+vec2((i&1)==0?.75:-.75,f*2.8*soft)*hx; vec4 q=texture2D(tA,u); float k=exp(-f*f*.35)*step(-.02,q.a)*max(0.,1.-abs(texture2D(tH,u).a-d)/(.5+d*.12)); s+=max(q,vec4(0.))*k; w+=k; } gl_FragColor=s/w; }`;
+// wet asphalt draws its mirror pictures out in height. On a wet street (streak 1, then 2) damp asphalt pulls lights into long narrow streaks, puddles stay sharp
+const SOFT = `varying vec2 vUv; uniform sampler2D tA,tH,tC; uniform float soft,streak; ${POS}
+void main(){ vec4 c=texture2D(tA,vUv); if(c.a<-.5){ gl_FragColor=streak>.5?c:vec4(0.); return; } float da=streak>.5?smoothstep(.70,.40,1.-texture2D(tC,vUv).a):0.,L=streak>1.5?1.+4.5*da:1.,d=texture2D(tH,vUv).a,w=1.,j=ign(gl_FragCoord.yx)-.5; if(streak>1.5&&da<.01){ gl_FragColor=c; return; } vec4 s=c;
+  for(int i=0;i<8;i++){ float f=(float(i)-3.5+j*.3)*.5; vec2 u=vUv+vec2((i&1)==0?.75:-.75,f*2.8*soft*L)*hx; vec4 q=texture2D(tA,u); float k=exp(-f*f*.35)*step(-.02,q.a)*max(0.,1.-abs(texture2D(tH,u).a-d)/(.5+d*.12*L)); s+=max(q,vec4(0.))*k; w+=k; } s/=w; gl_FragColor=vec4(s.rgb*(streak>1.5?1.+da:1.),s.a); }`;
 /* glow: bright parts at a quarter of the size, then smaller and smaller, and back up again */
 const PRE = `varying vec2 vUv; uniform sampler2D tH; uniform float thr; uniform vec2 hx; void main(){ vec4 s=vec4(0.); for(int i=0;i<4;i++){ vec3 c=min(texture2D(tH,vUv+vec2((i&1)==0?-1.:1.,i<2?-1.:1.)*hx*.75).rgb,vec3(16.)); float l=dot(c,vec3(.2126,.7152,.0722)); s+=vec4(c*smoothstep(thr*.85,thr*1.25,l),1.)/(1.+l*.5); } gl_FragColor=vec4(s.rgb/s.w,1.); }`;
 const DOWN = 'varying vec2 vUv; uniform sampler2D tA; uniform vec2 e; void main(){ gl_FragColor=vec4((texture2D(tA,vUv).rgb*4.+texture2D(tA,vUv+e).rgb+texture2D(tA,vUv-e).rgb+texture2D(tA,vUv+vec2(e.x,-e.y)).rgb+texture2D(tA,vUv-vec2(e.x,-e.y)).rgb)/8.,1.); }';
@@ -112,7 +113,7 @@ export class FxHD {
     this.qH = q('half', HALF); this.qP = q('glowpre', PRE, { thr: u(1.35) }); this.qN = q('down', DOWN, { tA: u(null), e: u(V2()) }); this.qU = q('up', UP, { tA: u(null), tB: u(null), e: u(V2()) });
     if (real) this.qR = q('uprays', UP, { tA: u(null), tB: u(null), e: u(V2()), sun: u(V2()), asp: u(1), ray: u(V3()) }, { RN: K.ray });
     if (this.ao) { this.qA = q('ao', AO, { ps: u(1) }, { AN: K.ao }); this.qB = q('aoblur', AOB, { tA: u(this.a1.texture) }); }
-    if (this.mir) { this.qS = q('mirror', MIRROR, { P: u(M4()), mir: u(1), rip: u(0) }, { SN: K.mir, GR: K.gr.toFixed(3), ...(o.rip ? { RIP: 1 } : {}) }); this.qT = q('mirrorblur', SOFT, { tA: u(this.m1.texture), soft: u(1) }); }
+    if (this.mir) { this.qS = q('mirror', MIRROR, { P: u(M4()), mir: u(1), rip: u(0), streak: u(0) }, { SN: K.mir, GR: K.gr.toFixed(3), ...(o.rip ? { RIP: 1 } : {}) }); this.qT = q('mirrorblur', SOFT, { tA: u(this.m1.texture), soft: u(1), streak: u(0) }); }
     if (real) { this.qD = q('dof', DOF, {}, { DN: K.dof }); this.qE = q('dofill', FILL, { tA: u(this.f1.texture) }); }
     this.qM = q('mix', MIX, { tG: u(this.U[0].texture), tA: u(this.ao ? this.a2.texture : null), tM: u(this.mir ? this.m2.texture : null), tB: u(real ? this.f2.texture : null), pVP: u(M4()), cI: u(Array.from({ length: NCAR }, M4)), cP: u(Array.from({ length: NCAR }, M4)), cC: u(Array.from({ length: NCAR }, () => new T.Vector4())), nc: u(0), cam: u(V3()), sunD: u(V3()), sunC: u(new T.Color()), haze: u(new T.Color()), lift: u(V3()), gain: u(new T.Vector3(1, 1, 1)), den: u(0), hf: u(0.02), base: u(0), far: u(3000), sh: u(0), glow: u(0), ex: u(1), sat: u(1.12), con: u(1.12), vig: u(0.34) }, { ...(real ? { REAL: 1 } : {}), ...(real && K.mb ? { MB: K.mb } : {}), ...(this.ao ? { AON: 1 } : {}), ...(this.mir ? { MIR: 1 } : {}) });
     const out = (n, tC, sharp, grain, up, d) => q(n, OUT, { tC: u(tC.texture), sharp: u(sharp), grain: u(grain), up: u(up) }, d), EN = { EN: K.ms ? 6 : 8 }; this.qO = out('out', this.ldr, 0.11, 0.014, 0, EN);
@@ -124,12 +125,12 @@ export class FxHD {
     const up = this.up = cw > w * 1.01 || ch > h * 1.01; this.ld2.setSize(up ? w : 8, up ? h : 8);
   }
   go(q, t) { const r = this.r; r.setRenderTarget(t); r.render(q, CAM); }
-  // o: { sunD, sunC, haze, den, hf, base, ray, mir, rip, soft, ex, sat, con, vig, lift, gain, bloom, thr, blur (0..1), cars: [view with .m], focus (distance, 0 = no depth of field) }
+  // o: { sunD, sunC, haze, den, hf, base, ray, mir, rip, soft, streak (1 = wet street), ex, sat, con, vig, lift, gain, bloom, thr, blur (0..1), cars: [view with .m], focus (distance, 0 = no depth of field) }
   render(dt, o) {
     const { r, cam, S, K } = this, au = r.autoClear, P = cam.projectionMatrix.elements, M = this.qM.u, T0 = this.prof; r.autoClear = true; r.setRenderTarget(this.main); if (T0) T0('scene'); r.render(this.scene, cam); r.autoClear = false;
     S.uZ.value.set(P[14], P[10]); S.uF.value.set(1 / P[0], 1 / P[5], P[8], P[9]); S.time.value = (S.time.value + dt) % 1000; S.iV.value.copy(cam.matrixWorld); if (T0) T0('half'); this.go(this.qH, this.half);
     if (this.ao) { if (T0) T0('ao'); this.qA.u.ps.value = P[0] * 0.5; this.go(this.qA, this.a1); this.go(this.qB, this.a2); }
-    if (this.mir) { if (T0) T0('mirror'); const u = this.qS.u; u.P.value.copy(cam.projectionMatrix); u.mir.value = o.mir; u.rip.value = o.rip; this.go(this.qS, this.m1); this.qT.u.soft.value = o.soft || 1; this.go(this.qT, this.m2); }
+    if (this.mir) { if (T0) T0('mirror'); const u = this.qS.u; u.P.value.copy(cam.projectionMatrix); u.mir.value = o.mir; u.rip.value = o.rip; u.streak.value = o.streak || 0; this.go(this.qS, this.m1); const v = this.qT.u, st = o.streak || 0; v.soft.value = o.soft || 1; v.streak.value = st; v.tA.value = this.m1.texture; this.go(this.qT, this.m2); if (st) { v.streak.value = 2; v.tA.value = this.m2.texture; this.go(this.qT, this.m1); } this.qM.u.tM.value = (st ? this.m1 : this.m2).texture; }
     if (T0) T0('glow'); this.qP.u.thr.value = o.thr || 1.6; this.go(this.qP, this.D[0]); for (let i = 1; i < LG; i++) { const u = this.qN.u, a = this.D[i - 1]; u.tA.value = a.texture; u.e.value.set(1 / a.width, 1 / a.height); this.go(this.qN, this.D[i]); }
     let ray = this.real ? o.ray || 0 : 0; if (ray > 0) { const s = this.v.copy(o.sunD).multiplyScalar(2000).add(cam.position).project(cam), fw = cam.getWorldDirection(this.w2).dot(o.sunD); ray *= fw > 0 ? Math.max(0, 1 - Math.max(0, Math.max(Math.abs(s.x), Math.abs(s.y)) - 0.9) / 0.7) : 0; }
     for (let i = LG - 2; i >= 0; i--) { const rq = i === 1 && ray > 0.002, q = rq ? this.qR : this.qU, u = q.u, a = i === LG - 2 ? this.D[LG - 1] : this.U[i + 1]; u.tA.value = a.texture; u.tB.value = this.D[i].texture; u.e.value.set(1 / a.width, 1 / a.height); if (rq) { u.sun.value.set(this.v.x * 0.5 + 0.5, this.v.y * 0.5 + 0.5); u.asp.value = this.w / this.h; u.ray.value.setScalar(ray / Math.max(0.6 * o.bloom, 1e-3)); } this.go(q, this.U[i]); }

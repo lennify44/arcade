@@ -373,7 +373,7 @@ function build(S) {
 /* ---------- the shader ---------- */
 const IGN = 'fract(52.9829189*fract(dot(floor(gl_FragCoord.xy),vec2(.06711056,.00583715))))', FADE = `if(vG!=0.){ float q=${IGN}; if(vG>0.?q<vG:q>=-vG) discard; }`; // vG > 0: that share is dissolved, vG < 0: only the share -vG is there (the other half of a change between two levels)
 const VERT = `
-attribute vec2 aU; attribute vec4 aC, aK, iA, iB, iC; uniform vec4 uW; varying vec3 vViewPosition; varying vec3 vN; varying vec3 vO; varying vec2 vU; varying vec4 vC; varying vec3 vK; flat varying float vKind; flat varying vec3 vBody, vTrim, vInk, vInk2, vUp; flat varying vec4 vI; flat varying float vG;
+attribute vec2 aU; attribute vec4 aC, aK, iA, iB, iC; uniform vec4 uW; varying vec3 vViewPosition; varying vec3 vN; varying vec3 vO; varying vec2 vU; varying vec4 vC; varying vec3 vK; flat varying float vKind; flat varying vec3 vBody, vTrim, vInk, vInk2, vUp; flat varying vec4 vI; flat varying float vG; invariant gl_Position;
 #include <common>
 #include <fog_pars_vertex>
 #include <shadowmap_pars_vertex>
@@ -417,7 +417,9 @@ void RE_Car(const in IncidentLight L, const in vec3 P, const in vec3 N, const in
 vec3 bump(vec3 p,vec3 n,vec2 h){ vec3 x=dFdx(p),y=dFdy(p),a=cross(y,n),b=cross(n,x); float d=dot(x,a); vec3 g=sign(d)*(h.x*a+h.y*b); return normalize(abs(d)*n-g); }
 #endif
 void main(){
+#ifndef SOLO
   ${FADE}
+#endif
   float kind=vKind, ao=vK.y, rough=max(vC.w,.03), metal=vK.x, coat=0.; vec3 alb=vC.rgb*vC.rgb, em=vec3(0.), V=normalize(vViewPosition), normal=normalize(vN); Car material; material.cn=normal;
   bool sheet=kind<.5||kind==7.; vec2 ax=dFdx(vU), ay=dFdy(vU), no=vec2(mod(vI.x,10.),floor((vI.x+.5)/10.)); vec3 L=vec3(0.); vec2 D=vec2(1.,0.);
   if(sheet){ L=textureGrad(tL,vU,ax,ay).rgb; D=textureGrad(tD,vU,ax,ay).rg; }
@@ -454,11 +456,13 @@ void main(){
     vec3 q0=dFdx(-vViewPosition),q1=dFdy(-vViewPosition),q1p=cross(q1,normal),q0p=cross(normal,q0),tt=q1p*ax.x+q0p*ay.x,bb=q1p*ax.y+q0p*ay.y; float dt=max(dot(tt,tt),dot(bb,bb)); if(dt>0.) normal=normalize(normal+carb*.3*(tt*(wv.r*2.-1.)+bb*(wv.g*2.-1.))*inversesqrt(dt));
 #endif
   }
+  { float tip=smoothstep(.75,.2,dot(vUp,normalize((viewMatrix*vec4(0.,1.,0.,0.)).xyz)))*smoothstep(-.2,-.6,dot(normal,vUp)); ao=max(ao,.85*tip); alb+=tip*vec3(.016,.017,.019); } // rolling over: no road below that could keep the light away
   float nv=saturate(dot(normal,V)), nc=saturate(dot(material.cn,V)), up=dot(reflect(-V,material.cn),vUp), occ=smoothstep(.0,.75,ao)*mix(.3,1.,smoothstep(-.75,.1,up)); // near the road the paint mirrors the dark ground under the car
   material.dif=alb*(1.-metal)*smoothstep(.0,.5,ao+.12); material.spc=mix(vec3(.04),alb,metal)*smoothstep(.0,.5,ao); material.a2=rough*rough*rough*rough; material.coat=coat*step(.2,ao);
   ReflectedLight reflectedLight=ReflectedLight(vec3(0.),vec3(0.),vec3(0.),vec3(0.));
   #include <lights_fragment_begin>
   irradiance+=getIBLIrradiance(normal); vec3 col=reflectedLight.directDiffuse+irradiance*alb*(1.-metal)*RECIPROCAL_PI*ao;
+  col+=alb*(1.-.6*metal)*ao*uL.z*(.3+.7*saturate(dot(normal,normalize(V+vUp*.7)))); // soft light from the camera's side: the paint keeps its colour in the shade and at night
   vec4 e0=rough*vec4(-1.,-.0275,-.572,.022)+vec4(1.,.0425,1.04,-.04); float a4=min(e0.x*e0.x,exp2(-9.28*nv))*e0.x+e0.y; vec2 ab=vec2(-1.04,1.04)*a4+e0.zw; vec3 F0=mix(vec3(.04),alb,metal); // base shine
   float rc=min(.6,.03+.55*length(fwidth(vN))); // the smaller the car, the softer its mirror image: no flicker, and far cheaper
 #ifdef BEST
@@ -468,12 +472,21 @@ void main(){
 #endif
   col+=reflectedLight.directSpecular+shine*(F0*ab.x+ab.y*(1.-.75*min(1.,coat)))*occ;
   if(coat>0.){ float f=1.-nc; f=min(1.,coat)*(.045+.7*f*f*f*f*f); col=col*(1.-f)+getIBLRadiance(V,material.cn,rc)*f*max(1.,coat)*occ+reflectedLight.indirectSpecular; }
+#ifdef SOLO
+  float rim=1.-saturate(dot(normal,V)); float on=1.-vG; gl_FragColor=vec4(col+em*on*on,(SOLO+.35*rim*rim)*on);
+#else
   gl_FragColor=vec4(col+em,1.);
+#endif
   #include <tonemapping_fragment>
   #include <colorspace_fragment>
   #include <fog_fragment>
 }`;
 function carMat(U, best) { const m = new T.MeshStandardMaterial({ name: best ? 'car' : 'car-far' }); m.defines = {}; m.onBeforeCompile = (s) => { Object.assign(s.uniforms, U); s.vertexShader = VERT; s.fragmentShader = (best ? '#define BEST\n' : '') + FRAG; }; m.customProgramCacheKey = () => 'car' + best; return m; }
+/* a car that shares its place with another one: first only its shape goes into the depth picture, then its colour, half see-through, on the nearest surface alone. So the inside never shows and there is no grain */
+const SOLO = 0.5, THROUGH = { transparent: true, depthWrite: false, blending: T.CustomBlending, blendSrc: T.SrcAlphaFactor, blendDst: T.OneMinusSrcAlphaFactor, blendSrcAlpha: T.ZeroFactor, blendDstAlpha: T.OneFactor };
+function soloMat(U) { const m = new T.MeshStandardMaterial({ name: 'car-solo', ...THROUGH }); m.defines = {}; m.onBeforeCompile = (s) => { Object.assign(s.uniforms, U); s.vertexShader = VERT; s.fragmentShader = `#define SOLO ${SOLO.toFixed(2)}\n` + FRAG; }; m.customProgramCacheKey = () => 'carsolo'; return m; }
+function shapeMat(U) { const m = new T.MeshStandardMaterial({ name: 'car-shape', transparent: true, colorWrite: false }); m.defines = {}; m.onBeforeCompile = (s) => { Object.assign(s.uniforms, U); s.vertexShader = VERT; s.fragmentShader = `uniform sampler2D tL, tD; varying vec2 vU; varying vec4 vC; flat varying float vKind; flat varying float vG;
+void main(){ if(vG>.9) discard; if(vKind<.5&&vC.w<.01&&texture2D(tD,vU).g>.5) discard; if(vKind==3.){ vec2 w=abs(vU)-vec2(1.)+.24; if(length(max(w,0.))+min(max(w.x,w.y),0.)>.24) discard; } gl_FragColor=vec4(0.); }`; }; m.customProgramCacheKey = () => 'carshape'; return m; }
 function glassMat(U) { // tinted panes and clear lamp covers of the nearest car; mirrors stay at full strength
   const m = new T.MeshStandardMaterial({ name: 'car-glass', transparent: true, depthWrite: false }); m.defines = {}; m.onBeforeCompile = (s) => { Object.assign(s.uniforms, U); s.vertexShader = VERT; s.fragmentShader = `uniform sampler2D tD; varying vec3 vViewPosition; varying vec3 vN; varying vec2 vU; varying vec3 vK; flat varying vec3 vUp; flat varying float vG;
 #include <common>
@@ -510,31 +523,32 @@ export class FleetHD {
     const mats = [carMat(U, 1), carMat(U, 0)], note = (r, s, c) => { if (c.isPerspectiveCamera && (!this.cam || c === this.cam)) { this.seen = c; const t = r.getRenderTarget(); this.h = t ? t.height : r.domElement.height; } };
     const inst = (geo, mat, room) => { const q = new T.InstancedMesh(geo, mat, room); q.instanceMatrix.setUsage(T.DynamicDrawUsage); q.frustumCulled = false; q.castShadow = false; q.receiveShadow = true; q.count = 0; q.visible = false; q.onBeforeRender = note; g.add(q); return q; }, attr = (n, k) => { const a = new T.InstancedBufferAttribute(new Float32Array(n * k), k); a.setUsage(T.DynamicDrawUsage); return a; };
     this.L = B.L.map((d, l) => { const room = l ? max_ : min(max_, 8), geo = geoOf(d), a = attr(room, 4), b = attr(room, 4), c = attr(room, 4); geo.setAttribute('iA', a).setAttribute('iB', b).setAttribute('iC', c); return { mesh: inst(geo, mats[l ? 1 : 0], room), a, b, c, n: 0, room }; });
+    { const A = shapeMat(U), M = soloMat(U); this.G = this.L.slice(1).map((o) => { const geo = new T.BufferGeometry(), a = attr(max_, 4), b = attr(max_, 4), c = attr(max_, 4); for (const [k, x] of Object.entries(o.mesh.geometry.attributes)) if (!x.isInstancedBufferAttribute) geo.setAttribute(k, x); geo.setIndex(o.mesh.geometry.index).setAttribute('iA', a).setAttribute('iB', b).setAttribute('iC', c); const mesh = inst(geo, A, max_), over = inst(geo, M, max_); over.instanceMatrix = mesh.instanceMatrix; mesh.renderOrder = 1.4; over.renderOrder = 1.5; mesh.receiveShadow = false; return { mesh, over, a, b, c, n: 0, room: max_ }; }); }
     { const o = this.L[0], geo = geoOf(B.glass).setAttribute('iA', o.a).setAttribute('iB', o.b).setAttribute('iC', o.c); this.glass = inst(geo, glassMat(U), o.room); this.glass.instanceMatrix = o.mesh.instanceMatrix; this.glass.renderOrder = 2; }
     { const geo = new T.BufferGeometry(); geo.setAttribute('position', new T.BufferAttribute(B.cast.P, 3)); geo.setIndex(new T.BufferAttribute(B.cast.I, 1)); this.cg = attr(max_, 1); geo.setAttribute('iG', this.cg); const q = this.caster = inst(geo, new T.MeshBasicMaterial({ colorWrite: false, depthWrite: false }), max_); q.castShadow = true; q.receiveShadow = false; q.userData.dyn = 1; q.customDepthMaterial = shadowMat(); q.material.shadowSide = T.DoubleSide; q.onBeforeShadow = () => { q.count = this.nc; }; q.onBeforeRender = () => { q.count = 0; }; } // only its shadow is seen
     { const geo = new T.PlaneGeometry(3.2, 5.7).rotateX(-PI / 2).translate(0, 0.025, 0.05); this.sg = attr(max_, 1); geo.setAttribute('iG', this.sg); this.soft = inst(geo, softMat(), max_); this.soft.receiveShadow = false; this.soft.renderOrder = 1; }
-    this.beam = inst(new T.PlaneGeometry(5.2, 15).rotateX(-PI / 2).translate(0, 0.07, 9.4), new T.MeshBasicMaterial({ map: beamTex(), transparent: true, opacity: 0.5, blending: T.AdditiveBlending, depthWrite: false }), max_); this.beam.receiveShadow = false; this.dark = 0;
-    this.parts = [...this.L.map((o) => o.mesh), this.glass, this.caster, this.soft, this.beam]; this.tris = B.L.map((d) => d.I.length / 3); this.tris.push(B.glass.I.length / 3, B.cast.I.length / 3);
+    this.beam = inst(new T.PlaneGeometry(5.2, 15).rotateX(-PI / 2).translate(0, 0.07, 9.4), new T.MeshBasicMaterial({ map: beamTex(), transparent: true, opacity: 0.5, blending: T.AdditiveBlending, depthWrite: false }), max_); this.beam.receiveShadow = false; this.beam.setColorAt(0, _g.setScalar(1)); this.dark = 0;
+    this.parts = [...this.L.map((o) => o.mesh), ...this.G.flatMap((o) => [o.mesh, o.over]), this.glass, this.caster, this.soft, this.beam]; this.tris = B.L.map((d) => d.I.length / 3); this.tris.push(B.glass.I.length / 3, B.cast.I.length / 3);
     const up = g.updateMatrixWorld; g.updateMatrixWorld = (f) => { this.sort(); up.call(g, f); }; scene.add(g); // sorted when the picture is drawn, with the camera as it is then
   }
   light(q) { this.k = [0.62, 0.82, 1, 1.12][q] || 1; }
-  night(v) { this.dark = v; this.U.uL.value.set(1.5 + v * 4, 1 + v * 0.35, 0, 0); this.beam.material.opacity = 0.55 * v; }
+  night(v, fill = 0) { this.dark = v; this.U.uL.value.set(1.5 + v * 4, 1 + v * 0.35, fill, 0); this.beam.material.opacity = 0.55 * v; }
   begin() { this.n = 0; }
-  put(mat, col, spin, steer, squash = 0, beam = 1, no = 0, trim = null, ghost = 0, view = 0, gas = 0, sit = 0) {
+  put(mat, col, spin, steer, squash = 0, beam = 1, no = 0, trim = null, ghost = 0, view = 0, gas = 0, sit = 0, glass = 0, faint = 1) { // ghost: share that is gone (comes or leaves), glass 0..1: solid or see-through, faint: how strong the glass is
     if (this.n >= this.max || ghost > 0.985) return; const i = this.n++, p = this.pool[i] || (this.pool[i] = { m: new T.Matrix4(), c: new T.Color(), t: new T.Color(), q: 0, s: 1 }); p.m.copy(mat); if (squash) p.m.multiply(_s.makeScale(1, 1 - squash, 1)); p.c.copy(col); if (trim) p.t.copy(trim); else p.t.copy(col.r * 0.3 + col.g * 0.55 + col.b * 0.15 > 0.42 ? _dk : _wh);
-    p.spin = spin % TAU; p.steer = steer; p.beam = beam; p.no = ((no | 0) % 100 + 100) % 100; p.g = cl(ghost); p.v = view; p.brake = gas < -0.05 ? min(1, 0.45 - gas) : 0; p.sit = sit * (1 - p.g); const e = mat.elements; p.s = hypot(e[0], e[1], e[2]) || 1;
+    p.spin = spin % TAU; p.steer = steer; p.beam = beam; p.no = ((no | 0) % 100 + 100) % 100; p.g = cl(ghost); p.v = view; p.brake = gas < -0.05 ? min(1, 0.45 - gas) : 0; p.l = cl(glass); p.f = 1 - cl(faint); p.sit = sit * (1 - p.g) * (1 - p.l * (0.5 + 0.5 * p.f)); const e = mat.elements; p.s = hypot(e[0], e[1], e[2]) || 1;
   }
   end() { this.key = ''; this.sort(); }
   sort() { // hands every car to its level of detail; the followed car (view = 1, or else the largest one) counts as larger than it is
     const cam = this.cam || this.seen; if (!this.g.visible) return; let k = 640, on = null; if (cam) { const p = cam.position, r = cam.quaternion, P = cam.projectionMatrix.elements, key = p.x + ',' + p.y + ',' + p.z + ',' + r.x + ',' + r.y + ',' + r.z + ',' + P[5] + ',' + P[8] + ',' + P[9] + ',' + this.h; if (key === this.key) return; this.key = key; this.eye.copy(p); k = P[5] * this.h / 2; on = _f.setFromProjectionMatrix(_s.multiplyMatrices(cam.projectionMatrix, _b.compose(p, r, _1).invert()), cam.coordinateSystem, cam.reversedDepth); } else if (this.key === '-') return; else this.key = '-';
     const eye = this.eye, S = this.see || (this.see = []); S.length = 0; for (let i = 0; i < this.n; i++) { const p = this.pool[i], e = p.m.elements; _c.center.set(e[12], e[13], e[14]); _c.radius = 3 * p.s; p.d = max(0.5, _c.center.distanceTo(eye) - 1); p.q = k * this.k * p.s / p.d * (p.v ? 1.5 : 1); if (!on || on.intersectsSphere(_c)) S.push(p); }
-    S.sort((a, b) => b.q - a.q); if (S.length && !S.some((p) => p.v)) S[0].q *= 1.5; const T1 = SIZE.map((s, l) => max(s, S[MOST[l]] ? S[MOST[l]].q : 0)); for (const o of this.L) o.n = 0;
-    for (const p of S) { let l = p.q > T1[0] ? 0 : p.q > T1[1] ? 1 : p.q > T1[2] ? 2 : 3; const t = T1[l], w = l < 3 && !p.g ? (p.q / t - 1) / BLEND : 1; if (w < 1 && t > 0) { const f = cl(w); if (f > 0.02) this.add(l, p, f > 0.98 ? 0 : -f); if (f < 0.98) this.add(l + 1, p, f < 0.02 ? 0 : f); } else this.add(l, p, p.g); }
-    let nc = 0, ns = 0, nb = 0; for (let i = 0; i < this.n; i++) { const p = this.pool[i]; if (p.d < 170) { this.caster.setMatrixAt(nc, p.m); this.cg.array[nc++] = p.g; } } for (const p of S) { if (p.sit > 0.02 && p.d < 90) { this.soft.setMatrixAt(ns, p.m); this.sg.array[ns++] = p.sit * ss(90, 60, p.d); } if (this.dark > 0 && p.beam && p.g < 0.5) this.beam.setMatrixAt(nb++, p.m); }
-    this.nc = nc; const put = (a, n) => { a.clearUpdateRanges(); a.addUpdateRange(0, n * a.itemSize); a.needsUpdate = true; }, set = (q, n, ...a) => { q.count = n; q.visible = n > 0 || !!this.all; if (n) { put(q.instanceMatrix, n); for (const x of a) put(x, n); } }; for (const o of this.L) set(o.mesh, o.n, o.a, o.b, o.c); this.glass.count = this.L[0].n; this.glass.visible = this.L[0].n > 0 || !!this.all; set(this.caster, nc, this.cg); set(this.soft, ns, this.sg); set(this.beam, nb);
+    S.sort((a, b) => b.q - a.q); if (S.length && !S.some((p) => p.v)) S[0].q *= 1.5; const T1 = SIZE.map((s, l) => max(s, S[MOST[l]] ? S[MOST[l]].q : 0)); for (const o of this.L) o.n = 0; for (const o of this.G) o.n = 0;
+    for (const p of S) { if (p.l > 0.01) { { const a = 1 - (1 - p.g) * (1 - p.f); if (a < 0.97) this.add(p.q > T1[1] ? 0 : p.q > T1[2] ? 1 : 2, p, a, this.G); } if (p.l > 0.99) continue; const l = p.q > T1[0] ? 0 : p.q > T1[1] ? 1 : p.q > T1[2] ? 2 : 3; this.add(l, p, max(p.g, p.l)); continue; } let l = p.q > T1[0] ? 0 : p.q > T1[1] ? 1 : p.q > T1[2] ? 2 : 3; const t = T1[l], w = l < 3 && !p.g ? (p.q / t - 1) / BLEND : 1; if (w < 1 && t > 0) { const f = cl(w); if (f > 0.02) this.add(l, p, f > 0.98 ? 0 : -f); if (f < 0.98) this.add(l + 1, p, f < 0.02 ? 0 : f); } else this.add(l, p, p.g); }
+    let nc = 0, ns = 0, nb = 0; for (let i = 0; i < this.n; i++) { const p = this.pool[i]; if (p.d < 170) { this.caster.setMatrixAt(nc, p.m); this.cg.array[nc++] = max(p.g, p.l * (0.55 + 0.45 * p.f)); } } for (const p of S) { if (p.sit > 0.02 && p.d < 90) { this.soft.setMatrixAt(ns, p.m); this.sg.array[ns++] = p.sit * ss(90, 60, p.d); } if (this.dark > 0 && p.beam && p.g < 0.5 && p.l < 0.98) { this.beam.setColorAt(nb, _g.setScalar(1 - p.l)); this.beam.setMatrixAt(nb++, p.m); } }
+    this.nc = nc; const put = (a, n) => { a.clearUpdateRanges(); a.addUpdateRange(0, n * a.itemSize); a.needsUpdate = true; }, set = (q, n, ...a) => { q.count = n; q.visible = n > 0 || !!this.all; if (n) { put(q.instanceMatrix, n); for (const x of a) put(x, n); } }; for (const o of this.L) set(o.mesh, o.n, o.a, o.b, o.c); for (const o of this.G) { set(o.mesh, o.n, o.a, o.b, o.c); o.over.count = o.n; o.over.visible = o.mesh.visible; } this.glass.count = this.L[0].n; this.glass.visible = this.L[0].n > 0 || !!this.all; set(this.caster, nc, this.cg); set(this.soft, ns, this.sg); set(this.beam, nb); if (nb && this.beam.instanceColor) this.beam.instanceColor.needsUpdate = true;
   }
-  add(l, p, g) { const o = this.L[l], i = o.n; if (i >= o.room) return; o.n++; p.m.toArray(o.mesh.instanceMatrix.array, i * 16); const A = o.a.array, B = o.b.array, C = o.c.array, k = i * 4; p.c.toArray(A, k); A[k + 3] = p.no; p.t.toArray(B, k); B[k + 3] = g; C[k] = p.spin; C[k + 1] = p.steer; C[k + 2] = p.brake; C[k + 3] = p.brake > 0.7 ? p.brake : 0; }
+  add(l, p, g, L = this.L) { const o = L[l], i = o.n; if (i >= o.room) return; o.n++; p.m.toArray(o.mesh.instanceMatrix.array, i * 16); const A = o.a.array, B = o.b.array, C = o.c.array, k = i * 4; p.c.toArray(A, k); A[k + 3] = p.no; p.t.toArray(B, k); B[k + 3] = g; C[k] = p.spin; C[k + 1] = p.steer; C[k + 2] = p.brake; C[k + 3] = p.brake > 0.7 ? p.brake : 0; }
   warm(on) { this.all = on; for (const q of this.parts) q.visible = on || q.count > 0; } // everything visible for one renderer.compile()
   dispose() { this.g.parent && this.g.parent.remove(this.g); const M = new Set(); for (const q of this.parts) { q.geometry.dispose(); M.add(q.material); if (q.customDepthMaterial) M.add(q.customDepthMaterial); q.dispose(); } for (const x of M) { if (x.map) x.map.dispose(); x.dispose(); } this.sheets.forEach((t) => t.dispose()); }
 }
-const _s = new T.Matrix4(), _b = new T.Matrix4(), _f = new T.Frustum(), _c = new T.Sphere(), _1 = new T.Vector3(1, 1, 1), _wh = new T.Color('#f4f6f8'), _dk = new T.Color('#15181d');
+const _s = new T.Matrix4(), _b = new T.Matrix4(), _f = new T.Frustum(), _c = new T.Sphere(), _1 = new T.Vector3(1, 1, 1), _wh = new T.Color('#f4f6f8'), _dk = new T.Color('#15181d'), _g = new T.Color();
