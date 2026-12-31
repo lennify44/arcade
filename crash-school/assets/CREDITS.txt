@@ -5,20 +5,19 @@ public domain: licence CC0 1.0, https://creativecommons.org/publicdomain/zero/1.
 Naming the authors is not required. Thank you to them all the same.
 
 Files                      Source                                              Page
-asA_c / _n / _o            Poly Haven, "asphalt_pit_lane"                      https://polyhaven.com/a/asphalt_pit_lane  (Dimitrios Savva)
-asB_c / _n / _o            ambientCG, "Asphalt031"                             https://ambientcg.com/a/Asphalt031
-grass_c / _n / _o          ambientCG, "Grass004"                               https://ambientcg.com/a/Grass004
-cliff_c / _n / _o          Poly Haven, "marble_cliff_05"                       https://polyhaven.com/a/marble_cliff_05  (Amal Kumar)
-snow_c / _n / _o           ambientCG, "Snow006"                                https://ambientcg.com/a/Snow006
-ice_c / _n / _o            ambientCG, "Ice003"                                 https://ambientcg.com/a/Ice003
-conc_c / _n / _o           ambientCG, "Concrete044D"                           https://ambientcg.com/a/Concrete044D
-plate_c / _n / _o          ambientCG, "DiamondPlate008C"                       https://ambientcg.com/a/DiamondPlate008C
+asA_c / _n                 Poly Haven, "asphalt_pit_lane"                      https://polyhaven.com/a/asphalt_pit_lane  (Dimitrios Savva)
+asB_c / _n                 ambientCG, "Asphalt031"                             https://ambientcg.com/a/Asphalt031
+grass_c / _n               ambientCG, "Grass004"                               https://ambientcg.com/a/Grass004
+cliff_c / _n               Poly Haven, "marble_cliff_05"                       https://polyhaven.com/a/marble_cliff_05  (Amal Kumar)
+snow_c / _n                ambientCG, "Snow006"                                https://ambientcg.com/a/Snow006
+ice_c / _n                 ambientCG, "Ice003"                                 https://ambientcg.com/a/Ice003
+conc_c / _n                ambientCG, "Concrete044D"                           https://ambientcg.com/a/Concrete044D
 s0_c / _g                  Poly Haven, "kloofendal_48d_partly_cloudy_puresky"  https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky  (Greg Zaal, Jarod Guest)
 s1_c / _g                  Poly Haven, "the_sky_is_on_fire"                    https://polyhaven.com/a/the_sky_is_on_fire  (Greg Zaal, Rico Cilliers)
 s2_c / _g                  Poly Haven, "kloppenheim_02_puresky"                https://polyhaven.com/a/kloppenheim_02_puresky  (Greg Zaal, Jarod Guest)
 s3_c / _g                  Poly Haven, "kloppenheim_07_puresky"                https://polyhaven.com/a/kloppenheim_07_puresky  (Greg Zaal, Jarod Guest)
 s4_c / _g                  Poly Haven, "kloppenheim_06_puresky"                https://polyhaven.com/a/kloppenheim_06_puresky  (Greg Zaal, Jarod Guest)
 
-_c colour, _n surface relief, _o shading + roughness + metal, _g brightness of a sky.
+_c colour, _n surface relief, _g brightness of a sky.
 Changed for the game: made smaller, colours and brightness adjusted, skies turned to the
 sun of each world and cut at the horizon; in s1 the town and the street lamps were removed.
