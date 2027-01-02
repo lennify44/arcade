@@ -79,6 +79,8 @@ export const newCfg = () => ({ rays: 5, fov: 120, range: 45, senses: ['speed'], 
 export const nIn = (c) => c.rays + Object.keys(SENSES).reduce((n, k) => n + (c.senses.includes(k) ? SENSES[k] : 0), 0);
 export const shape = (c) => [nIn(c), ...c.hidden, 2];
 export function nWeights(c) { const L = shape(c); let n = 0; for (let i = 1; i < L.length; i++) n += L[i] * (L[i - 1] + 1); return n; }
+/* brains are saved in steps of 1/5000, so they also learn in these steps: a saved brain drives its lap again to the hundredth */
+export const exact = (w) => { for (let i = 0; i < w.length; i++) w[i] = clamp(Math.round(w[i] * 5000), -32767, 32767) / 5000; return w; };
 export function randomBrain(c, r) { const L = shape(c), w = new Float32Array(nWeights(c)); let k = 0; for (let i = 1; i < L.length; i++) for (let j = 0; j < L[i]; j++) for (let q = 0; q <= L[i - 1]; q++) w[k++] = r.g() * (i === L.length - 1 ? 0.9 : 0.8); w[w.length - 1] += 0.7; return w; }
 export function think(c, w, inp, act) { // act: array of layers for drawing, last = outputs
   const L = act.L || (act.L = shape(c)); let prev = inp, k = 0;
@@ -182,11 +184,13 @@ export function score(tr, c, st) {
   const p = clamp((c.best - tr.start) / (tr.len - tr.start), 0, 1); let f = 100 * st.dist * p; if (c.done) f += 60 + 70 * st.time * clamp((tr.len / c.done) / 34, 0, 1.4); else f += 6 * st.time * p * clamp(c.best / Math.max(1, c.t) / 30, 0, 1);
   return f + st.top * c.top * 0.3 * p - st.clean * Math.min(20, c.scr * 0.35 + c.wig * 0.25);
 }
+/* from one start spot a copy of the best drives exactly like the best. Copies may race, but only one of them becomes a parent, or a class runs out of ideas (measured 2 Jan 2027: 18 of 560 classes never arrived, without copies 8, with the old random spots 6) */
+const SAME = 0.02;
 export class Class { // one training class on one track
   constructor(tr, sp, cfg, seed, brain, size = 16) { this.tr = tr; this.sp = sp; this.cfg = cfg; this.r = rng(seed); this.gen = 0; this.champ = brain ? { w: brain, f: -1 } : null; this.st = { ...STYLES.steady }; this.ln = { ...LEARN }; this.hist = []; this.bestS = tr.start; this.bestTime = 0; this.stale = 0; this.pool = []; this.count = 0; this.wave = []; this.size = size; this.bell = (tr.len - tr.start) / 11 + 4; this.spawn(); }
-  ranked() { const { ln, size: n } = this, stuck = Math.max(0, this.stale - 4); return { boost: 1 + Math.min(1.8, stuck * 0.15), fresh: ln.fresh + Math.min(0.22, stuck * 0.03), m: Math.max(2, Math.ceil(Math.min(n, this.pool.length) * (stuck > 4 ? 0.5 : 0.25))) }; }
+  ranked() { const { ln, size: n } = this, stuck = Math.max(0, this.stale - 4); return { boost: 1 + Math.min(3, stuck * 0.2), fresh: ln.fresh + Math.min(0.35, stuck * 0.03), m: Math.max(2, Math.ceil(n * (stuck > 4 ? 0.5 : 0.25))) }; }
   breed({ boost, fresh, m }) { const { r, ln, cfg, pool: P } = this, pick = () => P[Math.floor(Math.pow(r(), 1.8) * Math.min(m, P.length))].w; if (this.pet && r() < 0.5) return this.mutate(this.pet, 0.35 + r() * 0.8); if (r() < fresh) return r() < 0.5 ? randomBrain(cfg, r) : this.mutate(P[0].w, 3); let w = pick(); if (r() < ln.mix) w = this.cross(w, pick()); return this.mutate(w, boost * (0.35 + r() * 1.1)); }
-  car(w, i) { const { r, cfg, tr } = this, c = newCar(tr, i ? (r() - 0.5) * 2 * Math.min(3, tr.w[8] / 2 - 2) : 0); c.w = w; c.inp = new Float32Array(nIn(cfg)); c.act = []; c.rays = new Float32Array(cfg.rays); c.oS = 0; c.oG = 0; c.tick = i % 3; c.d0 = c.d; c.k0 = c.tick; c.id = i; c.no = ++this.count; return c; }
+  car(w, i) { /* everybody starts on the same spot with the same rhythm: only the brain makes the difference (Franz, 2 Jan 2027) */ const { cfg, tr } = this, c = newCar(tr, 0); c.w = exact(w); c.inp = new Float32Array(nIn(cfg)); c.act = []; c.rays = new Float32Array(cfg.rays); c.oS = 0; c.oG = 0; c.tick = 0; c.d0 = c.d; c.k0 = c.tick; c.id = i; c.no = ++this.count; return c; }
   spawn() {
     const { r, ln, cfg } = this, pop = [], n = this.size; this.gen++;
     if (!this.pool.length) { if (this.champ) { pop.push(this.champ.w); while (pop.length < n) pop.push(this.mutate(this.champ.w, 1)); } else while (pop.length < n) pop.push(randomBrain(cfg, r)); }
@@ -196,7 +200,7 @@ export class Class { // one training class on one track
   // rolling lessons: no generations to wait for. Whoever is out is graded at once and replaced by a child of the best so far.
   get canRoll() { return !this.tr.blocks.some((b) => b.amp); } // sliding blocks need everybody on the same clock
   retire(i) {
-    const c = this.cars[i], n = this.size; c.f = score(this.tr, c, this.st); this.wave.push(c); const P = this.pool, e = { w: c.w, f: c.f }; let k = P.length; while (k > 0 && P[k - 1].f < e.f) k--; P.splice(k, 0, e); if (P.length > n) P.length = n;
+    const c = this.cars[i], n = this.size; c.f = score(this.tr, c, this.st); this.wave.push(c); const P = this.pool, e = { w: c.w, f: c.f }; let k = P.length; while (k > 0 && P[k - 1].f < e.f) k--; if (!k || P[k - 1].f - e.f > SAME) P.splice(k, 0, e); if (P.length > n) P.length = n;
     if (c.done && (!this.bestTime || c.done < this.bestTime)) { this.bestTime = c.done; this.bestBrain = c.w; }
     let res = null; if (this.wave.length >= n) { const W = this.wave, old = this.champ ? this.champ.f : -1e9; this.stale = P[0].f > old + 0.4 ? 0 : this.stale + 1; this.champ = { w: P[0].w, f: P[0].f }; let lap = 0; for (const q of W) if (q.done && (!lap || q.done < lap)) lap = q.done; res = { gen: this.gen, dist: clamp((Math.max(...W.map((q) => q.best)) - this.tr.start) / (this.tr.len - this.tr.start), 0, 1), lap, finishers: W.filter((q) => q.done).length, top: P[0].f }; this.hist.push(res); this.gen++; this.wave = []; }
     this.cars[i] = this.car(P.length < 4 ? (this.r() < 0.5 && !this.champ ? randomBrain(this.cfg, this.r) : this.mutate(P[0].w, 1.5)) : this.breed(this.ranked()), i + 1); return res;
@@ -214,7 +218,7 @@ export class Class { // one training class on one track
   finish() { // grade the class, prepare the next one
     const { tr, cars, st } = this; for (const c of cars) c.f = score(tr, c, st);
     const best = cars.slice().sort((a, b) => b.f - a.f); const top = best[0], old = this.champ ? this.champ.f : -1e9; let lap = 0; for (const c of cars) if (c.done && (!lap || c.done < lap)) lap = c.done;
-    this.pool = best.map((c) => ({ w: c.w, f: c.f })); this.stale = top.f > old + 0.4 ? 0 : this.stale + 1; this.champ = { w: top.w, f: top.f }; if (lap && (!this.bestTime || lap < this.bestTime)) { this.bestTime = lap; this.bestBrain = cars.find((c) => c.done === lap).w; }
+    this.pool = best.map((c) => ({ w: c.w, f: c.f })).filter((e, i, a) => !i || a[i - 1].f - e.f > SAME); this.stale = top.f > old + 0.4 ? 0 : this.stale + 1; this.champ = { w: top.w, f: top.f }; if (lap && (!this.bestTime || lap < this.bestTime)) { this.bestTime = lap; this.bestBrain = cars.find((c) => c.done === lap).w; }
     const dist = Math.max(...cars.map((c) => c.best)), res = { gen: this.gen, dist: clamp((dist - tr.start) / (tr.len - tr.start), 0, 1), lap, finishers: cars.filter((c) => c.done).length, top: top.f }; this.hist.push(res); return res;
   }
   runGen() { while (!this.step()); const r = this.finish(); this.spawn(); return r; }

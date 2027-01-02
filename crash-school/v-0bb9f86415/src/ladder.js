@@ -7,7 +7,7 @@ export const LADDER = [
   ['Speed 1.5×', 'Lessons run half as fast again.', { speed: 1.5 }],
   ['14 cars', 'More cars per generation: more chances for a lucky one.', { cars: 14 }],
   ['Speed 2×, teaching styles', 'Two lessons in the time of one. And you decide what counts as good driving: safe, fast, clean or curious.', { speed: 2, styles: 1 }],
-  ['You drive', 'Drive any track yourself and set a time for your student to beat.', { drive: 1 }],
+  ['You drive', 'Drive any track yourself, even before your student has found the finish line.', { drive: 1 }],
   ['Gap sensor', 'Tells the brain how far away the next hole in the road is.', { senses: 'drop' }],
   ['Speed 3×', 'Three lessons in the time of one.', { speed: 3 }],
   ['Race day', 'Five trained rivals on every track you have finished.', { race: 1 }],
