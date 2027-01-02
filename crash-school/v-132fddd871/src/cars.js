@@ -72,7 +72,8 @@ export class Fleet {
   }
   light(q) { this.parts.forEach((p, i) => { if (p.castShadow || p.wasS) { p.wasS = 1; p.castShadow = q > 0 || i === 0; } }); }
   begin() { this.n = 0; }
-  put(mat, col, spin, steer, squash = 0, beam = 1, no = 0, trim = null, ghost = 0) { // the detailed fleet also takes view, gas and sit; this one does not need them
+  put(mat, col, spin, steer, squash = 0, beam = 1, no = 0, trim = null, ghost = 0, view = 0, gas = 0, sit = 0, glass = 0, faint = 1) { // glass: half of its picture points are left out
+    ghost = Math.max(ghost, glass * (1 - 0.5 * faint));
     const i = this.n; if (i >= this.max || ghost > 0.985) return; this.n++; this.g1.array[i] = ghost; this.g4.array.fill(ghost, i * 4, i * 4 + 4); if (ghost > 0.5) beam = 0; if (squash) { _s.makeScale(1, 1 - squash, 1); _b.multiplyMatrices(mat, _s); } else _b.copy(mat); for (const p of this.parts) p.setMatrixAt(i, _b); this.paint.setColorAt(i, col); const li = col.r * 0.3 + col.g * 0.55 + col.b * 0.15, ac = trim || (li > 0.42 ? _dk : _wh); this.acc.setColorAt(i, ac); this.no.array[i] = ((no | 0) % 100 + 100) % 100;
     const m = this.m; for (let k = 0; k < 4; k++) { const f = k < 2, s = k % 2 ? 1 : -1; _w.makeRotationFromEuler(_e.set(spin, f ? steer : 0, 0, 'YXZ')); _w.setPosition(s * m.wx, m.r, m.wz[f ? 0 : 1]); _m.multiplyMatrices(mat, _w); for (const q of this.wheels) q.setMatrixAt(i * 4 + k, _m); this.ring.setColorAt(i * 4 + k, col); }
     if (this.beam.visible) { if (!beam) { _b.makeScale(0, 0, 0); this.beam.setMatrixAt(i, _b); } else this.beam.setMatrixAt(i, mat); }
